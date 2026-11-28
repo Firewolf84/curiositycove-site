@@ -80,13 +80,20 @@ jobs:
         run: |
           pip install -q edge-tts
           python3 tools/make_learn_voice.py
+      - name: Prepare pronunciations for the free on-device Afrikaans voice (learn/afvoice/phon.json, only new lines)
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update -q > /dev/null && sudo apt-get install -y -q espeak-ng > /dev/null
+          pip install -q phonemes2ids espeak-phonemizer gruut-ipa
+          python3 tools/make_af_voice_data.py
       - name: Save the recordings in the repository
         id: save
         run: |
           git config user.name "Curiosity Cove robot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull -q --rebase || true
-          git add junior/voice play/voice learn/voice
+          git add junior/voice play/voice learn/voice learn/afvoice/phon.json
           if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else git commit -m "Voice recordings $(TZ=Africa/Johannesburg date +%F)" && git push && echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
       - if: steps.save.outputs.changed == 'yes'
         uses: actions/configure-pages@v5

@@ -130,8 +130,8 @@ const KEY = 'curiositycove_v1';
 let S = null;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 if (!S || !Array.isArray(S.profiles)) S = { profiles: [], active: null, sound: true, gallery: [] };
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const P = () => S.profiles.find(p => p.id === S.active);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (typeof sySoon === 'function') sySoon(); };
+const P = () => S.profiles.find(p => p.id === S.active) || (typeof syKid === 'function' ? syKid(S.active) : undefined);
 
 /* ---------- sound + speech ---------- */
 let voices = [];
@@ -5801,7 +5801,7 @@ function viewStart() {
   return `<div class="sitecorner"><a class="back sitehome" href="../" aria-label="Curiosity Cove home page">🏠</a></div><div class="hero" style="margin-top:8px">${scene()}<div class="hi"><h1>Curiosity Cove</h1></div></div>
   <h2 style="margin-top:20px">Learning that feels like playing</h2>
   <p class="mut">10 curricula in one place (CAPS, US, UK, Cambridge, IB, Australia, New Zealand, Canada, India and Singapore), with step-by-step tutorials, games, progress tracking, assessments and a Career Compass.</p>
-  <button class="btn" data-act="newchild">Let's start</button><p class="small mut" style="text-align:center">Prototype · Grade 1 to matric, every core subject, with full lessons and assessments.</p>`;
+  <button class="btn" data-act="newchild">Let's start</button>${typeof syOn === 'function' && syOn() ? `<button class="btn alt" data-act="family">👪 Parents: ${syLinked() ? 'see your children\'s progress' : 'link this phone to your child\'s device'}</button>` : ''}<p class="small mut" style="text-align:center">Prototype · Grade 1 to matric, every core subject, with full lessons and assessments.</p>`;
 }
 
 function viewOnboard() {
@@ -5845,7 +5845,8 @@ function viewSubject() {
   lastSub = ctx.s;
   const p = P(), sid = ctx.s, s = SUBJ.find(x => x.id === sid), acts = actsFor(sid, p.grade || 0);
   const areas = [...new Set(acts.map(a => a.area))];
-  const afNote = VOICE && sid === 'afr' && !hasAf() ? '<div class="banner">This device has no Afrikaans voice installed, so words are shown on screen and read with the closest voice available.</div>' : '';
+  if (sid === 'afr') afvWarm();
+  const afNote = VOICE && sid === 'afr' && !hasAf() && !afvOn() ? `<div class="banner">🗣️ ${Object.keys(VOX).length ? 'Lesson words are read by a recorded Afrikaans voice when there is internet.' : 'This device has no Afrikaans voice of its own.'} Grown-ups can add the free Afrikaans voice so every Afrikaans word is read in Afrikaans, even offline.<button class="btn alt" data-act="afv-setup" style="margin:8px 0 0;font-size:15px">Add the free Afrikaans voice</button></div>` : '';
   const camMid = p.cur === 'cam' && (p.grade || 0) >= 2 && (p.grade || 0) <= 4, capsNote = P().cur === 'caps' ? '' : camMid && !['maths', 'eng', 'sci', 'gp'].includes(sid) ? `<div class="banner">${({ life: '🌱 Wellbeing, PE and creative arts activities for this stage.', ss: '🗺️ Extra subject: history and geography. It is not part of the Cambridge Primary programme, so it is optional.', code: '🤖 Computing: coding, robots and digital skills.' })[sid] || '🗣️ Second-language elective. You can change the language in Settings.'}</div>` : hasPlan(p, sid) || (camMid && ['maths', 'eng', 'sci', 'gp'].includes(sid)) || (p.cur === 'cam' && sid === 'sci') ? `<div class="banner" style="background:#E8F8F5">🌍 Topics follow the Cambridge Primary curriculum framework for ${CUR.cam.grades[p.grade]}. Every lesson has a video and a step-by-step lesson.</div>` : (P().cur === 'cam' ? `<div class="banner">🌍 Cambridge lessons for this subject at ${CUR.cam.grades[p.grade || 0]} are being written. For now you get matching topics at the same level, and every skill carries over.</div>` : `<div class="banner">Activities follow the CAPS order for now; ${CUR[P().cur].name}-specific lessons are coming. Skills carry over.</div>`);
   return top(`${s.icon} ${sName(sid)}`) + capsNote + afNote + `<p class="small mut">${s.bonus && p.cur === 'caps' ? 'Coding & Robotics is an official CAPS subject but not compulsory yet.' : CUR[p.cur].grades[p.grade] + ' · whole-year syllabus'} · Mastery ${mastery(p, acts.map(a => a.id))}%</p>` + modeNote(p) + `<button class="btn alt" data-act="ws-sub" style="margin:8px 0 0">🖨️ Printable worksheets for ${esc(sName(sid))}</button>` +
     syllabusList(p, sid);
@@ -6693,7 +6694,7 @@ function viewParent() {
   <label class="choice" style="cursor:pointer"><input type="radio" name="s-mode" value="structured" ${p.mode === 'structured' ? 'checked' : ''} style="width:22px;height:22px"><span><b>🧭 Structured (guided path)</b><br><span class="small mut">Lessons follow the lesson plan, term by term. Each one unlocks when the one before it is completed.</span></span></label>
   <label class="row small" style="margin-top:14px"><input type="checkbox" id="s-sound" ${S.sound ? 'checked' : ''} style="width:24px;height:24px"> Sound effects</label>
   <label class="row small" style="margin-top:8px"><input type="checkbox" id="s-voice" ${S.voice !== false ? 'checked' : ''} style="width:24px;height:24px"> Read aloud (voice for lessons, videos and questions)</label>
-  <button class="btn" data-act="s-save">Save settings</button></div>
+  <button class="btn" data-act="s-save">Save settings</button>${afvBox()}</div>
   <button class="btn coral" data-act="planner">🗓️ Parent planner: week, term and year</button><button class="btn coral" data-act="plans">📚 Lesson plans for every subject</button>
   <div class="card"><h3>Level finder</h3><p class="small mut" style="margin:4px 0 0">The same level (${ageOf(p.grade)}) in every curriculum:</p><table>${Object.values(CUR).map(x => `<tr><td>${x.flag} ${x.name}</td><td class="n">${x.grades[p.grade]}</td></tr>`).join('')}</table></div>
   <button class="btn alt" data-act="newchild">+ Add another child</button><button class="btn alt" data-act="reset" style="color:var(--bad)">Reset ${esc(p.name)}'s progress</button>
@@ -6702,7 +6703,7 @@ function viewParent() {
 
 /* ---------- render + events ---------- */
 function render() {
-  if (screen !== 'start' && screen !== 'onboard' && screen !== 'gate' && screen !== 'family' && screen !== 'kidReport' && !P()) screen = 'start';
+  if (screen !== 'start' && screen !== 'onboard' && screen !== 'gate' && screen !== 'family' && screen !== 'kidReport' && screen !== 'linkConsent' && screen !== 'linkShow' && screen !== 'linkEnter' && !P()) screen = 'start';
   const V = { start: viewStart, onboard: viewOnboard, home: viewHome, subject: viewSubject, quiz: viewQuiz, result: viewResult, assess: viewAssessIntro, assessResult: viewAssessResult, trace: viewTrace, learn: viewLearn, order: viewOrder, pixel: viewPixel, draw: viewDraw, rhythm: viewRhythm, move: viewMove, robot: viewRobot, compass: viewCompass, gate: viewGate, parent: viewParent };
   app.innerHTML = (V[screen] || XVIEWS[screen] || viewHome)();
   if (screen === 'trace') setupPad('#pad', TRACE[ctx.i || 0]);
@@ -7059,10 +7060,11 @@ function voxTTS(text, lang, done) {
 function voxOne(text, lang, done) {
   if (lang !== 'en') { text = voxLT(text); if (!text) return done(); }
   const h = lang === 'en' ? vhash(text) : vhash(lang + ':' + text);
-  if (!VOX[h]) return voxTTS(text, lang, done);
+  const alt = () => { if (!(typeof afvAlt === 'function' && afvAlt(text, lang, h, done))) voxTTS(text, lang, done); };
+  if (!VOX[h]) return alt();
   const my = voxSeq;
-  voxLoad(h, buf => { if (my !== voxSeq) return; const c = voxCtxGet(); if (!buf || !c) return voxTTS(text, lang, done);
-    try { const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = () => { if (voxSrc === s) voxSrc = null; done(); }; s.start(0); voxSrc = s; } catch (e) { voxTTS(text, lang, done); } });
+  voxLoad(h, buf => { if (my !== voxSeq) return; const c = voxCtxGet(); if (!buf || !c) return alt();
+    try { const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = () => { if (voxSrc === s) voxSrc = null; done(); }; s.start(0); voxSrc = s; } catch (e) { alt(); } });
 }
 /* voxSay('text') or voxSay([[text, lang], ...]); calls done() when finished (or straight away when voice is off) */
 function voxSay(parts, done) {
@@ -7070,7 +7072,7 @@ function voxSay(parts, done) {
   if (!voxOn() || !parts) return done();
   if (typeof parts === 'string') parts = [[parts, 'en']];
   const q = []; for (const [t, l] of parts) { if (!t) continue; if ((l || 'en') === 'en') voxSplit(t).forEach(s => q.push([s, 'en'])); else q.push([String(t), l]); }
-  for (const [t, l] of q) { const h = l === 'en' ? vhash(t) : vhash(l + ':' + voxLT(t)); if (VOX[h] && !voxBufs[h]) voxLoad(h, () => {}); }
+  for (const [t, l] of q) { const h = l === 'en' ? vhash(t) : vhash(l + ':' + voxLT(t)); if (VOX[h] && !voxBufs[h]) voxLoad(h, () => {}); else if (!VOX[h] && l === 'af' && typeof afvPre === 'function') afvPre(t, l, h); }
   const next = i => { if (my !== voxSeq) return; if (i >= q.length) return done(); voxOne(q[i][0], q[i][1], () => { if (my === voxSeq) setTimeout(() => next(i + 1), 220); }); };
   next(0);
 }
@@ -10642,10 +10644,13 @@ function famCard(k) { const st = kidStats(k), c = CUR[k.cur] || CUR.caps;
   <div style="margin-top:8px">${st.rows.map(r => `<div style="margin-top:9px"><div class="row" style="justify-content:space-between;gap:8px"><span class="small"><b>${r.s.icon} ${esc(r.name)}</b></span><span class="small mut" style="white-space:nowrap">${r.done}/${r.total}${r.tried ? ' · ' + r.m + '% right' : ''}</span></div><div class="bar" style="margin-top:3px;height:8px"><i style="width:${r.total ? Math.round(100 * r.done / r.total) : 0}%;background:${r.s.col}"></i></div></div>`).join('')}</div>
   ${st.needs.length ? `<p class="small" style="margin:14px 0 0"><b>Practise together</b></p><div class="chips">${st.needs.slice(0, 4).map(n => `<span class="chip">${n.a.ic} ${esc(n.a.t)}</span>`).join('')}${st.needs.length > 4 ? `<span class="chip">+${st.needs.length - 4} more</span>` : ''}</div>` : ''}
   <button class="btn" data-act="fam-report" data-id="${k.id}">📄 Full report for ${esc(k.name)}</button>
-  <div class="row" style="gap:10px"><button class="btn alt" data-act="pickp" data-id="${k.id}" style="flex:1;font-size:17px">▶️ Learn</button><button class="btn alt" data-act="fam-set" data-id="${k.id}" style="flex:1;font-size:17px">⚙️ Settings</button></div></div>`; }
+  ${k.remote ? `<p class="small mut" style="margin:10px 0 0;text-align:center">📱 Learning on ${esc(k.devLabel || 'a linked device')} · updated ${agoTxt(k.updated)}</p>` : `<div class="row" style="gap:10px"><button class="btn alt" data-act="pickp" data-id="${k.id}" style="flex:1;font-size:17px">▶️ Learn</button><button class="btn alt" data-act="fam-set" data-id="${k.id}" style="flex:1;font-size:17px">⚙️ Settings</button></div>`}</div>`; }
 XVIEWS.family = () => { const back = famFrom === 'parent' && P() ? 'parent' : famFrom === 'start' || !P() ? 'start' : 'home';
-  return top('👪 Family progress', back) + `<p class="small mut" style="margin:2px 0 0">How each child is doing this year. Open a full report to see every topic and score, add your notes and print a record.</p>` + (S.profiles.length ? S.profiles.map(famCard).join('') : '<div class="card"><p>No children yet. Add one to get started.</p></div>') + `<button class="btn alt" data-act="newchild">+ Add a child</button><p class="small mut" style="margin-top:14px">Progress is saved on this device. If a child also learns on another device, that device keeps its own record.</p>`; };
-XVIEWS.kidReport = () => { const k = S.profiles.find(x => x.id === ctx.pid); if (!k) return XVIEWS.family();
+  if (syLinked() && Date.now() - syLastTry > 60000) { syLastTry = Date.now(); sySync(false, true).then(() => { if (screen === 'family') render(); }); }
+  const rk = syLinked() ? (SY.kids || []) : [], none = !S.profiles.length && !rk.length;
+  return top('👪 Family progress', back) + `<p class="small mut" style="margin:2px 0 0">How each child is doing this year. Open a full report to see every topic and score, add your notes and print a record.</p>` + (none ? syCard() : '') + (S.profiles.length ? S.profiles.map(famCard).join('') : none ? '<div class="card"><p>No children on this device yet. Add one to get started.</p></div>' : '') + rk.map(famCard).join('') + (none ? '' : syCard()) + `<button class="btn alt" data-act="newchild">+ Add a child</button><p class="small mut" style="margin-top:14px">${syLinked() ? 'Children from linked devices update when those devices are open and online.' : 'Progress is saved on this device. If a child also learns on another device, that device keeps its own record.'}</p>`; };
+let syLastTry = 0;
+XVIEWS.kidReport = () => { const k = S.profiles.find(x => x.id === ctx.pid) || syKid(ctx.pid); if (!k) return XVIEWS.family();
   return withKid(k, () => { const st = kidStats(k), c = CUR[k.cur] || CUR.caps, sk = k.skills || {}, wr = k.written || {}, as = (k.assess || []).slice(-8).reverse(), pp = (k.papers || []).slice(-8).reverse();
     const topic = a => { const q = sk[a.id], w = wr[a.id], best = q ? q.best || 0 : 0; return `<tr><td>${a.ic} ${esc(a.t)}</td><td class="n" style="color:var(--sun)">${best ? starStr(best) : q && q.a ? '<span class="small mut">tried</span>' : '<span class="small mut">–</span>'}</td><td class="n small">${w ? '✍️ ' + w.best + '%' : ''}</td></tr>`; };
     return top('📄 Progress report', 'family') + `<div class="card"><div class="row"><span style="font-size:44px">${k.av}</span><div style="flex:1"><h2>${esc(k.name)}</h2><span class="small mut">${c.full} · ${c.grades[k.grade]}</span><br><span class="small mut">Report date: ${zaDate(Date.now(), { day: 'numeric', month: 'long', year: 'numeric' })}</span></div></div>
@@ -10665,8 +10670,10 @@ EXT['fam-open'] = () => { famFrom = 'parent'; go('family'); };
 EXT['fam-report'] = b => go('kidReport', { pid: b.dataset.id });
 EXT['fam-set'] = b => { S.active = b.dataset.id; save(); go('parent'); };
 EXT['kr-back'] = () => go('family');
-EXT['kr-note'] = () => { const k = S.profiles.find(x => x.id === ctx.pid), el = $('#kr-note'); if (k && el) { k.note = el.value.slice(0, 4000); save(); toast('Notes saved'); } };
-EXT['kr-print'] = () => { const k = S.profiles.find(x => x.id === ctx.pid), el = $('#kr-note'); if (k && el && el.value !== (k.note || '')) { k.note = el.value.slice(0, 4000); save(); } document.querySelectorAll('details').forEach(d => { d.open = true; }); setTimeout(() => { try { window.print(); } catch (e) {} }, 60); };
+EXT['kr-note'] = () => { const k = S.profiles.find(x => x.id === ctx.pid) || syKid(ctx.pid), el = $('#kr-note'); if (k && el) { krNote(k, el.value); toast('Notes saved'); } };
+/* notes: newest wins between devices (noteT); a linked child's notes are saved online */
+const krNote = (k, v) => { k.note = String(v).slice(0, 4000); k.noteT = Date.now(); if (k.remote) { sySave(); fsSet('families/' + SY.fid + '/children/' + k.rid, { note: k.note, noteT: k.noteT }, { mask: true }).catch(e => toast('Notes saved here; could not save online (' + (e.message || e) + ')')); } else save(); };
+EXT['kr-print'] = () => { const k = S.profiles.find(x => x.id === ctx.pid) || syKid(ctx.pid), el = $('#kr-note'); if (k && el && el.value !== (k.note || '')) krNote(k, el.value); document.querySelectorAll('details').forEach(d => { d.open = true; }); setTimeout(() => { try { window.print(); } catch (e) {} }, 60); };
 
 /* ---------- v42: Social Sciences illustrations ---------- */
 const ilHBars = (rows, cap, label, fmt) => { const H = rows.length * 24 + (cap ? 34 : 12), mx = Math.max(...rows.map(r => r[1])); let b = '';
@@ -11219,6 +11226,393 @@ Object.assign(ILL, {
   p3_bus11_avenues: () => [ilRow([['🌱', 'start from scratch'], ['🏪', 'buy an existing business'], ['📝', 'lease a business']], 'Ways to get a business: start from scratch, buy an existing business or lease one'), ilFranchise(), ilRow([['💸', 'may inherit debts'], ['😟', 'poor reputation'], ['🏚️', 'old equipment']], 'Risks of buying an existing business: debts, a poor reputation and old equipment')],
   p3_bus12_companies: () => [ilTable([['company type', 'who owns it'], ['private', 'a few shareholders'], ['public', 'members of the public'], ['personal liability', 'professionals, e.g. lawyers'], ['state-owned', 'the government'], ['non-profit', 'no owners: public benefit']], null, 'Types of company and who owns them', [130, 190]), ilCompare(['🔒', 'private', ['cannot sell shares', '~to the public', 'smaller capital']], ['🌐', 'public', ['sells shares to', '~the public', 'must publish results']], '', 'Private and public companies compared'), ilRow([['💸', 'too little capital'], ['📜', 'ignoring the law'], ['🧾', 'tax problems']], 'Reasons companies fail: too little capital, ignoring the law and tax problems')]
 });
+
+/* ---------- v46: free on-device Afrikaans voice ----------
+   Open-source Mimic 3 voice "af_ZA google-nwu" (Mycroft AI), trained on the Google / North-West University
+   Afrikaans recordings (openslr.org/32), CC BY-SA 4.0. Runs in the browser with ONNX Runtime Web (MIT).
+   Files live in afvoice/: af-voice.onnx (weights stored as int8/fp16), phon.json (phoneme ids for every
+   Afrikaans line and word, made by tools/make_af_voice_data.py), ort/ (ONNX Runtime Web 1.17.3).
+   Order for Afrikaans speech: Adri's recording -> this voice (when a grown-up switched it on) -> device voice. */
+const AFV_DIR = 'afvoice/', AFV_CACHE = 'cc-afvoice-1', AFV_MB = 33, AFV_SR = 22050;
+const AFV_VOICES = [[4, 'Voice 1'], [5, 'Voice 2'], [0, 'Voice 3']];
+const AFV_ALPHA = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+const AFV_TEST = 'Goeie môre! Ek is jou Afrikaanse stem. Kom ons leer saam.';
+const AFV = { st: 'off', p: 0, err: '', sess: null, ph: null, bufs: {}, keys: [], q: Promise.resolve(), busy: null, sc: [0.333, 1.1, 0.333] }; // sc: noise, length (1.1 = a little slower), noise_w
+const afvCfg = () => { const o = (S.afv && typeof S.afv === 'object') ? S.afv : (S.afv = { on: false }); if (!AFV_VOICES.some(v => v[0] === o.spk)) o.spk = AFV_VOICES[0][0]; return o; };
+const afvOn = () => !!(S.afv && S.afv.on);
+const afvReady = () => afvOn() && AFV.st === 'ready';
+const afvSimd = () => { if (S.afv && S.afv.nosimd) return false; try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 30, 1, 28, 0, 65, 0, 253, 15, 253, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 253, 186, 1, 26, 11])); } catch (e) { return false; } };
+const afvUI = () => { const e = document.getElementById('afv-st'); if (e) e.textContent = afvStatus(); const bar = document.getElementById('afv-bar'); if (bar) bar.style.width = Math.round(AFV.p * 100) + '%'; };
+/* redraw only the voice box, so unsaved choices elsewhere on the page are kept */
+const afvRefresh = () => { const b = document.getElementById('afv-box'); if (b) b.outerHTML = afvBox(); };
+function afvStatus() {
+  if (!afvOn()) return 'Not added. Afrikaans words without a recording are read by this device\'s own voice' + (hasAf() ? '.' : ', which has no Afrikaans.');
+  if (AFV.st === 'loading') return 'Downloading the free Afrikaans voice… ' + Math.round(AFV.p * 100) + '%';
+  if (AFV.st === 'ready') return '✅ Ready on this device. It reads every Afrikaans word that has no recording, and works offline.';
+  if (AFV.st === 'error') return 'Could not load the voice (' + AFV.err + '). Check the internet connection, close the app and open it again, then tap Try again.';
+  return 'Added. It loads the first time Afrikaans is read aloud.';
+}
+async function afvGet(url, share) {
+  let cache = null;
+  try { cache = window.caches ? await caches.open(AFV_CACHE) : null; } catch (e) { cache = null; }
+  if (cache) { try { const hit = await cache.match(url); if (hit) { const b = await hit.arrayBuffer(); if (share) AFV.p = Math.min(1, AFV.p + share); afvUI(); return b; } } catch (e) { } }
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const total = +r.headers.get('content-length') || 0, start = AFV.p;
+  let buf;
+  if (share && total && r.body && r.body.getReader) {
+    const rd = r.body.getReader(), parts = []; let got = 0;
+    for (;;) { const x = await rd.read(); if (x.done) break; parts.push(x.value); got += x.value.length; AFV.p = Math.min(1, start + share * got / total); afvUI(); }
+    const u = new Uint8Array(got); let o = 0; for (const x of parts) { u.set(x, o); o += x.length; } buf = u.buffer;
+  } else { buf = await r.arrayBuffer(); if (share) AFV.p = Math.min(1, start + share); afvUI(); }
+  if (cache) { try { await cache.put(url, new Response(buf.slice(0))); } catch (e) { } }
+  return buf;
+}
+const afvScript = src => new Promise((res, rej) => { if (window.ort && window.ort.InferenceSession) return res(); const s = document.createElement('script'); s.src = src; s.async = true; s.onload = () => res(); s.onerror = () => rej(new Error('script')); document.head.appendChild(s); });
+function afvEnsure() {
+  if (!afvOn() || AFV.st === 'ready' || AFV.busy) return AFV.busy;
+  AFV.st = 'loading'; AFV.p = 0; AFV.err = ''; afvRefresh();
+  AFV.busy = (async () => {
+    const simd = afvSimd(), wname = simd ? 'ort-wasm-simd.wasm' : 'ort-wasm.wasm';
+    await afvScript(AFV_DIR + 'ort/ort.wasm.min.js');
+    const ph = JSON.parse(new TextDecoder().decode(await afvGet(AFV_DIR + 'phon.json', 0.01)));
+    /* keep a saved copy of the engine (works offline) when this page may load blob: URLs; otherwise the engine loads its own file */
+    let blobs = false;
+    try { const u = URL.createObjectURL(new Blob(['ok'])); blobs = (await fetch(u)).ok; URL.revokeObjectURL(u); } catch (e) { blobs = false; }
+    const wurl = blobs ? URL.createObjectURL(new Blob([await afvGet(AFV_DIR + 'ort/' + wname, 0.31)], { type: 'application/wasm' })) : null;
+    const model = await afvGet(AFV_DIR + 'af-voice.onnx', blobs ? 0.67 : 0.98);
+    const ort = window.ort;
+    ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = false; ort.env.wasm.simd = simd;
+    ort.env.wasm.wasmPaths = wurl ? { 'ort-wasm.wasm': wurl, 'ort-wasm-simd.wasm': wurl, 'ort-wasm-threaded.wasm': wurl, 'ort-wasm-simd-threaded.wasm': wurl } : AFV_DIR + 'ort/';
+    AFV.sess = await ort.InferenceSession.create(model, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+    AFV.ph = ph; AFV.st = 'ready'; AFV.p = 1; afvUI();
+  })().catch(e => { AFV.st = 'error'; AFV.err = String((e && e.message) || e).slice(0, 80); AFV.sess = null; if (afvSimd() && !/HTTP|fetch|network|load/i.test(AFV.err)) { afvCfg().nosimd = true; save(); } afvUI(); }).then(() => { AFV.busy = null; afvRefresh(); });
+  return AFV.busy;
+}
+const afvDec = s => String(s).split('.').filter(Boolean).map(part => { const a = []; for (let i = 0; i < part.length; i++) a.push(AFV_ALPHA.indexOf(part[i])); return a; });
+/* Text that isn't in phon.json yet: build it word by word (same layout as phonemes2ids: ^ _ [phoneme _]… # _ … $) */
+function afvWordIds(text) {
+  const W = (AFV.ph && AFV.ph.w) || {}, toks = String(text).replace(/[’‘`]/g, "'").match(/[A-Za-zÀ-ÖØ-öø-ÿ'\-]+|[.,!?;:]/g) || [];
+  const chunks = []; let cur = [];
+  const flush = () => { if (!cur.length) return; const last = cur[cur.length - 1]; if (last[last.length - 1] !== 4) last.push(4); const ids = [1, 0]; for (const w of cur) { for (const p of w) ids.push(p, 0); ids.push(5, 0); } ids.push(2); chunks.push(ids); cur = []; };
+  for (const t of toks) {
+    if (/^[.!?]$/.test(t)) { if (cur.length) { const last = cur[cur.length - 1]; if (last[last.length - 1] !== 4) last.push(4); } flush(); continue; }
+    if (/^[,;:]$/.test(t)) { if (cur.length) cur[cur.length - 1].push(3); continue; }
+    const k = t.replace(/^['\-]+|['\-]+$/g, '').toLowerCase(); if (!k) continue;
+    const e = W[k]; if (e == null) return null;
+    cur.push(afvDec(e)[0] ? afvDec(e)[0].slice() : []);
+  }
+  flush();
+  return chunks.length ? chunks : null;
+}
+const afvIds = (text, h) => { const L = AFV.ph && AFV.ph.l; if (L && L[h]) return afvDec(L[h]); return afvWordIds(text); };
+const afvI64 = a => { const o = new BigInt64Array(a.length); for (let i = 0; i < a.length; i++) o[i] = BigInt(a[i]); return o; };
+function afvRun(ids) {
+  const job = AFV.q.then(async () => {
+    const ort = window.ort, c = afvCfg(), T = ids.length;
+    const out = await AFV.sess.run({ input: new ort.Tensor('int64', afvI64(ids), [1, T]), input_lengths: new ort.Tensor('int64', afvI64([T]), [1]),
+      scales: new ort.Tensor('float32', Float32Array.from(AFV.sc), [3]), sid: new ort.Tensor('int64', afvI64([c.spk]), [1]) });
+    return out.output.data;
+  });
+  AFV.q = job.catch(() => { });
+  return job;
+}
+async function afvMake(chunks) {
+  const parts = [], gap = Math.round(AFV_SR * 0.25); let n = 0;
+  for (const ch of chunks) { const a = await afvRun(ch); if (!a || !a.length || !isFinite(a[0]) || !isFinite(a[a.length >> 1])) throw new Error('bad audio'); parts.push(a); n += a.length + gap; }
+  const c = voxCtxGet(); if (!c || !n) return null;
+  const buf = c.createBuffer(1, n, AFV_SR), d = buf.getChannelData(0); let o = 0;
+  for (const a of parts) { d.set(a, o); o += a.length + gap; }
+  return buf;
+}
+function afvBuf(text, h) {
+  const key = afvCfg().spk + ':' + h, hit = AFV.bufs[key];
+  if (hit) return hit;
+  const chunks = afvIds(text, h); if (!chunks) return null;
+  const pr = afvMake(chunks).catch(() => null);
+  AFV.bufs[key] = pr; AFV.keys.push(key);
+  if (AFV.keys.length > 40) delete AFV.bufs[AFV.keys.shift()];
+  return pr;
+}
+/* Called by voxOne when there is no recording (or it could not load). Returns true when this voice takes the line. */
+function afvAlt(text, lang, h, done) {
+  if (lang !== 'af' || !afvOn()) return false;
+  if (AFV.st !== 'ready') { afvEnsure(); return false; }
+  const pr = afvBuf(text, h); if (!pr) return false;
+  const my = voxSeq;
+  pr.then(buf => {
+    if (my !== voxSeq) return;
+    const c = voxCtxGet(); if (!buf || !c) return voxTTS(text, lang, done);
+    try { const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = () => { if (voxSrc === s) voxSrc = null; done(); }; s.start(0); voxSrc = s; } catch (e) { voxTTS(text, lang, done); }
+  });
+  return true;
+}
+/* voxSay calls this for each Afrikaans part without a recording, so the next parts are made while the first one plays */
+function afvPre(text, lang, h) { if (lang === 'af' && afvReady()) afvBuf(voxLT(text), h); }
+const afvBox = () => { const c = afvCfg(), on = afvOn();
+  if (on && AFV.st === 'off') setTimeout(afvEnsure, 300);
+  if (afvScroll) { afvScroll = false; setTimeout(() => { const e = document.getElementById('afv-box'); if (e) e.scrollIntoView({ block: 'center' }); }, 80); }
+  return `<div id="afv-box" style="margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:14px">
+  <b>🗣️ Afrikaans voice</b>
+  <p class="small mut" style="margin:6px 0 0">Lesson words are read by Adri, a recorded Afrikaans voice, when there is internet. The free voice below runs on this device for every other Afrikaans word, and offline.</p>
+  <p class="small" id="afv-st" style="margin:8px 0 0">${esc(afvStatus())}</p>
+  ${on && AFV.st === 'loading' ? `<div class="bar" style="margin-top:6px"><i id="afv-bar" style="width:${Math.round(AFV.p * 100)}%"></i></div>` : ''}
+  ${!on ? `<button class="btn alt" data-act="afv-add" style="margin-top:10px">⬇️ Add the free Afrikaans voice (about ${AFV_MB} MB, once)</button>`
+    : `<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px">${AFV_VOICES.map(([id, nm]) => `<button class="${id === c.spk ? 'btn' : 'btn alt'}" data-act="afv-spk" data-id="${id}" style="width:auto;margin:0;padding:10px 14px" aria-pressed="${id === c.spk}">${nm}</button>`).join('')}
+    <button class="btn alt" data-act="afv-test" style="width:auto;margin:0;padding:10px 14px">▶️ Listen</button></div>
+    ${AFV.st === 'error' ? '<button class="btn alt" data-act="afv-retry" style="margin-top:8px">Try again</button>' : ''}
+    <button class="btn alt" data-act="afv-remove" style="margin-top:8px;font-size:15px">Remove the free voice from this device</button>`}
+  <p class="small mut" style="margin:8px 0 0">Free, open-source Mimic 3 voice by Mycroft AI, made from Afrikaans recordings by Google and North-West University. Licence: CC BY-SA 4.0. Weights stored smaller for the web.</p></div>`; };
+EXT['afv-add'] = () => { const c = afvCfg(); c.on = true; save(); afvEnsure(); afvRefresh(); };
+EXT['afv-retry'] = () => { AFV.st = 'off'; afvEnsure(); afvRefresh(); };
+EXT['afv-spk'] = b => { afvCfg().spk = +b.dataset.id; save(); AFV.bufs = {}; AFV.keys = []; afvRefresh(); EXT['afv-test'](); };
+EXT['afv-test'] = () => {
+  if (!afvOn()) return;
+  if (AFV.st !== 'ready') { afvEnsure(); return toast('The voice is still loading. Try again in a moment.'); }
+  hush(); voxUnlock();
+  if (!afvAlt(voxLT(AFV_TEST), 'af', vhash('af:' + voxLT(AFV_TEST)), () => { })) toast('Could not play the test sentence.');
+};
+EXT['afv-remove'] = () => { afvCfg().on = false; save(); AFV.st = 'off'; AFV.sess = null; AFV.ph = null; AFV.bufs = {}; AFV.keys = [];
+  try { if (window.caches) caches.delete(AFV_CACHE); } catch (e) { } toast('The free Afrikaans voice was removed from this device.'); afvRefresh(); };
+let afvScroll = false;
+EXT['afv-setup'] = () => { afvScroll = true; go('gate', { to: 'parent' }); };
+/* start loading in the background when a child opens Afrikaans (only if a grown-up added the voice) */
+const afvWarm = () => { if (afvOn() && AFV.st !== 'ready') setTimeout(afvEnsure, 600); };
+
+/* ---------- v46: link devices with a code (online saving with Google Firebase) ----------
+   Switched off until FB holds the family's Firebase web config. Uses Firebase's REST APIs directly
+   (anonymous sign-in + Cloud Firestore), no SDK. Each device signs in anonymously; devices join one
+   "family" by a 6-digit code shown on a linked device, and that device must approve the new one.
+   Firestore: families/{fid} {owner}, families/{fid}/members/{uid} {label, seen},
+   families/{fid}/children/{childId} {name, av, cur, grade, note, noteT, dev, devLabel, updated},
+   families/{fid}/children/{childId}/progress/{uid} {data: JSON of that device's progress, updated},
+   linkCodes/{code} {fid, by, byLabel, exp, claim, claimLabel, ok}. Security rules: tools/firestore.rules. */
+const FB = null; // e.g. { apiKey: '…', authDomain: '…', projectId: 'curiosity-cove', … } from the Firebase console
+const FB_URL = { id: 'https://identitytoolkit.googleapis.com/v1', tok: 'https://securetoken.googleapis.com/v1', fs: 'https://firestore.googleapis.com/v1' };
+const SY_KEY = 'curiositycove_sync', SY_FIELDS = ['skills', 'history', 'assess', 'minutes', 'stars', 'written', 'papers', 'taught', 'days'];
+let SY = null;
+try { SY = JSON.parse(localStorage.getItem(SY_KEY)); } catch (e) { }
+if (!SY || typeof SY !== 'object') SY = {};
+const sySave = () => { try { localStorage.setItem(SY_KEY, JSON.stringify(SY)); } catch (e) { } };
+const syOn = () => !!(FB && FB.apiKey && FB.projectId);
+const syLinked = () => syOn() && !!SY.fid;
+const syLabel = () => SY.label || (S.profiles.length === 1 ? S.profiles[0].name + '\'s device' : S.profiles.length ? 'Children\'s device' : 'Parent\'s phone');
+function syKid(id) { try { return (id && String(id).indexOf('r:') === 0) ? (SY.kids || []).find(k => k.id === id) : undefined; } catch (e) { return undefined; } } // P() can call this before SY exists
+const syRand = n => { const a = new Uint8Array(n), abc = 'abcdefghijkmnpqrstuvwxyz23456789'; crypto.getRandomValues(a); return Array.from(a, x => abc[x % abc.length]).join(''); };
+const syCode = () => { const a = new Uint32Array(1); crypto.getRandomValues(a); return String(100000 + a[0] % 900000); };
+async function syAuth() {
+  if (SY.tok && SY.exp > Date.now() + 60000) return SY.tok;
+  if (SY.rt) {
+    const r = await fetch(FB_URL.tok + '/token?key=' + encodeURIComponent(FB.apiKey), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(SY.rt) });
+    if (r.ok) { const j = await r.json(); SY.tok = j.id_token; SY.rt = j.refresh_token; SY.uid = j.user_id; SY.exp = Date.now() + (+j.expires_in || 3600) * 1000; sySave(); return SY.tok; }
+    if (r.status !== 400) throw new Error('sign-in ' + r.status);
+    SY.rt = null; SY.fid = null; SY.kids = []; // this device's sign-in was removed: it needs linking again
+  }
+  const r = await fetch(FB_URL.id + '/accounts:signUp?key=' + encodeURIComponent(FB.apiKey), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ returnSecureToken: true }) });
+  if (!r.ok) throw new Error('sign-in ' + r.status);
+  const j = await r.json(); SY.tok = j.idToken; SY.rt = j.refreshToken; SY.uid = j.localId; SY.exp = Date.now() + (+j.expiresIn || 3600) * 1000; sySave();
+  return SY.tok;
+}
+const fsVal = v => v === null || v === undefined ? { nullValue: null } : typeof v === 'boolean' ? { booleanValue: v } : typeof v === 'number' ? (Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v })
+  : v instanceof Date ? { timestampValue: v.toISOString() } : Array.isArray(v) ? { arrayValue: { values: v.map(fsVal) } } : typeof v === 'object' ? { mapValue: { fields: fsFields(v) } } : { stringValue: String(v) };
+const fsFields = o => { const f = {}; for (const k in o) if (o[k] !== undefined) f[k] = fsVal(o[k]); return f; };
+const fsGet = v => !v ? null : 'stringValue' in v ? v.stringValue : 'integerValue' in v ? +v.integerValue : 'doubleValue' in v ? v.doubleValue : 'booleanValue' in v ? v.booleanValue
+  : 'timestampValue' in v ? Date.parse(v.timestampValue) : 'mapValue' in v ? fsObj(v.mapValue.fields || {}) : 'arrayValue' in v ? (v.arrayValue.values || []).map(fsGet) : null;
+const fsObj = f => { const o = {}; for (const k in f) o[k] = fsGet(f[k]); return o; };
+const fsDoc = d => d && d.name ? Object.assign({ _id: d.name.split('/').pop(), _t: Date.parse(d.updateTime || 0) || 0 }, fsObj(d.fields || {})) : null;
+async function fsReq(method, path, body, query) {
+  const tok = await syAuth();
+  const r = await fetch(FB_URL.fs + '/projects/' + FB.projectId + '/databases/(default)/documents/' + path + (query ? '?' + query : ''),
+    { method, headers: body ? { Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' } : { Authorization: 'Bearer ' + tok }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 404) return null;
+  if (!r.ok) { const e = new Error('online saving ' + r.status); e.status = r.status; throw e; }
+  return r.json();
+}
+const fsRead = async path => fsDoc(await fsReq('GET', path));
+const fsList = async path => { const j = await fsReq('GET', path, null, 'pageSize=300'); return ((j && j.documents) || []).map(fsDoc).filter(Boolean); };
+/* o.create: only if it doesn't exist yet; o.mask: change only these fields */
+const fsSet = (path, obj, o) => { o = o || {}; const q = []; if (o.create) q.push('currentDocument.exists=false'); if (o.mask) Object.keys(obj).forEach(k => q.push('updateMask.fieldPaths=' + encodeURIComponent(k)));
+  return fsReq('PATCH', path, { fields: fsFields(obj) }, q.join('&')); };
+const fsDel = path => fsReq('DELETE', path);
+async function syEnsureFamily() {
+  await syAuth();
+  if (SY.fid) return SY.fid;
+  const fid = 'f' + syRand(18);
+  await fsSet('families/' + fid, { owner: SY.uid, created: new Date() }, { create: true });
+  await fsSet('families/' + fid + '/members/' + SY.uid, { label: syLabel(), role: 'device', joined: new Date(), seen: new Date() }, { create: true });
+  SY.fid = fid; SY.sig = {}; sySave();
+  return fid;
+}
+/* upload this device's children (only the ones that changed since the last upload, unless forced) */
+let syBusy = null, syTimerSoon = null;
+async function syPushNow(force) {
+  if (!syLinked() || !SY.uid) return;
+  const fid = SY.fid; SY.sig = SY.sig || {};
+  for (const p of S.profiles) {
+    const prog = {}; SY_FIELDS.forEach(k => { if (p[k] !== undefined) prog[k] = p[k]; });
+    const meta = { name: p.name, av: p.av, cur: p.cur || 'caps', grade: p.grade || 0, lang2: p.lang2 || '', mode: p.mode || 'free', goal: p.goal || '' };
+    const js = JSON.stringify(prog), sig = vhash(JSON.stringify(meta) + '|' + (p.note || '') + '|' + (p.noteT || 0) + '|' + js + '|' + syLabel());
+    if (!force && SY.sig[p.id] === sig) continue;
+    const path = 'families/' + fid + '/children/' + p.id, cur = await fsRead(path);
+    if (cur && (cur.noteT || 0) > (p.noteT || 0)) { p.note = cur.note || ''; p.noteT = cur.noteT; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+    await fsSet(path, Object.assign(meta, { note: p.note || '', noteT: p.noteT || 0, dev: SY.uid, devLabel: syLabel(), updated: new Date() }));
+    await fsSet(path + '/progress/' + SY.uid, { data: js, updated: new Date() });
+    SY.sig[p.id] = vhash(JSON.stringify(meta) + '|' + (p.note || '') + '|' + (p.noteT || 0) + '|' + js + '|' + syLabel());
+  }
+  await fsSet('families/' + fid + '/members/' + SY.uid, { seen: new Date(), label: syLabel() }, { mask: true });
+  SY.last = Date.now(); SY.err = ''; sySave();
+}
+const syMerge = (c, progs) => {
+  const k = { id: 'r:' + c._id, rid: c._id, remote: true, name: c.name || 'Child', av: c.av || '🙂', cur: CUR[c.cur] ? c.cur : 'caps', grade: Math.max(0, Math.min(11, +c.grade || 0)), lang2: c.lang2 || undefined,
+    mode: c.mode || 'free', goal: c.goal || '', note: c.note || '', noteT: c.noteT || 0, devLabel: c.devLabel || '', updated: c.updated || c._t,
+    skills: {}, history: [], assess: [], minutes: 0, stars: 0, written: {}, papers: [], taught: {}, days: {} };
+  for (const pr of progs) {
+    let d; try { d = JSON.parse(pr.data || '{}'); } catch (e) { continue; }
+    if (!d || typeof d !== 'object') continue;
+    const sk = d.skills || {}; for (const id in sk) { const a = sk[id] || {}, b = k.skills[id]; k.skills[id] = b ? Object.assign({}, b, { a: (b.a || 0) + (a.a || 0), c: (b.c || 0) + (a.c || 0), best: Math.max(b.best || 0, a.best || 0), plays: (b.plays || 0) + (a.plays || 0) }) : Object.assign({}, a); }
+    const wr = d.written || {}; for (const id in wr) { const a = wr[id] || {}, b = k.written[id]; k.written[id] = !b ? Object.assign({}, a) : { best: Math.max(b.best || 0, a.best || 0), last: (a.t || 0) > (b.t || 0) ? a.last : b.last, t: Math.max(a.t || 0, b.t || 0) }; }
+    const dy = d.days || {}; for (const dk in dy) { const a = dy[dk] || {}, b = k.days[dk] || { m: 0, n: 0 }; k.days[dk] = { m: Math.round(((b.m || 0) + (a.m || 0)) * 10) / 10, n: (b.n || 0) + (a.n || 0) }; }
+    const tg = d.taught || {}; for (const id in tg) if (tg[id]) k.taught[id] = tg[id];
+    k.history = k.history.concat(Array.isArray(d.history) ? d.history : []); k.assess = k.assess.concat(Array.isArray(d.assess) ? d.assess : []); k.papers = k.papers.concat(Array.isArray(d.papers) ? d.papers : []);
+    k.minutes += +d.minutes || 0; k.stars += +d.stars || 0;
+  }
+  const seen = {}; k.history = k.history.filter(h => { if (!h || typeof h !== 'object') return false; const key = h.t + '|' + (h.id || h.name); if (seen[key]) return false; seen[key] = 1; return true; }).sort((a, b) => b.t - a.t).slice(0, 200);
+  k.assess.sort((a, b) => (a.t || 0) - (b.t || 0)); k.papers.sort((a, b) => (a.t || 0) - (b.t || 0));
+  return k;
+};
+/* download the other devices' children for the family page */
+async function syPullNow() {
+  if (!syLinked()) return;
+  const fid = SY.fid;
+  try { await fsReq('GET', 'families/' + fid); } catch (e) { if (e.status === 403) { syForget(); throw new Error('This device was unlinked.'); } throw e; }
+  const members = await fsList('families/' + fid + '/members'), kids = await fsList('families/' + fid + '/children'), out = [];
+  for (const c of kids) {
+    if (c.dev === SY.uid || S.profiles.some(p => p.id === c._id)) continue; // children on this device are shown from this device's own record
+    out.push(syMerge(c, await fsList('families/' + fid + '/children/' + c._id + '/progress')));
+  }
+  SY.kids = out; SY.members = members.map(m => ({ id: m._id, label: m.label || 'Device', seen: m.seen || 0 })); SY.pulled = Date.now(); SY.err = ''; sySave();
+}
+const syForget = () => { const keep = { uid: SY.uid, rt: SY.rt, tok: SY.tok, exp: SY.exp, consent: SY.consent, label: SY.label }; SY = keep; sySave(); };
+/* one sync at a time; errors are kept for the family page */
+function sySync(force, pull) {
+  if (!syLinked()) return Promise.resolve();
+  if (syBusy) return syBusy;
+  syBusy = (async () => { await syPushNow(force); if (pull) await syPullNow(); })()
+    .catch(e => { SY.err = String((e && e.message) || e).slice(0, 90); sySave(); })
+    .then(() => { syBusy = null; });
+  return syBusy;
+}
+/* called by save(): upload a little later, so a run of saves becomes one upload */
+function sySoon() { try { if (!syLinked()) return; clearTimeout(syTimerSoon); syTimerSoon = setTimeout(() => sySync(false, false), 20000); } catch (e) { } }
+try { document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && syLinked()) sySync(false, false); }); } catch (e) { }
+if (syLinked()) setTimeout(() => sySync(false, false), 4000);
+
+/* ---------- linking screens ---------- */
+let syPoll = null, syLink = null; // syLink: { mode: 'show'|'enter', code, exp, st, claimLabel, err }
+const syStopPoll = () => { if (syPoll) { clearInterval(syPoll); syPoll = null; } };
+const syStartPoll = fn => { syStopPoll(); syPoll = setInterval(() => { if (screen !== 'linkShow' && screen !== 'linkEnter') return syStopPoll(); fn(); }, 2500); };
+const syReDraw = () => { if (screen === 'linkShow' || screen === 'linkEnter') render(); };
+const syConsentTxt = `<p class="small" style="margin:6px 0 0">To show progress on your other devices, Curiosity Cove saves this information online in Google Firebase (Cloud Firestore, in Johannesburg):</p>
+  <ul class="small" style="margin:6px 0 0;padding-left:20px"><li>each child's first name (or nickname), picture, curriculum and grade</li><li>their learning progress: lessons done, scores, written-answer marks, time spent and your notes</li><li>a name for each linked device, such as "Mom's phone"</li></ul>
+  <p class="small" style="margin:6px 0 0">Drawings, sound and voice settings stay on the device. Only devices you link with a code, and approve, can see your family's information. You can unlink a device or delete your family's online information at any time on the family progress page.</p>`;
+XVIEWS.linkConsent = () => top('🔗 Link devices', 'family') + `<div class="card"><h3>Before you link</h3>${syConsentTxt}
+  <label class="row small" style="margin-top:12px;align-items:flex-start"><input type="checkbox" id="sy-ok" style="width:24px;height:24px;flex:none"> <span>I am the parent or legal guardian of the children on this device and I agree to their information being saved online as described.</span></label>
+  <button class="btn" data-act="sy-agree" data-next="${esc(ctx.next || 'show')}">Agree and continue</button><button class="btn alt" data-go="family">Not now</button></div>`;
+XVIEWS.linkShow = () => { const L = syLink || {};
+  const mins = L.exp ? Math.max(0, Math.ceil((L.exp - Date.now()) / 60000)) : 0;
+  let body;
+  if (L.st === 'make') body = '<p>Making a link code…</p>';
+  else if (L.st === 'error') body = `<p>Something went wrong: ${esc(L.err || '')}</p><button class="btn" data-act="sy-show">Try again</button>`;
+  else if (L.st === 'claim') body = `<p style="font-size:18px"><b>"${esc(L.claimLabel || 'A device')}"</b> wants to link with this family.</p><p class="small mut">Approve it only if it is your device and you just typed the code there.</p><button class="btn" data-act="sy-approve">✅ Approve</button><button class="btn alt" data-act="sy-deny">Not mine</button>`;
+  else if (L.st === 'done') body = `<p style="font-size:18px">✅ <b>${esc(L.claimLabel || 'The device')}</b> is linked.</p><p class="small mut">It can now see progress from this device. Progress uploads when the app is open and there is internet.</p><button class="btn" data-go="family">Done</button>`;
+  else if (L.st === 'expired') body = '<p>This code has expired.</p><button class="btn" data-act="sy-show">Make a new code</button>';
+  else body = `<p class="small" style="margin:0">On the other device (for example your phone), open Curiosity Cove, tap <b>👪 Parents</b>, then <b>Enter a link code</b>, and type:</p>
+    <div style="font:900 44px/1.1 Nunito,sans-serif;letter-spacing:8px;text-align:center;margin:16px 0;color:var(--sea)" aria-label="Link code ${esc((L.code || '').split('').join(' '))}">${esc(L.code || '')}</div>
+    <p class="small mut" style="text-align:center;margin:0">Works once · ${mins} minute${mins === 1 ? '' : 's'} left · waiting for the other device…</p>`;
+  return top('🔗 Show a link code', 'family') + `<div class="card">${body}</div>`; };
+XVIEWS.linkEnter = () => { const L = syLink || {};
+  let body;
+  if (L.st === 'wait') body = `<p style="font-size:18px">Nearly there!</p><p class="small">Now tap <b>Approve</b> on the device that shows the code.</p><p class="small mut">Waiting for approval…</p><button class="btn alt" data-act="sy-cancel">Cancel</button>`;
+  else if (L.st === 'done') body = '<p style="font-size:18px">✅ This device is linked.</p><p class="small mut">Progress from the other devices shows on the family progress page.</p><button class="btn" data-act="sy-done">See family progress</button>';
+  else if (L.st === 'denied') body = '<p>The other device said no. Check that you typed the code shown on your own device.</p><button class="btn" data-act="sy-enter">Try again</button>';
+  else body = `<p class="small" style="margin:0">On a device that already has your children (or is linked), open <b>👪 Family progress</b> and tap <b>Show a link code</b>. Then type the code here.</p>
+    <label class="small mut" style="display:block;margin-top:12px">Link code</label><input id="sy-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 digits" style="font-size:28px;letter-spacing:6px;text-align:center" value="${esc(L.code || '')}">
+    <label class="small mut" style="display:block;margin-top:12px">A name for this device</label><input id="sy-label" maxlength="30" value="${esc(SY.label || (S.profiles.length ? syLabel() : 'Parent\'s phone'))}">
+    ${L.err ? `<p class="small" style="color:var(--bad);margin:8px 0 0">${esc(L.err)}</p>` : ''}
+    <button class="btn" data-act="sy-claim">Link this device</button>`;
+  return top('🔗 Enter a link code', 'family') + `<div class="card">${body}</div>`; };
+const syBegin = next => { if (!SY.consent) return go('linkConsent', { next }); return next === 'enter' ? EXT['sy-enter']() : EXT['sy-show'](); };
+EXT['sy-agree'] = b => { const c = $('#sy-ok'); if (!c || !c.checked) return toast('Tick the box to agree first'); SY.consent = Date.now(); sySave(); syBegin(b.dataset.next); };
+EXT['sy-start-show'] = () => syBegin('show');
+EXT['sy-start-enter'] = () => syBegin('enter');
+EXT['sy-show'] = () => {
+  syLink = { mode: 'show', st: 'make' }; go('linkShow');
+  (async () => {
+    const fid = await syEnsureFamily(); await syPushNow(true);
+    for (let i = 0; i < 6 && !syLink.code; i++) {
+      const code = syCode(), exp = Date.now() + 15 * 60000;
+      try { await fsSet('linkCodes/' + code, { fid, by: SY.uid, byLabel: syLabel(), exp: new Date(exp) }, { create: true }); Object.assign(syLink, { code, exp, st: 'show' }); }
+      catch (e) { if (![400, 403, 409].includes(e.status)) throw e; }
+    }
+    if (!syLink.code) throw new Error('no free code, try again');
+    syReDraw();
+    syStartPoll(async () => {
+      const L = syLink; if (!L || L.mode !== 'show' || !L.code) return syStopPoll();
+      if (L.st === 'show' && Date.now() > L.exp) { L.st = 'expired'; syStopPoll(); try { await fsDel('linkCodes/' + L.code); } catch (e) { } return syReDraw(); }
+      if (L.st !== 'show') return syReDraw();
+      try { const d = await fsRead('linkCodes/' + L.code); if (d && d.claim && d.ok == null) { L.st = 'claim'; L.claim = d.claim; L.claimLabel = d.claimLabel || 'A device'; syReDraw(); } } catch (e) { }
+    });
+  })().catch(e => { syLink = { mode: 'show', st: 'error', err: String((e && e.message) || e) }; syReDraw(); });
+};
+EXT['sy-approve'] = () => { const L = syLink; if (!L || !L.claim) return;
+  (async () => { await fsSet('families/' + SY.fid + '/members/' + L.claim, { label: L.claimLabel || 'Device', role: 'device', joined: new Date(), seen: new Date(), by: SY.uid }, { create: true });
+    await fsSet('linkCodes/' + L.code, { ok: true }, { mask: true }); L.st = 'done'; syStopPoll(); syReDraw(); sySync(false, true); })()
+    .catch(e => { L.st = 'error'; L.err = String((e && e.message) || e); syReDraw(); }); };
+EXT['sy-deny'] = () => { const L = syLink; if (!L) return; fsSet('linkCodes/' + L.code, { ok: false }, { mask: true }).catch(() => { }); L.st = 'expired'; syStopPoll(); syReDraw(); };
+EXT['sy-enter'] = () => { syLink = { mode: 'enter', st: 'form' }; go('linkEnter'); };
+EXT['sy-claim'] = () => {
+  const code = (($('#sy-code') || {}).value || '').replace(/\D/g, ''), label = ((($('#sy-label') || {}).value || '').trim() || 'Parent\'s phone').slice(0, 30);
+  syLink = { mode: 'enter', st: 'form', code };
+  if (code.length !== 6) { syLink.err = 'Type the 6 digits shown on the other device.'; return render(); }
+  SY.label = label; sySave();
+  (async () => {
+    const d = await fsRead('linkCodes/' + code);
+    if (!d || !d.exp || d.exp < Date.now() || d.ok != null) throw new Error('That code doesn\'t work any more. Make a new one on the other device.');
+    if (d.fid === SY.fid) throw new Error('This device is already linked to that family.');
+    if (d.claim && d.claim !== SY.uid) throw new Error('That code was already used. Make a new one on the other device.');
+    if (!d.claim) await fsSet('linkCodes/' + code, { claim: SY.uid, claimLabel: label }, { mask: true });
+    Object.assign(syLink, { st: 'wait', fid: d.fid }); render();
+    syStartPoll(async () => {
+      const L = syLink; if (!L || L.mode !== 'enter' || L.st !== 'wait') return syStopPoll();
+      try { const x = await fsRead('linkCodes/' + L.code);
+        if (x && x.ok === true) { syStopPoll(); SY.fid = L.fid; SY.sig = {}; SY.kids = []; sySave(); L.st = 'done'; syReDraw(); await sySync(true, true); syReDraw(); }
+        else if (!x || x.ok === false || x.exp < Date.now()) { syStopPoll(); L.st = 'denied'; syReDraw(); } } catch (e) { }
+    });
+  })().catch(e => { syLink = { mode: 'enter', st: 'form', code, err: String((e && e.message) || e) }; syReDraw(); });
+};
+EXT['sy-cancel'] = () => { syStopPoll(); syLink = null; go('family'); };
+EXT['sy-done'] = () => { syLink = null; go('family'); };
+EXT['sy-sync'] = () => { toast('Syncing…'); sySync(true, true).then(() => { if (screen === 'family') render(); toast(SY.err ? 'Could not sync: ' + SY.err : 'Up to date'); }); };
+EXT['sy-unlink'] = b => { if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to unlink this device'; return; }
+  const fid = SY.fid, uid = SY.uid; (fid && uid ? fsDel('families/' + fid + '/members/' + uid) : Promise.resolve()).catch(() => { }).then(() => { syForget(); toast('This device is no longer linked'); render(); }); };
+EXT['sy-remove'] = b => { if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; return; }
+  fsDel('families/' + SY.fid + '/members/' + b.dataset.id).then(() => sySync(false, true)).catch(e => { SY.err = String(e.message || e); }).then(() => render()); };
+EXT['sy-wipe'] = b => { if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again: delete everything online'; return; }
+  const fid = SY.fid; toast('Deleting…');
+  (async () => { const kids = await fsList('families/' + fid + '/children');
+    for (const c of kids) { for (const pr of await fsList('families/' + fid + '/children/' + c._id + '/progress')) await fsDel('families/' + fid + '/children/' + c._id + '/progress/' + pr._id).catch(() => { }); await fsDel('families/' + fid + '/children/' + c._id).catch(() => { }); }
+    for (const m of await fsList('families/' + fid + '/members')) if (m._id !== SY.uid) await fsDel('families/' + fid + '/members/' + m._id).catch(() => { });
+    await fsDel('families/' + fid).catch(() => { }); await fsDel('families/' + fid + '/members/' + SY.uid).catch(() => { }); })()
+    .then(() => { syForget(); toast('Your family\'s online information was deleted'); }, e => toast('Could not delete everything: ' + (e.message || e))).then(() => render()); };
+/* family progress page: the linking card */
+const syCard = () => { if (!syOn()) return '';
+  if (!SY.fid) return `<div class="card"><h3>📱 See progress on your phone</h3><p class="small mut" style="margin:4px 0 0">Link this device with your other devices using a 6-digit code. Each device then shows every child's progress.</p>
+    <button class="btn" data-act="sy-start-show">Show a link code on this device</button><button class="btn alt" data-act="sy-start-enter">Enter a link code</button></div>`;
+  const mem = SY.members || [];
+  return `<div class="card"><h3>📱 Linked devices</h3>${mem.length ? `<table>${mem.map(m => `<tr><td>${esc(m.label)}${m.id === SY.uid ? ' <span class="small mut">(this device)</span>' : ''}</td><td class="n small mut">${m.seen ? 'synced ' + agoTxt(m.seen) : ''}</td>${m.id !== SY.uid ? `<td class="n"><button class="btn alt" data-act="sy-remove" data-id="${esc(m.id)}" style="width:auto;margin:0;padding:6px 10px;font-size:13px">Remove</button></td>` : '<td></td>'}</tr>`).join('')}</table>` : '<p class="small mut">Tap Sync now to see the linked devices.</p>'}
+    <p class="small mut" style="margin:8px 0 0">${SY.last ? 'This device uploaded ' + agoTxt(SY.last) + '.' : ''} ${SY.err ? '⚠️ ' + esc(SY.err) : ''}</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn alt" data-act="sy-sync" style="flex:1">🔄 Sync now</button><button class="btn alt" data-act="sy-start-show" style="flex:1">➕ Link another device</button></div>
+    <details style="margin-top:10px"><summary class="small" style="cursor:pointer;min-height:36px">More options</summary><button class="btn alt" data-act="sy-unlink">Unlink this device</button><button class="btn alt" data-act="sy-wipe" style="color:var(--bad)">Delete our family's online information</button></details></div>`; };
 
 if (S.active && P()) screen = 'home';
 render();
