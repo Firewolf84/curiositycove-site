@@ -5845,8 +5845,9 @@ function viewSubject() {
   lastSub = ctx.s;
   const p = P(), sid = ctx.s, s = SUBJ.find(x => x.id === sid), acts = actsFor(sid, p.grade || 0);
   const areas = [...new Set(acts.map(a => a.area))];
-  if (sid === 'afr') afvWarm();
-  const afNote = VOICE && sid === 'afr' && !hasAf() && !afvOn() ? `<div class="banner">🗣️ ${Object.keys(VOX).length ? 'Lesson words are read by a recorded Afrikaans voice when there is internet.' : 'This device has no Afrikaans voice of its own.'} Grown-ups can add the free Afrikaans voice so every Afrikaans word is read in Afrikaans, even offline.<button class="btn alt" data-act="afv-setup" style="margin:8px 0 0;font-size:15px">Add the free Afrikaans voice</button></div>` : '';
+  if (sid === 'afr') { afvProbe(); afvWarm(); }
+  const afNote = !(VOICE && sid === 'afr' && !hasAf() && !afvOn()) ? '' : AFV.avail === false ? '<div class="banner">🗣️ This device has no Afrikaans voice of its own, so some words are read with the closest voice. The website version of the app has a free Afrikaans voice.</div>'
+    : `<div class="banner">🗣️ ${Object.keys(VOX).length ? 'Lesson words are read by a recorded Afrikaans voice when there is internet.' : 'This device has no Afrikaans voice of its own.'} Grown-ups can add the free Afrikaans voice so every Afrikaans word is read in Afrikaans, even offline.<button class="btn alt" data-act="afv-setup" style="margin:8px 0 0;font-size:15px">Add the free Afrikaans voice</button></div>`;
   const camMid = p.cur === 'cam' && (p.grade || 0) >= 2 && (p.grade || 0) <= 4, capsNote = P().cur === 'caps' ? '' : camMid && !['maths', 'eng', 'sci', 'gp'].includes(sid) ? `<div class="banner">${({ life: '🌱 Wellbeing, PE and creative arts activities for this stage.', ss: '🗺️ Extra subject: history and geography. It is not part of the Cambridge Primary programme, so it is optional.', code: '🤖 Computing: coding, robots and digital skills.' })[sid] || '🗣️ Second-language elective. You can change the language in Settings.'}</div>` : hasPlan(p, sid) || (camMid && ['maths', 'eng', 'sci', 'gp'].includes(sid)) || (p.cur === 'cam' && sid === 'sci') ? `<div class="banner" style="background:#E8F8F5">🌍 Topics follow the Cambridge Primary curriculum framework for ${CUR.cam.grades[p.grade]}. Every lesson has a video and a step-by-step lesson.</div>` : (P().cur === 'cam' ? `<div class="banner">🌍 Cambridge lessons for this subject at ${CUR.cam.grades[p.grade || 0]} are being written. For now you get matching topics at the same level, and every skill carries over.</div>` : `<div class="banner">Activities follow the CAPS order for now; ${CUR[P().cur].name}-specific lessons are coming. Skills carry over.</div>`);
   return top(`${s.icon} ${sName(sid)}`) + capsNote + afNote + `<p class="small mut">${s.bonus && p.cur === 'caps' ? 'Coding & Robotics is an official CAPS subject but not compulsory yet.' : CUR[p.cur].grades[p.grade] + ' · whole-year syllabus'} · Mastery ${mastery(p, acts.map(a => a.id))}%</p>` + modeNote(p) + `<button class="btn alt" data-act="ws-sub" style="margin:8px 0 0">🖨️ Printable worksheets for ${esc(sName(sid))}</button>` +
     syllabusList(p, sid);
@@ -11240,6 +11241,14 @@ const AFV_TEST = 'Goeie môre! Ek is jou Afrikaanse stem. Kom ons leer saam.';
 const AFV = { st: 'off', p: 0, err: '', sess: null, ph: null, bufs: {}, keys: [], q: Promise.resolve(), busy: null, sc: [0.333, 1.1, 0.333] }; // sc: noise, length (1.1 = a little slower), noise_w
 const afvCfg = () => { const o = (S.afv && typeof S.afv === 'object') ? S.afv : (S.afv = { on: false }); if (!AFV_VOICES.some(v => v[0] === o.spk)) o.spk = AFV_VOICES[0][0]; return o; };
 const afvOn = () => !!(S.afv && S.afv.on);
+const AFV_SITE = 'https://firewolf84.github.io/curiositycove-site/learn/';
+/* Is the voice in this copy of the app? The website has it; a copy without the afvoice folder (e.g. the claude.ai prototype) answers 404. */
+function afvProbe() {
+  if (AFV.avail !== undefined || AFV.probing) return;
+  AFV.probing = true;
+  fetch(AFV_DIR + 'phon.json', { method: 'HEAD', cache: 'no-cache' }).then(r => { AFV.avail = r.status === 404 ? false : r.ok ? true : undefined; }, () => { })
+    .then(() => { AFV.probing = false; if (AFV.avail === false) { afvRefresh(); if (screen === 'subject') render(); } });
+}
 const afvReady = () => afvOn() && AFV.st === 'ready';
 const afvSimd = () => { if (S.afv && S.afv.nosimd) return false; try { return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 30, 1, 28, 0, 65, 0, 253, 15, 253, 12, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 253, 186, 1, 26, 11])); } catch (e) { return false; } };
 const afvUI = () => { const e = document.getElementById('afv-st'); if (e) e.textContent = afvStatus(); const bar = document.getElementById('afv-bar'); if (bar) bar.style.width = Math.round(AFV.p * 100) + '%'; };
@@ -11270,7 +11279,7 @@ async function afvGet(url, share) {
 }
 const afvScript = src => new Promise((res, rej) => { if (window.ort && window.ort.InferenceSession) return res(); const s = document.createElement('script'); s.src = src; s.async = true; s.onload = () => res(); s.onerror = () => rej(new Error('script')); document.head.appendChild(s); });
 function afvEnsure() {
-  if (!afvOn() || AFV.st === 'ready' || AFV.busy) return AFV.busy;
+  if (!afvOn() || AFV.st === 'ready' || AFV.busy || AFV.avail === false) return AFV.busy;
   AFV.st = 'loading'; AFV.p = 0; AFV.err = ''; afvRefresh();
   AFV.busy = (async () => {
     const simd = afvSimd(), wname = simd ? 'ort-wasm-simd.wasm' : 'ort-wasm.wasm';
@@ -11349,7 +11358,9 @@ function afvAlt(text, lang, h, done) {
 }
 /* voxSay calls this for each Afrikaans part without a recording, so the next parts are made while the first one plays */
 function afvPre(text, lang, h) { if (lang === 'af' && afvReady()) afvBuf(voxLT(text), h); }
-const afvBox = () => { const c = afvCfg(), on = afvOn();
+const afvBox = () => { const c = afvCfg(), on = afvOn(); afvProbe();
+  if (AFV.avail === false) return `<div id="afv-box" style="margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:14px"><b>🗣️ Afrikaans voice</b>
+    <p class="small mut" style="margin:6px 0 0">The free Afrikaans voice runs in the website version of Curiosity Cove; it can't be added to this copy. To use it, open <a href="${AFV_SITE}">firewolf84.github.io/curiositycove-site/learn</a> on this device.</p></div>`;
   if (on && AFV.st === 'off') setTimeout(afvEnsure, 300);
   if (afvScroll) { afvScroll = false; setTimeout(() => { const e = document.getElementById('afv-box'); if (e) e.scrollIntoView({ block: 'center' }); }, 80); }
   return `<div id="afv-box" style="margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:14px">
