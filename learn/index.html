@@ -11247,6 +11247,7 @@ function afvProbe() {
   if (AFV.avail !== undefined || AFV.probing) return;
   AFV.probing = true;
   fetch(AFV_DIR + 'phon.json', { method: 'HEAD', cache: 'no-cache' }).then(r => { AFV.avail = r.status === 404 ? false : r.ok ? true : undefined; }, () => { })
+    .then(() => AFV.avail ? fetch(AFV_DIR + 'af-voice.onnx', { method: 'HEAD', cache: 'no-cache' }).then(r => { if (r.status === 404) { AFV.parts = true; afvRefresh(); } }, () => { }) : 0)
     .then(() => { AFV.probing = false; if (AFV.avail === false) { afvRefresh(); if (screen === 'subject') render(); } });
 }
 const afvReady = () => afvOn() && AFV.st === 'ready';
@@ -11278,14 +11279,20 @@ async function afvGet(url, share) {
   return buf;
 }
 const afvScript = src => new Promise((res, rej) => { if (window.ort && window.ort.InferenceSession) return res(); const s = document.createElement('script'); s.src = src; s.async = true; s.onload = () => res(); s.onerror = () => rej(new Error('script')); document.head.appendChild(s); });
-/* The model is one file on the website. Copies that can't hold files over 20 MB (the claude.ai prototype) keep it in two parts. */
+/* The model is one file on the website. Copies that only serve text and web files under 20 MB (the claude.ai prototype)
+   keep the same model as base64 text in two parts: af-voice.1.txt and af-voice.2.txt. */
 const afvIsModel = b => !!b && b.byteLength > 1e6 && new Uint8Array(b)[0] !== 0x3c; // not an HTML error page
+const afvB64 = buf => { const s = new Uint8Array(buf), T = new Uint8Array(256).fill(255), A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  for (let i = 0; i < 64; i++) T[A.charCodeAt(i)] = i;
+  const out = new Uint8Array(Math.floor(s.length * 3 / 4)); let o = 0, acc = 0, n = 0;
+  for (let i = 0; i < s.length; i++) { const v = T[s[i]]; if (v === 255) continue; acc = ((acc << 6) | v) & 0xffffff; n += 6; if (n >= 8) { n -= 8; out[o++] = (acc >> n) & 255; } }
+  return out.subarray(0, o); };
 async function afvModel(share) {
   let one = null;
-  try { one = await afvGet(AFV_DIR + 'af-voice.onnx', share); } catch (e) { if (!/HTTP 4/.test(String(e && e.message))) throw e; }
+  if (!AFV.parts) { try { one = await afvGet(AFV_DIR + 'af-voice.onnx', share); } catch (e) { if (!/HTTP 4/.test(String(e && e.message))) throw e; } }
   if (afvIsModel(one)) return one;
-  const a = await afvGet(AFV_DIR + 'af-voice.onnx.1', share / 2), b = await afvGet(AFV_DIR + 'af-voice.onnx.2', share / 2);
-  const u = new Uint8Array(a.byteLength + b.byteLength); u.set(new Uint8Array(a), 0); u.set(new Uint8Array(b), a.byteLength);
+  const a = afvB64(await afvGet(AFV_DIR + 'af-voice.1.txt', share / 2)), b = afvB64(await afvGet(AFV_DIR + 'af-voice.2.txt', share / 2));
+  const u = new Uint8Array(a.length + b.length); u.set(a, 0); u.set(b, a.length);
   if (!afvIsModel(u.buffer)) throw new Error('voice file');
   return u.buffer;
 }
@@ -11379,7 +11386,7 @@ const afvBox = () => { const c = afvCfg(), on = afvOn(); afvProbe();
   <p class="small mut" style="margin:6px 0 0">${VOX_ST === 'none' ? 'This copy of the app has no recorded voices, so the free voice below reads all the Afrikaans here. It runs on this device, even offline.' : 'Lesson words are read by Adri, a recorded Afrikaans voice, when there is internet. The free voice below runs on this device for every other Afrikaans word, and offline.'}</p>
   <p class="small" id="afv-st" style="margin:8px 0 0">${esc(afvStatus())}</p>
   ${on && AFV.st === 'loading' ? `<div class="bar" style="margin-top:6px"><i id="afv-bar" style="width:${Math.round(AFV.p * 100)}%"></i></div>` : ''}
-  ${!on ? `<button class="btn alt" data-act="afv-add" style="margin-top:10px">⬇️ Add the free Afrikaans voice (about ${AFV_MB} MB, once)</button>`
+  ${!on ? `<button class="btn alt" data-act="afv-add" style="margin-top:10px">⬇️ Add the free Afrikaans voice (about ${AFV.parts ? 40 : AFV_MB} MB, once)</button>`
     : `<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px">${AFV_VOICES.map(([id, nm]) => `<button class="${id === c.spk ? 'btn' : 'btn alt'}" data-act="afv-spk" data-id="${id}" style="width:auto;margin:0;padding:10px 14px" aria-pressed="${id === c.spk}">${nm}</button>`).join('')}
     <button class="btn alt" data-act="afv-test" style="width:auto;margin:0;padding:10px 14px">▶️ Listen</button></div>
     ${AFV.st === 'error' ? '<button class="btn alt" data-act="afv-retry" style="margin-top:8px">Try again</button>' : ''}

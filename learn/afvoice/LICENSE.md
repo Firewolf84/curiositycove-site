@@ -9,6 +9,7 @@ A grown-up adds it in **Grown-ups corner → Settings → Afrikaans voice**. Fil
 | `voice-config.json`, `phonemes.txt` | The voice's settings and phoneme list, unchanged. | CC BY-SA 4.0 |
 | `phon.json` | Pronunciations (phoneme ids) for every Afrikaans line and word in the app, made with `tools/make_af_voice_data.py` (eSpeak NG + phonemes2ids). | CC BY-SA 4.0 |
 | `ort/` | ONNX Runtime Web 1.17.3, which runs the model in the browser. | MIT (see `ort/LICENSE.txt`) |
+| `af-voice.1.txt`, `af-voice.2.txt` | Only in copies of the app that can't hold `af-voice.onnx` (such as the claude.ai prototype): the same model as base64 text in two parts. | CC BY-SA 4.0 |
 
 ## The voice
 
