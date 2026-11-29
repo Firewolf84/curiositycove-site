@@ -11278,6 +11278,17 @@ async function afvGet(url, share) {
   return buf;
 }
 const afvScript = src => new Promise((res, rej) => { if (window.ort && window.ort.InferenceSession) return res(); const s = document.createElement('script'); s.src = src; s.async = true; s.onload = () => res(); s.onerror = () => rej(new Error('script')); document.head.appendChild(s); });
+/* The model is one file on the website. Copies that can't hold files over 20 MB (the claude.ai prototype) keep it in two parts. */
+const afvIsModel = b => !!b && b.byteLength > 1e6 && new Uint8Array(b)[0] !== 0x3c; // not an HTML error page
+async function afvModel(share) {
+  let one = null;
+  try { one = await afvGet(AFV_DIR + 'af-voice.onnx', share); } catch (e) { if (!/HTTP 4/.test(String(e && e.message))) throw e; }
+  if (afvIsModel(one)) return one;
+  const a = await afvGet(AFV_DIR + 'af-voice.onnx.1', share / 2), b = await afvGet(AFV_DIR + 'af-voice.onnx.2', share / 2);
+  const u = new Uint8Array(a.byteLength + b.byteLength); u.set(new Uint8Array(a), 0); u.set(new Uint8Array(b), a.byteLength);
+  if (!afvIsModel(u.buffer)) throw new Error('voice file');
+  return u.buffer;
+}
 function afvEnsure() {
   if (!afvOn() || AFV.st === 'ready' || AFV.busy || AFV.avail === false) return AFV.busy;
   AFV.st = 'loading'; AFV.p = 0; AFV.err = ''; afvRefresh();
@@ -11289,7 +11300,7 @@ function afvEnsure() {
     let blobs = false;
     try { const u = URL.createObjectURL(new Blob(['ok'])); blobs = (await fetch(u)).ok; URL.revokeObjectURL(u); } catch (e) { blobs = false; }
     const wurl = blobs ? URL.createObjectURL(new Blob([await afvGet(AFV_DIR + 'ort/' + wname, 0.31)], { type: 'application/wasm' })) : null;
-    const model = await afvGet(AFV_DIR + 'af-voice.onnx', blobs ? 0.67 : 0.98);
+    const model = await afvModel(blobs ? 0.67 : 0.98);
     const ort = window.ort;
     ort.env.wasm.numThreads = 1; ort.env.wasm.proxy = false; ort.env.wasm.simd = simd;
     ort.env.wasm.wasmPaths = wurl ? { 'ort-wasm.wasm': wurl, 'ort-wasm-simd.wasm': wurl, 'ort-wasm-threaded.wasm': wurl, 'ort-wasm-simd-threaded.wasm': wurl } : AFV_DIR + 'ort/';
