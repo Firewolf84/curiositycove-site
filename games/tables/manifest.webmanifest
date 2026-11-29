@@ -1,0 +1,28 @@
+{
+ "name": "Times Table Tide",
+ "short_name": "Table Tide",
+ "description": "Times Table Tide: free times-table and division practice for ages 7 to 12. Tricky facts come back until they stick, with a trick for every mistake and a fact map for grown-ups. No ads, no sign-up.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#eef8ff",
+ "theme_color": "#1f8fd6",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

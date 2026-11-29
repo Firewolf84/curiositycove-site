@@ -91,13 +91,20 @@ jobs:
         run: |
           pip install -q kokoro-onnx sherpa-onnx numpy
           python3 tools/make_free_voices.py --only-missing --minutes 40
+      - name: Record new lines of the learning games (games/*/voice) with the free English voice
+        continue-on-error: true
+        timeout-minutes: 20
+        run: |
+          for d in games/*/voice; do
+            [ -f "$d/lines.json" ] && CC_VOICE_DIR="$d" python3 tools/make_free_voices.py --lang en --only-missing --minutes 5
+          done
       - name: Save the recordings in the repository
         id: save
         run: |
           git config user.name "Curiosity Cove robot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git pull -q --rebase || true
-          git add junior/voice play/voice learn/voice learn/afvoice/phon.json
+          git add junior/voice play/voice learn/voice learn/afvoice/phon.json games
           if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else git commit -m "Voice recordings $(TZ=Africa/Johannesburg date +%F)" && git push && echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
       - if: steps.save.outputs.changed == 'yes'
         uses: actions/configure-pages@v5

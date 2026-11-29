@@ -1,0 +1,36 @@
+:root { --band: #e0583a; --band2: #ffb347; }
+body { background: #fff4e8; }
+.hero { background: linear-gradient(180deg, #ff9a3c, #e0583a); padding-top: 10px; }
+.shopfront { font-size: 70px; text-align: center; line-height: 1.1; }
+.decor { font-size: 26px; text-align: center; letter-spacing: 4px; min-height: 34px; }
+.cust { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 10px; }
+.who { font-size: 54px; line-height: 1; }
+.bubble { background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 10px 14px; flex: 1; font-size: 18px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tag { display: inline-flex; gap: 6px; align-items: center; background: #fffbe8; border: 3px solid var(--ink); border-radius: 12px; padding: 2px 10px; }
+.tag .e { font-size: 28px; }
+.tag b { font-family: "Baloo 2", sans-serif; font-size: 20px; }
+.counter { min-height: 84px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 12px; background: #f1d7a8; border: 3px solid var(--ink); border-radius: 18px; }
+.counter.small { min-height: 0; padding: 8px; margin-top: 10px; }
+.tray { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; padding: 12px; margin-top: 10px; background: #fff; border: 3px dashed #b9a98f; border-radius: 18px; }
+.given { text-align: center; margin: 8px 0 0; font-size: 20px; }
+.paid { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 4px 0 10px; flex-wrap: wrap; }
+.lbl { margin: 4px 2px; }
+.amt { text-align: center; font-size: 46px; color: var(--orange); border-bottom: 3px solid var(--ink); max-width: 220px; margin: 10px auto 0; min-height: 56px; }
+button.coin, span.coin { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink); padding: 0; min-height: 0; min-width: 0; color: var(--ink); font-family: "Baloo 2", "Nunito", sans-serif; font-weight: 800; }
+span.coin { box-shadow: 0 3px 0 var(--ink); }
+.coin b { font-size: 15px; line-height: 1; }
+.c10 { width: 48px; height: 48px; background: radial-gradient(circle at 35% 30%, #f6cf8e, #c98632); }
+.c20 { width: 52px; height: 52px; background: radial-gradient(circle at 35% 30%, #f6cf8e, #c98632); }
+.c50 { width: 56px; height: 56px; background: radial-gradient(circle at 35% 30%, #f6cf8e, #c98632); }
+.c100 { width: 58px; height: 58px; background: radial-gradient(circle at 35% 30%, #ffffff, #aeb3c2); }
+.c200 { width: 62px; height: 62px; background: radial-gradient(circle at 35% 30%, #ffffff, #aeb3c2); }
+.c500 { width: 66px; height: 66px; background: radial-gradient(circle, #f1f2f7 50%, #d9a441 52%); }
+.c500 b { font-size: 17px; }
+button.note, span.note { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 94px; height: 52px; border-radius: 8px; border: 3px solid var(--ink); box-shadow: 0 4px 0 var(--ink); color: #fff; padding: 0; min-height: 0; min-width: 0; font-family: "Baloo 2", "Nunito", sans-serif; }
+span.note { box-shadow: 0 3px 0 var(--ink); }
+.note b { font-size: 20px; line-height: 1; font-weight: 800; }
+.note i { font-size: 9px; font-style: normal; letter-spacing: 1px; text-transform: uppercase; opacity: .9; font-family: "Nunito", sans-serif; }
+.n1000 { background: #3f9e5a; } .n2000 { background: #b8743a; } .n5000 { background: #d8483e; } .n10000 { background: #5a62c8; } .n20000 { background: #e48a1f; }
+button.opt.right { background: var(--lime); }
+button.opt.wrong { background: #ffc9c9; }
