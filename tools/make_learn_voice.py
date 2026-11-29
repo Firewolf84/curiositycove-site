@@ -7,8 +7,10 @@ app checks before playing a recording; anything missing is read by the device's 
 Old recordings no longer used are removed.
 
 Voice: en-IE-EmilyNeural (the same Irish English voice as BOLT's Little Lab). Language-lesson lines
-("af:…", "es:…", "fr:…", "zh:…", "pt:…") use a native voice: Adri (Afrikaans), Elvira (Spanish),
-Denise (French), Xiaoxiao (Mandarin) and Raquel (Portuguese).
+("es:…", "fr:…", "zh:…", "pt:…") use a native voice: Elvira (Spanish), Denise (French), Xiaoxiao
+(Mandarin) and Raquel (Portuguese). Afrikaans lines ("af:…") are recorded by tools/make_af_recordings.py
+with the free Afrikaans voice (Mimic 3), so this script leaves them alone.
+Which voice made each recording is kept in learn/voice/made_by.json.
   * If the AZURE_SPEECH_KEY secret is set (with AZURE_SPEECH_REGION), it uses your Azure Speech account.
   * Otherwise it uses the free edge-tts package (the Microsoft Edge read-aloud service).
 Recordings are squeezed to 32 kbps mono with ffmpeg (when available) to keep the site small.
@@ -89,8 +91,10 @@ async def record(text, path, key, region):
 async def main():
     lines = json.load(open(os.path.join(ROOT, "lines.json"), encoding="utf-8"))
     key, region = os.environ.get("AZURE_SPEECH_KEY"), os.environ.get("AZURE_SPEECH_REGION", "northeurope")
-    todo = [(h, t) for h, t in lines.items()
-            if not (os.path.exists(os.path.join(ROOT, h + ".mp3")) and os.path.getsize(os.path.join(ROOT, h + ".mp3")) > 500)]
+    made_path = os.path.join(ROOT, "made_by.json")
+    made = json.load(open(made_path, encoding="utf-8")) if os.path.exists(made_path) else {}
+    todo = [(h, t) for h, t in lines.items() if not t.startswith("af:")  # Afrikaans: tools/make_af_recordings.py
+            and not (os.path.exists(os.path.join(ROOT, h + ".mp3")) and os.path.getsize(os.path.join(ROOT, h + ".mp3")) > 500)]
     todo.sort(key=lambda x: voice_for(x[1])[1] == VOICE)  # language-lesson lines first
     start, stats, sem = time.time(), {"made": 0, "failed": 0, "skipped": 0}, asyncio.Semaphore(WORKERS)
 
@@ -102,6 +106,7 @@ async def main():
             path = os.path.join(ROOT, h + ".mp3")
             try:
                 await record(text, path, key, region)
+                made[h] = ("azure:" if key else "edge:") + voice_for(text)[1]
                 stats["made"] += 1
             except Exception as e:
                 stats["failed"] += 1
@@ -113,6 +118,10 @@ async def main():
     for f in os.listdir(ROOT):  # tidy recordings that are no longer used
         if f.endswith(".mp3") and f[:-4] not in lines:
             os.remove(os.path.join(ROOT, f))
+    for h in list(made):
+        if h not in lines:
+            del made[h]
+    json.dump(made, open(made_path, "w", encoding="utf-8"), separators=(",", ":"), sort_keys=True)
     have = {h: 1 for h in lines if os.path.exists(os.path.join(ROOT, h + ".mp3"))}
     json.dump(have, open(os.path.join(ROOT, "index.json"), "w"), separators=(",", ":"))
     print(f"recorded {stats['made']} new, {stats['failed']} failed, {stats['skipped']} left for the next run; "

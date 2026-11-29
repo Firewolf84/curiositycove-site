@@ -7062,7 +7062,7 @@ function voxOne(text, lang, done) {
   if (lang !== 'en') { text = voxLT(text); if (!text) return done(); }
   const h = lang === 'en' ? vhash(text) : vhash(lang + ':' + text);
   const alt = () => { if (!(typeof afvAlt === 'function' && afvAlt(text, lang, h, done))) voxTTS(text, lang, done); };
-  if (!VOX[h]) return alt();
+  if (!VOX[h] || (lang === 'af' && typeof afvPrefer === 'function' && afvPrefer())) return alt();
   const my = voxSeq;
   voxLoad(h, buf => { if (my !== voxSeq) return; const c = voxCtxGet(); if (!buf || !c) return alt();
     try { const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = () => { if (voxSrc === s) voxSrc = null; done(); }; s.start(0); voxSrc = s; } catch (e) { alt(); } });
@@ -7073,7 +7073,7 @@ function voxSay(parts, done) {
   if (!voxOn() || !parts) return done();
   if (typeof parts === 'string') parts = [[parts, 'en']];
   const q = []; for (const [t, l] of parts) { if (!t) continue; if ((l || 'en') === 'en') voxSplit(t).forEach(s => q.push([s, 'en'])); else q.push([String(t), l]); }
-  for (const [t, l] of q) { const h = l === 'en' ? vhash(t) : vhash(l + ':' + voxLT(t)); if (VOX[h] && !voxBufs[h]) voxLoad(h, () => {}); else if (!VOX[h] && l === 'af' && typeof afvPre === 'function') afvPre(t, l, h); }
+  for (const [t, l] of q) { const h = l === 'en' ? vhash(t) : vhash(l + ':' + voxLT(t)), own = l === 'af' && typeof afvPrefer === 'function' && afvPrefer(); if (VOX[h] && !own && !voxBufs[h]) voxLoad(h, () => {}); else if ((own || !VOX[h]) && l === 'af' && typeof afvPre === 'function') afvPre(t, l, h); }
   const next = i => { if (my !== voxSeq) return; if (i >= q.length) return done(); voxOne(q[i][0], q[i][1], () => { if (my === voxSeq) setTimeout(() => next(i + 1), 220); }); };
   next(0);
 }
@@ -11233,12 +11233,14 @@ Object.assign(ILL, {
    Afrikaans recordings (openslr.org/32), CC BY-SA 4.0. Runs in the browser with ONNX Runtime Web (MIT).
    Files live in afvoice/: af-voice.onnx (weights stored as int8/fp16), phon.json (phoneme ids for every
    Afrikaans line and word, made by tools/make_af_voice_data.py), ort/ (ONNX Runtime Web 1.17.3).
-   Order for Afrikaans speech: Adri's recording -> this voice (when a grown-up switched it on) -> device voice. */
+   Order for Afrikaans speech: the lesson recording (made with this same voice, Voice 1, by tools/make_af_recordings.py)
+   -> this voice on the device (when a grown-up added it) -> the device's own voice. When a grown-up picks Voice 2 or 3,
+   the device voice reads all the Afrikaans, so every word sounds the same (afvPrefer). */
 const AFV_DIR = 'afvoice/', AFV_CACHE = 'cc-afvoice-1', AFV_MB = 33, AFV_SR = 22050;
-const AFV_VOICES = [[4, 'Voice 1'], [5, 'Voice 2'], [0, 'Voice 3']];
+const AFV_VOICES = [[4, 'Voice 1'], [5, 'Voice 2'], [0, 'Voice 3']], AFV_REC_SPK = 4; // the lesson recordings use speaker 4 (Voice 1)
 const AFV_ALPHA = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
 const AFV_TEST = 'Goeie môre! Ek is jou Afrikaanse stem. Kom ons leer saam.';
-const AFV = { st: 'off', p: 0, err: '', sess: null, ph: null, bufs: {}, keys: [], q: Promise.resolve(), busy: null, sc: [0.333, 1.1, 0.333] }; // sc: noise, length (1.1 = a little slower), noise_w
+const AFV = { st: 'off', p: 0, err: '', sess: null, ph: null, bufs: {}, keys: [], q: Promise.resolve(), busy: null, sc: [0.2, 1.1, 0.2] }; // sc: noise, length (1.1 = a little slower), noise_w; same as the lesson recordings
 const afvCfg = () => { const o = (S.afv && typeof S.afv === 'object') ? S.afv : (S.afv = { on: false }); if (!AFV_VOICES.some(v => v[0] === o.spk)) o.spk = AFV_VOICES[0][0]; return o; };
 const afvOn = () => !!(S.afv && S.afv.on);
 const AFV_SITE = 'https://firewolf84.github.io/curiositycove-site/learn/';
@@ -11374,6 +11376,8 @@ function afvAlt(text, lang, h, done) {
   });
   return true;
 }
+/* Use the device voice instead of the recordings when a grown-up chose a different speaker, so all Afrikaans sounds the same */
+function afvPrefer() { return afvReady() && afvCfg().spk !== AFV_REC_SPK; }
 /* voxSay calls this for each Afrikaans part without a recording, so the next parts are made while the first one plays */
 function afvPre(text, lang, h) { if (lang === 'af' && afvReady()) afvBuf(voxLT(text), h); }
 const afvBox = () => { const c = afvCfg(), on = afvOn(); afvProbe();
@@ -11383,7 +11387,7 @@ const afvBox = () => { const c = afvCfg(), on = afvOn(); afvProbe();
   if (afvScroll) { afvScroll = false; setTimeout(() => { const e = document.getElementById('afv-box'); if (e) e.scrollIntoView({ block: 'center' }); }, 80); }
   return `<div id="afv-box" style="margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:14px">
   <b>🗣️ Afrikaans voice</b>
-  <p class="small mut" style="margin:6px 0 0">${VOX_ST === 'none' ? 'This copy of the app has no recorded voices, so the free voice below reads all the Afrikaans here. It runs on this device, even offline.' : 'Lesson words are read by Adri, a recorded Afrikaans voice, when there is internet. The free voice below runs on this device for every other Afrikaans word, and offline.'}</p>
+  <p class="small mut" style="margin:6px 0 0">${VOX_ST === 'none' ? 'This copy of the app has no recorded voices, so the free voice below reads all the Afrikaans here. It runs on this device, even offline.' : 'Lesson words are recorded with this free voice (Voice 1) and play when there is internet. Add it to this device so it also reads every other Afrikaans word, even offline.'}</p>
   <p class="small" id="afv-st" style="margin:8px 0 0">${esc(afvStatus())}</p>
   ${on && AFV.st === 'loading' ? `<div class="bar" style="margin-top:6px"><i id="afv-bar" style="width:${Math.round(AFV.p * 100)}%"></i></div>` : ''}
   ${!on ? `<button class="btn alt" data-act="afv-add" style="margin-top:10px">⬇️ Add the free Afrikaans voice (about ${AFV.parts ? 40 : AFV_MB} MB, once)</button>`
