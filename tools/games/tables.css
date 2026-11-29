@@ -1,0 +1,19 @@
+:root { --band: #1f8fd6; --band2: #4fc3ff; }
+body { background: #eef8ff; }
+.hero { background: linear-gradient(180deg, #1f8fd6 calc(100% - 34px), #f6d78b calc(100% - 34px)); padding-bottom: 46px; }
+.hero::after { content: "🐚 🦀 🐚"; position: absolute; right: 14px; bottom: 6px; font-size: 20px; }
+.qcard { position: relative; overflow: hidden; text-align: center; min-height: 170px; display: flex; flex-direction: column; justify-content: center; padding: 18px 12px; transition: background .2s; }
+.qcard.good { background: #e6f8d8; }
+.qtext { font-size: 58px; position: relative; z-index: 2; }
+.qans { font-size: 54px; color: var(--orange); min-height: 60px; position: relative; z-index: 2; }
+.qcard.good .qans { color: var(--green); }
+.tide { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: linear-gradient(180deg, rgba(79,195,255,.55), rgba(31,143,214,.7)); border-top: 4px solid #fff; animation-name: rise; animation-timing-function: linear; animation-fill-mode: forwards; z-index: 1; }
+@keyframes rise { from { height: 0; } to { height: 100%; } }
+.castle { position: absolute; top: 8px; right: 12px; font-size: 32px; z-index: 2; }
+.fmap { display: grid; gap: 3px; }
+.fh { text-align: center; font-size: 13px; font-weight: 800; color: var(--soft); align-self: center; }
+.fc { min-height: 0; min-width: 0; padding: 0; border: 2px solid var(--ink); border-radius: 6px; box-shadow: none; font-size: 12px; aspect-ratio: 1 / 1; line-height: 1; }
+.fc:active { transform: none; box-shadow: none; }
+.sw { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 4px; vertical-align: -2px; }
+.qans s.bad { color: var(--red); font-size: 40px; }
+.qans .right { color: var(--green); }

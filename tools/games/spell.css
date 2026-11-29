@@ -1,0 +1,21 @@
+:root { --band: #13a39a; --band2: #7fe0d0; }
+body { background: #eafaf7; }
+.hero { background: linear-gradient(180deg, #13a39a, #0d7f8f); }
+.tank { margin-top: 10px; background: rgba(255,255,255,.18); border: 3px solid rgba(255,255,255,.6); border-radius: 18px; padding: 8px 10px; font-size: 30px; min-height: 52px; letter-spacing: 3px; }
+.stg { margin: 18px 4px 0; font-size: 22px; }
+.wordcard { padding: 12px; }
+.wordcard .pic { font-size: 64px; line-height: 1.1; }
+.sent { font-size: 18px; margin: 6px 0 10px; }
+.blank { letter-spacing: 2px; color: var(--soft); }
+.slots { display: flex; justify-content: center; gap: 6px; margin: 14px 0 6px; }
+.slot { width: 44px; min-width: 0; height: 58px; min-height: 0; padding: 0; font: 800 30px/1 "Baloo 2", "Nunito", sans-serif; border-radius: 12px; background: #fff; box-shadow: 0 4px 0 var(--ink); }
+.slots.long { gap: 4px; }
+.slots.long .slot { width: 34px; font-size: 25px; height: 52px; }
+.slot.good { background: #c9f2b0; }
+.slot.bad { background: #ffc0c0; }
+.tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.tile { width: 52px; min-width: 0; height: 56px; min-height: 0; padding: 0; font: 800 28px/1 "Baloo 2", "Nunito", sans-serif; background: var(--yellow); border-radius: 14px; }
+.tile.used { opacity: .25; }
+.answer { font: 800 56px/1.1 "Baloo 2", "Nunito", sans-serif; letter-spacing: 2px; margin: 4px 0; }
+.answer .hl, .chip .hl { color: var(--orange); text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.ok { color: var(--green); font-size: 30px; margin-top: 10px; }
