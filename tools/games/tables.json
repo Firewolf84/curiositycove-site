@@ -1,0 +1,27 @@
+{
+  "lesson": [
+    "Times tables are quick ways to add the same number again and again. Three times four means three groups of four, and that makes twelve.",
+    "You don't have to remember every fact by heart straight away. A few tricks let you work out any fact. Times two is doubling. Times ten moves the digits one place to the left.",
+    "Here's a secret: three times eight is the same as eight times three. So if one table feels hard, use the other number's trick.",
+    "When you make a mistake, I'll show you a trick and a picture. That fact will come back a little later, so you can try it again.",
+    "Choose the tables you want to practise, and take your time. Let's start!"
+  ],
+  "sayx": ["The tide got there first! Let's work it out together.", "Here are the facts we'll practise next time."],
+  "tips": {
+    "1": "Times 1 keeps a number the same.",
+    "10": "Times 10: the digits move one place to the left, so {o} becomes {p}.",
+    "2": "Times 2 is doubling: {o} + {o} = {p}.",
+    "5": "Times 5 is half of times 10: {o} × 10 = {o10}, and half of {o10} is {p}.",
+    "11a": "Times 11 up to 9: write the digit twice, {o} and {o} make {p}.",
+    "11b": "Times 11: times 10, then add one more {o}: {o10} + {o} = {p}.",
+    "4": "Times 4: double, then double again: {o} → {o2} → {p}.",
+    "9": "Times 9: times 10, then take one {o} away: {o10} − {o} = {p}.",
+    "3": "Times 3: double it, then add one more {o}: {o2} + {o} = {p}.",
+    "6": "Times 6: times 5, then add one more {o}: {o5} + {o} = {p}.",
+    "8": "Times 8: double three times: {o} → {o2} → {o4} → {p}.",
+    "12": "Times 12: times 10, plus times 2: {o10} + {o2} = {p}.",
+    "7": "Times 7: times 5, plus times 2: {o5} + {o2} = {p}.",
+    "m56": " Memory trick: 5, 6, 7, 8, so 56 = 7 × 8.",
+    "div": "{x} ÷ {y} = {r}, because {r} × {y} = {x}. Dividing undoes times: ask yourself, what times {y} makes {x}?"
+  }
+}

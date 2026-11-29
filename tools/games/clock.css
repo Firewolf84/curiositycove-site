@@ -1,0 +1,17 @@
+:root { --band: #e8920c; --band2: #ffd23f; }
+body { background: #fff7e6; }
+.hero { background: linear-gradient(180deg, #f5a623, #e07b0c); }
+.clock { display: block; margin: 4px auto; max-width: 100%; height: auto; }
+.legend { margin: 2px 0 0; }
+.hh { color: #e0660a; font-weight: 800; }
+.mh { color: #2f5bea; font-weight: 800; }
+.q { font-size: 19px; margin: 4px 0 8px; }
+.target { color: var(--band); font-family: "Baloo 2", sans-serif; font-size: 23px; white-space: nowrap; }
+.opts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.opt { font-family: "Baloo 2", "Nunito", sans-serif; font-size: 23px; }
+.opt.right { background: #c9f2b0; }
+.opt.wrong { background: #ffc0c0; }
+.setrow { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 10px 0; }
+.setrow span { min-width: 84px; text-align: right; }
+.setrow button { min-width: 64px; font-size: 22px; }
+.dbig { font-family: "Baloo 2", "Nunito", sans-serif; font-weight: 800; font-size: 30px; margin: 6px 8px; }

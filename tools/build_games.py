@@ -19,12 +19,21 @@ BASE = "https://firewolf84.github.io/curiositycove-site/games/"
 FONTS = ["Baloo2-700.ttf", "Baloo2-800.ttf", "Nunito-400.ttf", "Nunito-700.ttf", "Nunito-800.ttf"]
 
 GAMES = {
-    "tables": dict(title="Times Table Tide", short="Table Tide", emoji="🌊", theme="#1f8fd6", bg="#eef8ff", voice=False,
+    "tables": dict(title="Times Table Tide", short="Table Tide", emoji="🌊", theme="#1f8fd6", bg="#eef8ff", voice=True,
                    desc="Times Table Tide: free times-table and division practice for ages 7 to 12. Tricky facts come back until they stick, "
                         "with a trick for every mistake and a fact map for grown-ups. No ads, no sign-up."),
     "shop": dict(title="Spaza Shop", short="Spaza Shop", emoji="🛒", theme="#e0583a", bg="#fff4e8", voice=True,
                  desc="Spaza Shop: a free money game for ages 6 to 11. Count coins, pay and give change in rand and cents "
                       "with pretend South African money. No ads, no sign-up."),
+    "lingo": dict(title="Lingo Lagoon", short="Lingo Lagoon", emoji="🗣️", theme="#7a4fd8", bg="#f3eeff", voice=True,
+                  desc="Lingo Lagoon: a free picture-word game for ages 5 to 12 in Afrikaans, Spanish, French, Portuguese and Mandarin, "
+                       "with every word read by a free native voice. No ads, no sign-up."),
+    "clock": dict(title="Clock Cove", short="Clock Cove", emoji="🕰️", theme="#e8920c", bg="#fff7e6", voice=True,
+                  desc="Clock Cove: a free telling-the-time game for ages 6 to 10, from o'clock to 24-hour time and how long things take, "
+                       "taught step by step by Miss Emma. No ads, no sign-up."),
+    "sort": dict(title="Science Sort", short="Science Sort", emoji="🔬", theme="#2f9e5b", bg="#ecf9f0", voice=True,
+                 desc="Science Sort: a free science game for ages 6 to 12. Sort living things, animal groups, South African habitats, "
+                      "materials and food chains, and hear why each answer is right. No ads, no sign-up."),
     "spell": dict(title="Spelling Splash", short="Spelling", emoji="🔤", theme="#13a39a", bg="#eafaf7", voice=True,
                   desc="Spelling Splash: a free spelling game for ages 5 to 10. Listen to a word, build it from letter tiles "
                        "and learn the spelling patterns, from cat to beautiful. No ads, no sign-up."),
@@ -49,16 +58,103 @@ def read(name):
     return open(p, encoding="utf-8").read() if os.path.exists(p) else ""
 
 
-def voice_lines(gid, data):
+LANGS = ("af", "es", "fr", "pt", "zh")
+
+
+def learn_voice():
+    """The learning app's recordings: {hash: text} for lines that have an mp3."""
+    vd = os.path.join(SITE, "learn", "voice")
+    try:
+        lines = json.load(open(os.path.join(vd, "lines.json"), encoding="utf-8"))
+        idx = json.load(open(os.path.join(vd, "index.json"), encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    return {h: t for h, t in lines.items() if h in idx and os.path.exists(os.path.join(vd, h + ".mp3"))}
+
+
+def prepare(gid, data):
+    """Game-specific data added at build time. Lingo: words the learning app already recorded are played from
+    learn/voice (DATA.ext maps the game's line hash to the learning app's), so only new words are recorded."""
+    if gid != "lingo":
+        return data, []
+    have, ext, todo = learn_voice(), {}, []
+    for t in data["topics"]:
+        for w in t["words"]:
+            for lg in LANGS:
+                line = lg + ":" + w[lg]
+                hit = None
+                for v in (w[lg], w[lg][:1].upper() + w[lg][1:], w[lg].lower()):
+                    h = vhash(lg + ":" + v)
+                    if h in have:
+                        hit = h; break
+                if hit:
+                    ext[vhash(line)] = hit
+                else:
+                    todo.append(line)
+    data = dict(data); data["ext"] = ext
+    return data, todo
+
+
+def voice_lines(gid, data, extra=()):
     """Everything the game can read aloud."""
-    out = list(data.get("voice", []))
+    out = list(data.get("voice", [])) + list(extra)
+    for key in ("lesson", "lessons", "explain"):
+        v = data.get(key)
+        if isinstance(v, list): out += v
+        if isinstance(v, dict):
+            for x in v.values(): out += x if isinstance(x, list) else [x]
+    if gid == "tables":
+        out += tables_tip_lines(data)
+    for st in data.get("stages", []):
+        if isinstance(st, dict):
+            out += st.get("lesson", []) + st.get("sayx", [])
+    for st in data.get("sets", []):
+        out += st.get("lesson", [])
+    for r in data.get("rounds", []):
+        out += r.get("lesson", []) + [it[3] for it in r.get("items", [])]
     if gid == "spell":
         for s in data["sets"]:
             out += [s["intro"]] + [w[0] for w in s["words"]] + [w[2] for w in s["words"]]
     if gid == "shop":
         for st in data["stages"]:
-            out += [st["say"], st["how"]]
+            out += [st["say"]]
     return sorted({t.strip() for t in out if t and t.strip()})
+
+
+def tip_text(tips, a, b):
+    """The spoken trick for a × b (same text as tipFor() in tables.js, without the HTML)."""
+    ease = [1, 10, 2, 5, 11, 4, 9, 3, 6, 8, 12, 7]
+    t = a if ease.index(a) <= ease.index(b) else b
+    o = b if t == a else a
+    key = ("11a" if o <= 9 else "11b") if t == 11 else str(t)
+    p = a * b
+    s = tips[key].format(o=o, p=p, o2=o * 2, o4=o * 4, o5=o * 5, o10=o * 10)
+    if p == 56:
+        s += tips["m56"]
+    return f"{a} × {b} = {p}. " + s
+
+
+def tables_tip_lines(data):
+    tips, out = data.get("tips"), []
+    if not tips: return out
+    for a in range(1, 13):
+        for b in range(1, 13):
+            out.append(tip_text(tips, a, b))
+            out.append(tips["div"].format(x=a * b, y=b, r=a))
+    return out
+
+
+def teacher_voice():
+    """games/teacher/voice: Miss Emma's everyday lines, shared by every game."""
+    vd = os.path.join(SITE, "games", "teacher", "voice"); os.makedirs(vd, exist_ok=True)
+    talk = json.loads(read("teacher.json"))["talk"]
+    lines = {vhash(t): t for v in talk.values() for t in v}
+    json.dump(lines, open(os.path.join(vd, "lines.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    for f in os.listdir(vd):
+        if f.endswith(".mp3") and f[:-4] not in lines: os.remove(os.path.join(vd, f))
+    have = {h: 1 for h in lines if os.path.exists(os.path.join(vd, h + ".mp3"))}
+    json.dump(have, open(os.path.join(vd, "index.json"), "w"), separators=(",", ":"))
+    print(f"teacher: {len(lines)} voice lines, {len(have)} recorded")
 
 
 def build(gid):
@@ -67,8 +163,11 @@ def build(gid):
     os.makedirs(os.path.join(out, "icons"), exist_ok=True)
     data_txt = read(gid + ".json")
     data = json.loads(data_txt) if data_txt else {}
+    data, extra = prepare(gid, data)
     meta = {"id": gid, "title": g["title"], "voice": g["voice"]}
-    js = ("(function () {\n'use strict';\n" + (f"var DATA = {json.dumps(data, ensure_ascii=False, separators=(',', ':'))};\n" if data else "") +
+    teach = json.loads(read("teacher.json"))
+    js = ("(function () {\n'use strict';\n" + f"var TEACH = {json.dumps(teach, ensure_ascii=False, separators=(',', ':'))};\n" +
+          (f"var DATA = {json.dumps(data, ensure_ascii=False, separators=(',', ':'))};\n" if data else "") +
           read("kit.js") + "\n" + read(gid + ".js") + "\n})();")
     css = read("kit.css") + "\n" + read(gid + ".css")
     page = f"""<!DOCTYPE html>
@@ -131,7 +230,7 @@ self.addEventListener("fetch", e => {{
     json.dump(man, open(os.path.join(out, "manifest.webmanifest"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if g["voice"]:
         vd = os.path.join(out, "voice"); os.makedirs(vd, exist_ok=True)
-        lines = {vhash(t): t for t in voice_lines(gid, data)}
+        lines = {vhash(t): t for t in voice_lines(gid, data, extra)}
         json.dump(lines, open(os.path.join(vd, "lines.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
         have = {h: 1 for h in lines if os.path.exists(os.path.join(vd, h + ".mp3"))}
         for f in os.listdir(vd):  # drop recordings nothing reads any more
@@ -142,5 +241,6 @@ self.addEventListener("fetch", e => {{
 
 
 if __name__ == "__main__":
+    teacher_voice()
     for gid in (sys.argv[1:] or [k for k in GAMES if os.path.exists(os.path.join(SRC, k + ".js"))]):
         build(gid)

@@ -4,7 +4,7 @@
 The app can read Afrikaans with an open voice model that runs on the device itself (Mimic 3 "af_ZA
 google-nwu" voice by Mycroft AI, trained on the Google / North-West University Afrikaans recordings,
 CC BY-SA 4.0). The model needs phonemes, so this script turns every Afrikaans line in
-learn/voice/lines.json ("af:…") into the voice's phoneme ids and writes learn/afvoice/phon.json:
+learn/voice/lines.json ("af:…"), and in games/*/voice/lines.json, into the voice's phoneme ids and writes learn/afvoice/phon.json:
   {"v": 1, "l": {hash: ids}, "w": {word: ids}}
   * "l": ids for each whole line, split into parts at full stops (the app pauses 250 ms between parts)
   * "w": ids for each single word, used for any Afrikaans text that isn't in lines.json yet
@@ -16,7 +16,7 @@ The steps match mimic3_tts: append ".", eSpeak NG (voice "af") with clause break
 Needs: eSpeak NG (apt-get install espeak-ng) and pip install phonemes2ids espeak-phonemizer gruut-ipa
 Run:   python3 tools/make_af_voice_data.py
 """
-import json, os, re, sys
+import glob, json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "learn")
 VDIR = os.path.join(ROOT, "afvoice")
@@ -96,6 +96,10 @@ def main():
 
     enc = lambda chunks: ".".join("".join(ALPHA[i] for i in ch) for ch in chunks)
     lines = json.load(open(os.path.join(ROOT, "voice", "lines.json"), encoding="utf-8"))
+    for gl in sorted(glob.glob(os.path.join(ROOT, "..", "games", "*", "voice", "lines.json"))):  # the learning games' Afrikaans words too
+        for h, t in json.load(open(gl, encoding="utf-8")).items():
+            if t.startswith("af:"):
+                lines.setdefault(h, t)
     out_path = os.path.join(VDIR, "phon.json")
     old = {}
     try:

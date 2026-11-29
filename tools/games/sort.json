@@ -1,0 +1,831 @@
+{
+ "voice": [
+  "Round complete!",
+  "Tap a picture, then tap the box it belongs in.",
+  "Build the food chain, starting with the sun.",
+  "Remember: the sun first, then a plant, then the animal that eats the plant, then the animal that eats that animal."
+ ],
+ "rounds": [
+  {
+   "id": "living",
+   "title": "Living or non-living",
+   "icon": "🌱",
+   "age": "6+",
+   "bins": [
+    [
+     "🌱",
+     "Living"
+    ],
+    [
+     "🪨",
+     "Non-living"
+    ]
+   ],
+   "lesson": [
+    "Living things grow, need food and water, breathe, and make more of their own kind.",
+    "Non-living things don't do all of those things. A car can move, but it doesn't grow or have babies.",
+    "Plants are living too! They grow, they need water and sunlight, and they make seeds.",
+    "Let's sort some things together. Tap a picture, then tap the box it belongs in."
+   ],
+   "items": [
+    [
+     "🐕",
+     "a dog",
+     0,
+     "A dog is living: it eats, breathes, grows and has puppies."
+    ],
+    [
+     "🌳",
+     "a tree",
+     0,
+     "A tree is living: it grows, needs water and sunlight, and makes seeds."
+    ],
+    [
+     "🍄",
+     "a mushroom",
+     0,
+     "A mushroom is living: it grows and spreads tiny spores to make new mushrooms."
+    ],
+    [
+     "🐜",
+     "an ant",
+     0,
+     "An ant is living: it eats, breathes, grows and lays eggs."
+    ],
+    [
+     "🌸",
+     "a flower",
+     0,
+     "A flower is part of a living plant: it grows and makes seeds."
+    ],
+    [
+     "🐟",
+     "a fish",
+     0,
+     "A fish is living: it eats, breathes with gills and lays eggs."
+    ],
+    [
+     "🪨",
+     "a rock",
+     1,
+     "A rock is non-living: it doesn't eat, breathe or grow."
+    ],
+    [
+     "🚗",
+     "a car",
+     1,
+     "A car is non-living: it can move, but it doesn't grow, eat or have babies."
+    ],
+    [
+     "☁️",
+     "a cloud",
+     1,
+     "A cloud is non-living: it is made of tiny drops of water."
+    ],
+    [
+     "🚲",
+     "a bicycle",
+     1,
+     "A bicycle is non-living: it only moves when someone pedals it."
+    ],
+    [
+     "💧",
+     "water",
+     1,
+     "Water is non-living, but every living thing needs it."
+    ],
+    [
+     "☀️",
+     "the sun",
+     1,
+     "The sun is non-living: it is a star, a huge ball of hot gas."
+    ],
+    [
+     "🧸",
+     "a teddy bear",
+     1,
+     "A teddy bear is non-living: it is a toy made of cloth and stuffing."
+    ]
+   ],
+   "memo": "living and non-living things"
+  },
+  {
+   "id": "animals",
+   "title": "Animal groups",
+   "icon": "🐘",
+   "age": "8+",
+   "bins": [
+    [
+     "🍼",
+     "Mammals"
+    ],
+    [
+     "🪶",
+     "Birds"
+    ],
+    [
+     "🐊",
+     "Reptiles"
+    ],
+    [
+     "💦",
+     "Amphibians"
+    ],
+    [
+     "🐠",
+     "Fish"
+    ],
+    [
+     "🐝",
+     "Insects"
+    ]
+   ],
+   "lesson": [
+    "Scientists sort animals into groups by what their bodies are like.",
+    "Mammals have hair or fur and feed their babies milk. Birds have feathers and lay eggs.",
+    "Reptiles have dry, scaly skin. Amphibians, like frogs, start life in water and have smooth, moist skin.",
+    "Fish breathe through gills. Insects have six legs and three body parts. Let's sort!"
+   ],
+   "items": [
+    [
+     "🐬",
+     "a dolphin",
+     0,
+     "A dolphin is a mammal: it breathes air and feeds its babies milk."
+    ],
+    [
+     "🦇",
+     "a bat",
+     0,
+     "A bat is a mammal: it has fur and feeds its babies milk. It flies, but it isn't a bird."
+    ],
+    [
+     "🐘",
+     "an elephant",
+     0,
+     "An elephant is a mammal: it has hair and feeds its babies milk."
+    ],
+    [
+     "🐧",
+     "a penguin",
+     1,
+     "A penguin is a bird: it has feathers and lays eggs, even though it can't fly."
+    ],
+    [
+     "🦉",
+     "an owl",
+     1,
+     "An owl is a bird: it has feathers and a beak, and it lays eggs."
+    ],
+    [
+     "🦩",
+     "a flamingo",
+     1,
+     "A flamingo is a bird: it has feathers and a beak, and it lays eggs."
+    ],
+    [
+     "🐍",
+     "a snake",
+     2,
+     "A snake is a reptile: it has dry, scaly skin."
+    ],
+    [
+     "🐢",
+     "a tortoise",
+     2,
+     "A tortoise is a reptile: it has scaly skin and lays its eggs on land."
+    ],
+    [
+     "🦎",
+     "a lizard",
+     2,
+     "A lizard is a reptile: it has dry, scaly skin and lays eggs."
+    ],
+    [
+     "🐸",
+     "a frog",
+     3,
+     "A frog is an amphibian: it starts life in water as a tadpole and has smooth, moist skin."
+    ],
+    [
+     "🦈",
+     "a shark",
+     4,
+     "A shark is a fish: it breathes through gills and has fins."
+    ],
+    [
+     "🐡",
+     "a pufferfish",
+     4,
+     "A pufferfish is a fish: it breathes through gills and swims with fins."
+    ],
+    [
+     "🐜",
+     "an ant",
+     5,
+     "An ant is an insect: it has six legs and three body parts."
+    ],
+    [
+     "🦋",
+     "a butterfly",
+     5,
+     "A butterfly is an insect: it has six legs and three body parts."
+    ],
+    [
+     "🐞",
+     "a ladybird",
+     5,
+     "A ladybird is an insect: it has six legs and three body parts."
+    ]
+   ],
+   "memo": "animal groups"
+  },
+  {
+   "id": "habitats",
+   "title": "Where do they live?",
+   "icon": "🦒",
+   "age": "8+",
+   "bins": [
+    [
+     "🌊",
+     "Ocean"
+    ],
+    [
+     "🌾",
+     "Savanna"
+    ],
+    [
+     "🌲",
+     "Forest"
+    ],
+    [
+     "🪷",
+     "Wetland"
+    ]
+   ],
+   "lesson": [
+    "A habitat is the home where a plant or animal lives. It gives them food, water and shelter.",
+    "South Africa has many habitats: the ocean around the coast, the savanna grasslands, forests and wetlands.",
+    "Animals are suited to their habitat. A hippo needs water, and a giraffe needs tall trees to eat from.",
+    "Let's find each animal's home!"
+   ],
+   "items": [
+    [
+     "🦈",
+     "a shark",
+     0,
+     "Sharks live in the ocean, like the great white sharks off the South African coast."
+    ],
+    [
+     "🐙",
+     "an octopus",
+     0,
+     "An octopus lives in the ocean, hiding among rocks on the sea floor."
+    ],
+    [
+     "🐋",
+     "a whale",
+     0,
+     "Whales live in the ocean. Southern right whales visit the Cape coast every year."
+    ],
+    [
+     "🦓",
+     "a zebra",
+     1,
+     "Zebras live on the savanna, grassland with a few trees, where they eat grass."
+    ],
+    [
+     "🦒",
+     "a giraffe",
+     1,
+     "Giraffes live on the savanna and eat leaves from tall trees."
+    ],
+    [
+     "🦏",
+     "a rhino",
+     1,
+     "Rhinos live on the savanna, like in the Kruger National Park."
+    ],
+    [
+     "🦜",
+     "a parrot",
+     2,
+     "The Cape parrot lives in forests, high up in tall trees."
+    ],
+    [
+     "🍄",
+     "a mushroom",
+     2,
+     "Mushrooms grow on the damp, shady forest floor."
+    ],
+    [
+     "🌳",
+     "a yellowwood tree",
+     2,
+     "Tall yellowwood trees grow in South Africa's forests."
+    ],
+    [
+     "🦛",
+     "a hippo",
+     3,
+     "Hippos live in rivers and wetlands, and stay in the water to keep cool."
+    ],
+    [
+     "🐸",
+     "a frog",
+     3,
+     "Frogs live in wetlands, where they lay their eggs in the water."
+    ],
+    [
+     "🦩",
+     "a flamingo",
+     3,
+     "Flamingos live in wetlands and shallow lakes, where they filter food from the water."
+    ],
+    [
+     "🐊",
+     "a crocodile",
+     3,
+     "Crocodiles live in rivers and wetlands, like at Lake St Lucia."
+    ]
+   ],
+   "memo": "habitats"
+  },
+  {
+   "id": "states",
+   "title": "Solid, liquid or gas",
+   "icon": "🧊",
+   "age": "8+",
+   "bins": [
+    [
+     "🧱",
+     "Solid"
+    ],
+    [
+     "💧",
+     "Liquid"
+    ],
+    [
+     "💨",
+     "Gas"
+    ]
+   ],
+   "lesson": [
+    "Everything around us is a solid, a liquid or a gas.",
+    "A solid keeps its own shape, like a rock or a pencil.",
+    "A liquid flows and takes the shape of its container, like milk in a glass.",
+    "A gas spreads out to fill all the space it can, like the air in a balloon. Let's sort!"
+   ],
+   "items": [
+    [
+     "🪨",
+     "a rock",
+     0,
+     "A rock is a solid: it keeps its own shape."
+    ],
+    [
+     "✏️",
+     "a pencil",
+     0,
+     "A pencil is a solid: it keeps its shape."
+    ],
+    [
+     "🧊",
+     "an ice cube",
+     0,
+     "Ice is solid water: it keeps its shape until it melts."
+    ],
+    [
+     "⏳",
+     "sand",
+     0,
+     "Sand can be poured, but each grain is a tiny solid that keeps its shape."
+    ],
+    [
+     "🥛",
+     "milk",
+     1,
+     "Milk is a liquid: it flows and takes the shape of its container."
+    ],
+    [
+     "🍯",
+     "honey",
+     1,
+     "Honey is a liquid: it flows slowly, but it takes the shape of the jar."
+    ],
+    [
+     "🧃",
+     "juice",
+     1,
+     "Juice is a liquid: it flows and fills the bottom of the cup."
+    ],
+    [
+     "🎈",
+     "the air in a balloon",
+     2,
+     "The air in a balloon is a gas: it spreads out to fill the whole balloon."
+    ],
+    [
+     "♨️",
+     "steam",
+     2,
+     "Steam is water as a gas: it spreads out into the air."
+    ],
+    [
+     "🥤",
+     "the fizz in a cool drink",
+     2,
+     "The fizz in a cool drink is a gas called carbon dioxide."
+    ]
+   ],
+   "memo": "solids, liquids and gases"
+  },
+  {
+   "id": "float",
+   "title": "Float or sink",
+   "icon": "🛟",
+   "age": "6+",
+   "bins": [
+    [
+     "🛟",
+     "Floats"
+    ],
+    [
+     "⚓",
+     "Sinks"
+    ]
+   ],
+   "lesson": [
+    "Some things float on water, and some things sink to the bottom.",
+    "It isn't only about size. A big log floats, but a small coin sinks!",
+    "Things that are heavy for their size sink. Things that are light for their size, or full of air, float.",
+    "Let's predict: will it float or sink?"
+   ],
+   "items": [
+    [
+     "🍎",
+     "an apple",
+     0,
+     "An apple floats: it has lots of air inside."
+    ],
+    [
+     "🍃",
+     "a leaf",
+     0,
+     "A leaf floats: it is light and flat."
+    ],
+    [
+     "🪵",
+     "a piece of wood",
+     0,
+     "Wood floats: it is lighter than the same amount of water."
+    ],
+    [
+     "⚽",
+     "a ball",
+     0,
+     "A ball floats: it is full of air."
+    ],
+    [
+     "🧊",
+     "an ice cube",
+     0,
+     "Ice floats: frozen water is a little lighter than liquid water."
+    ],
+    [
+     "🪙",
+     "a coin",
+     1,
+     "A coin sinks: metal is heavier than the same amount of water."
+    ],
+    [
+     "🪨",
+     "a stone",
+     1,
+     "A stone sinks: it is heavy for its size."
+    ],
+    [
+     "🔑",
+     "a key",
+     1,
+     "A key sinks: it is made of heavy metal."
+    ],
+    [
+     "✂️",
+     "a pair of scissors",
+     1,
+     "Scissors sink: the metal blades are heavy for their size."
+    ],
+    [
+     "🥄",
+     "a metal spoon",
+     1,
+     "A metal spoon sinks: metal is heavier than water."
+    ]
+   ],
+   "memo": "floating and sinking"
+  },
+  {
+   "id": "magnet",
+   "title": "Magnetic or not",
+   "icon": "🧲",
+   "age": "8+",
+   "bins": [
+    [
+     "🧲",
+     "Magnetic"
+    ],
+    [
+     "🚫",
+     "Not magnetic"
+    ]
+   ],
+   "lesson": [
+    "A magnet pulls things made of iron, or steel, which has iron in it.",
+    "Most metals are not magnetic! Copper, aluminium and gold are not pulled by a magnet.",
+    "Wood, paper, plastic, glass and cloth are never magnetic.",
+    "Let's test some things with our magnet!"
+   ],
+   "items": [
+    [
+     "📎",
+     "a paper clip",
+     0,
+     "A paper clip is made of steel, which has iron in it, so a magnet pulls it."
+    ],
+    [
+     "🧷",
+     "a safety pin",
+     0,
+     "A safety pin is made of steel, so a magnet pulls it."
+    ],
+    [
+     "🔩",
+     "a steel nut and bolt",
+     0,
+     "A steel nut and bolt is pulled by a magnet."
+    ],
+    [
+     "✏️",
+     "a pencil",
+     1,
+     "A pencil is made of wood and graphite, so a magnet doesn't pull it."
+    ],
+    [
+     "🧸",
+     "a teddy bear",
+     1,
+     "A teddy bear is made of cloth and stuffing, so it isn't magnetic."
+    ],
+    [
+     "🍎",
+     "an apple",
+     1,
+     "An apple is not magnetic."
+    ],
+    [
+     "🪵",
+     "a piece of wood",
+     1,
+     "Wood is never magnetic."
+    ],
+    [
+     "🥛",
+     "a glass",
+     1,
+     "Glass is not magnetic."
+    ],
+    [
+     "🪶",
+     "a feather",
+     1,
+     "A feather is not magnetic."
+    ],
+    [
+     "📄",
+     "a sheet of paper",
+     1,
+     "Paper is not magnetic."
+    ]
+   ],
+   "memo": "magnets"
+  },
+  {
+   "id": "electric",
+   "title": "Conductors and insulators",
+   "icon": "⚡",
+   "age": "10+",
+   "bins": [
+    [
+     "⚡",
+     "Conductor"
+    ],
+    [
+     "🧤",
+     "Insulator"
+    ]
+   ],
+   "lesson": [
+    "Electricity can only flow through some materials. We call them conductors.",
+    "Metals are good conductors, like copper wire, coins and keys.",
+    "Materials that stop electricity are called insulators: plastic, rubber, wood, glass and paper.",
+    "That's why electric wires are metal inside and plastic outside. Never test plugs or sockets yourself! Let's sort these safely."
+   ],
+   "items": [
+    [
+     "📎",
+     "a paper clip",
+     0,
+     "A paper clip is metal, and metals let electricity flow through them."
+    ],
+    [
+     "🪙",
+     "a coin",
+     0,
+     "A coin is metal, so electricity can flow through it."
+    ],
+    [
+     "🔑",
+     "a key",
+     0,
+     "A key is metal, so it conducts electricity."
+    ],
+    [
+     "🥄",
+     "a metal spoon",
+     0,
+     "A metal spoon conducts electricity."
+    ],
+    [
+     "🔩",
+     "a steel bolt",
+     0,
+     "Steel is a metal, so it conducts electricity."
+    ],
+    [
+     "📏",
+     "a plastic ruler",
+     1,
+     "Plastic is an insulator: electricity can't flow through it."
+    ],
+    [
+     "🎈",
+     "a rubber balloon",
+     1,
+     "Rubber is an insulator. That's why wires are covered in rubber or plastic."
+    ],
+    [
+     "🪵",
+     "a dry piece of wood",
+     1,
+     "Dry wood is an insulator."
+    ],
+    [
+     "📄",
+     "a sheet of paper",
+     1,
+     "Paper is an insulator."
+    ],
+    [
+     "🥛",
+     "a glass",
+     1,
+     "Glass is an insulator."
+    ]
+   ],
+   "memo": "conductors and insulators"
+  },
+  {
+   "id": "chains",
+   "title": "Food chains",
+   "icon": "🦁",
+   "age": "8+",
+   "chain": true,
+   "lesson": [
+    "A food chain shows who eats whom. The arrows show where the energy goes.",
+    "It always starts with the sun. Plants use sunlight to make their own food.",
+    "Animals that eat plants come next. Then come the animals that eat those animals.",
+    "Let's build food chains, starting with the sun!"
+   ],
+   "chains": [
+    [
+     [
+      "☀️",
+      "the sun"
+     ],
+     [
+      "🌿",
+      "grass"
+     ],
+     [
+      "🦓",
+      "a zebra"
+     ],
+     [
+      "🦁",
+      "a lion"
+     ]
+    ],
+    [
+     [
+      "☀️",
+      "the sun"
+     ],
+     [
+      "🍃",
+      "leaves"
+     ],
+     [
+      "🐛",
+      "a caterpillar"
+     ],
+     [
+      "🐦",
+      "a bird"
+     ]
+    ],
+    [
+     [
+      "☀️",
+      "the sun"
+     ],
+     [
+      "🌾",
+      "grass seeds"
+     ],
+     [
+      "🐭",
+      "a mouse"
+     ],
+     [
+      "🦉",
+      "an owl"
+     ]
+    ],
+    [
+     [
+      "☀️",
+      "the sun"
+     ],
+     [
+      "🌳",
+      "acacia leaves"
+     ],
+     [
+      "🦒",
+      "a giraffe"
+     ],
+     [
+      "🦁",
+      "a lion"
+     ]
+    ],
+    [
+     [
+      "☀️",
+      "the sun"
+     ],
+     [
+      "🌿",
+      "grass"
+     ],
+     [
+      "🦗",
+      "a grasshopper"
+     ],
+     [
+      "🐸",
+      "a frog"
+     ],
+     [
+      "🐍",
+      "a snake"
+     ]
+    ],
+    [
+     [
+      "☀️",
+      "the sun"
+     ],
+     [
+      "🌱",
+      "tiny sea plants"
+     ],
+     [
+      "🐟",
+      "a small fish"
+     ],
+     [
+      "🦭",
+      "a seal"
+     ],
+     [
+      "🦈",
+      "a shark"
+     ]
+    ]
+   ],
+   "memo": "food chains"
+  }
+ ]
+}

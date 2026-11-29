@@ -6,7 +6,8 @@ recordings by North-West University and Google (openslr.org/32), licence CC BY-S
 model the app runs on the device (learn/afvoice/af-voice.onnx), speaker 4 = "Voice 1" in the app, so a
 recorded line and a line the device makes itself sound the same.
 
-For every "af:…" line in learn/voice/lines.json it makes learn/voice/<hash>.mp3 from the phoneme ids in
+For every "af:…" line in learn/voice/lines.json (or in CC_VOICE_DIR/lines.json, e.g. games/lingo/voice for the
+learning games) it makes <that folder>/<hash>.mp3 from the phoneme ids in
 learn/afvoice/phon.json (run tools/make_af_voice_data.py first so new lines have ids). Which voice made
 each recording is kept in learn/voice/made_by.json, so only lines without a recording from this voice
 are recorded (use --all to record every Afrikaans line again). learn/voice/index.json is updated too.
@@ -14,10 +15,10 @@ are recorded (use --all to record every Afrikaans line again). learn/voice/index
 Needs: pip install onnxruntime numpy, and ffmpeg.
 Run:   python3 tools/make_af_recordings.py [--all]
 """
-import json, os, shutil, subprocess, sys, tempfile, time, wave
+import json, os, re, shutil, subprocess, sys, tempfile, time, wave
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "learn")
-VOICE_DIR, AFV_DIR = os.path.join(ROOT, "voice"), os.path.join(ROOT, "afvoice")
+VOICE_DIR, AFV_DIR = os.environ.get("CC_VOICE_DIR") or os.path.join(ROOT, "voice"), os.path.join(ROOT, "afvoice")
 SPEAKER = 4                    # "Voice 1" in the app's Afrikaans voice settings
 SCALES = [0.2, 1.1, 0.2]       # noise, length (1.1 = a little slower, so learners hear every sound), noise width;
                                # low noise was the clearest setting in a speech-recognition check (CER 0.148 vs 0.192 at 0.333)
@@ -29,6 +30,44 @@ TARGET_RMS, PEAK = 0.12, 0.9   # loudness of speech, matching the other recordin
 
 def ids_of(s):
     return [[ALPHA.index(ch) for ch in part] for part in s.split(".") if part]
+
+
+def word_line_ids(text, W):
+    """Builds ids from the single-word ids in phon.json, like afvWordIds() in the app (None if a word is missing)."""
+    toks = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ'\-]+|[.,!?;:]", re.sub(r"[’‘`]", "'", text))
+    chunks, cur = [], []
+
+    def flush():
+        if not cur:
+            return
+        if cur[-1][-1:] != [4]:
+            cur[-1].append(4)
+        ids = [1, 0]
+        for w in cur:
+            for p in w:
+                ids += [p, 0]
+            ids += [5, 0]
+        ids.append(2)
+        chunks.append(ids)
+        cur.clear()
+    for t in toks:
+        if t in ".!?":
+            if cur and cur[-1][-1:] != [4]:
+                cur[-1].append(4)
+            flush()
+            continue
+        if t in ",;:":
+            if cur:
+                cur[-1].append(3)
+            continue
+        k = t.strip("'-").lower()
+        if not k:
+            continue
+        if k not in W:
+            return None
+        cur.append([ALPHA.index(ch) for ch in W[k].split(".")[0]])
+    flush()
+    return chunks or None
 
 
 def main():
@@ -44,7 +83,8 @@ def main():
         print("skipped: ffmpeg is needed to make mp3 files")
         return
     lines = json.load(open(os.path.join(VOICE_DIR, "lines.json"), encoding="utf-8"))
-    phon = json.load(open(os.path.join(AFV_DIR, "phon.json"), encoding="utf-8")).get("l", {})
+    pj = json.load(open(os.path.join(AFV_DIR, "phon.json"), encoding="utf-8"))
+    phon, pw = pj.get("l", {}), pj.get("w", {})
     sr = json.load(open(os.path.join(AFV_DIR, "voice-config.json"), encoding="utf-8"))["audio"]["sample_rate"]
     made_path = os.path.join(VOICE_DIR, "made_by.json")
     made = json.load(open(made_path, encoding="utf-8")) if os.path.exists(made_path) else {}
@@ -61,11 +101,12 @@ def main():
     tmp = tempfile.mkdtemp()
     try:
         for h, t in todo:
-            if h not in phon:
+            chunks = ids_of(phon[h]) if h in phon else word_line_ids(t[3:], pw)
+            if not chunks:
                 missing.append(t)
                 continue
             parts = []
-            for ids in ids_of(phon[h]):
+            for ids in chunks:
                 x = np.array([ids], dtype=np.int64)
                 a = sess.run(None, {"input": x, "input_lengths": np.array([x.shape[1]], dtype=np.int64),
                                     "scales": np.array(SCALES, dtype=np.float32), "sid": np.array([SPEAKER], dtype=np.int64)})[0]

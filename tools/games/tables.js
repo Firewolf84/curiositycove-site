@@ -48,27 +48,16 @@ function ans(q) { return q.op === 'm' ? q.x * q.y : q.x / q.y; }
 function qText(q) { return q.op === 'm' ? q.x + ' × ' + q.y : q.x + ' ÷ ' + q.y; }
 
 /* ---------- teaching ---------- */
-var EASE = [1, 10, 2, 5, 11, 4, 9, 3, 6, 8, 12, 7];
-function tipFor(q) {
-  if (q.op === 'd') { var r = q.x / q.y; return '<b>' + q.x + ' ÷ ' + q.y + ' = ' + r + '</b>, because ' + r + ' × ' + q.y + ' = ' + q.x + '. Dividing undoes times: ask yourself "what times ' + q.y + ' makes ' + q.x + '?"'; }
-  var a = q.x, b = q.y, t = EASE.indexOf(a) <= EASE.indexOf(b) ? a : b, o = t === a ? b : a, p = a * b, s;
-  switch (t) {
-    case 1: s = 'Times 1 keeps a number the same.'; break;
-    case 10: s = 'Times 10: the digits move one place to the left, so ' + o + ' becomes ' + p + '.'; break;
-    case 2: s = 'Times 2 is doubling: ' + o + ' + ' + o + ' = ' + p + '.'; break;
-    case 5: s = 'Times 5 is half of times 10: ' + o + ' × 10 = ' + o * 10 + ', and half of ' + o * 10 + ' is ' + p + '.'; break;
-    case 11: s = o <= 9 ? 'Times 11 up to 9: write the digit twice, ' + o + ' and ' + o + ' make ' + p + '.' : 'Times 11: times 10, then add one more ' + o + ': ' + o * 10 + ' + ' + o + ' = ' + p + '.'; break;
-    case 4: s = 'Times 4: double, then double again: ' + o + ' → ' + o * 2 + ' → ' + p + '.'; break;
-    case 9: s = 'Times 9: times 10, then take one ' + o + ' away: ' + o * 10 + ' − ' + o + ' = ' + p + '.'; break;
-    case 3: s = 'Times 3: double it, then add one more ' + o + ': ' + o * 2 + ' + ' + o + ' = ' + p + '.'; break;
-    case 6: s = 'Times 6: times 5, then add one more ' + o + ': ' + o * 5 + ' + ' + o + ' = ' + p + '.'; break;
-    case 8: s = 'Times 8: double three times: ' + o + ' → ' + o * 2 + ' → ' + o * 4 + ' → ' + p + '.'; break;
-    case 12: s = 'Times 12: times 10, plus times 2: ' + o * 10 + ' + ' + o * 2 + ' = ' + p + '.'; break;
-    default: s = 'Times 7: times 5, plus times 2: ' + o * 5 + ' + ' + o * 2 + ' = ' + p + '.';
-  }
-  if (p === 56) s += ' Memory trick: 5, 6, 7, 8, so 56 = 7 × 8.';
-  return '<b>' + a + ' × ' + b + ' = ' + p + '</b>. ' + s;
+var EASE = [1, 10, 2, 5, 11, 4, 9, 3, 6, 8, 12, 7], TIPS = DATA.tips;
+function fill(t, o) { return t.replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
+function tipText(q) { /* the spoken trick: the same text the build records (tools/build_games.py tip_text) */
+  if (q.op === 'd') return fill(TIPS.div, { x: q.x, y: q.y, r: q.x / q.y });
+  var a = q.x, b = q.y, t = EASE.indexOf(a) <= EASE.indexOf(b) ? a : b, o = t === a ? b : a, p = a * b;
+  var s = fill(TIPS[t === 11 ? (o <= 9 ? '11a' : '11b') : String(t)], { o: o, p: p, o2: o * 2, o4: o * 4, o5: o * 5, o10: o * 10 });
+  if (p === 56) s += TIPS.m56;
+  return a + ' × ' + b + ' = ' + p + '. ' + s;
 }
+function tipFor(q) { var t = tipText(q), k = t.indexOf('. '); return q.op === 'd' ? '<b>' + esc(t.slice(0, t.indexOf(','))) + '</b>' + esc(t.slice(t.indexOf(','))) : '<b>' + esc(t.slice(0, k)) + '</b>' + esc(t.slice(k)); }
 function dots(a, b) { /* a rows of b dots, in groups of 5 */
   if (a > 12 || b > 12) return '';
   var s = 13, gx = function (i) { return 8 + i * s + Math.floor(i / 5) * 5; }, w = gx(b - 1) + 16, h = 8 + (a - 1) * s + Math.floor((a - 1) / 5) * 5 + 16, c = '';
@@ -81,9 +70,10 @@ function knownCount(p) { var n = 0, all = 0; for (var a = 1; a <= p.max; a++) fo
 VIEWS.home = function () {
   var p = me(), k = knownCount(p), tr = trickyFacts(p).length, nb = Object.keys(p.badges).length;
   return bar('Table Tide') +
-    '<div class="hero"><h1>🌊 Times Table Tide</h1><p>Hi ' + esc(p.name) + '! Learn your tables, then beat the tide.</p><p class="small">✅ ' + k[0] + ' of ' + k[1] + ' times facts known</p></div>' +
+    '<div class="hero"><h1>🌊 Times Table Tide</h1><p>Learn your tables with Miss Emma, then beat the tide.</p><p class="small">✅ ' + k[0] + ' of ' + k[1] + ' times facts known</p></div>' +
+    greeting(p, tr ? '<button class="yel" data-act="tricky" style="min-height:44px;margin-top:4px">🎯 Practise my tricky facts</button>' : '') +
     '<div class="menu">' +
-    '<button class="prim" data-go="choose" data-ctx=\'{"mode":"practice"}\'><span class="ic">▶️</span><span>Practise<small>Choose your tables. No timer, tips when you need them.</small></span></button>' +
+    '<button class="prim" data-act="practise"><span class="ic">▶️</span><span>Practise<small>Choose your tables. No timer, tips when you need them.</small></span></button>' +
     '<button class="sky" data-go="choose" data-ctx=\'{"mode":"race"}\'><span class="ic">🌊</span><span>Tide Race<small>Answer before the tide reaches your sandcastle.</small></span></button>' +
     '<button data-act="tricky"' + (tr ? '' : ' disabled') + '><span class="ic">🎯</span><span>Tricky facts' + (tr ? ' (' + tr + ')' : '') + '<small>' + (tr ? 'Practise the facts you are still learning.' : 'Facts you miss will show up here.') + '</small></span></button>' +
     '<button data-go="map"><span class="ic">🗺️</span><span>Fact map<small>See every fact you know.</small></span></button>' +
@@ -107,6 +97,7 @@ VIEWS.choose = function (c) {
     '<button class="prim wide" data-act="start" data-mode="' + (c.mode || 'practice') + '"' + (sel.tabs.length ? '' : ' disabled') + '>' + (c.mode === 'race' ? '🌊 Start the race' : '▶️ Start') + '</button>' +
     (c.mode === 'race' ? '<p class="small mut center">Each question gives you ' + SPEEDS[p.speed] + ' seconds before the tide arrives. A grown-up can change the speed.</p>' : '');
 };
+ACTS.practise = function () { var p = me(); if (p.lessonDone) return go('choose', { mode: 'practice' }); startLesson({ title: '💡 How we learn tables', steps: DATA.lesson.map(function (l) { return [l, '']; }), onDone: function () { p.lessonDone = today(); save(); go('choose', { mode: 'practice' }); }, doneLabel: 'Choose my tables ▶' }); };
 ACTS.tab = function (t) { var p = me(), n = +t.getAttribute('data-t'), i = p.sel.tabs.indexOf(n); if (i >= 0) p.sel.tabs.splice(i, 1); else p.sel.tabs.push(n); p.sel.tabs.sort(function (a, b) { return a - b; }); save(); pop(); render(); };
 ACTS.preset = function (t) { var p = me(), v = t.getAttribute('data-p'), all = []; for (var i = 1; i <= p.max; i++) all.push(i); p.sel.tabs = v === 'all' ? all : v.split(',').map(Number).filter(function (x) { return x <= p.max; }); save(); pop(); render(); };
 ACTS.op = function (t) { me().sel.op = t.getAttribute('data-op'); save(); pop(); render(); };
@@ -124,7 +115,8 @@ VIEWS.play = function (c) {
   var head = '<div class="row" style="margin:4px 0 6px"><div class="prog" style="flex:5"><i style="width:' + Math.round(100 * c.i / c.qs.length) + '%"></i></div><div style="flex:0 0 auto">🔥 ' + c.streak + '</div>' + (race ? '<div style="flex:0 0 auto">🐚 ' + c.shells + '</div>' : '') + '</div>';
   var card = '<div class="card qcard' + (race ? ' race' : '') + '" id="qcard">' + (race ? '<div class="tide" id="tide"></div><div class="castle">🏰</div>' : '') +
     '<div class="qtext big">' + qText(q) + ' =</div><div class="qans big" id="qans">' + (c.phase === 'tip' ? (c.timeout || c.v === '' ? '' : '<s class="bad">' + esc(c.v) + '</s> ') + '<span class="right">' + ans(q) + '</span>' : (c.v || '?')) + '</div></div>';
-  var body = c.phase === 'tip' ? '<div class="tip pop">' + (c.timeout ? '<p>🌊 <b>The tide got there first!</b></p>' : '<p>Not quite. Here is a way to work it out:</p>') + '<p>' + tipFor(q) + '</p>' + (q.op === 'm' ? dots(q.x, q.y) : '') + '</div><button class="prim wide" data-act="gotit">Got it ▶</button>' : padHtml('ans');
+  var body = c.phase === 'tip' ? teacher('<p>' + esc(c.coach) + '</p><p>' + tipFor(q) + '</p>' + (q.op === 'm' ? dots(q.x, q.y) : '') + '<p class="small mut">' + esc(talk('againEnd').replace('at the end', 'in a moment')) + '</p>', 'coach pop') + '<button class="prim wide" data-act="gotit">Got it ▶</button>'
+    : (c.cheer ? teacher('<p>' + esc(c.cheer) + '</p>', 'cheer small pop') : '') + padHtml('ans');
   return bar(race ? '🌊 Tide Race' : (c.tricky ? '🎯 Tricky facts' : '▶️ Practise'), 'home') + head + card + body;
 };
 AFTER.play = function (c) {
@@ -156,32 +148,40 @@ function answer(c, v) {
     if (!q.again) c.right++;
     c.streak++; c.best = Math.max(c.best, c.streak); p.st.streak = Math.max(p.st.streak, c.streak);
     if (ms < 3000) c.quick++;
+    var pr = praise(c, !!q.again, ms); c.cheerNext = pr.big ? pr.text : '';
     if (c.mode === 'race') { var T = (SPEEDS[p.speed] || 7) * 1000; c.shells += 5 + Math.max(0, Math.round(5 * (T - ms) / T)); }
-    ding(); save();
+    ding(); save(); if (pr.big) say(pr.line);
     var card = $('#qcard'); if (card) card.classList.add('good');
+    if (pr.big) { var cb = document.createElement('div'); cb.innerHTML = teacher('<p>' + esc(pr.text) + '</p>', 'cheer small pop'); var pad = $('.pad'); if (pad && pad.parentNode) pad.parentNode.insertBefore(cb.firstChild, pad); }
     var el = $('#qans'); if (el) el.textContent = String(ans(q)) + ' ✓';
     setTimeout(function () { if (screen === 'play' && ctx === c) next(c); }, 520);
   } else {
     c.streak = 0;
     if (c.miss.indexOf(k) < 0) c.miss.push(k);
     if ((c.seen[k] || 0) < 3) { c.qs.splice(Math.min(c.qs.length, c.i + 4), 0, { op: q.op, x: q.x, y: q.y, again: true }); }
-    oops(); save(); c.phase = 'tip'; c.timeout = v === null; render();
+    c.timeout = v === null; var wl = c.timeout ? DATA.sayx[0] : talk('wrong'); c.coach = named(wl, me());
+    oops(); save(); c.phase = 'tip'; c.cheer = ''; render(); say([wl, tipText(q)]);
     var card2 = $('#qcard'); if (card2) card2.classList.add('shake');
   }
 }
 ACTS.gotit = function () { var c = ctx; if (screen !== 'play') return; next(c); };
-function next(c) { c.i++; c.v = ''; c.phase = 'ask'; c.timeout = false; if (c.i >= c.qs.length) return finish(c); render(); }
+function next(c) { c.i++; c.v = ''; c.phase = 'ask'; c.timeout = false; c.cheer = c.cheerNext || ''; c.cheerNext = ''; if (c.i >= c.qs.length) return finish(c); render(); }
 function finish(c) {
   var p = me(), acc = c.right / c.total, st = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
   p.st.rounds++;
   if (c.mode === 'race') p.st.bestShells = Math.max(p.st.bestShells || 0, c.shells);
-  var got = checkBadges(p, c, st); save();
+  var got = checkBadges(p, c, st);
+  if (c.miss.length) setMemo(p, 'Last time, ' + c.miss.slice(0, 3).map(keyText).map(function (t) { return t.replace(/ = \d+$/, ''); }).join(' and ') + ' ' + (c.miss.length > 1 ? 'were' : 'was') + ' tricky.', true); else setMemo(p, 'Last time you got every fact right first time!', false);
+  save();
   go('done', { mode: c.mode, stars: st, right: c.right, total: c.total, best: c.best, shells: c.shells, miss: c.miss, facts: c.facts, tricky: c.tricky, got: got });
   if (st === 3 || got.length) { fanfare(); confetti(); } else ding();
+  var rk = reflectKind(acc); ctx.reflect = rk; say(c.miss.length ? [talk(rk), talk('practise')] : [talk(rk)]);
 }
 VIEWS.done = function (c) {
   var p = me();
-  return bar('Round done', 'home') + '<div class="card center pop"><div style="font-size:44px">' + stars(c.stars) + '</div>' +
+  var rk = c.reflect || reflectKind(c.right / c.total), line = TALK[rk][0];
+  return bar('Round done', 'home') + teacher('<p>' + esc(named(line, p, true)) + '</p>' + (c.miss.length ? '<p>Let\'s keep practising ' + c.miss.slice(0, 3).map(keyText).map(function (t) { return esc(t.replace(/ = \d+$/, '')); }).join(' and ') + '. Tap one below and I\'ll show you the trick.</p>' : '<p>You didn\'t need a single trick this time!</p>'), 'cheer') +
+    '<div class="card center pop"><div style="font-size:44px">' + stars(c.stars) + '</div>' +
     '<h2 style="margin-top:6px">' + c.right + ' out of ' + c.total + ' right first time</h2>' +
     '<p>Best streak: 🔥 ' + c.best + (c.mode === 'race' ? ' · Shells: 🐚 ' + c.shells + ' (best ' + (p.st.bestShells || 0) + ')' : '') + '</p>' +
     (c.got.length ? '<p><b>New badge' + (c.got.length > 1 ? 's' : '') + ':</b> ' + c.got.map(function (b) { return b[1] + ' ' + b[2]; }).join(', ') + '</p>' : '') + '</div>' +

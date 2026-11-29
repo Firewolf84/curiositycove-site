@@ -1,0 +1,1053 @@
+{
+ "voice": [
+  "Listen, then tap the right picture.",
+  "Read the word, then tap the right picture.",
+  "Look at the picture, then tap the right word.",
+  "Find the pairs.",
+  "Tap each card to hear the word. Say it out loud after me.",
+  "Round complete!"
+ ],
+ "langs": [
+  [
+   "af",
+   "Afrikaans",
+   "Hallo!",
+   "af-ZA",
+   "Afrikaans"
+  ],
+  [
+   "es",
+   "Español",
+   "¡Hola!",
+   "es-ES",
+   "Spanish"
+  ],
+  [
+   "fr",
+   "Français",
+   "Bonjour !",
+   "fr-FR",
+   "French"
+  ],
+  [
+   "pt",
+   "Português",
+   "Olá!",
+   "pt-PT",
+   "Portuguese"
+  ],
+  [
+   "zh",
+   "中文 (Mandarin)",
+   "你好！",
+   "zh-CN",
+   "Mandarin"
+  ]
+ ],
+ "topics": [
+  {
+   "id": "numbers",
+   "title": "Numbers 1–10",
+   "icon": "🔢",
+   "words": [
+    {
+     "e": "1️⃣",
+     "en": "one",
+     "af": "een",
+     "es": "uno",
+     "fr": "un",
+     "pt": "um",
+     "zh": "一",
+     "py": "yī"
+    },
+    {
+     "e": "2️⃣",
+     "en": "two",
+     "af": "twee",
+     "es": "dos",
+     "fr": "deux",
+     "pt": "dois",
+     "zh": "二",
+     "py": "èr"
+    },
+    {
+     "e": "3️⃣",
+     "en": "three",
+     "af": "drie",
+     "es": "tres",
+     "fr": "trois",
+     "pt": "três",
+     "zh": "三",
+     "py": "sān"
+    },
+    {
+     "e": "4️⃣",
+     "en": "four",
+     "af": "vier",
+     "es": "cuatro",
+     "fr": "quatre",
+     "pt": "quatro",
+     "zh": "四",
+     "py": "sì"
+    },
+    {
+     "e": "5️⃣",
+     "en": "five",
+     "af": "vyf",
+     "es": "cinco",
+     "fr": "cinq",
+     "pt": "cinco",
+     "zh": "五",
+     "py": "wǔ"
+    },
+    {
+     "e": "6️⃣",
+     "en": "six",
+     "af": "ses",
+     "es": "seis",
+     "fr": "six",
+     "pt": "seis",
+     "zh": "六",
+     "py": "liù"
+    },
+    {
+     "e": "7️⃣",
+     "en": "seven",
+     "af": "sewe",
+     "es": "siete",
+     "fr": "sept",
+     "pt": "sete",
+     "zh": "七",
+     "py": "qī"
+    },
+    {
+     "e": "8️⃣",
+     "en": "eight",
+     "af": "agt",
+     "es": "ocho",
+     "fr": "huit",
+     "pt": "oito",
+     "zh": "八",
+     "py": "bā"
+    },
+    {
+     "e": "9️⃣",
+     "en": "nine",
+     "af": "nege",
+     "es": "nueve",
+     "fr": "neuf",
+     "pt": "nove",
+     "zh": "九",
+     "py": "jiǔ"
+    },
+    {
+     "e": "🔟",
+     "en": "ten",
+     "af": "tien",
+     "es": "diez",
+     "fr": "dix",
+     "pt": "dez",
+     "zh": "十",
+     "py": "shí"
+    }
+   ]
+  },
+  {
+   "id": "colours",
+   "title": "Colours",
+   "icon": "🎨",
+   "words": [
+    {
+     "sw": "#e5484d",
+     "en": "red",
+     "af": "rooi",
+     "es": "rojo",
+     "fr": "rouge",
+     "pt": "vermelho",
+     "zh": "红色",
+     "py": "hóngsè"
+    },
+    {
+     "sw": "#2f6fe0",
+     "en": "blue",
+     "af": "blou",
+     "es": "azul",
+     "fr": "bleu",
+     "pt": "azul",
+     "zh": "蓝色",
+     "py": "lánsè"
+    },
+    {
+     "sw": "#2fa84f",
+     "en": "green",
+     "af": "groen",
+     "es": "verde",
+     "fr": "vert",
+     "pt": "verde",
+     "zh": "绿色",
+     "py": "lǜsè"
+    },
+    {
+     "sw": "#ffd23f",
+     "en": "yellow",
+     "af": "geel",
+     "es": "amarillo",
+     "fr": "jaune",
+     "pt": "amarelo",
+     "zh": "黄色",
+     "py": "huángsè"
+    },
+    {
+     "sw": "#ff8a1a",
+     "en": "orange",
+     "af": "oranje",
+     "es": "naranja",
+     "fr": "orange",
+     "pt": "laranja",
+     "zh": "橙色",
+     "py": "chéngsè"
+    },
+    {
+     "sw": "#8e4fd8",
+     "en": "purple",
+     "af": "pers",
+     "es": "morado",
+     "fr": "violet",
+     "pt": "roxo",
+     "zh": "紫色",
+     "py": "zǐsè"
+    },
+    {
+     "sw": "#ff8cc6",
+     "en": "pink",
+     "af": "pienk",
+     "es": "rosa",
+     "fr": "rose",
+     "pt": "cor-de-rosa",
+     "zh": "粉红色",
+     "py": "fěnhóngsè"
+    },
+    {
+     "sw": "#1d1a2e",
+     "en": "black",
+     "af": "swart",
+     "es": "negro",
+     "fr": "noir",
+     "pt": "preto",
+     "zh": "黑色",
+     "py": "hēisè"
+    },
+    {
+     "sw": "#ffffff",
+     "en": "white",
+     "af": "wit",
+     "es": "blanco",
+     "fr": "blanc",
+     "pt": "branco",
+     "zh": "白色",
+     "py": "báisè"
+    },
+    {
+     "sw": "#8a5a32",
+     "en": "brown",
+     "af": "bruin",
+     "es": "marrón",
+     "fr": "marron",
+     "pt": "castanho",
+     "zh": "棕色",
+     "py": "zōngsè"
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "title": "Family",
+   "icon": "👨‍👩‍👧",
+   "words": [
+    {
+     "e": "👩",
+     "en": "mother",
+     "af": "ma",
+     "es": "la madre",
+     "fr": "la mère",
+     "pt": "a mãe",
+     "zh": "妈妈",
+     "py": "māma"
+    },
+    {
+     "e": "👨",
+     "en": "father",
+     "af": "pa",
+     "es": "el padre",
+     "fr": "le père",
+     "pt": "o pai",
+     "zh": "爸爸",
+     "py": "bàba"
+    },
+    {
+     "e": "👦",
+     "en": "brother",
+     "af": "broer",
+     "es": "el hermano",
+     "fr": "le frère",
+     "pt": "o irmão",
+     "zh": "哥哥",
+     "py": "gēge",
+     "zhen": "older brother"
+    },
+    {
+     "e": "👧",
+     "en": "sister",
+     "af": "suster",
+     "es": "la hermana",
+     "fr": "la sœur",
+     "pt": "a irmã",
+     "zh": "姐姐",
+     "py": "jiějie",
+     "zhen": "older sister"
+    },
+    {
+     "e": "👵",
+     "en": "grandmother",
+     "af": "ouma",
+     "es": "la abuela",
+     "fr": "la grand-mère",
+     "pt": "a avó",
+     "zh": "奶奶",
+     "py": "nǎinai"
+    },
+    {
+     "e": "👴",
+     "en": "grandfather",
+     "af": "oupa",
+     "es": "el abuelo",
+     "fr": "le grand-père",
+     "pt": "o avô",
+     "zh": "爷爷",
+     "py": "yéye"
+    },
+    {
+     "e": "👶",
+     "en": "baby",
+     "af": "baba",
+     "es": "el bebé",
+     "fr": "le bébé",
+     "pt": "o bebé",
+     "zh": "宝宝",
+     "py": "bǎobao"
+    },
+    {
+     "e": "👪",
+     "en": "family",
+     "af": "familie",
+     "es": "la familia",
+     "fr": "la famille",
+     "pt": "a família",
+     "zh": "家",
+     "py": "jiā"
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "title": "Animals",
+   "icon": "🐶",
+   "words": [
+    {
+     "e": "🐶",
+     "en": "dog",
+     "af": "hond",
+     "es": "el perro",
+     "fr": "le chien",
+     "pt": "o cão",
+     "zh": "狗",
+     "py": "gǒu"
+    },
+    {
+     "e": "🐱",
+     "en": "cat",
+     "af": "kat",
+     "es": "el gato",
+     "fr": "le chat",
+     "pt": "o gato",
+     "zh": "猫",
+     "py": "māo"
+    },
+    {
+     "e": "🐦",
+     "en": "bird",
+     "af": "voël",
+     "es": "el pájaro",
+     "fr": "l'oiseau",
+     "pt": "o pássaro",
+     "zh": "鸟",
+     "py": "niǎo"
+    },
+    {
+     "e": "🐟",
+     "en": "fish",
+     "af": "vis",
+     "es": "el pez",
+     "fr": "le poisson",
+     "pt": "o peixe",
+     "zh": "鱼",
+     "py": "yú"
+    },
+    {
+     "e": "🐴",
+     "en": "horse",
+     "af": "perd",
+     "es": "el caballo",
+     "fr": "le cheval",
+     "pt": "o cavalo",
+     "zh": "马",
+     "py": "mǎ"
+    },
+    {
+     "e": "🐮",
+     "en": "cow",
+     "af": "koei",
+     "es": "la vaca",
+     "fr": "la vache",
+     "pt": "a vaca",
+     "zh": "牛",
+     "py": "niú"
+    },
+    {
+     "e": "🐰",
+     "en": "rabbit",
+     "af": "konyn",
+     "es": "el conejo",
+     "fr": "le lapin",
+     "pt": "o coelho",
+     "zh": "兔子",
+     "py": "tùzi"
+    },
+    {
+     "e": "🦁",
+     "en": "lion",
+     "af": "leeu",
+     "es": "el león",
+     "fr": "le lion",
+     "pt": "o leão",
+     "zh": "狮子",
+     "py": "shīzi"
+    },
+    {
+     "e": "🐵",
+     "en": "monkey",
+     "af": "aap",
+     "es": "el mono",
+     "fr": "le singe",
+     "pt": "o macaco",
+     "zh": "猴子",
+     "py": "hóuzi"
+    },
+    {
+     "e": "🐘",
+     "en": "elephant",
+     "af": "olifant",
+     "es": "el elefante",
+     "fr": "l'éléphant",
+     "pt": "o elefante",
+     "zh": "大象",
+     "py": "dàxiàng"
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "title": "Food",
+   "icon": "🍎",
+   "words": [
+    {
+     "e": "🍞",
+     "en": "bread",
+     "af": "brood",
+     "es": "el pan",
+     "fr": "le pain",
+     "pt": "o pão",
+     "zh": "面包",
+     "py": "miànbāo"
+    },
+    {
+     "e": "🍎",
+     "en": "apple",
+     "af": "appel",
+     "es": "la manzana",
+     "fr": "la pomme",
+     "pt": "a maçã",
+     "zh": "苹果",
+     "py": "píngguǒ"
+    },
+    {
+     "e": "🍌",
+     "en": "banana",
+     "af": "piesang",
+     "es": "el plátano",
+     "fr": "la banane",
+     "pt": "a banana",
+     "zh": "香蕉",
+     "py": "xiāngjiāo"
+    },
+    {
+     "e": "🧀",
+     "en": "cheese",
+     "af": "kaas",
+     "es": "el queso",
+     "fr": "le fromage",
+     "pt": "o queijo",
+     "zh": "奶酪",
+     "py": "nǎilào"
+    },
+    {
+     "e": "🥛",
+     "en": "milk",
+     "af": "melk",
+     "es": "la leche",
+     "fr": "le lait",
+     "pt": "o leite",
+     "zh": "牛奶",
+     "py": "niúnǎi"
+    },
+    {
+     "e": "💧",
+     "en": "water",
+     "af": "water",
+     "es": "el agua",
+     "fr": "l'eau",
+     "pt": "a água",
+     "zh": "水",
+     "py": "shuǐ"
+    },
+    {
+     "e": "🥚",
+     "en": "egg",
+     "af": "eier",
+     "es": "el huevo",
+     "fr": "l'œuf",
+     "pt": "o ovo",
+     "zh": "鸡蛋",
+     "py": "jīdàn"
+    },
+    {
+     "e": "🍗",
+     "en": "chicken",
+     "af": "hoender",
+     "es": "el pollo",
+     "fr": "le poulet",
+     "pt": "o frango",
+     "zh": "鸡肉",
+     "py": "jīròu"
+    },
+    {
+     "e": "🍰",
+     "en": "cake",
+     "af": "koek",
+     "es": "el pastel",
+     "fr": "le gâteau",
+     "pt": "o bolo",
+     "zh": "蛋糕",
+     "py": "dàngāo"
+    },
+    {
+     "e": "🍚",
+     "en": "rice",
+     "af": "rys",
+     "es": "el arroz",
+     "fr": "le riz",
+     "pt": "o arroz",
+     "zh": "米饭",
+     "py": "mǐfàn"
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "title": "At school",
+   "icon": "🏫",
+   "words": [
+    {
+     "e": "📕",
+     "en": "book",
+     "af": "boek",
+     "es": "el libro",
+     "fr": "le livre",
+     "pt": "o livro",
+     "zh": "书",
+     "py": "shū"
+    },
+    {
+     "e": "✏️",
+     "en": "pencil",
+     "af": "potlood",
+     "es": "el lápiz",
+     "fr": "le crayon",
+     "pt": "o lápis",
+     "zh": "铅笔",
+     "py": "qiānbǐ"
+    },
+    {
+     "e": "🖊️",
+     "en": "pen",
+     "af": "pen",
+     "es": "el bolígrafo",
+     "fr": "le stylo",
+     "pt": "a caneta",
+     "zh": "笔",
+     "py": "bǐ"
+    },
+    {
+     "e": "🪑",
+     "en": "chair",
+     "af": "stoel",
+     "es": "la silla",
+     "fr": "la chaise",
+     "pt": "a cadeira",
+     "zh": "椅子",
+     "py": "yǐzi"
+    },
+    {
+     "e": "🎒",
+     "en": "school bag",
+     "af": "skooltas",
+     "es": "la mochila",
+     "fr": "le cartable",
+     "pt": "a mochila",
+     "zh": "书包",
+     "py": "shūbāo"
+    },
+    {
+     "e": "📏",
+     "en": "ruler",
+     "af": "liniaal",
+     "es": "la regla",
+     "fr": "la règle",
+     "pt": "a régua",
+     "zh": "尺子",
+     "py": "chǐzi"
+    },
+    {
+     "e": "🧑‍🏫",
+     "en": "teacher",
+     "af": "onderwyser",
+     "es": "el profesor",
+     "fr": "le professeur",
+     "pt": "o professor",
+     "zh": "老师",
+     "py": "lǎoshī"
+    },
+    {
+     "e": "🏫",
+     "en": "school",
+     "af": "skool",
+     "es": "la escuela",
+     "fr": "l'école",
+     "pt": "a escola",
+     "zh": "学校",
+     "py": "xuéxiào"
+    },
+    {
+     "e": "✂️",
+     "en": "scissors",
+     "af": "skêr",
+     "es": "las tijeras",
+     "fr": "les ciseaux",
+     "pt": "a tesoura",
+     "zh": "剪刀",
+     "py": "jiǎndāo"
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "title": "My body",
+   "icon": "🧍",
+   "words": [
+    {
+     "e": "👀",
+     "en": "eyes",
+     "af": "oë",
+     "es": "los ojos",
+     "fr": "les yeux",
+     "pt": "os olhos",
+     "zh": "眼睛",
+     "py": "yǎnjing"
+    },
+    {
+     "e": "👃",
+     "en": "nose",
+     "af": "neus",
+     "es": "la nariz",
+     "fr": "le nez",
+     "pt": "o nariz",
+     "zh": "鼻子",
+     "py": "bízi"
+    },
+    {
+     "e": "👄",
+     "en": "mouth",
+     "af": "mond",
+     "es": "la boca",
+     "fr": "la bouche",
+     "pt": "a boca",
+     "zh": "嘴",
+     "py": "zuǐ"
+    },
+    {
+     "e": "👂",
+     "en": "ear",
+     "af": "oor",
+     "es": "la oreja",
+     "fr": "l'oreille",
+     "pt": "a orelha",
+     "zh": "耳朵",
+     "py": "ěrduo"
+    },
+    {
+     "e": "✋",
+     "en": "hand",
+     "af": "hand",
+     "es": "la mano",
+     "fr": "la main",
+     "pt": "a mão",
+     "zh": "手",
+     "py": "shǒu"
+    },
+    {
+     "e": "🦶",
+     "en": "foot",
+     "af": "voet",
+     "es": "el pie",
+     "fr": "le pied",
+     "pt": "o pé",
+     "zh": "脚",
+     "py": "jiǎo"
+    },
+    {
+     "e": "💪",
+     "en": "arm",
+     "af": "arm",
+     "es": "el brazo",
+     "fr": "le bras",
+     "pt": "o braço",
+     "zh": "胳膊",
+     "py": "gēbo"
+    },
+    {
+     "e": "🦵",
+     "en": "leg",
+     "af": "been",
+     "es": "la pierna",
+     "fr": "la jambe",
+     "pt": "a perna",
+     "zh": "腿",
+     "py": "tuǐ"
+    },
+    {
+     "e": "🦷",
+     "en": "tooth",
+     "af": "tand",
+     "es": "el diente",
+     "fr": "la dent",
+     "pt": "o dente",
+     "zh": "牙",
+     "py": "yá"
+    }
+   ]
+  },
+  {
+   "id": "clothes",
+   "title": "Clothes",
+   "icon": "👕",
+   "words": [
+    {
+     "e": "👕",
+     "en": "T-shirt",
+     "af": "T-hemp",
+     "es": "la camiseta",
+     "fr": "le t-shirt",
+     "pt": "a t-shirt",
+     "zh": "T恤",
+     "py": "T xù"
+    },
+    {
+     "e": "👖",
+     "en": "trousers",
+     "af": "broek",
+     "es": "los pantalones",
+     "fr": "le pantalon",
+     "pt": "as calças",
+     "zh": "裤子",
+     "py": "kùzi"
+    },
+    {
+     "e": "👗",
+     "en": "dress",
+     "af": "rok",
+     "es": "el vestido",
+     "fr": "la robe",
+     "pt": "o vestido",
+     "zh": "连衣裙",
+     "py": "liányīqún"
+    },
+    {
+     "e": "👟",
+     "en": "shoes",
+     "af": "skoene",
+     "es": "los zapatos",
+     "fr": "les chaussures",
+     "pt": "os sapatos",
+     "zh": "鞋",
+     "py": "xié"
+    },
+    {
+     "e": "🧦",
+     "en": "socks",
+     "af": "sokkies",
+     "es": "los calcetines",
+     "fr": "les chaussettes",
+     "pt": "as meias",
+     "zh": "袜子",
+     "py": "wàzi"
+    },
+    {
+     "e": "👒",
+     "en": "hat",
+     "af": "hoed",
+     "es": "el sombrero",
+     "fr": "le chapeau",
+     "pt": "o chapéu",
+     "zh": "帽子",
+     "py": "màozi"
+    },
+    {
+     "e": "🧥",
+     "en": "jacket",
+     "af": "baadjie",
+     "es": "la chaqueta",
+     "fr": "la veste",
+     "pt": "o casaco",
+     "zh": "外套",
+     "py": "wàitào"
+    },
+    {
+     "e": "🧣",
+     "en": "scarf",
+     "af": "serp",
+     "es": "la bufanda",
+     "fr": "l'écharpe",
+     "pt": "o cachecol",
+     "zh": "围巾",
+     "py": "wéijīn"
+    },
+    {
+     "e": "🩳",
+     "en": "shorts",
+     "af": "kortbroek",
+     "es": "los pantalones cortos",
+     "fr": "le short",
+     "pt": "os calções",
+     "zh": "短裤",
+     "py": "duǎnkù"
+    }
+   ]
+  },
+  {
+   "id": "weather",
+   "title": "Weather",
+   "icon": "🌦️",
+   "words": [
+    {
+     "e": "☀️",
+     "en": "sun",
+     "af": "son",
+     "es": "el sol",
+     "fr": "le soleil",
+     "pt": "o sol",
+     "zh": "太阳",
+     "py": "tàiyáng"
+    },
+    {
+     "e": "🌧️",
+     "en": "rain",
+     "af": "reën",
+     "es": "la lluvia",
+     "fr": "la pluie",
+     "pt": "a chuva",
+     "zh": "雨",
+     "py": "yǔ"
+    },
+    {
+     "e": "❄️",
+     "en": "snow",
+     "af": "sneeu",
+     "es": "la nieve",
+     "fr": "la neige",
+     "pt": "a neve",
+     "zh": "雪",
+     "py": "xuě"
+    },
+    {
+     "e": "🌬️",
+     "en": "wind",
+     "af": "wind",
+     "es": "el viento",
+     "fr": "le vent",
+     "pt": "o vento",
+     "zh": "风",
+     "py": "fēng"
+    },
+    {
+     "e": "☁️",
+     "en": "cloud",
+     "af": "wolk",
+     "es": "la nube",
+     "fr": "le nuage",
+     "pt": "a nuvem",
+     "zh": "云",
+     "py": "yún"
+    },
+    {
+     "e": "🌈",
+     "en": "rainbow",
+     "af": "reënboog",
+     "es": "el arcoíris",
+     "fr": "l'arc-en-ciel",
+     "pt": "o arco-íris",
+     "zh": "彩虹",
+     "py": "cǎihóng"
+    },
+    {
+     "e": "🥵",
+     "en": "it is hot",
+     "af": "dit is warm",
+     "es": "hace calor",
+     "fr": "il fait chaud",
+     "pt": "está calor",
+     "zh": "热",
+     "py": "rè",
+     "zhen": "hot"
+    },
+    {
+     "e": "🥶",
+     "en": "it is cold",
+     "af": "dit is koud",
+     "es": "hace frío",
+     "fr": "il fait froid",
+     "pt": "está frio",
+     "zh": "冷",
+     "py": "lěng",
+     "zhen": "cold"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "title": "At home",
+   "icon": "🏠",
+   "words": [
+    {
+     "e": "🏠",
+     "en": "house",
+     "af": "huis",
+     "es": "la casa",
+     "fr": "la maison",
+     "pt": "a casa",
+     "zh": "房子",
+     "py": "fángzi"
+    },
+    {
+     "e": "🚪",
+     "en": "door",
+     "af": "deur",
+     "es": "la puerta",
+     "fr": "la porte",
+     "pt": "a porta",
+     "zh": "门",
+     "py": "mén"
+    },
+    {
+     "e": "🪟",
+     "en": "window",
+     "af": "venster",
+     "es": "la ventana",
+     "fr": "la fenêtre",
+     "pt": "a janela",
+     "zh": "窗户",
+     "py": "chuānghu"
+    },
+    {
+     "e": "🛏️",
+     "en": "bed",
+     "af": "bed",
+     "es": "la cama",
+     "fr": "le lit",
+     "pt": "a cama",
+     "zh": "床",
+     "py": "chuáng"
+    },
+    {
+     "e": "🛁",
+     "en": "bath",
+     "af": "bad",
+     "es": "la bañera",
+     "fr": "la baignoire",
+     "pt": "a banheira",
+     "zh": "浴缸",
+     "py": "yùgāng"
+    },
+    {
+     "e": "🛋️",
+     "en": "couch",
+     "af": "rusbank",
+     "es": "el sofá",
+     "fr": "le canapé",
+     "pt": "o sofá",
+     "zh": "沙发",
+     "py": "shāfā"
+    },
+    {
+     "e": "🍳",
+     "en": "kitchen",
+     "af": "kombuis",
+     "es": "la cocina",
+     "fr": "la cuisine",
+     "pt": "a cozinha",
+     "zh": "厨房",
+     "py": "chúfáng"
+    },
+    {
+     "e": "🌻",
+     "en": "garden",
+     "af": "tuin",
+     "es": "el jardín",
+     "fr": "le jardin",
+     "pt": "o jardim",
+     "zh": "花园",
+     "py": "huāyuán"
+    },
+    {
+     "e": "💡",
+     "en": "lamp",
+     "af": "lamp",
+     "es": "la lámpara",
+     "fr": "la lampe",
+     "pt": "o candeeiro",
+     "zh": "灯",
+     "py": "dēng"
+    },
+    {
+     "e": "🕰️",
+     "en": "clock",
+     "af": "horlosie",
+     "es": "el reloj",
+     "fr": "l'horloge",
+     "pt": "o relógio",
+     "zh": "钟",
+     "py": "zhōng"
+    }
+   ]
+  }
+ ]
+}

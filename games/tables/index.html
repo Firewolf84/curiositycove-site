@@ -89,6 +89,18 @@ a.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
 input[type=text] { font: inherit; font-size: 22px; width: 100%; padding: 10px 14px; border: 3px solid var(--ink); border-radius: 16px; }
 .foot { margin-top: 26px; font-size: 14px; color: var(--soft); text-align: center; }
 .foot a { color: var(--soft); }
+.teacher { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+.teacher .tface { font-size: 50px; line-height: 1; flex: 0 0 auto; filter: drop-shadow(0 3px 0 rgba(29,26,46,.15)); }
+.teacher .tsay { position: relative; flex: 1; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 8px 14px 10px; box-shadow: 0 4px 0 var(--ink); font-size: 18px; }
+.teacher .tsay::before { content: ""; position: absolute; left: -12px; top: 18px; border: 9px solid transparent; border-right-color: var(--ink); border-left: 0; }
+.teacher .tname { display: block; font-size: 13px; font-weight: 800; color: var(--band); text-transform: uppercase; letter-spacing: .5px; }
+.teacher .tsay p { margin: 4px 0; }
+.teacher.hello .tsay { background: #fffdf3; }
+.teacher.coach .tsay { background: #fff8d6; }
+.teacher.cheer .tsay { background: #effbe6; }
+.teacher.small .tface { font-size: 38px; }
+.teacher.small .tsay { font-size: 16px; padding: 6px 12px; }
+.lessonstep { min-height: 92px; }
 
 :root { --band: #1f8fd6; --band2: #4fc3ff; }
 body { background: #eef8ff; }
@@ -114,10 +126,12 @@ body { background: #eef8ff; }
 </head>
 <body>
 <div id="app"><p style="text-align:center;padding:60px 20px;font:700 20px sans-serif">🌊<br>Loading Times Table Tide…</p></div>
-<script>window.GAME_META = {"id": "tables", "title": "Times Table Tide", "voice": false};</script>
+<script>window.GAME_META = {"id": "tables", "title": "Times Table Tide", "voice": true};</script>
 <script>
 (function () {
 'use strict';
+var TEACH = {"name":"Miss Emma","face":"👩🏽‍🏫","talk":{"hello":["Hello! I'm Miss Emma, your teacher. We're going to learn together, one step at a time."],"welcome":["Welcome back! I'm so glad you're here.","Hello again! Let's learn something together.","Lovely to see you! I'm ready when you are."],"trickyFirst":["Shall we start with the ones that were tricky last time?"],"start":["Let's begin. Take your time.","Here we go. You can do this!","Ready? Let's start."],"right":["Yes! That's it.","Spot on.","You worked that out nicely.","Well done!","Brilliant!","That's right!","Good thinking!","Lovely!"],"fast":["Quick as a flash!"],"slowRight":["Good. You took your time and got it right."],"streak3":["Three in a row! You're getting the hang of this."],"streak5":["Five in a row! Your brain is really working hard."],"streak10":["Ten in a row! I'm so proud of you."],"fixed":["You fixed it! That's exactly how we learn.","Yes! You had another go and got it."],"wrong":["Not quite. Let's work it out together.","Nearly! Let's look at it together.","Good try. Mistakes help us learn. Let me show you."],"hint":["Have another look. You're very close.","Try once more. I think you've nearly got it."],"againEnd":["We'll come back to this one at the end."],"endGreat":["What a brilliant round! You should be really proud of yourself."],"endGood":["Good work! You're getting better every time."],"endTry":["Well done for keeping going. It gets easier with practice. Let's try again soon."],"practise":["Let's practise the tricky ones together."],"yourTurn":["Now it's your turn."],"listen":["Listen carefully."],"bye":["See you next time!"]}};
+var DATA = {"lesson":["Times tables are quick ways to add the same number again and again. Three times four means three groups of four, and that makes twelve.","You don't have to remember every fact by heart straight away. A few tricks let you work out any fact. Times two is doubling. Times ten moves the digits one place to the left.","Here's a secret: three times eight is the same as eight times three. So if one table feels hard, use the other number's trick.","When you make a mistake, I'll show you a trick and a picture. That fact will come back a little later, so you can try it again.","Choose the tables you want to practise, and take your time. Let's start!"],"sayx":["The tide got there first! Let's work it out together.","Here are the facts we'll practise next time."],"tips":{"1":"Times 1 keeps a number the same.","10":"Times 10: the digits move one place to the left, so {o} becomes {p}.","2":"Times 2 is doubling: {o} + {o} = {p}.","5":"Times 5 is half of times 10: {o} × 10 = {o10}, and half of {o10} is {p}.","11a":"Times 11 up to 9: write the digit twice, {o} and {o} make {p}.","11b":"Times 11: times 10, then add one more {o}: {o10} + {o} = {p}.","4":"Times 4: double, then double again: {o} → {o2} → {p}.","9":"Times 9: times 10, then take one {o} away: {o10} − {o} = {p}.","3":"Times 3: double it, then add one more {o}: {o2} + {o} = {p}.","6":"Times 6: times 5, then add one more {o}: {o5} + {o} = {p}.","8":"Times 8: double three times: {o} → {o2} → {o4} → {p}.","12":"Times 12: times 10, plus times 2: {o10} + {o2} = {p}.","7":"Times 7: times 5, plus times 2: {o5} + {o2} = {p}.","m56":" Memory trick: 5, 6, 7, 8, so 56 = 7 × 8.","div":"{x} ÷ {y} = {r}, because {r} × {y} = {x}. Dividing undoes times: ask yourself, what times {y} makes {x}?"}};
 /* Curiosity Cove games kit: shared by every game in /games/ (built by tools/build_games.py).
    Plain ES2017 (no optional chaining, no modules) so it runs on older iPads. Each game adds VIEWS, ACTS and newPlayer(). */
 var GAME = window.GAME_META || { id: 'game', title: 'Game' };
@@ -151,10 +165,12 @@ function render() {
   var v = VIEWS[screen] || VIEWS.home;
   document.getElementById('app').innerHTML = v(ctx) + foot();
   if (AFTER[screen]) AFTER[screen](ctx);
+  var tc = document.querySelector('.teacher.coach.pop'); /* make sure Miss Emma's help is on screen */
+  if (tc) { try { var r = tc.getBoundingClientRect(); if (r.bottom > window.innerHeight || r.top < 0) tc.scrollIntoView(false); } catch (e) {} }
 }
-function bar(title, back, extra) {
+function bar(title, back, extra, backCtx) {
   var p = me();
-  return '<div class="bar">' + (back ? '<button data-go="' + back + '" aria-label="Back">◀</button>' : '<a class="btn" href="../../" aria-label="Curiosity Cove home">🏠</a>') +
+  return '<div class="bar">' + (back ? '<button data-go="' + back + '"' + (backCtx ? ' data-ctx=\'' + esc(JSON.stringify(backCtx)) + '\'' : '') + ' aria-label="Back">◀</button>' : '<a class="btn" href="../../" aria-label="Curiosity Cove home">🏠</a>') +
     '<h2>' + title + '</h2>' + (extra || '') +
     '<button data-act="sound" aria-label="Sound on or off">' + (DB.sound ? '🔊' : '🔇') + '</button>' +
     (p && !back ? '<button data-go="players" aria-label="Change player">' + p.av + '</button>' : '') + '</div>';
@@ -239,18 +255,18 @@ function unlock() { var c = actx(); if (!c) return; try { var b = c.createBuffer
 document.addEventListener('touchend', unlock, true); document.addEventListener('click', unlock, true);
 
 /* ---------- voice: recorded lines (voice/<hash>.mp3), else the device voice ---------- */
-var VOX = {}, voxBufs = {}, voxSrc = null, voxSeq = 0, ttsVoice = null;
+var VOX = {}, VOX_EXT = {}, TVOX = {}, voxBufs = {}, voxSrc = null, voxSeq = 0, ttsVoice = null; /* VOX_EXT: line hash → recording in ../../learn/voice; TVOX: Miss Emma's shared lines in ../teacher/voice */
 function vhash(t) { t = String(t).trim(); var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
 function pickVoice() { try { var vs = speechSynthesis.getVoices(), f = function (re, l) { return vs.filter(function (v) { return re.test(v.lang) && (!l || l.test(v.name)); })[0]; }; ttsVoice = f(/en[-_]GB/i, /female|serena|kate|martha|libby|sonia|maisie|stephanie|susan|hazel/i) || f(/en[-_](GB|ZA|IE|AU)/i) || f(/^en/i) || null; } catch (e) {} }
 if (window.speechSynthesis) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
-if (GAME.voice) { try { fetch('voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { VOX = j || {}; }).catch(function () {}); } catch (e) {} }
+if (GAME.voice) { try { fetch('voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { VOX = j || {}; }).catch(function () {}); fetch('../teacher/voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { TVOX = j || {}; }).catch(function () {}); } catch (e) {} }
 function voxLoad(t, cb) {
-  var h = vhash(t); if (!VOX[h]) return cb(null);
+  var h = vhash(t), ext = VOX_EXT[h], tv = !VOX[h] && !ext && TVOX[h]; if (!VOX[h] && !ext && !tv) return cb(null);
   var b = voxBufs[h]; if (b && b.buf) return cb(b.buf); if (b) { b.cbs.push(cb); return; }
   b = voxBufs[h] = { buf: null, cbs: [cb] };
   var c = actx(), done = function (x) { b.buf = x; if (!x) delete voxBufs[h]; var l = b.cbs; b.cbs = []; l.forEach(function (f) { f(x); }); };
   if (!c) return done(null);
-  fetch('voice/' + h + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { c.decodeAudioData(a, function (x) { done(x); }, function () { done(null); }); }).catch(function () { done(null); });
+  fetch(ext ? '../../learn/voice/' + ext + '.mp3' : tv ? '../teacher/voice/' + h + '.mp3' : 'voice/' + h + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { c.decodeAudioData(a, function (x) { done(x); }, function () { done(null); }); }).catch(function () { done(null); });
 }
 function hush() { voxSeq++; try { if (voxSrc) voxSrc.stop(); } catch (e) {} voxSrc = null; if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {} }
 function say(parts, done) {
@@ -263,10 +279,53 @@ function say(parts, done) {
   })();
 }
 function playBuf(buf, cb) { var c = actx(); if (!c) return cb(); try { var s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = function () { if (voxSrc === s) voxSrc = null; setTimeout(cb, 220); }; voxSrc = s; s.start(0); } catch (e) { cb(); } }
+var TTS_LANG = { af: 'af', es: 'es', fr: 'fr', pt: 'pt', zh: 'zh' };
 function ttsSpeak(t, cb) {
   if (!window.speechSynthesis) return cb && cb();
-  try { var u = new SpeechSynthesisUtterance(t), fired = false; if (ttsVoice) u.voice = ttsVoice; u.lang = ttsVoice ? ttsVoice.lang : 'en-GB'; u.rate = 0.9; u.onend = u.onerror = function () { if (!fired) { fired = true; if (cb) cb(); } }; speechSynthesis.speak(u); } catch (e) { if (cb) cb(); }
+  var m = /^(af|es|fr|pt|zh):(.*)$/.exec(t), v = ttsVoice, lang = v ? v.lang : 'en-GB';
+  if (m) { /* a word in another language: only a voice for that language may read it */
+    t = m[2]; v = null; try { var re = new RegExp('^' + TTS_LANG[m[1]] + '([-_]|$)', 'i'); v = speechSynthesis.getVoices().filter(function (x) { return re.test(x.lang); })[0] || null; } catch (e) {}
+    if (!v) return cb && cb(); lang = v.lang;
+  }
+  try { var u = new SpeechSynthesisUtterance(t), fired = false; if (v) u.voice = v; u.lang = lang; u.rate = 0.9; u.onend = u.onerror = function () { if (!fired) { fired = true; if (cb) cb(); } }; speechSynthesis.speak(u); } catch (e) { if (cb) cb(); }
 }
+
+/* ---------- Miss Emma, the teacher ---------- */
+var TALK = TEACH.talk, greeted = false;
+function talk(kind) { var a = TALK[kind] || []; return a.length ? pick(a) : ''; }
+function named(line, p, always) { /* "Well done!" → "Well done, Zoe!" now and then */
+  if (!p || !line || (!always && Math.random() < 0.6)) return line;
+  var m = /^(.*?)([.!?])$/.exec(line); return m && line.length < 40 ? m[1] + ', ' + p.name + m[2] : line;
+}
+function stripTags(h) { return String(h).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"'); }
+function teacher(html, cls) { return '<div class="teacher' + (cls ? ' ' + cls : '') + '"><span class="tface" aria-hidden="true">' + TEACH.face + '</span><div class="tsay"><span class="tname">' + TEACH.name + '</span>' + html + '</div></div>'; }
+/* praise for a right answer: c.streak (after this answer), fixed = right after a mistake, ms = time taken */
+function praise(c, fixed, ms) {
+  var kind = fixed ? 'fixed' : c.streak === 10 ? 'streak10' : c.streak === 5 ? 'streak5' : c.streak === 3 ? 'streak3' : (ms && ms < 2500 && Math.random() < 0.3) ? 'fast' : (ms && ms > 9000) ? 'slowRight' : 'right';
+  var line = talk(kind); return { kind: kind, line: line, text: named(line, me()), big: kind !== 'right' && kind !== 'fast' };
+}
+function reflectKind(acc) { return acc >= 0.9 ? 'endGreat' : acc >= 0.7 ? 'endGood' : 'endTry'; }
+/* the greeting on a game's home screen; memo = what this child found tricky last time */
+function greeting(p, extra) {
+  var first = !p.met, line = first ? talk('hello') : talk('welcome'), memo = p.memo && p.memo.text;
+  var html = '<p>' + esc(first ? line.replace("Hello!", 'Hello, ' + p.name + '!') : named(line, p, true)) + '</p>' + (memo && !first ? '<p>' + esc(memo) + '</p>' : '') + (extra || '');
+  if (!greeted) { greeted = true; setTimeout(function () { if (screen === 'home') say(memo && !first && p.memo.tricky ? [line, talk('trickyFirst')] : [line]); }, 300); }
+  if (first) { p.met = today(); save(); }
+  return teacher(html, 'hello');
+}
+function setMemo(p, text, tricky) { p.memo = { text: text, tricky: !!tricky, when: today() }; }
+/* a short lesson: Miss Emma explains one step at a time (each step's text is a recorded line) */
+function startLesson(o) { go('lesson', { title: o.title, steps: o.steps, i: 0, onDone: o.onDone, doneLabel: o.doneLabel || "Let's start ▶", back: o.back || 'home', backCtx: o.backCtx }); }
+VIEWS.lesson = function (c) {
+  var st = c.steps[c.i], last = c.i >= c.steps.length - 1;
+  return bar(c.title, c.back, '', c.backCtx) + '<div class="row" style="margin:2px 0 4px"><div class="prog" style="flex:5"><i style="width:' + Math.round(100 * (c.i + 1) / c.steps.length) + '%"></i></div><div class="small mut" style="flex:0 0 auto">' + (c.i + 1) + ' of ' + c.steps.length + '</div></div>' +
+    teacher('<p>' + esc(st[0]) + '</p><button class="ghost" data-act="lessonSay" aria-label="Say it again" style="min-height:36px;padding:0">🔊 Again</button>', 'lessonstep pop') + (st[1] ? '<div class="card flat center">' + st[1] + '</div>' : '') +
+    '<div class="grid2" style="margin-top:12px"><button data-act="lessonPrev"' + (c.i ? '' : ' disabled') + '>◀ Back</button><button class="prim" data-act="lessonNext">' + (last ? c.doneLabel : 'Next ▶') + '</button></div>';
+};
+AFTER.lesson = function (c) { say(c.steps[c.i][0]); };
+ACTS.lessonNext = function () { var c = ctx; if (c.i < c.steps.length - 1) { c.i++; render(); } else if (c.onDone) c.onDone(); };
+ACTS.lessonPrev = function () { var c = ctx; if (c.i > 0) { c.i--; render(); } };
+ACTS.lessonSay = function () { say(ctx.steps[ctx.i][0]); };
 
 /* ---------- offline ---------- */
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
@@ -321,27 +380,16 @@ function ans(q) { return q.op === 'm' ? q.x * q.y : q.x / q.y; }
 function qText(q) { return q.op === 'm' ? q.x + ' × ' + q.y : q.x + ' ÷ ' + q.y; }
 
 /* ---------- teaching ---------- */
-var EASE = [1, 10, 2, 5, 11, 4, 9, 3, 6, 8, 12, 7];
-function tipFor(q) {
-  if (q.op === 'd') { var r = q.x / q.y; return '<b>' + q.x + ' ÷ ' + q.y + ' = ' + r + '</b>, because ' + r + ' × ' + q.y + ' = ' + q.x + '. Dividing undoes times: ask yourself "what times ' + q.y + ' makes ' + q.x + '?"'; }
-  var a = q.x, b = q.y, t = EASE.indexOf(a) <= EASE.indexOf(b) ? a : b, o = t === a ? b : a, p = a * b, s;
-  switch (t) {
-    case 1: s = 'Times 1 keeps a number the same.'; break;
-    case 10: s = 'Times 10: the digits move one place to the left, so ' + o + ' becomes ' + p + '.'; break;
-    case 2: s = 'Times 2 is doubling: ' + o + ' + ' + o + ' = ' + p + '.'; break;
-    case 5: s = 'Times 5 is half of times 10: ' + o + ' × 10 = ' + o * 10 + ', and half of ' + o * 10 + ' is ' + p + '.'; break;
-    case 11: s = o <= 9 ? 'Times 11 up to 9: write the digit twice, ' + o + ' and ' + o + ' make ' + p + '.' : 'Times 11: times 10, then add one more ' + o + ': ' + o * 10 + ' + ' + o + ' = ' + p + '.'; break;
-    case 4: s = 'Times 4: double, then double again: ' + o + ' → ' + o * 2 + ' → ' + p + '.'; break;
-    case 9: s = 'Times 9: times 10, then take one ' + o + ' away: ' + o * 10 + ' − ' + o + ' = ' + p + '.'; break;
-    case 3: s = 'Times 3: double it, then add one more ' + o + ': ' + o * 2 + ' + ' + o + ' = ' + p + '.'; break;
-    case 6: s = 'Times 6: times 5, then add one more ' + o + ': ' + o * 5 + ' + ' + o + ' = ' + p + '.'; break;
-    case 8: s = 'Times 8: double three times: ' + o + ' → ' + o * 2 + ' → ' + o * 4 + ' → ' + p + '.'; break;
-    case 12: s = 'Times 12: times 10, plus times 2: ' + o * 10 + ' + ' + o * 2 + ' = ' + p + '.'; break;
-    default: s = 'Times 7: times 5, plus times 2: ' + o * 5 + ' + ' + o * 2 + ' = ' + p + '.';
-  }
-  if (p === 56) s += ' Memory trick: 5, 6, 7, 8, so 56 = 7 × 8.';
-  return '<b>' + a + ' × ' + b + ' = ' + p + '</b>. ' + s;
+var EASE = [1, 10, 2, 5, 11, 4, 9, 3, 6, 8, 12, 7], TIPS = DATA.tips;
+function fill(t, o) { return t.replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined ? o[k] : m; }); }
+function tipText(q) { /* the spoken trick: the same text the build records (tools/build_games.py tip_text) */
+  if (q.op === 'd') return fill(TIPS.div, { x: q.x, y: q.y, r: q.x / q.y });
+  var a = q.x, b = q.y, t = EASE.indexOf(a) <= EASE.indexOf(b) ? a : b, o = t === a ? b : a, p = a * b;
+  var s = fill(TIPS[t === 11 ? (o <= 9 ? '11a' : '11b') : String(t)], { o: o, p: p, o2: o * 2, o4: o * 4, o5: o * 5, o10: o * 10 });
+  if (p === 56) s += TIPS.m56;
+  return a + ' × ' + b + ' = ' + p + '. ' + s;
 }
+function tipFor(q) { var t = tipText(q), k = t.indexOf('. '); return q.op === 'd' ? '<b>' + esc(t.slice(0, t.indexOf(','))) + '</b>' + esc(t.slice(t.indexOf(','))) : '<b>' + esc(t.slice(0, k)) + '</b>' + esc(t.slice(k)); }
 function dots(a, b) { /* a rows of b dots, in groups of 5 */
   if (a > 12 || b > 12) return '';
   var s = 13, gx = function (i) { return 8 + i * s + Math.floor(i / 5) * 5; }, w = gx(b - 1) + 16, h = 8 + (a - 1) * s + Math.floor((a - 1) / 5) * 5 + 16, c = '';
@@ -354,9 +402,10 @@ function knownCount(p) { var n = 0, all = 0; for (var a = 1; a <= p.max; a++) fo
 VIEWS.home = function () {
   var p = me(), k = knownCount(p), tr = trickyFacts(p).length, nb = Object.keys(p.badges).length;
   return bar('Table Tide') +
-    '<div class="hero"><h1>🌊 Times Table Tide</h1><p>Hi ' + esc(p.name) + '! Learn your tables, then beat the tide.</p><p class="small">✅ ' + k[0] + ' of ' + k[1] + ' times facts known</p></div>' +
+    '<div class="hero"><h1>🌊 Times Table Tide</h1><p>Learn your tables with Miss Emma, then beat the tide.</p><p class="small">✅ ' + k[0] + ' of ' + k[1] + ' times facts known</p></div>' +
+    greeting(p, tr ? '<button class="yel" data-act="tricky" style="min-height:44px;margin-top:4px">🎯 Practise my tricky facts</button>' : '') +
     '<div class="menu">' +
-    '<button class="prim" data-go="choose" data-ctx=\'{"mode":"practice"}\'><span class="ic">▶️</span><span>Practise<small>Choose your tables. No timer, tips when you need them.</small></span></button>' +
+    '<button class="prim" data-act="practise"><span class="ic">▶️</span><span>Practise<small>Choose your tables. No timer, tips when you need them.</small></span></button>' +
     '<button class="sky" data-go="choose" data-ctx=\'{"mode":"race"}\'><span class="ic">🌊</span><span>Tide Race<small>Answer before the tide reaches your sandcastle.</small></span></button>' +
     '<button data-act="tricky"' + (tr ? '' : ' disabled') + '><span class="ic">🎯</span><span>Tricky facts' + (tr ? ' (' + tr + ')' : '') + '<small>' + (tr ? 'Practise the facts you are still learning.' : 'Facts you miss will show up here.') + '</small></span></button>' +
     '<button data-go="map"><span class="ic">🗺️</span><span>Fact map<small>See every fact you know.</small></span></button>' +
@@ -380,6 +429,7 @@ VIEWS.choose = function (c) {
     '<button class="prim wide" data-act="start" data-mode="' + (c.mode || 'practice') + '"' + (sel.tabs.length ? '' : ' disabled') + '>' + (c.mode === 'race' ? '🌊 Start the race' : '▶️ Start') + '</button>' +
     (c.mode === 'race' ? '<p class="small mut center">Each question gives you ' + SPEEDS[p.speed] + ' seconds before the tide arrives. A grown-up can change the speed.</p>' : '');
 };
+ACTS.practise = function () { var p = me(); if (p.lessonDone) return go('choose', { mode: 'practice' }); startLesson({ title: '💡 How we learn tables', steps: DATA.lesson.map(function (l) { return [l, '']; }), onDone: function () { p.lessonDone = today(); save(); go('choose', { mode: 'practice' }); }, doneLabel: 'Choose my tables ▶' }); };
 ACTS.tab = function (t) { var p = me(), n = +t.getAttribute('data-t'), i = p.sel.tabs.indexOf(n); if (i >= 0) p.sel.tabs.splice(i, 1); else p.sel.tabs.push(n); p.sel.tabs.sort(function (a, b) { return a - b; }); save(); pop(); render(); };
 ACTS.preset = function (t) { var p = me(), v = t.getAttribute('data-p'), all = []; for (var i = 1; i <= p.max; i++) all.push(i); p.sel.tabs = v === 'all' ? all : v.split(',').map(Number).filter(function (x) { return x <= p.max; }); save(); pop(); render(); };
 ACTS.op = function (t) { me().sel.op = t.getAttribute('data-op'); save(); pop(); render(); };
@@ -397,7 +447,8 @@ VIEWS.play = function (c) {
   var head = '<div class="row" style="margin:4px 0 6px"><div class="prog" style="flex:5"><i style="width:' + Math.round(100 * c.i / c.qs.length) + '%"></i></div><div style="flex:0 0 auto">🔥 ' + c.streak + '</div>' + (race ? '<div style="flex:0 0 auto">🐚 ' + c.shells + '</div>' : '') + '</div>';
   var card = '<div class="card qcard' + (race ? ' race' : '') + '" id="qcard">' + (race ? '<div class="tide" id="tide"></div><div class="castle">🏰</div>' : '') +
     '<div class="qtext big">' + qText(q) + ' =</div><div class="qans big" id="qans">' + (c.phase === 'tip' ? (c.timeout || c.v === '' ? '' : '<s class="bad">' + esc(c.v) + '</s> ') + '<span class="right">' + ans(q) + '</span>' : (c.v || '?')) + '</div></div>';
-  var body = c.phase === 'tip' ? '<div class="tip pop">' + (c.timeout ? '<p>🌊 <b>The tide got there first!</b></p>' : '<p>Not quite. Here is a way to work it out:</p>') + '<p>' + tipFor(q) + '</p>' + (q.op === 'm' ? dots(q.x, q.y) : '') + '</div><button class="prim wide" data-act="gotit">Got it ▶</button>' : padHtml('ans');
+  var body = c.phase === 'tip' ? teacher('<p>' + esc(c.coach) + '</p><p>' + tipFor(q) + '</p>' + (q.op === 'm' ? dots(q.x, q.y) : '') + '<p class="small mut">' + esc(talk('againEnd').replace('at the end', 'in a moment')) + '</p>', 'coach pop') + '<button class="prim wide" data-act="gotit">Got it ▶</button>'
+    : (c.cheer ? teacher('<p>' + esc(c.cheer) + '</p>', 'cheer small pop') : '') + padHtml('ans');
   return bar(race ? '🌊 Tide Race' : (c.tricky ? '🎯 Tricky facts' : '▶️ Practise'), 'home') + head + card + body;
 };
 AFTER.play = function (c) {
@@ -429,32 +480,40 @@ function answer(c, v) {
     if (!q.again) c.right++;
     c.streak++; c.best = Math.max(c.best, c.streak); p.st.streak = Math.max(p.st.streak, c.streak);
     if (ms < 3000) c.quick++;
+    var pr = praise(c, !!q.again, ms); c.cheerNext = pr.big ? pr.text : '';
     if (c.mode === 'race') { var T = (SPEEDS[p.speed] || 7) * 1000; c.shells += 5 + Math.max(0, Math.round(5 * (T - ms) / T)); }
-    ding(); save();
+    ding(); save(); if (pr.big) say(pr.line);
     var card = $('#qcard'); if (card) card.classList.add('good');
+    if (pr.big) { var cb = document.createElement('div'); cb.innerHTML = teacher('<p>' + esc(pr.text) + '</p>', 'cheer small pop'); var pad = $('.pad'); if (pad && pad.parentNode) pad.parentNode.insertBefore(cb.firstChild, pad); }
     var el = $('#qans'); if (el) el.textContent = String(ans(q)) + ' ✓';
     setTimeout(function () { if (screen === 'play' && ctx === c) next(c); }, 520);
   } else {
     c.streak = 0;
     if (c.miss.indexOf(k) < 0) c.miss.push(k);
     if ((c.seen[k] || 0) < 3) { c.qs.splice(Math.min(c.qs.length, c.i + 4), 0, { op: q.op, x: q.x, y: q.y, again: true }); }
-    oops(); save(); c.phase = 'tip'; c.timeout = v === null; render();
+    c.timeout = v === null; var wl = c.timeout ? DATA.sayx[0] : talk('wrong'); c.coach = named(wl, me());
+    oops(); save(); c.phase = 'tip'; c.cheer = ''; render(); say([wl, tipText(q)]);
     var card2 = $('#qcard'); if (card2) card2.classList.add('shake');
   }
 }
 ACTS.gotit = function () { var c = ctx; if (screen !== 'play') return; next(c); };
-function next(c) { c.i++; c.v = ''; c.phase = 'ask'; c.timeout = false; if (c.i >= c.qs.length) return finish(c); render(); }
+function next(c) { c.i++; c.v = ''; c.phase = 'ask'; c.timeout = false; c.cheer = c.cheerNext || ''; c.cheerNext = ''; if (c.i >= c.qs.length) return finish(c); render(); }
 function finish(c) {
   var p = me(), acc = c.right / c.total, st = acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
   p.st.rounds++;
   if (c.mode === 'race') p.st.bestShells = Math.max(p.st.bestShells || 0, c.shells);
-  var got = checkBadges(p, c, st); save();
+  var got = checkBadges(p, c, st);
+  if (c.miss.length) setMemo(p, 'Last time, ' + c.miss.slice(0, 3).map(keyText).map(function (t) { return t.replace(/ = \d+$/, ''); }).join(' and ') + ' ' + (c.miss.length > 1 ? 'were' : 'was') + ' tricky.', true); else setMemo(p, 'Last time you got every fact right first time!', false);
+  save();
   go('done', { mode: c.mode, stars: st, right: c.right, total: c.total, best: c.best, shells: c.shells, miss: c.miss, facts: c.facts, tricky: c.tricky, got: got });
   if (st === 3 || got.length) { fanfare(); confetti(); } else ding();
+  var rk = reflectKind(acc); ctx.reflect = rk; say(c.miss.length ? [talk(rk), talk('practise')] : [talk(rk)]);
 }
 VIEWS.done = function (c) {
   var p = me();
-  return bar('Round done', 'home') + '<div class="card center pop"><div style="font-size:44px">' + stars(c.stars) + '</div>' +
+  var rk = c.reflect || reflectKind(c.right / c.total), line = TALK[rk][0];
+  return bar('Round done', 'home') + teacher('<p>' + esc(named(line, p, true)) + '</p>' + (c.miss.length ? '<p>Let\'s keep practising ' + c.miss.slice(0, 3).map(keyText).map(function (t) { return esc(t.replace(/ = \d+$/, '')); }).join(' and ') + '. Tap one below and I\'ll show you the trick.</p>' : '<p>You didn\'t need a single trick this time!</p>'), 'cheer') +
+    '<div class="card center pop"><div style="font-size:44px">' + stars(c.stars) + '</div>' +
     '<h2 style="margin-top:6px">' + c.right + ' out of ' + c.total + ' right first time</h2>' +
     '<p>Best streak: 🔥 ' + c.best + (c.mode === 'race' ? ' · Shells: 🐚 ' + c.shells + ' (best ' + (p.st.bestShells || 0) + ')' : '') + '</p>' +
     (c.got.length ? '<p><b>New badge' + (c.got.length > 1 ? 's' : '') + ':</b> ' + c.got.map(function (b) { return b[1] + ' ' + b[2]; }).join(', ') + '</p>' : '') + '</div>' +
