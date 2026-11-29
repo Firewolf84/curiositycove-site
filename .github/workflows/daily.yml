@@ -81,16 +81,16 @@ jobs:
         run: |
           pip install -q edge-tts
           python3 tools/make_voice.py
-      - name: Record the learning app's voice (only new lines, up to 40 minutes per run)
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/curiositycove-voices
+          key: free-voices-kokoro-v1.0
+      - name: Record new lines of the learning app with the free voices (lines with no recording yet, up to 40 minutes per run)
         continue-on-error: true
         timeout-minutes: 50
-        env:
-          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
-          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-          LEARN_VOICE_MINUTES: "40"
         run: |
-          pip install -q edge-tts
-          python3 tools/make_learn_voice.py
+          pip install -q kokoro-onnx sherpa-onnx numpy
+          python3 tools/make_free_voices.py --only-missing --minutes 40
       - name: Save the recordings in the repository
         id: save
         run: |

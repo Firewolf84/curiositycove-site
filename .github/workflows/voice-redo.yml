@@ -1,0 +1,90 @@
+# Re-records the learning app's read-aloud lines with the free, open-source voices (tools/make_free_voices.py),
+# in 12 parallel parts, then saves them and publishes the website. Run it from the Actions tab
+# ("Run workflow") after changing VOICES in tools/make_free_voices.py; only lines that weren't made by the
+# current voices are recorded, so it can be run again to finish anything left over.
+name: Re-record voices with the free voices
+
+on:
+  workflow_dispatch:
+    inputs:
+      langs:
+        description: "Languages to record (en, es, fr, pt, zh)"
+        default: "en,es,fr,pt,zh"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the voice tools
+        run: |
+          command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg > /dev/null)
+          pip install -q kokoro-onnx sherpa-onnx numpy
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/curiositycove-voices
+          key: free-voices-kokoro-v1.0
+      - name: Record part ${{ matrix.part }} of 12
+        run: python3 tools/make_free_voices.py --lang "${{ inputs.langs }}" --shard ${{ matrix.part }}/12 --minutes 300 --out out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voices-${{ matrix.part }}
+          path: out
+          retention-days: 3
+
+  save:
+    needs: record
+    if: always()
+    runs-on: ubuntu-latest
+    concurrency:
+      group: site-voice
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voices-*
+          path: ${{ runner.temp }}/parts
+      - name: Save the recordings in the repository
+        run: |
+          git config user.name "Curiosity Cove robot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tools/make_free_voices.py --merge "${{ runner.temp }}/parts"
+            git add learn/voice
+            if git diff --cached --quiet; then echo "nothing new"; break; fi
+            git commit -q -m "Voice recordings: free voices $(TZ=Africa/Johannesburg date +%F)"
+            if git push -q; then break; fi
+            sleep 15
+          done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+          name: github-pages-redo
+      - id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-redo
