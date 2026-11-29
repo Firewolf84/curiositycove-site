@@ -1,8 +1,7 @@
 /* ---------- Spaza Shop ---------- */
 var STAGES = DATA.stages, ITEMS = DATA.items, PEOPLE = DATA.people, PER = 8;
-var GOOD = ['Well done!', 'Lovely!', 'Super shopping!', 'Spot on!', 'Thank you! Come again!'];
 var DECOR = [[3, '🪴', 'a pot plant'], [6, '🎈', 'balloons'], [9, '💡', 'fairy lights'], [12, '🐈', 'a shop cat'], [15, '📻', 'a radio'], [18, '🌈', 'a rainbow sign'], [21, '🌻', 'sunflowers'], [24, '⭐', 'a gold star'], [27, '👑', 'the Shop Champion crown']];
-function newPlayer() { return { st: {}, served: 0, all: false }; }
+function newPlayer() { return { st: {}, served: 0, all: false, les: {} }; }
 function totalStars(p) { var n = 0; STAGES.forEach(function (s) { n += p.st[s.id] || 0; }); return n; }
 function unlocked(p, i) { return p.all || i === 0 || (p.st[STAGES[i - 1].id] || 0) > 0; }
 function fmt(c) { c = Math.round(c); var r = Math.floor(c / 100), k = c % 100; return 'R' + r + (k ? ',' + ('0' + k).slice(-2) : ''); }
@@ -60,19 +59,24 @@ function explain(st, T) {
 VIEWS.home = function () {
   var p = me(), ts = totalStars(p), dec = DECOR.filter(function (d) { return ts >= d[0]; }), nxt = DECOR.filter(function (d) { return ts < d[0]; })[0];
   return bar('Spaza Shop') +
-    '<div class="hero"><div class="shopfront">🏪</div><div class="decor">' + (dec.map(function (d) { return d[1]; }).join(' ') || '&nbsp;') + '</div><h1 class="center">Spaza Shop</h1><p class="center">Hi ' + esc(p.name) + '! Count, pay and give change.</p>' +
-    '<p class="center small">⭐ ' + ts + ' of ' + STAGES.length * 3 + ' stars · 🧾 ' + p.served + ' customers served' + (nxt ? '<br>' + (nxt[0] - ts) + ' more ⭐ for ' + nxt[2] + ' ' + nxt[1] : '') + '</p></div>' +
+    '<div class="hero"><div class="shopfront">🏪</div><div class="decor">' + (dec.map(function (d) { return d[1]; }).join(' ') || '&nbsp;') + '</div><h1 class="center">Spaza Shop</h1><p class="center">Count, pay and give change with Miss Emma.</p>' +
+    '<p class="center small">⭐ ' + ts + ' of ' + STAGES.length * 3 + ' stars · 🧾 ' + p.served + ' customers served' + (nxt ? '<br>' + (nxt[0] - ts) + ' more ⭐ for ' + nxt[2] + ' ' + nxt[1] : '') + '</p></div>' + greeting(p) +
     '<div class="menu">' + STAGES.map(function (s, i) {
       var ok = unlocked(p, i), got = p.st[s.id] || 0;
       return '<button data-act="stage" data-i="' + i + '"' + (ok ? (got ? '' : ' class="yel"') : ' disabled') + '><span class="ic">' + (ok ? s.icon : '🔒') + '</span><span style="flex:1">' + (i + 1) + '. ' + s.title + '<small>Ages ' + s.age + (ok ? '' : ' · earn a star in the stage before') + '</small></span>' + (ok ? stars(got) : '') + '</button>';
     }).join('') +
     '<button data-go="gate" data-ctx=\'{"to":"grown"}\'><span class="ic">⚙️</span><span>Grown-ups<small>Players, unlock every stage.</small></span></button></div>';
 };
-ACTS.stage = function (t) { var i = +t.getAttribute('data-i'); go('intro', { si: i }); };
+ACTS.stage = function (t) { var i = +t.getAttribute('data-i'), p = me(); if (!p.les || !p.les[STAGES[i].id]) return stageLesson(i); go('intro', { si: i }); };
+function stageLesson(i) {
+  var st = STAGES[i], steps = st.lesson.map(function (l, k) { return [l, k === 1 ? sample(st) : '']; });
+  startLesson({ title: st.icon + ' ' + st.title, steps: steps, doneLabel: '▶️ Open the shop', onDone: function () { var p = me(); p.les = p.les || {}; p.les[st.id] = today(); save(); startTasks(i); } });
+}
+ACTS.relesson = function () { stageLesson(ctx.si); };
 VIEWS.intro = function (c) {
   var st = STAGES[c.si];
-  return bar(st.icon + ' ' + st.title, 'home') + '<div class="card pop"><h2>' + st.icon + ' ' + st.title + '</h2><p class="mut small">Ages ' + st.age + ' · ' + PER + ' customers</p>' +
-    '<div class="tip"><b>How to:</b> ' + esc(st.how) + ' <button class="ghost" data-act="sayHow" aria-label="Read aloud">🔊</button></div>' + sample(st) + '</div><button class="prim wide" data-act="begin">▶️ Open the shop</button>';
+  return bar(st.icon + ' ' + st.title, 'home') + teacher('<p>' + esc(named(talk('start'), me())) + '</p><p class="small">' + esc(st.lesson[1]) + '</p>', 'hello') + sample(st) +
+    '<div class="grid2" style="margin-top:12px"><button data-act="relesson">💡 Show me again</button><button class="prim" data-act="begin">▶️ Open the shop</button></div>';
 };
 function sample(st) {
   var row = function (a) { return '<div class="counter small">' + a.map(function (d) { return moneyHtml(d); }).join('') + '</div>'; };
@@ -84,9 +88,9 @@ function sample(st) {
     default: return '';
   }
 }
-ACTS.sayHow = function () { say(STAGES[ctx.si].how); };
-AFTER.intro = function (c) { say(STAGES[c.si].how); };
-ACTS.begin = function () { var c = ctx, st = STAGES[c.si], ts = []; for (var i = 0; i < PER; i++) ts.push(GEN[st.id]()); go('task', { si: c.si, tasks: ts, i: 0, miss: 0, tries: 0, placed: [], v: '', who: pick(PEOPLE), first: true }); };
+AFTER.intro = function (c) { say(talk('start')); };
+ACTS.begin = function () { startTasks(ctx.si); };
+function startTasks(s0) { var st = STAGES[s0], ts = []; for (var i = 0; i < PER; i++) ts.push(GEN[st.id]()); go('task', { si: s0, tasks: ts, i: 0, miss: 0, tries: 0, streak: 0, placed: [], v: '', who: pick(PEOPLE), first: true }); }
 
 /* ---------- a customer ---------- */
 VIEWS.task = function (c) {
@@ -107,7 +111,7 @@ VIEWS.task = function (c) {
       '<div class="given"><b>' + (T.kind === 'give' ? 'Change' : 'You gave') + ': ' + fmt(given) + '</b>' + (T.kind === 'fewest' ? ' · ' + c.placed.length + ' piece' + (c.placed.length === 1 ? '' : 's') : '') + '</div>' +
       (locked ? '' : '<div class="tray">' + T.tray.slice().sort(function (a, b) { return a - b; }).map(function (d) { return moneyHtml(d, 'give'); }).join('') + '</div><p><button class="prim wide" data-act="check"' + (c.placed.length ? '' : ' disabled') + '>' + (T.kind === 'give' ? '🤝 Give change' : '💳 Pay') + '</button></p>');
   }
-  if (c.msg) h += '<div class="tip pop">' + c.msg + '</div>';
+  if (c.msg) h += teacher('<p>' + c.msg + '</p>', (c.okNow ? 'cheer' : 'coach') + ' pop');
   if (c.show) h += '<button class="prim wide" data-act="nextTask">Next customer ▶</button>';
   return bar(st.icon + ' ' + st.title, 'home', '<button data-act="sayTask" aria-label="Read aloud">🗣️</button>') + h;
 };
@@ -129,18 +133,20 @@ function onKey(e) {
 function check(c, ok, oneTry) {
   var st = STAGES[c.si], T = c.tasks[c.i];
   if (ok) {
-    var line = pick(GOOD); c.okNow = true; c.msg = '✅ <b>' + line + '</b>'; ding(); say(line); render();
+    if (c.tries === 0) c.streak++; else c.streak = 0;
+    var pr = praise(c, c.tries > 0, null); c.okNow = true; c.msg = esc(pr.text); ding(); say(pr.line); render();
     setTimeout(function () { if (screen === 'task' && ctx === c) nextTask(c); }, 1300); return;
   }
   c.tries++; if (c.tries === 1) c.miss++;
   oops();
-  if (oneTry || c.tries >= 2) { c.show = true; c.msg = 'Let\'s look together. ' + explain(st, T); say('Not quite. Let\'s look together.'); render(); return; }
+  c.streak = 0;
+  if (oneTry || c.tries >= 2) { var wl = talk('wrong'), ek = T.kind === 'pad' ? (T.budget ? 'budget' : 'add') : T.kind; c.show = true; c.msg = esc(named(wl, me())) + '</p><p>' + explain(st, T); say([wl, DATA.explain[ek]]); render(); return; }
   var g = sum(c.placed);
   if (T.kind === 'pad') c.msg = T.budget ? 'Not quite. Add up the shopping first, then take it away from ' + fmt(T.budget) + '.' : 'Not quite. Add the prices again: tens first, then ones.';
   else if (T.kind === 'fewest' && g === T.answer) c.msg = 'That is the right amount! But you can do it with <b>' + T.best + '</b> notes and coins. Swap small coins for bigger ones.';
-  else c.msg = 'You gave ' + fmt(g) + '. That is <b>' + fmt(Math.abs(T.answer - g)) + ' too ' + (g < T.answer ? 'little' : 'much') + '</b>.' + (g > T.answer ? ' Tap money to take it back.' : '');
+  else c.msg = (T.kind === 'give' ? 'Your change is ' : 'You gave ') + fmt(g) + '. That is <b>' + fmt(Math.abs(T.answer - g)) + ' too ' + (g < T.answer ? 'little' : 'much') + '</b>.' + (g > T.answer ? ' Tap money to take it back.' : '');
   if (T.kind === 'pad') c.v = '';
-  say('Nearly! Have another look.'); render();
+  var hl = talk('hint'); c.msg = esc(hl) + '</p><p>' + c.msg; say(hl); render();
   var el = $('#counter') || $('#amt'); if (el) el.classList.add('shake');
 }
 ACTS.nextTask = function () { nextTask(ctx); };
@@ -154,12 +160,14 @@ function finishStage(c) {
   var p = me(), st = STAGES[c.si], s = c.miss <= 1 ? 3 : c.miss <= 3 ? 2 : 1, before = totalStars(p);
   if (s > (p.st[st.id] || 0)) p.st[st.id] = s; save();
   var after = totalStars(p), newDec = DECOR.filter(function (d) { return before < d[0] && after >= d[0]; });
-  go('stageDone', { si: c.si, stars: s, miss: c.miss, dec: newDec });
-  say('Stage complete!'); if (s === 3 || newDec.length) { fanfare(); confetti(26, ['🪙', '💵', '⭐', '🎉']); } else ding();
+  setMemo(p, 'Last time we worked on ' + st.memo + (c.miss >= 3 ? ', and some of it was tricky.' : ', and you did really well.'), c.miss >= 3); save();
+  var rk = reflectKind((PER - c.miss) / PER);
+  go('stageDone', { si: c.si, stars: s, miss: c.miss, dec: newDec, rk: rk });
+  say(['Stage complete!', talk(rk)]); if (s === 3 || newDec.length) { fanfare(); confetti(26, ['🪙', '💵', '⭐', '🎉']); } else ding();
 }
 VIEWS.stageDone = function (c) {
   var p = me(), st = STAGES[c.si], nx = c.si + 1 < STAGES.length && unlocked(p, c.si + 1) ? c.si + 1 : -1;
-  return bar('Stage complete', 'home') + '<div class="card center pop"><div style="font-size:44px">' + stars(c.stars) + '</div><h2 style="margin-top:6px">' + st.icon + ' ' + st.title + '</h2>' +
+  return bar('Stage complete', 'home') + teacher('<p>' + esc(named(TALK[c.rk][0], p, true)) + '</p>' + (c.miss >= 3 ? '<p>' + esc(st.lesson[1]) + '</p>' : ''), 'cheer') + '<div class="card center pop"><div style="font-size:44px">' + stars(c.stars) + '</div><h2 style="margin-top:6px">' + st.icon + ' ' + st.title + '</h2>' +
     '<p>' + (PER - c.miss) + ' of ' + PER + ' customers right first time.</p>' + (c.dec.length ? '<p><b>Your shop gets ' + c.dec.map(function (d) { return d[2] + ' ' + d[1]; }).join(' and ') + '!</b></p>' : '') + '</div>' +
     '<div class="grid2"><button class="yel" data-act="stage" data-i="' + c.si + '">🔁 Play again</button>' + (nx >= 0 ? '<button class="prim" data-act="stage" data-i="' + nx + '">Next: ' + STAGES[nx].icon + ' ' + STAGES[nx].title + '</button>' : '<button data-go="home">🏪 Shop</button>') + '</div>' +
     '<p><button class="wide" data-go="home">🏪 Back to the shop</button></p>';

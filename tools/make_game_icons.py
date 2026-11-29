@@ -29,6 +29,27 @@ ART = {
       <g><rect x="182" y="150" width="148" height="148" rx="26" fill="#ffd23f" stroke="{INK}" stroke-width="12"/><text x="256" y="262" text-anchor="middle" font-family="B" font-size="120" fill="{INK}">a</text></g>
       <g transform="rotate(10 372 270)"><rect x="298" y="196" width="148" height="148" rx="26" fill="#ffd23f" stroke="{INK}" stroke-width="12"/><text x="372" y="306" text-anchor="middle" font-family="B" font-size="120" fill="{INK}">t</text></g>
       <circle cx="140" cy="410" r="16" fill="#fff" opacity=".8"/><circle cx="196" cy="438" r="10" fill="#fff" opacity=".8"/><circle cx="372" cy="420" r="13" fill="#fff" opacity=".8"/>"""),
+    "lingo": dict(bg="#7a4fd8", title="Lingo Lagoon", sub="Words in 5 languages, ages 5 to 12", emo="🗣️ 🐶 🍎 🎨 🏠", svg=f"""
+      <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
+      <path d="M70 120 h230 a30 30 0 0 1 30 30 v90 a30 30 0 0 1 -30 30 h-150 l-50 44 v-44 h-30 a30 30 0 0 1 -30 -30 v-90 a30 30 0 0 1 30 -30 z" fill="#ffd23f" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>
+      <text x="185" y="228" text-anchor="middle" font-family="B" font-size="82" fill="{INK}">Hallo!</text>
+      <path d="M212 270 h230 a30 30 0 0 1 30 30 v80 a30 30 0 0 1 -30 30 h-30 v44 l-50 -44 h-150 a30 30 0 0 1 -30 -30 v-80 a30 30 0 0 1 30 -30 z" fill="#ffffff" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>
+      <text x="327" y="370" text-anchor="middle" font-family="B" font-size="82" fill="{INK}">Hola!</text>"""),
+    "clock": dict(bg="#e8920c", title="Clock Cove", sub="Telling the time, ages 6 to 10", emo="🕰️ ☀️ 🌙 🚌 ⏱️", svg=f"""
+      <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
+      <circle cx="256" cy="262" r="170" fill="#ffffff" stroke="{INK}" stroke-width="14"/>
+      {''.join(f'<line x1="{256 + 150 * __import__("math").sin(i * 0.5236):.1f}" y1="{262 - 150 * __import__("math").cos(i * 0.5236):.1f}" x2="{256 + 128 * __import__("math").sin(i * 0.5236):.1f}" y2="{262 - 128 * __import__("math").cos(i * 0.5236):.1f}" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>' for i in range(12))}
+      <line x1="256" y1="262" x2="190" y2="200" stroke="#ff7a1a" stroke-width="22" stroke-linecap="round"/>
+      <line x1="256" y1="262" x2="352" y2="160" stroke="#2f5bea" stroke-width="14" stroke-linecap="round"/>
+      <circle cx="256" cy="262" r="16" fill="{INK}"/>"""),
+    "sort": dict(bg="#2f9e5b", title="Science Sort", sub="Sort, think and explain, ages 6 to 12", emo="🔬 🐘 🧲 🧊 🦁", svg=f"""
+      <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
+      <rect x="72" y="300" width="160" height="130" rx="20" fill="#ffd23f" stroke="{INK}" stroke-width="12"/>
+      <rect x="280" y="300" width="160" height="130" rx="20" fill="#4fc3ff" stroke="{INK}" stroke-width="12"/>
+      <circle cx="152" cy="190" r="62" fill="#7ccf3f" stroke="{INK}" stroke-width="12"/>
+      <path d="M152 140 q30 50 0 100 q-30 -50 0 -100 z" fill="#2f9e5b" stroke="{INK}" stroke-width="6"/>
+      <polygon points="360,128 420,236 300,236" fill="#ff8a8a" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M152 262 v28 M360 250 v40" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>"""),
 }
 
 

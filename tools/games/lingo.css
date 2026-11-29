@@ -1,0 +1,37 @@
+:root { --band: #7a4fd8; --band2: #b89cff; }
+body { background: #f3eeff; }
+.hero { background: linear-gradient(180deg, #8a5be8, #6a3fc8); }
+.topics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.topic { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; min-height: 112px; }
+.topic .ic { font-size: 36px; line-height: 1.1; }
+.topic b { font-size: 17px; line-height: 1.15; }
+.topic .stars { font-size: 16px; }
+button.lang { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; font-size: 21px; }
+button.lang span { font-family: "Baloo 2", sans-serif; color: var(--band); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.lcard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; min-height: 140px; }
+.lcard.heard { background: #f1e9ff; }
+.lcard .en { color: var(--soft); font-size: 13px; }
+.pic { font-size: 44px; line-height: 1.1; }
+.pic.big { font-size: 92px; }
+.swatch { display: inline-block; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--ink); }
+.swatch.big { width: 110px; height: 110px; }
+.wd { display: inline-flex; flex-direction: column; align-items: center; font-family: "Baloo 2", "Nunito", sans-serif; font-weight: 800; font-size: 22px; line-height: 1.15; }
+.wd .py { font-family: "Nunito", sans-serif; font-weight: 700; font-size: 14px; color: var(--soft); }
+.wd.big { font-size: 34px; }
+.wd.huge { font-size: 46px; }
+.wd.huge .py, .wd.big .py { font-size: 18px; }
+.qbox { min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.hearbig { font-size: 52px; width: 110px; height: 110px; border-radius: 50%; padding: 0; }
+.opt { min-height: 96px; padding: 6px; }
+.optp .pic { font-size: 54px; }
+.opt.right { background: #c9f2b0; }
+.opt.wrong { background: #ffc0c0; }
+.mcols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mitem { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 72px; margin: 6px 0; padding: 4px; }
+.mitem .pic { font-size: 40px; }
+.mitem .swatch { width: 40px; height: 40px; }
+.mitem.on { background: var(--yellow); }
+.mitem.done { background: #c9f2b0; opacity: .75; }
+.pic.small { font-size: 26px; vertical-align: -4px; }
+.swatch.small { width: 24px; height: 24px; vertical-align: -5px; }

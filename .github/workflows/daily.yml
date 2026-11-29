@@ -91,12 +91,14 @@ jobs:
         run: |
           pip install -q kokoro-onnx sherpa-onnx numpy
           python3 tools/make_free_voices.py --only-missing --minutes 40
-      - name: Record new lines of the learning games (games/*/voice) with the free English voice
+      - name: Record new lines of the learning games (games/*/voice) with the free voices
         continue-on-error: true
         timeout-minutes: 20
         run: |
           for d in games/*/voice; do
-            [ -f "$d/lines.json" ] && CC_VOICE_DIR="$d" python3 tools/make_free_voices.py --lang en --only-missing --minutes 5
+            [ -f "$d/lines.json" ] || continue
+            CC_VOICE_DIR="$d" python3 tools/make_af_recordings.py || true
+            CC_VOICE_DIR="$d" python3 tools/make_free_voices.py --lang en,es,fr,pt,zh --only-missing --minutes 5 || true
           done
       - name: Save the recordings in the repository
         id: save

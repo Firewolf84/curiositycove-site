@@ -1,0 +1,27 @@
+{
+  "name": "Miss Emma",
+  "face": "👩🏽‍🏫",
+  "talk": {
+    "hello": ["Hello! I'm Miss Emma, your teacher. We're going to learn together, one step at a time."],
+    "welcome": ["Welcome back! I'm so glad you're here.", "Hello again! Let's learn something together.", "Lovely to see you! I'm ready when you are."],
+    "trickyFirst": ["Shall we start with the ones that were tricky last time?"],
+    "start": ["Let's begin. Take your time.", "Here we go. You can do this!", "Ready? Let's start."],
+    "right": ["Yes! That's it.", "Spot on.", "You worked that out nicely.", "Well done!", "Brilliant!", "That's right!", "Good thinking!", "Lovely!"],
+    "fast": ["Quick as a flash!"],
+    "slowRight": ["Good. You took your time and got it right."],
+    "streak3": ["Three in a row! You're getting the hang of this."],
+    "streak5": ["Five in a row! Your brain is really working hard."],
+    "streak10": ["Ten in a row! I'm so proud of you."],
+    "fixed": ["You fixed it! That's exactly how we learn.", "Yes! You had another go and got it."],
+    "wrong": ["Not quite. Let's work it out together.", "Nearly! Let's look at it together.", "Good try. Mistakes help us learn. Let me show you."],
+    "hint": ["Have another look. You're very close.", "Try once more. I think you've nearly got it."],
+    "againEnd": ["We'll come back to this one at the end."],
+    "endGreat": ["What a brilliant round! You should be really proud of yourself."],
+    "endGood": ["Good work! You're getting better every time."],
+    "endTry": ["Well done for keeping going. It gets easier with practice. Let's try again soon."],
+    "practise": ["Let's practise the tricky ones together."],
+    "yourTurn": ["Now it's your turn."],
+    "listen": ["Listen carefully."],
+    "bye": ["See you next time!"]
+  }
+}

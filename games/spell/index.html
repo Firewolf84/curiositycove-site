@@ -89,6 +89,18 @@ a.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
 input[type=text] { font: inherit; font-size: 22px; width: 100%; padding: 10px 14px; border: 3px solid var(--ink); border-radius: 16px; }
 .foot { margin-top: 26px; font-size: 14px; color: var(--soft); text-align: center; }
 .foot a { color: var(--soft); }
+.teacher { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+.teacher .tface { font-size: 50px; line-height: 1; flex: 0 0 auto; filter: drop-shadow(0 3px 0 rgba(29,26,46,.15)); }
+.teacher .tsay { position: relative; flex: 1; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 8px 14px 10px; box-shadow: 0 4px 0 var(--ink); font-size: 18px; }
+.teacher .tsay::before { content: ""; position: absolute; left: -12px; top: 18px; border: 9px solid transparent; border-right-color: var(--ink); border-left: 0; }
+.teacher .tname { display: block; font-size: 13px; font-weight: 800; color: var(--band); text-transform: uppercase; letter-spacing: .5px; }
+.teacher .tsay p { margin: 4px 0; }
+.teacher.hello .tsay { background: #fffdf3; }
+.teacher.coach .tsay { background: #fff8d6; }
+.teacher.cheer .tsay { background: #effbe6; }
+.teacher.small .tface { font-size: 38px; }
+.teacher.small .tsay { font-size: 16px; padding: 6px 12px; }
+.lessonstep { min-height: 92px; }
 
 :root { --band: #13a39a; --band2: #7fe0d0; }
 body { background: #eafaf7; }
@@ -120,7 +132,8 @@ body { background: #eafaf7; }
 <script>
 (function () {
 'use strict';
-var DATA = {"voice":["Listen, then spell the word.","Brilliant spelling!","Well done!","Great job!","Super!","Nearly! The green letters are right. Try again.","Let's look at this word together.","Set complete!"],"stages":[["Starter","🐣","5+"],["Explorer","🚀","6+"],["Star","🌟","7+"],["Champion","🏆","8+"]],"sets":[{"id":"a","stage":0,"title":"Short a","icon":"🐱","creature":"🐠","decoys":2,"hl":"a","intro":"These words have a short a sound, like in cat. Say each sound slowly, then write a letter for each sound.","words":[["cat","🐱","The cat is asleep on the mat."],["hat","🎩","Put on your sun hat."],["map","🗺️","We look at the map."],["bag","👜","My lunch is in my bag."],["jam","🍓","I like jam on my bread."],["van","🚐","The van is red."],["cap","🧢","Dad has a blue cap."],["pan","🍳","Mum cooks eggs in a pan."],["rat","🐀","A rat ran under the bed."],["ant","🐜","An ant is very small."]]},{"id":"ei","stage":0,"title":"Short e and i","icon":"🐷","creature":"🐟","decoys":2,"hl":"e|i","intro":"Listen for the middle sound. Short e, like in bed. Short i, like in pig.","words":[["bed","🛏️","I go to bed at seven."],["hen","🐔","The hen has six eggs."],["pen","🖊️","Write your name with a pen."],["ten","🔟","I have ten toes."],["web","🕸️","A spider made a web."],["pig","🐷","The pig rolls in the mud."],["pin","📌","Put a pin in the map."],["six","6️⃣","My sister is six."],["bin","🗑️","Put the paper in the bin."],["zip","🤐","Zip up your jacket."]]},{"id":"ou","stage":0,"title":"Short o and u","icon":"🦊","creature":"🦀","decoys":2,"hl":"o|u","intro":"Listen for the middle sound. Short o, like in dog. Short u, like in sun.","words":[["dog","🐶","The dog wags its tail."],["fox","🦊","A fox has a bushy tail."],["box","📦","The toys are in the box."],["pot","🍲","The soup is in the pot."],["log","🪵","A frog sits on a log."],["sun","☀️","The sun is hot today."],["bus","🚌","We go to school by bus."],["cup","☕","A cup of tea for Gran."],["bug","🐛","A bug is on the leaf."],["nut","🥜","The monkey eats a nut."]]},{"id":"blend","stage":1,"title":"Two letters together","icon":"🐸","creature":"🐙","decoys":3,"hl":"fr|cr|dr|sw|st|mp|nd|lk|nt","intro":"Some words start or end with two sounds side by side, like f r in frog. Say every sound, and don't miss one.","words":[["frog","🐸","The frog can jump far."],["crab","🦀","A crab walks sideways."],["drum","🥁","Bang the drum!"],["swim","🏊","Fish swim in the sea."],["stop","🛑","Stop at the red light."],["nest","🐦","The bird sits on its nest."],["lamp","💡","Switch on the lamp."],["hand","✋","Hold my hand."],["milk","🥛","I drink a glass of milk."],["tent","⛺","We sleep in a tent."]]},{"id":"digraph","stage":1,"title":"sh, ch, th, ck, ng","icon":"🚢","creature":"🐡","decoys":3,"hl":"sh|ch|th|ck|ng|ll","intro":"Two letters can make one sound. s h says sh, c h says ch, t h says th, c k says ck, and n g says ng.","words":[["ship","🚢","The ship sails on the sea."],["fish","🐟","The fish swims fast."],["shell","🐚","I found a shell on the beach."],["chip","🍟","Can I have a chip?"],["lunch","🥪","We eat lunch at one o'clock."],["bath","🛁","I have a bath at night."],["duck","🦆","The duck swims in the pond."],["sock","🧦","I lost a sock."],["ring","💍","Gran has a gold ring."],["king","🤴","The king has a crown."]]},{"id":"magic","stage":1,"title":"Magic e","icon":"🎂","creature":"🐬","decoys":3,"hl":"e$","intro":"A silent e at the end of a word makes the vowel say its name. Cap becomes cape, kit becomes kite.","words":[["cake","🎂","We have cake on my birthday."],["lake","🏞️","We swim in the lake."],["bike","🚲","I ride my bike to the park."],["kite","🪁","The kite flies high."],["bone","🦴","The dog has a bone."],["rope","🪢","Hold on to the rope."],["cube","🧊","An ice cube is cold."],["nose","👃","I smell with my nose."],["hive","🐝","Bees live in a hive."],["game","🎲","Let's play a game."]]},{"id":"team","stage":2,"title":"Vowel teams","icon":"🚂","creature":"🐢","decoys":4,"hl":"ai|oa|ee|oo|ar|ay","intro":"Two letters can work as a team to make one sound: a i in rain, o a in boat, e e in tree, o o in moon, a r in star and a y in play.","words":[["rain","🌧️","The rain makes puddles."],["train","🚂","The train is very long."],["boat","⛵","The boat sails on the lake."],["coat","🧥","Put on your warm coat."],["seed","🌱","Plant a seed in the soil."],["tree","🌳","The tree has green leaves."],["moon","🌙","The moon shines at night."],["book","📖","Read me a book, please."],["star","⭐","I can see a bright star."],["play","🧸","We play in the garden."]]},{"id":"tricky","stage":2,"title":"Tricky words","icon":"🤔","creature":"🦞","decoys":4,"hl":"","intro":"Tricky words don't follow the usual sound rules, so we learn them by heart. Look at the word, say the letters, then spell it.","words":[["said","💬","Mum said yes."],["they","👫","They are my friends."],["have","🐾","I have two pets."],["come","👋","Please come to my party."],["some","🧃","Can I have some juice?"],["were","⏰","We were late for school."],["there","👉","Put the box over there."],["your","👕","Is this your jersey?"],["what","❓","What is your name?"],["friend","🤝","My friend is kind."]]},{"id":"two","stage":2,"title":"Two beats","icon":"🐰","creature":"🦑","decoys":4,"hl":"","intro":"These words have two beats. Clap them: rab, bit. Spell one beat at a time.","words":[["rabbit","🐰","The rabbit hops away.","rab-bit"],["kitten","🐱","The kitten plays with string.","kit-ten"],["garden","🌷","We grow carrots in the garden.","gar-den"],["picnic","🥪","We have a picnic in the park.","pic-nic"],["sunset","🌅","The sunset is orange and pink.","sun-set"],["basket","🧺","Put the apples in the basket.","bas-ket"],["pencil","✏️","Write with a pencil.","pen-cil"],["window","🪟","Open the window, please.","win-dow"],["monkey","🐒","The monkey climbs a tree.","mon-key"],["dentist","🦷","The dentist checks my teeth.","den-tist"]]},{"id":"ight","stage":3,"title":"ight, ould, ough","icon":"🌃","creature":"🐳","decoys":5,"hl":"ight|ould|ough","intro":"Some letter groups look odd but are very common. i g h t says ite, o u l d says ood, and o u g h can say or, oo or uff.","words":[["night","🌃","The stars come out at night."],["light","💡","Switch off the light."],["right","✅","That answer is right."],["could","🤔","I could see the sea."],["would","🫖","Would you like some tea?"],["should","☝️","You should wear a hat."],["bought","🛍️","Mum bought new shoes."],["thought","💭","I thought it would rain."],["through","🚪","We walked through the gate."],["enough","🍽️","I have had enough, thank you."]]},{"id":"silent","stage":3,"title":"Silent letters","icon":"🐑","creature":"🦈","decoys":5,"hl":"","intro":"Some words have a letter we don't say. The k in knee, the w in write, the b in lamb and the t in listen are silent, but we still write them.","words":[["knee","🦵","I fell and hurt my knee.","k"],["knife","🔪","Cut the bread with a knife.","k"],["write","✍️","Write your name here.","w"],["wrong","❌","Oops, that answer is wrong.","w"],["lamb","🐑","The lamb is with its mother.","b"],["thumb","👍","I have a cut on my thumb.","b"],["climb","🧗","We climb the hill.","b"],["island","🏝️","We sailed to the island.","s"],["listen","👂","Listen to the birds.","t"],["castle","🏰","The king lives in a castle.","t"]]},{"id":"hard","stage":3,"title":"Tricky spellings","icon":"🏆","creature":"🐊","decoys":5,"hl":"","intro":"These words are often spelt wrong, even by grown-ups. Say them in a funny way to remember the letters: Feb-ru-ary, Wed-nes-day, be-a-u-ti-ful.","words":[["because","🔗","I smiled because I was happy.","be-cause"],["people","👥","Many people came to the show.","peo-ple"],["beautiful","🌸","What a beautiful flower!","beau-ti-ful"],["different","🍂","Every leaf is different.","dif-fer-ent"],["February","📅","My birthday is in February.","Feb-ru-ar-y"],["Wednesday","🏊","We swim on Wednesday.","Wed-nes-day"],["library","📚","We borrow books from the library.","li-brar-y"],["believe","🌟","I believe you can do it!","be-lieve"],["surprise","🎁","We planned a surprise party.","sur-prise"],["difficult","🧩","This puzzle is difficult.","dif-fi-cult"]]}]};
+var TEACH = {"name":"Miss Emma","face":"👩🏽‍🏫","talk":{"hello":["Hello! I'm Miss Emma, your teacher. We're going to learn together, one step at a time."],"welcome":["Welcome back! I'm so glad you're here.","Hello again! Let's learn something together.","Lovely to see you! I'm ready when you are."],"trickyFirst":["Shall we start with the ones that were tricky last time?"],"start":["Let's begin. Take your time.","Here we go. You can do this!","Ready? Let's start."],"right":["Yes! That's it.","Spot on.","You worked that out nicely.","Well done!","Brilliant!","That's right!","Good thinking!","Lovely!"],"fast":["Quick as a flash!"],"slowRight":["Good. You took your time and got it right."],"streak3":["Three in a row! You're getting the hang of this."],"streak5":["Five in a row! Your brain is really working hard."],"streak10":["Ten in a row! I'm so proud of you."],"fixed":["You fixed it! That's exactly how we learn.","Yes! You had another go and got it."],"wrong":["Not quite. Let's work it out together.","Nearly! Let's look at it together.","Good try. Mistakes help us learn. Let me show you."],"hint":["Have another look. You're very close.","Try once more. I think you've nearly got it."],"againEnd":["We'll come back to this one at the end."],"endGreat":["What a brilliant round! You should be really proud of yourself."],"endGood":["Good work! You're getting better every time."],"endTry":["Well done for keeping going. It gets easier with practice. Let's try again soon."],"practise":["Let's practise the tricky ones together."],"yourTurn":["Now it's your turn."],"listen":["Listen carefully."],"bye":["See you next time!"]}};
+var DATA = {"voice":["Listen, then spell the word.","Nearly! The green letters are right. Try again.","Let's look at this word together.","Set complete!"],"stages":[["Starter","🐣","5+"],["Explorer","🚀","6+"],["Star","🌟","7+"],["Champion","🏆","8+"]],"sets":[{"id":"a","stage":0,"title":"Short a","icon":"🐱","creature":"🐠","decoys":2,"hl":"a","intro":"These words have a short a sound, like in cat. Say each sound slowly, then write a letter for each sound.","words":[["cat","🐱","The cat is asleep on the mat."],["hat","🎩","Put on your sun hat."],["map","🗺️","We look at the map."],["bag","👜","My lunch is in my bag."],["jam","🍓","I like jam on my bread."],["van","🚐","The van is red."],["cap","🧢","Dad has a blue cap."],["pan","🍳","Mum cooks eggs in a pan."],["rat","🐀","A rat ran under the bed."],["ant","🐜","An ant is very small."]]},{"id":"ei","stage":0,"title":"Short e and i","icon":"🐷","creature":"🐟","decoys":2,"hl":"e|i","intro":"Listen for the middle sound. Short e, like in bed. Short i, like in pig.","words":[["bed","🛏️","I go to bed at seven."],["hen","🐔","The hen has six eggs."],["pen","🖊️","Write your name with a pen."],["ten","🔟","I have ten toes."],["web","🕸️","A spider made a web."],["pig","🐷","The pig rolls in the mud."],["pin","📌","Put a pin in the map."],["six","6️⃣","My sister is six."],["bin","🗑️","Put the paper in the bin."],["zip","🤐","Zip up your jacket."]]},{"id":"ou","stage":0,"title":"Short o and u","icon":"🦊","creature":"🦀","decoys":2,"hl":"o|u","intro":"Listen for the middle sound. Short o, like in dog. Short u, like in sun.","words":[["dog","🐶","The dog wags its tail."],["fox","🦊","A fox has a bushy tail."],["box","📦","The toys are in the box."],["pot","🍲","The soup is in the pot."],["log","🪵","A frog sits on a log."],["sun","☀️","The sun is hot today."],["bus","🚌","We go to school by bus."],["cup","☕","A cup of tea for Gran."],["bug","🐛","A bug is on the leaf."],["nut","🥜","The monkey eats a nut."]]},{"id":"blend","stage":1,"title":"Two letters together","icon":"🐸","creature":"🐙","decoys":3,"hl":"fr|cr|dr|sw|st|mp|nd|lk|nt","intro":"Some words start or end with two sounds side by side, like f r in frog. Say every sound, and don't miss one.","words":[["frog","🐸","The frog can jump far."],["crab","🦀","A crab walks sideways."],["drum","🥁","Bang the drum!"],["swim","🏊","Fish swim in the sea."],["stop","🛑","Stop at the red light."],["nest","🐦","The bird sits on its nest."],["lamp","💡","Switch on the lamp."],["hand","✋","Hold my hand."],["milk","🥛","I drink a glass of milk."],["tent","⛺","We sleep in a tent."]]},{"id":"digraph","stage":1,"title":"sh, ch, th, ck, ng","icon":"🚢","creature":"🐡","decoys":3,"hl":"sh|ch|th|ck|ng|ll","intro":"Two letters can make one sound. s h says sh, c h says ch, t h says th, c k says ck, and n g says ng.","words":[["ship","🚢","The ship sails on the sea."],["fish","🐟","The fish swims fast."],["shell","🐚","I found a shell on the beach."],["chip","🍟","Can I have a chip?"],["lunch","🥪","We eat lunch at one o'clock."],["bath","🛁","I have a bath at night."],["duck","🦆","The duck swims in the pond."],["sock","🧦","I lost a sock."],["ring","💍","Gran has a gold ring."],["king","🤴","The king has a crown."]]},{"id":"magic","stage":1,"title":"Magic e","icon":"🎂","creature":"🐬","decoys":3,"hl":"e$","intro":"A silent e at the end of a word makes the vowel say its name. Cap becomes cape, kit becomes kite.","words":[["cake","🎂","We have cake on my birthday."],["lake","🏞️","We swim in the lake."],["bike","🚲","I ride my bike to the park."],["kite","🪁","The kite flies high."],["bone","🦴","The dog has a bone."],["rope","🪢","Hold on to the rope."],["cube","🧊","An ice cube is cold."],["nose","👃","I smell with my nose."],["hive","🐝","Bees live in a hive."],["game","🎲","Let's play a game."]]},{"id":"team","stage":2,"title":"Vowel teams","icon":"🚂","creature":"🐢","decoys":4,"hl":"ai|oa|ee|oo|ar|ay","intro":"Two letters can work as a team to make one sound: a i in rain, o a in boat, e e in tree, o o in moon, a r in star and a y in play.","words":[["rain","🌧️","The rain makes puddles."],["train","🚂","The train is very long."],["boat","⛵","The boat sails on the lake."],["coat","🧥","Put on your warm coat."],["seed","🌱","Plant a seed in the soil."],["tree","🌳","The tree has green leaves."],["moon","🌙","The moon shines at night."],["book","📖","Read me a book, please."],["star","⭐","I can see a bright star."],["play","🧸","We play in the garden."]]},{"id":"tricky","stage":2,"title":"Tricky words","icon":"🤔","creature":"🦞","decoys":4,"hl":"","intro":"Tricky words don't follow the usual sound rules, so we learn them by heart. Look at the word, say the letters, then spell it.","words":[["said","💬","Mum said yes."],["they","👫","They are my friends."],["have","🐾","I have two pets."],["come","👋","Please come to my party."],["some","🧃","Can I have some juice?"],["were","⏰","We were late for school."],["there","👉","Put the box over there."],["your","👕","Is this your jersey?"],["what","❓","What is your name?"],["friend","🤝","My friend is kind."]]},{"id":"two","stage":2,"title":"Two beats","icon":"🐰","creature":"🦑","decoys":4,"hl":"","intro":"These words have two beats. Clap them: rab, bit. Spell one beat at a time.","words":[["rabbit","🐰","The rabbit hops away.","rab-bit"],["kitten","🐱","The kitten plays with string.","kit-ten"],["garden","🌷","We grow carrots in the garden.","gar-den"],["picnic","🥪","We have a picnic in the park.","pic-nic"],["sunset","🌅","The sunset is orange and pink.","sun-set"],["basket","🧺","Put the apples in the basket.","bas-ket"],["pencil","✏️","Write with a pencil.","pen-cil"],["window","🪟","Open the window, please.","win-dow"],["monkey","🐒","The monkey climbs a tree.","mon-key"],["dentist","🦷","The dentist checks my teeth.","den-tist"]]},{"id":"ight","stage":3,"title":"ight, ould, ough","icon":"🌃","creature":"🐳","decoys":5,"hl":"ight|ould|ough","intro":"Some letter groups look odd but are very common. i g h t says ite, o u l d says ood, and o u g h can say or, oo or uff.","words":[["night","🌃","The stars come out at night."],["light","💡","Switch off the light."],["right","✅","That answer is right."],["could","🤔","I could see the sea."],["would","🫖","Would you like some tea?"],["should","☝️","You should wear a hat."],["bought","🛍️","Mum bought new shoes."],["thought","💭","I thought it would rain."],["through","🚪","We walked through the gate."],["enough","🍽️","I have had enough, thank you."]]},{"id":"silent","stage":3,"title":"Silent letters","icon":"🐑","creature":"🦈","decoys":5,"hl":"","intro":"Some words have a letter we don't say. The k in knee, the w in write, the b in lamb and the t in listen are silent, but we still write them.","words":[["knee","🦵","I fell and hurt my knee.","k"],["knife","🔪","Cut the bread with a knife.","k"],["write","✍️","Write your name here.","w"],["wrong","❌","Oops, that answer is wrong.","w"],["lamb","🐑","The lamb is with its mother.","b"],["thumb","👍","I have a cut on my thumb.","b"],["climb","🧗","We climb the hill.","b"],["island","🏝️","We sailed to the island.","s"],["listen","👂","Listen to the birds.","t"],["castle","🏰","The king lives in a castle.","t"]]},{"id":"hard","stage":3,"title":"Tricky spellings","icon":"🏆","creature":"🐊","decoys":5,"hl":"","intro":"These words are often spelt wrong, even by grown-ups. Say them in a funny way to remember the letters: Feb-ru-ary, Wed-nes-day, be-a-u-ti-ful.","words":[["because","🔗","I smiled because I was happy.","be-cause"],["people","👥","Many people came to the show.","peo-ple"],["beautiful","🌸","What a beautiful flower!","beau-ti-ful"],["different","🍂","Every leaf is different.","dif-fer-ent"],["February","📅","My birthday is in February.","Feb-ru-ar-y"],["Wednesday","🏊","We swim on Wednesday.","Wed-nes-day"],["library","📚","We borrow books from the library.","li-brar-y"],["believe","🌟","I believe you can do it!","be-lieve"],["surprise","🎁","We planned a surprise party.","sur-prise"],["difficult","🧩","This puzzle is difficult.","dif-fi-cult"]]}],"explain":{"silent":"The coloured letter is silent, but we still write it.","magic":"The silent e makes the vowel say its name.","hl":"Look at the coloured letters. They work together to make one sound.","plain":"Say the letters out loud as you look at the word."}};
 /* Curiosity Cove games kit: shared by every game in /games/ (built by tools/build_games.py).
    Plain ES2017 (no optional chaining, no modules) so it runs on older iPads. Each game adds VIEWS, ACTS and newPlayer(). */
 var GAME = window.GAME_META || { id: 'game', title: 'Game' };
@@ -154,10 +167,12 @@ function render() {
   var v = VIEWS[screen] || VIEWS.home;
   document.getElementById('app').innerHTML = v(ctx) + foot();
   if (AFTER[screen]) AFTER[screen](ctx);
+  var tc = document.querySelector('.teacher.coach.pop'); /* make sure Miss Emma's help is on screen */
+  if (tc) { try { var r = tc.getBoundingClientRect(); if (r.bottom > window.innerHeight || r.top < 0) tc.scrollIntoView(false); } catch (e) {} }
 }
-function bar(title, back, extra) {
+function bar(title, back, extra, backCtx) {
   var p = me();
-  return '<div class="bar">' + (back ? '<button data-go="' + back + '" aria-label="Back">◀</button>' : '<a class="btn" href="../../" aria-label="Curiosity Cove home">🏠</a>') +
+  return '<div class="bar">' + (back ? '<button data-go="' + back + '"' + (backCtx ? ' data-ctx=\'' + esc(JSON.stringify(backCtx)) + '\'' : '') + ' aria-label="Back">◀</button>' : '<a class="btn" href="../../" aria-label="Curiosity Cove home">🏠</a>') +
     '<h2>' + title + '</h2>' + (extra || '') +
     '<button data-act="sound" aria-label="Sound on or off">' + (DB.sound ? '🔊' : '🔇') + '</button>' +
     (p && !back ? '<button data-go="players" aria-label="Change player">' + p.av + '</button>' : '') + '</div>';
@@ -242,18 +257,18 @@ function unlock() { var c = actx(); if (!c) return; try { var b = c.createBuffer
 document.addEventListener('touchend', unlock, true); document.addEventListener('click', unlock, true);
 
 /* ---------- voice: recorded lines (voice/<hash>.mp3), else the device voice ---------- */
-var VOX = {}, voxBufs = {}, voxSrc = null, voxSeq = 0, ttsVoice = null;
+var VOX = {}, VOX_EXT = {}, TVOX = {}, voxBufs = {}, voxSrc = null, voxSeq = 0, ttsVoice = null; /* VOX_EXT: line hash → recording in ../../learn/voice; TVOX: Miss Emma's shared lines in ../teacher/voice */
 function vhash(t) { t = String(t).trim(); var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
 function pickVoice() { try { var vs = speechSynthesis.getVoices(), f = function (re, l) { return vs.filter(function (v) { return re.test(v.lang) && (!l || l.test(v.name)); })[0]; }; ttsVoice = f(/en[-_]GB/i, /female|serena|kate|martha|libby|sonia|maisie|stephanie|susan|hazel/i) || f(/en[-_](GB|ZA|IE|AU)/i) || f(/^en/i) || null; } catch (e) {} }
 if (window.speechSynthesis) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
-if (GAME.voice) { try { fetch('voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { VOX = j || {}; }).catch(function () {}); } catch (e) {} }
+if (GAME.voice) { try { fetch('voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { VOX = j || {}; }).catch(function () {}); fetch('../teacher/voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { TVOX = j || {}; }).catch(function () {}); } catch (e) {} }
 function voxLoad(t, cb) {
-  var h = vhash(t); if (!VOX[h]) return cb(null);
+  var h = vhash(t), ext = VOX_EXT[h], tv = !VOX[h] && !ext && TVOX[h]; if (!VOX[h] && !ext && !tv) return cb(null);
   var b = voxBufs[h]; if (b && b.buf) return cb(b.buf); if (b) { b.cbs.push(cb); return; }
   b = voxBufs[h] = { buf: null, cbs: [cb] };
   var c = actx(), done = function (x) { b.buf = x; if (!x) delete voxBufs[h]; var l = b.cbs; b.cbs = []; l.forEach(function (f) { f(x); }); };
   if (!c) return done(null);
-  fetch('voice/' + h + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { c.decodeAudioData(a, function (x) { done(x); }, function () { done(null); }); }).catch(function () { done(null); });
+  fetch(ext ? '../../learn/voice/' + ext + '.mp3' : tv ? '../teacher/voice/' + h + '.mp3' : 'voice/' + h + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { c.decodeAudioData(a, function (x) { done(x); }, function () { done(null); }); }).catch(function () { done(null); });
 }
 function hush() { voxSeq++; try { if (voxSrc) voxSrc.stop(); } catch (e) {} voxSrc = null; if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {} }
 function say(parts, done) {
@@ -266,10 +281,53 @@ function say(parts, done) {
   })();
 }
 function playBuf(buf, cb) { var c = actx(); if (!c) return cb(); try { var s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = function () { if (voxSrc === s) voxSrc = null; setTimeout(cb, 220); }; voxSrc = s; s.start(0); } catch (e) { cb(); } }
+var TTS_LANG = { af: 'af', es: 'es', fr: 'fr', pt: 'pt', zh: 'zh' };
 function ttsSpeak(t, cb) {
   if (!window.speechSynthesis) return cb && cb();
-  try { var u = new SpeechSynthesisUtterance(t), fired = false; if (ttsVoice) u.voice = ttsVoice; u.lang = ttsVoice ? ttsVoice.lang : 'en-GB'; u.rate = 0.9; u.onend = u.onerror = function () { if (!fired) { fired = true; if (cb) cb(); } }; speechSynthesis.speak(u); } catch (e) { if (cb) cb(); }
+  var m = /^(af|es|fr|pt|zh):(.*)$/.exec(t), v = ttsVoice, lang = v ? v.lang : 'en-GB';
+  if (m) { /* a word in another language: only a voice for that language may read it */
+    t = m[2]; v = null; try { var re = new RegExp('^' + TTS_LANG[m[1]] + '([-_]|$)', 'i'); v = speechSynthesis.getVoices().filter(function (x) { return re.test(x.lang); })[0] || null; } catch (e) {}
+    if (!v) return cb && cb(); lang = v.lang;
+  }
+  try { var u = new SpeechSynthesisUtterance(t), fired = false; if (v) u.voice = v; u.lang = lang; u.rate = 0.9; u.onend = u.onerror = function () { if (!fired) { fired = true; if (cb) cb(); } }; speechSynthesis.speak(u); } catch (e) { if (cb) cb(); }
 }
+
+/* ---------- Miss Emma, the teacher ---------- */
+var TALK = TEACH.talk, greeted = false;
+function talk(kind) { var a = TALK[kind] || []; return a.length ? pick(a) : ''; }
+function named(line, p, always) { /* "Well done!" → "Well done, Zoe!" now and then */
+  if (!p || !line || (!always && Math.random() < 0.6)) return line;
+  var m = /^(.*?)([.!?])$/.exec(line); return m && line.length < 40 ? m[1] + ', ' + p.name + m[2] : line;
+}
+function stripTags(h) { return String(h).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"'); }
+function teacher(html, cls) { return '<div class="teacher' + (cls ? ' ' + cls : '') + '"><span class="tface" aria-hidden="true">' + TEACH.face + '</span><div class="tsay"><span class="tname">' + TEACH.name + '</span>' + html + '</div></div>'; }
+/* praise for a right answer: c.streak (after this answer), fixed = right after a mistake, ms = time taken */
+function praise(c, fixed, ms) {
+  var kind = fixed ? 'fixed' : c.streak === 10 ? 'streak10' : c.streak === 5 ? 'streak5' : c.streak === 3 ? 'streak3' : (ms && ms < 2500 && Math.random() < 0.3) ? 'fast' : (ms && ms > 9000) ? 'slowRight' : 'right';
+  var line = talk(kind); return { kind: kind, line: line, text: named(line, me()), big: kind !== 'right' && kind !== 'fast' };
+}
+function reflectKind(acc) { return acc >= 0.9 ? 'endGreat' : acc >= 0.7 ? 'endGood' : 'endTry'; }
+/* the greeting on a game's home screen; memo = what this child found tricky last time */
+function greeting(p, extra) {
+  var first = !p.met, line = first ? talk('hello') : talk('welcome'), memo = p.memo && p.memo.text;
+  var html = '<p>' + esc(first ? line.replace("Hello!", 'Hello, ' + p.name + '!') : named(line, p, true)) + '</p>' + (memo && !first ? '<p>' + esc(memo) + '</p>' : '') + (extra || '');
+  if (!greeted) { greeted = true; setTimeout(function () { if (screen === 'home') say(memo && !first && p.memo.tricky ? [line, talk('trickyFirst')] : [line]); }, 300); }
+  if (first) { p.met = today(); save(); }
+  return teacher(html, 'hello');
+}
+function setMemo(p, text, tricky) { p.memo = { text: text, tricky: !!tricky, when: today() }; }
+/* a short lesson: Miss Emma explains one step at a time (each step's text is a recorded line) */
+function startLesson(o) { go('lesson', { title: o.title, steps: o.steps, i: 0, onDone: o.onDone, doneLabel: o.doneLabel || "Let's start ▶", back: o.back || 'home', backCtx: o.backCtx }); }
+VIEWS.lesson = function (c) {
+  var st = c.steps[c.i], last = c.i >= c.steps.length - 1;
+  return bar(c.title, c.back, '', c.backCtx) + '<div class="row" style="margin:2px 0 4px"><div class="prog" style="flex:5"><i style="width:' + Math.round(100 * (c.i + 1) / c.steps.length) + '%"></i></div><div class="small mut" style="flex:0 0 auto">' + (c.i + 1) + ' of ' + c.steps.length + '</div></div>' +
+    teacher('<p>' + esc(st[0]) + '</p><button class="ghost" data-act="lessonSay" aria-label="Say it again" style="min-height:36px;padding:0">🔊 Again</button>', 'lessonstep pop') + (st[1] ? '<div class="card flat center">' + st[1] + '</div>' : '') +
+    '<div class="grid2" style="margin-top:12px"><button data-act="lessonPrev"' + (c.i ? '' : ' disabled') + '>◀ Back</button><button class="prim" data-act="lessonNext">' + (last ? c.doneLabel : 'Next ▶') + '</button></div>';
+};
+AFTER.lesson = function (c) { say(c.steps[c.i][0]); };
+ACTS.lessonNext = function () { var c = ctx; if (c.i < c.steps.length - 1) { c.i++; render(); } else if (c.onDone) c.onDone(); };
+ACTS.lessonPrev = function () { var c = ctx; if (c.i > 0) { c.i--; render(); } };
+ACTS.lessonSay = function () { say(ctx.steps[ctx.i][0]); };
 
 /* ---------- offline ---------- */
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
@@ -277,7 +335,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navi
 /* ---------- Spelling Splash ---------- */
 var SETS = DATA.sets, STG = DATA.stages, WORD = {};
 SETS.forEach(function (s, si) { s.words.forEach(function (w) { WORD[w[0]] = { si: si, w: w }; }); });
-var PRAISE = ['Brilliant spelling!', 'Well done!', 'Great job!', 'Super!'];
 function newPlayer() { return { sets: {}, tank: [], miss: {}, spelt: 0 }; }
 function setStars(n, of) { var r = n / of; return r >= 0.9 ? 3 : r >= 0.7 ? 2 : 1; }
 
@@ -285,8 +342,8 @@ function setStars(n, of) { var r = n / of; return r >= 0.9 ? 3 : r >= 0.7 ? 2 : 
 VIEWS.home = function () {
   var p = me(), tricky = Object.keys(p.miss).length;
   return bar('Spelling Splash') +
-    '<div class="hero"><h1>🔤 Spelling Splash</h1><p>Hi ' + esc(p.name) + '! Listen to a word, then build it.</p><div class="tank">' + (p.tank.length ? p.tank.join(' ') : '<span class="small" style="letter-spacing:0">Finish a set to add a sea creature to your tank.</span>') + '</div></div>' +
-    '<div class="menu">' + (tricky ? '<button class="yel" data-act="trickySet"><span class="ic">🎯</span><span>My tricky words (' + tricky + ')<small>Words you are still learning.</small></span></button>' : '') +
+    '<div class="hero"><h1>🔤 Spelling Splash</h1><p>Listen to a word, then build it with Miss Emma.</p><div class="tank">' + (p.tank.length ? p.tank.join(' ') : '<span class="small" style="letter-spacing:0">Finish a set to add a sea creature to your tank.</span>') + '</div></div>' +
+    greeting(p) + '<div class="menu">' + (tricky ? '<button class="yel" data-act="trickySet"><span class="ic">🎯</span><span>My tricky words (' + tricky + ')<small>Words you are still learning.</small></span></button>' : '') +
     STG.map(function (st, gi) {
       return '<h3 class="stg">' + st[1] + ' ' + st[0] + ' <span class="small mut">ages ' + st[2] + '</span></h3>' + SETS.map(function (s, si) {
         if (s.stage !== gi) return ''; var got = p.sets[s.id] || 0;
@@ -298,7 +355,7 @@ VIEWS.home = function () {
 ACTS.openSet = function (t) { go('intro', { si: +t.getAttribute('data-i') }); };
 VIEWS.intro = function (c) {
   var s = SETS[c.si];
-  return bar(s.icon + ' ' + esc(s.title), 'home') + '<div class="card pop"><h2>' + s.icon + ' ' + esc(s.title) + '</h2><div class="tip">' + esc(s.intro) + ' <button class="ghost" data-act="sayIntro" aria-label="Read aloud">🔊</button></div>' +
+  return bar(s.icon + ' ' + esc(s.title), 'home') + teacher('<p>' + esc(s.intro) + '</p><button class="ghost" data-act="sayIntro" aria-label="Say it again" style="min-height:36px;padding:0">🔊 Again</button>', 'hello pop') + '<div class="card">' +
     '<div class="row" style="justify-content:center">' + s.words.slice(0, 3).map(function (w) { return '<span class="chip big" style="font-size:24px">' + w[1] + ' <span>' + hlWord(w[0], s, w[3]) + '</span></span>'; }).join('') + '</div></div>' +
     '<button class="prim wide" data-act="startSet">▶️ Spell ' + s.words.length + ' words</button>';
 };
@@ -326,6 +383,7 @@ function hlWord(w, s, extra) {
   else if (s.hl) { var re = new RegExp(s.hl, 'g'), m; while ((m = re.exec(w))) { for (j = 0; j < m[0].length; j++) marks[m.index + j] = true; if (!m[0].length) re.lastIndex++; } }
   return w.split('').map(function (ch, n) { return marks[n] ? '<span class="hl">' + esc(ch) + '</span>' : esc(ch); }).join('');
 }
+function explainKey(s) { return s.id === 'silent' ? 'silent' : s.id === 'magic' ? 'magic' : s.hl ? 'hl' : 'plain'; }
 function blanked(sentence, word) { var k = sentence.toLowerCase().indexOf(word.toLowerCase()); return k < 0 ? sentence : esc(sentence.slice(0, k)) + '<span class="blank">' + word.replace(/./g, '_') + '</span>' + esc(sentence.slice(k + word.length)); }
 function setupWord(c) {
   var e = c.list[c.i], s = SETS[e.si], w = e.w[0];
@@ -337,19 +395,19 @@ VIEWS.spell = function (c) {
   var h = '<div class="row" style="margin:4px 0 8px"><div class="prog" style="flex:5"><i style="width:' + Math.round(100 * Math.min(c.i, c.n) / c.n) + '%"></i></div><div style="flex:0 0 auto">' + Math.min(c.i + 1, c.n) + '/' + c.n + (c.i >= c.n ? ' +' : '') + '</div></div>';
   h += '<div class="card center wordcard"><div class="pic">' + w[1] + '</div><p class="sent">' + (c.phase === 'show' || c.phase === 'ok' ? esc(w[2]) : blanked(w[2], w[0])) + '</p><div class="row" style="justify-content:center"><button class="sky" data-act="hear">🔊 Hear it</button></div></div>';
   if (c.phase === 'show') {
-    h += '<div class="card center pop"><p class="small mut">Look carefully:</p><div class="answer">' + hlWord(w[0], s, w[3]) + '</div>' + (w[3] && w[3].indexOf('-') >= 0 ? '<p class="big" style="font-size:26px;color:var(--soft)">' + esc(w[3].split('-').join(' · ')) + '</p>' : '') +
-      '<p class="small">' + (s.id === 'silent' ? 'The coloured letter is silent, but we still write it.' : s.id === 'magic' ? 'The silent e makes the vowel say its name.' : s.hl ? 'Look at the coloured letters: they make one sound together.' : 'Say the letters out loud as you look.') + '</p><p class="small mut">We\'ll try this word again at the end.</p></div>' +
+    h += teacher('<p>' + esc(c.coach || talk('wrong')) + '</p><div class="answer center">' + hlWord(w[0], s, w[3]) + '</div>' + (w[3] && w[3].indexOf('-') >= 0 ? '<p class="big center" style="font-size:26px;color:var(--soft)">' + esc(w[3].split('-').join(' · ')) + '</p>' : '') +
+      '<p>' + esc(DATA.explain[explainKey(s)]) + '</p><p class="small mut">' + esc(talk('againEnd')) + '</p>', 'coach pop') +
       '<button class="prim wide" data-act="nextWord">Got it ▶</button>';
   } else {
     h += '<div class="slots' + (c.word.length > 7 ? ' long' : '') + '" id="slots">' + c.slots.map(function (tid, i) {
       var ch = tid === null ? '' : c.tiles[tid].ch, cls = 'slot' + (c.locked[i] ? ' good' : '') + (c.marks && c.marks[i] === 0 ? ' bad' : '') + (c.phase === 'ok' ? ' good' : '');
       return '<button class="' + cls + '" data-act="slot" data-i="' + i + '" aria-label="Letter ' + (i + 1) + '">' + esc(ch) + '</button>';
     }).join('') + '</div>';
-    if (c.phase === 'ok') h += '<div class="center big ok pop">' + c.okMsg + '</div>';
+    if (c.phase === 'ok') h += teacher('<p>' + esc(c.okMsg) + '</p>', 'cheer small pop');
     else {
       h += '<div class="tiles">' + c.tiles.map(function (t) { return '<button class="tile' + (t.used ? ' used' : '') + '" data-act="tile" data-id="' + t.id + '"' + (t.used ? ' disabled' : '') + '>' + esc(t.ch) + '</button>'; }).join('') + '</div>' +
         '<div class="grid2" style="margin-top:12px"><button data-act="back1">⌫ Undo</button><button class="prim" data-act="checkWord"' + (c.slots.indexOf(null) >= 0 ? ' disabled' : '') + '>✓ Check</button></div>';
-      if (c.tries === 1) h += '<div class="tip small">Nearly! The green letters are right. Fill in the rest.</div>';
+      if (c.tries === 1) h += teacher('<p>Nearly! The green letters are right. Try again.</p>', 'coach small');
     }
   }
   return bar(title, 'home') + h;
@@ -380,8 +438,8 @@ ACTS.checkWord = function () {
     var firstTry = c.tries === 0;
     if (firstTry && c.i < c.n) c.first++;
     if (firstTry) { if (p.miss[w]) { p.miss[w]--; if (p.miss[w] <= 0) delete p.miss[w]; } } else p.miss[w] = (p.miss[w] || 0) + 1;
-    p.spelt++; save();
-    c.phase = 'ok'; c.okMsg = '✓ ' + (firstTry ? pick(PRAISE) : 'Well done!'); render(); ding(); splash(); say(c.okMsg.slice(2));
+    p.spelt++; save(); c.streak = firstTry ? (c.streak || 0) + 1 : 0;
+    var pr = praise(c, !firstTry, null); c.phase = 'ok'; c.okMsg = pr.text; render(); ding(); splash(); say(pr.line);
     setTimeout(function () { if (screen === 'spell' && ctx === c) ACTS.nextWord(); }, 1500); return;
   }
   c.tries++; oops();
@@ -394,7 +452,8 @@ ACTS.checkWord = function () {
   }
   p.miss[w] = (p.miss[w] || 0) + 1; save();
   if (!e.again) c.list.push({ si: e.si, w: e.w, again: true });
-  c.phase = 'show'; render(); say(["Let's look at this word together.", w]);
+  var wl = talk('wrong'); c.coach = named(wl, me()); c.streak = 0;
+  c.phase = 'show'; render(); say([wl, w, DATA.explain[explainKey(SETS[e.si])]]);
 };
 ACTS.nextWord = function () {
   var c = ctx; if (screen !== 'spell') return;
@@ -405,12 +464,15 @@ ACTS.nextWord = function () {
 function finishSet(c) {
   var p = me(), st = setStars(c.first, c.n), s = c.si >= 0 ? SETS[c.si] : null, newFish = null;
   if (s) { if (st > (p.sets[s.id] || 0)) p.sets[s.id] = st; if (p.tank.indexOf(s.creature) < 0) { p.tank.push(s.creature); newFish = s.creature; } }
-  save(); go('setDone', { si: c.si, stars: st, first: c.first, n: c.n, fish: newFish });
-  say('Set complete!'); if (st === 3 || newFish) { fanfare(); confetti(24, ['🫧', '🐠', '⭐', '💧', '✨']); } else ding();
+  var missed = c.list.filter(function (x) { return x.again; }).map(function (x) { return x.w[0]; });
+  if (missed.length) setMemo(p, 'Last time, ' + missed.slice(0, 3).join(' and ') + (missed.length > 1 ? ' were tricky words.' : ' was a tricky word.'), true); else if (s) setMemo(p, 'Last time you spelt every word in ' + s.title + ' right!', false);
+  var rk = reflectKind(c.first / c.n);
+  save(); go('setDone', { si: c.si, stars: st, first: c.first, n: c.n, fish: newFish, rk: rk, missed: missed });
+  say(['Set complete!', talk(rk)]); if (st === 3 || newFish) { fanfare(); confetti(24, ['🫧', '🐠', '⭐', '💧', '✨']); } else ding();
 }
 VIEWS.setDone = function (c) {
   var s = c.si >= 0 ? SETS[c.si] : null, nx = s ? SETS[c.si + 1] : null;
-  return bar('Set complete', 'home') + '<div class="card center pop"><div style="font-size:44px">' + stars(c.stars) + '</div><h2 style="margin-top:6px">' + (s ? s.icon + ' ' + esc(s.title) : '🎯 Tricky words') + '</h2>' +
+  return bar('Set complete', 'home') + teacher('<p>' + esc(named(TALK[c.rk][0], me(), true)) + '</p>' + (c.missed.length ? '<p>Words to practise: <b>' + esc(c.missed.slice(0, 4).join(', ')) + '</b>. They\'re in "My tricky words" now.</p>' : ''), 'cheer') + '<div class="card center pop"><div style="font-size:44px">' + stars(c.stars) + '</div><h2 style="margin-top:6px">' + (s ? s.icon + ' ' + esc(s.title) : '🎯 Tricky words') + '</h2>' +
     '<p>' + c.first + ' of ' + c.n + ' words right first time.</p>' + (c.fish ? '<p class="big" style="font-size:48px">' + c.fish + '</p><p><b>A new friend joins your tank!</b></p>' : '') + '</div>' +
     '<div class="grid2">' + (s ? '<button class="yel" data-act="openSet" data-i="' + c.si + '">🔁 Again</button>' : '<button class="yel" data-act="trickySet">🔁 Again</button>') +
     (nx ? '<button class="prim" data-act="openSet" data-i="' + (c.si + 1) + '">Next: ' + nx.icon + ' ' + esc(nx.title) + '</button>' : (Object.keys(me().miss).length && s ? '<button class="prim" data-act="trickySet">🎯 Tricky words</button>' : '')) + '</div><p><button class="wide" data-go="home">🏠 Menu</button></p>';

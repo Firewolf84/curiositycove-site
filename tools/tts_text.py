@@ -36,6 +36,21 @@ def frac_words(n, d):
     return f"{n} over {d}"
 
 
+def clock_words(m):
+    """15:00 -> 15 hundred, 09:00 -> oh 9 hundred, 00:00 -> zero hundred, 11:00 -> 11 o'clock,
+    3:00 p.m. -> 3 p.m., 09:05 -> oh 9 oh 5, 10:40 -> 10 40."""
+    hh, mm, ampm = m.group(1), m.group(2), m.group(3) or ""
+    h = int(hh)
+    lead = "oh " if len(hh) == 2 and hh[0] == "0" and h > 0 else ""
+    if mm == "00":
+        if ampm:
+            return str(h) + ampm
+        if h == 0:
+            return "zero hundred"
+        return lead + str(h) + " hundred" if lead or h >= 13 else str(h) + " o'clock"
+    return lead + str(h) + " " + ("oh " + mm[1] if mm[0] == "0" else mm) + ampm
+
+
 def normalize(text, lang="en"):
     t = str(text)
     t = EMOJI.sub(" ", t)
@@ -47,7 +62,9 @@ def normalize(text, lang="en"):
         t = re.sub(r"(?<=\d),(?=\d)", {"es": " coma ", "fr": " virgule ", "pt": " vírgula ", "af": " komma "}.get(lang, ","), t)
         t = t.replace("=", " = ")
         return re.sub(r"\s+", " ", t).strip(" ,") or str(text)
-    # English: currency
+    # English: clock times (eSpeak would say "15:00" as "fifteen zero zero")
+    t = re.sub(r"\b([01]?\d|2[0-3]):([0-5]\d)\b(\s?[ap]\.?m\b\.?)?", clock_words, t)
+    # currency
     t = re.sub(r"R\s?(\d+),(\d\d)\b", r"\1 rand \2", t)
     t = re.sub(r"R\s?(\d+(?:\.\d+)?)\b", r"\1 rand", t)
     t = re.sub(r"£\s?(\d+(?:[.,]\d+)?)", r"\1 pounds", t)

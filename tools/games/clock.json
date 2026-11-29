@@ -1,0 +1,105 @@
+{
+ "voice": [
+  "Stage complete!",
+  "What time does this clock show?",
+  "Set the clock to the time shown."
+ ],
+ "explain": {
+  "read": "Look at the short hand first for the hour, then the long hand for the minutes.",
+  "set": "Let's check: the short hand shows the hour, and the long hand shows the minutes.",
+  "d24": "Remember: in the afternoon and evening, add 12 to the hour.",
+  "elapsed": "Let's count on from the start time, to the next o'clock first."
+ },
+ "stages": [
+  {
+   "id": "oclock",
+   "title": "O'clock",
+   "icon": "🕒",
+   "age": "6+",
+   "lesson": [
+    "This is a clock. It has two hands: a short hand and a long hand.",
+    "The short hand shows the hour. The long hand shows the minutes.",
+    "When the long hand points straight up to 12, it's something o'clock. Here the short hand points to 3, so it's 3 o'clock.",
+    "Let's read some clocks together!"
+   ],
+   "memo": "o'clock times"
+  },
+  {
+   "id": "half",
+   "title": "Half past",
+   "icon": "🕞",
+   "age": "6+",
+   "lesson": [
+    "When the long hand points down to 6, it has gone halfway round the clock. We call that half past.",
+    "At half past, the short hand is halfway between two numbers. Here it's between 4 and 5, so it's half past 4.",
+    "The hour is the number the short hand has just gone past. Let's try some!"
+   ],
+   "memo": "half past"
+  },
+  {
+   "id": "quarter",
+   "title": "Quarter past and to",
+   "icon": "🕘",
+   "age": "7+",
+   "lesson": [
+    "We can cut a clock into four quarters, like a pizza.",
+    "When the long hand points to 3, it's quarter past. When it points to 9, it's quarter to the next hour.",
+    "Quarter to 8 means 15 minutes before 8 o'clock, so the short hand is nearly at 8.",
+    "Let's practise quarters!"
+   ],
+   "memo": "quarter past and quarter to"
+  },
+  {
+   "id": "five",
+   "title": "Five minutes",
+   "icon": "🕓",
+   "age": "7+",
+   "lesson": [
+    "Each number on the clock is 5 minutes for the long hand. Count in fives: 5, 10, 15, 20.",
+    "On the right side of the clock we say past. On the left side we say to, and count back to 12.",
+    "When the long hand is on 4, it's 20 past. When it's on 8, it's 20 to.",
+    "Let's count in fives!"
+   ],
+   "memo": "five-minute times"
+  },
+  {
+   "id": "minute",
+   "title": "Any minute",
+   "icon": "⏱️",
+   "age": "8+",
+   "lesson": [
+    "Between the numbers are small marks. Each small mark is one minute.",
+    "Count in fives to the number just before the long hand, then count on in ones. Four fives is 20, then 3 more makes 23.",
+    "A digital clock shows the hour, then the minutes. 3:23 means 23 minutes past 3.",
+    "Let's read every minute!"
+   ],
+   "memo": "reading every minute"
+  },
+  {
+   "id": "h24",
+   "title": "24-hour time",
+   "icon": "🌙",
+   "age": "9+",
+   "lesson": [
+    "A day has 24 hours. The 24-hour clock keeps counting after 12 noon instead of starting again.",
+    "In the afternoon and evening, add 12 to the hour. 3 in the afternoon is 15:00, and 8 at night is 20:00.",
+    "In the morning the hours stay the same, with a zero in front: 9 in the morning is 09:00. Midnight is 00:00.",
+    "Look for the sun or the moon to know if it's day or night!"
+   ],
+   "memo": "24-hour time"
+  },
+  {
+   "id": "elapsed",
+   "title": "How long?",
+   "icon": "🚌",
+   "age": "9+",
+   "lesson": [
+    "To find how long something takes, count on from the start time.",
+    "Count to the next o'clock first. 10:40 to 11:00 is 20 minutes.",
+    "Then add the rest. 11:00 to 12:15 is 1 hour and 15 minutes. So 10:40 to 12:15 is 1 hour and 35 minutes.",
+    "Let's work out some times together!"
+   ],
+   "memo": "working out how long things take"
+  }
+ ]
+}

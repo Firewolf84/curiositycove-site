@@ -31,10 +31,12 @@ function render() {
   var v = VIEWS[screen] || VIEWS.home;
   document.getElementById('app').innerHTML = v(ctx) + foot();
   if (AFTER[screen]) AFTER[screen](ctx);
+  var tc = document.querySelector('.teacher.coach.pop'); /* make sure Miss Emma's help is on screen */
+  if (tc) { try { var r = tc.getBoundingClientRect(); if (r.bottom > window.innerHeight || r.top < 0) tc.scrollIntoView(false); } catch (e) {} }
 }
-function bar(title, back, extra) {
+function bar(title, back, extra, backCtx) {
   var p = me();
-  return '<div class="bar">' + (back ? '<button data-go="' + back + '" aria-label="Back">◀</button>' : '<a class="btn" href="../../" aria-label="Curiosity Cove home">🏠</a>') +
+  return '<div class="bar">' + (back ? '<button data-go="' + back + '"' + (backCtx ? ' data-ctx=\'' + esc(JSON.stringify(backCtx)) + '\'' : '') + ' aria-label="Back">◀</button>' : '<a class="btn" href="../../" aria-label="Curiosity Cove home">🏠</a>') +
     '<h2>' + title + '</h2>' + (extra || '') +
     '<button data-act="sound" aria-label="Sound on or off">' + (DB.sound ? '🔊' : '🔇') + '</button>' +
     (p && !back ? '<button data-go="players" aria-label="Change player">' + p.av + '</button>' : '') + '</div>';
@@ -119,18 +121,18 @@ function unlock() { var c = actx(); if (!c) return; try { var b = c.createBuffer
 document.addEventListener('touchend', unlock, true); document.addEventListener('click', unlock, true);
 
 /* ---------- voice: recorded lines (voice/<hash>.mp3), else the device voice ---------- */
-var VOX = {}, voxBufs = {}, voxSrc = null, voxSeq = 0, ttsVoice = null;
+var VOX = {}, VOX_EXT = {}, TVOX = {}, voxBufs = {}, voxSrc = null, voxSeq = 0, ttsVoice = null; /* VOX_EXT: line hash → recording in ../../learn/voice; TVOX: Miss Emma's shared lines in ../teacher/voice */
 function vhash(t) { t = String(t).trim(); var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
 function pickVoice() { try { var vs = speechSynthesis.getVoices(), f = function (re, l) { return vs.filter(function (v) { return re.test(v.lang) && (!l || l.test(v.name)); })[0]; }; ttsVoice = f(/en[-_]GB/i, /female|serena|kate|martha|libby|sonia|maisie|stephanie|susan|hazel/i) || f(/en[-_](GB|ZA|IE|AU)/i) || f(/^en/i) || null; } catch (e) {} }
 if (window.speechSynthesis) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
-if (GAME.voice) { try { fetch('voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { VOX = j || {}; }).catch(function () {}); } catch (e) {} }
+if (GAME.voice) { try { fetch('voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { VOX = j || {}; }).catch(function () {}); fetch('../teacher/voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { TVOX = j || {}; }).catch(function () {}); } catch (e) {} }
 function voxLoad(t, cb) {
-  var h = vhash(t); if (!VOX[h]) return cb(null);
+  var h = vhash(t), ext = VOX_EXT[h], tv = !VOX[h] && !ext && TVOX[h]; if (!VOX[h] && !ext && !tv) return cb(null);
   var b = voxBufs[h]; if (b && b.buf) return cb(b.buf); if (b) { b.cbs.push(cb); return; }
   b = voxBufs[h] = { buf: null, cbs: [cb] };
   var c = actx(), done = function (x) { b.buf = x; if (!x) delete voxBufs[h]; var l = b.cbs; b.cbs = []; l.forEach(function (f) { f(x); }); };
   if (!c) return done(null);
-  fetch('voice/' + h + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { c.decodeAudioData(a, function (x) { done(x); }, function () { done(null); }); }).catch(function () { done(null); });
+  fetch(ext ? '../../learn/voice/' + ext + '.mp3' : tv ? '../teacher/voice/' + h + '.mp3' : 'voice/' + h + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { c.decodeAudioData(a, function (x) { done(x); }, function () { done(null); }); }).catch(function () { done(null); });
 }
 function hush() { voxSeq++; try { if (voxSrc) voxSrc.stop(); } catch (e) {} voxSrc = null; if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {} }
 function say(parts, done) {
@@ -143,10 +145,53 @@ function say(parts, done) {
   })();
 }
 function playBuf(buf, cb) { var c = actx(); if (!c) return cb(); try { var s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = function () { if (voxSrc === s) voxSrc = null; setTimeout(cb, 220); }; voxSrc = s; s.start(0); } catch (e) { cb(); } }
+var TTS_LANG = { af: 'af', es: 'es', fr: 'fr', pt: 'pt', zh: 'zh' };
 function ttsSpeak(t, cb) {
   if (!window.speechSynthesis) return cb && cb();
-  try { var u = new SpeechSynthesisUtterance(t), fired = false; if (ttsVoice) u.voice = ttsVoice; u.lang = ttsVoice ? ttsVoice.lang : 'en-GB'; u.rate = 0.9; u.onend = u.onerror = function () { if (!fired) { fired = true; if (cb) cb(); } }; speechSynthesis.speak(u); } catch (e) { if (cb) cb(); }
+  var m = /^(af|es|fr|pt|zh):(.*)$/.exec(t), v = ttsVoice, lang = v ? v.lang : 'en-GB';
+  if (m) { /* a word in another language: only a voice for that language may read it */
+    t = m[2]; v = null; try { var re = new RegExp('^' + TTS_LANG[m[1]] + '([-_]|$)', 'i'); v = speechSynthesis.getVoices().filter(function (x) { return re.test(x.lang); })[0] || null; } catch (e) {}
+    if (!v) return cb && cb(); lang = v.lang;
+  }
+  try { var u = new SpeechSynthesisUtterance(t), fired = false; if (v) u.voice = v; u.lang = lang; u.rate = 0.9; u.onend = u.onerror = function () { if (!fired) { fired = true; if (cb) cb(); } }; speechSynthesis.speak(u); } catch (e) { if (cb) cb(); }
 }
+
+/* ---------- Miss Emma, the teacher ---------- */
+var TALK = TEACH.talk, greeted = false;
+function talk(kind) { var a = TALK[kind] || []; return a.length ? pick(a) : ''; }
+function named(line, p, always) { /* "Well done!" → "Well done, Zoe!" now and then */
+  if (!p || !line || (!always && Math.random() < 0.6)) return line;
+  var m = /^(.*?)([.!?])$/.exec(line); return m && line.length < 40 ? m[1] + ', ' + p.name + m[2] : line;
+}
+function stripTags(h) { return String(h).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"'); }
+function teacher(html, cls) { return '<div class="teacher' + (cls ? ' ' + cls : '') + '"><span class="tface" aria-hidden="true">' + TEACH.face + '</span><div class="tsay"><span class="tname">' + TEACH.name + '</span>' + html + '</div></div>'; }
+/* praise for a right answer: c.streak (after this answer), fixed = right after a mistake, ms = time taken */
+function praise(c, fixed, ms) {
+  var kind = fixed ? 'fixed' : c.streak === 10 ? 'streak10' : c.streak === 5 ? 'streak5' : c.streak === 3 ? 'streak3' : (ms && ms < 2500 && Math.random() < 0.3) ? 'fast' : (ms && ms > 9000) ? 'slowRight' : 'right';
+  var line = talk(kind); return { kind: kind, line: line, text: named(line, me()), big: kind !== 'right' && kind !== 'fast' };
+}
+function reflectKind(acc) { return acc >= 0.9 ? 'endGreat' : acc >= 0.7 ? 'endGood' : 'endTry'; }
+/* the greeting on a game's home screen; memo = what this child found tricky last time */
+function greeting(p, extra) {
+  var first = !p.met, line = first ? talk('hello') : talk('welcome'), memo = p.memo && p.memo.text;
+  var html = '<p>' + esc(first ? line.replace("Hello!", 'Hello, ' + p.name + '!') : named(line, p, true)) + '</p>' + (memo && !first ? '<p>' + esc(memo) + '</p>' : '') + (extra || '');
+  if (!greeted) { greeted = true; setTimeout(function () { if (screen === 'home') say(memo && !first && p.memo.tricky ? [line, talk('trickyFirst')] : [line]); }, 300); }
+  if (first) { p.met = today(); save(); }
+  return teacher(html, 'hello');
+}
+function setMemo(p, text, tricky) { p.memo = { text: text, tricky: !!tricky, when: today() }; }
+/* a short lesson: Miss Emma explains one step at a time (each step's text is a recorded line) */
+function startLesson(o) { go('lesson', { title: o.title, steps: o.steps, i: 0, onDone: o.onDone, doneLabel: o.doneLabel || "Let's start ▶", back: o.back || 'home', backCtx: o.backCtx }); }
+VIEWS.lesson = function (c) {
+  var st = c.steps[c.i], last = c.i >= c.steps.length - 1;
+  return bar(c.title, c.back, '', c.backCtx) + '<div class="row" style="margin:2px 0 4px"><div class="prog" style="flex:5"><i style="width:' + Math.round(100 * (c.i + 1) / c.steps.length) + '%"></i></div><div class="small mut" style="flex:0 0 auto">' + (c.i + 1) + ' of ' + c.steps.length + '</div></div>' +
+    teacher('<p>' + esc(st[0]) + '</p><button class="ghost" data-act="lessonSay" aria-label="Say it again" style="min-height:36px;padding:0">🔊 Again</button>', 'lessonstep pop') + (st[1] ? '<div class="card flat center">' + st[1] + '</div>' : '') +
+    '<div class="grid2" style="margin-top:12px"><button data-act="lessonPrev"' + (c.i ? '' : ' disabled') + '>◀ Back</button><button class="prim" data-act="lessonNext">' + (last ? c.doneLabel : 'Next ▶') + '</button></div>';
+};
+AFTER.lesson = function (c) { say(c.steps[c.i][0]); };
+ACTS.lessonNext = function () { var c = ctx; if (c.i < c.steps.length - 1) { c.i++; render(); } else if (c.onDone) c.onDone(); };
+ACTS.lessonPrev = function () { var c = ctx; if (c.i > 0) { c.i--; render(); } };
+ACTS.lessonSay = function () { say(ctx.steps[ctx.i][0]); };
 
 /* ---------- offline ---------- */
 if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }

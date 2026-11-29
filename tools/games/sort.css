@@ -1,0 +1,28 @@
+:root { --band: #2f9e5b; --band2: #7fe0a0; }
+body { background: #ecf9f0; }
+.hero { background: linear-gradient(180deg, #38b26a, #24824a); }
+.pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px; background: #fff; border: 3px dashed #9fcbb0; border-radius: 18px; min-height: 64px; }
+.chip2 { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; min-height: 52px; border-radius: 16px; font-size: 16px; }
+.chip2 .e { font-size: 30px; line-height: 1; }
+.chip2.on { background: var(--yellow); transform: translateY(-2px); }
+.bins { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.bins.b3 { grid-template-columns: 1fr 1fr 1fr; }
+.bins.b6 { grid-template-columns: 1fr 1fr; }
+.bin { display: flex; flex-direction: column; align-items: stretch; padding: 8px; min-height: 120px; background: #f7fffa; border-radius: 18px; }
+.bin.ready { background: #fffbe0; }
+.bh { display: flex; align-items: center; justify-content: center; gap: 6px; font-family: "Baloo 2", "Nunito", sans-serif; font-weight: 800; font-size: 18px; }
+.be { font-size: 28px; }
+.binside { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin-top: 6px; font-size: 26px; min-height: 34px; }
+.binside .in.fixed { outline: 3px solid var(--red); border-radius: 8px; }
+.chainrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; margin: 10px 0; }
+.chainrow .arr { font-size: 22px; font-weight: 800; color: var(--band); }
+.slot2 { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 62px; min-width: 0; height: 84px; min-height: 0; padding: 2px; border-radius: 14px; font-size: 12px; line-height: 1.1; }
+.slot2 .e, .link .e { font-size: 30px; display: block; }
+.slot2.good { background: #c9f2b0; }
+.slot2.bad { background: #ffc0c0; }
+.link { display: inline-flex; flex-direction: column; align-items: center; font-size: 12px; }
+.binsmini { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.chainrow.n5 { gap: 2px; }
+.chainrow.n5 .slot2 { width: 54px; font-size: 11px; }
+.chainrow.n5 .arr { font-size: 16px; }
+.chainrow .arr { font-size: 18px; }

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clock Cove</title>
+<meta name="description" content="Clock Cove: a free telling-the-time game for ages 6 to 10, from o'clock to 24-hour time and how long things take, taught step by step by Miss Emma. No ads, no sign-up.">
+<meta name="theme-color" content="#e8920c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Clock Cove">
+<meta property="og:title" content="Clock Cove"><meta property="og:description" content="Clock Cove: a free telling-the-time game for ages 6 to 10, from o'clock to 24-hour time and how long things take, taught step by step by Miss Emma. No ads, no sign-up."><meta property="og:image" content="https://firewolf84.github.io/curiositycove-site/games/clock/icons/og.png"><meta property="og:url" content="https://firewolf84.github.io/curiositycove-site/games/clock/">
+<script>window.onerror=function(m,s,l){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#1d1a2e;border:3px solid #1d1a2e;border-radius:12px;padding:10px;font:14px/1.4 sans-serif';(document.body||document.documentElement).appendChild(d)}d.textContent='Oops, the game hit a problem on this device. Please send a screenshot of this message to Curiosity Cove: '+m+' (line '+l+')'}catch(x){}};</script>
+<style>
+@font-face { font-family: "Baloo 2"; font-weight: 600 700; font-style: normal; font-display: swap; src: url(../../play/fonts/Baloo2-700.ttf) format("truetype"); }
+@font-face { font-family: "Baloo 2"; font-weight: 800; font-style: normal; font-display: swap; src: url(../../play/fonts/Baloo2-800.ttf) format("truetype"); }
+@font-face { font-family: "Nunito"; font-weight: 400; font-style: normal; font-display: swap; src: url(../../play/fonts/Nunito-400.ttf) format("truetype"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-style: normal; font-display: swap; src: url(../../play/fonts/Nunito-700.ttf) format("truetype"); }
+@font-face { font-family: "Nunito"; font-weight: 800; font-style: normal; font-display: swap; src: url(../../play/fonts/Nunito-800.ttf) format("truetype"); }
+:root { --ink: #1d1a2e; --bg: #fff8ee; --card: #ffffff; --soft: #6a6480; --orange: #ff7a1a; --yellow: #ffd23f; --blue: #2f5bea; --sky: #4fc3ff; --lime: #7ccf3f; --pink: #ff5ca8; --purple: #9b5cff; --red: #e5484d; --green: #2fa84f; --band: #ff7a1a; --band2: #ffd23f; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 700 19px/1.35 "Nunito", system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; min-height: 100vh; }
+h1, h2, h3, .big { font-family: "Baloo 2", "Nunito", system-ui, sans-serif; font-weight: 800; line-height: 1.1; margin: 0; }
+h1 { font-size: 34px; } h2 { font-size: 27px; } h3 { font-size: 22px; }
+p { margin: 8px 0; }
+button { font: inherit; color: var(--ink); cursor: pointer; border: 3px solid var(--ink); border-radius: 18px; background: #fff; box-shadow: 0 5px 0 var(--ink); min-height: 56px; min-width: 56px; padding: 8px 14px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+button:disabled { opacity: .45; cursor: default; transform: none; box-shadow: 0 5px 0 var(--ink); }
+button.prim { background: var(--band); color: #fff; }
+button.yel { background: var(--yellow); }
+button.lime { background: var(--lime); }
+button.sky { background: var(--sky); }
+button.pink { background: var(--pink); color: #fff; }
+button.ghost { background: transparent; box-shadow: none; border-color: transparent; text-decoration: underline; min-height: 44px; }
+button.wide { width: 100%; }
+button.on { background: var(--yellow); }
+a { color: var(--blue); }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 0 5px 0 var(--ink); min-height: 48px; min-width: 48px; padding: 4px 10px; font-size: 20px; }
+a.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+#app { max-width: 600px; margin: 0 auto; padding: 0 14px calc(28px + env(safe-area-inset-bottom)); }
+.bar { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 0 10px; }
+.bar h2 { flex: 1; font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar button { min-height: 48px; min-width: 48px; padding: 4px 10px; border-radius: 14px; font-size: 20px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 3px solid var(--ink); border-radius: 99px; background: #fff; font-size: 16px; }
+.card { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; padding: 16px; margin: 12px 0; box-shadow: 0 5px 0 var(--ink); }
+.card.flat { box-shadow: none; }
+.hero { background: var(--band); color: #fff; border: 3px solid var(--ink); border-radius: 26px; padding: 18px 16px; margin: 12px 0; box-shadow: 0 6px 0 var(--ink); position: relative; overflow: hidden; }
+.hero h1 { font-size: 38px; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
+.hero p { margin: 6px 0 0; font-size: 17px; }
+.mut { color: var(--soft); }
+.small { font-size: 15px; }
+.center { text-align: center; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row > * { flex: 1 1 auto; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.menu button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin: 10px 0; padding: 12px 16px; font-size: 21px; }
+.menu button .ic { font-size: 34px; line-height: 1; }
+.menu button small { display: block; font-size: 15px; font-weight: 700; color: var(--soft); }
+.menu button.prim small { color: #fff; opacity: .9; }
+.stars { letter-spacing: 2px; font-size: 22px; }
+.prog { height: 14px; border: 3px solid var(--ink); border-radius: 99px; background: #fff; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--lime); border-radius: 99px; transition: width .3s; }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.pad button { font-family: "Baloo 2", "Nunito", sans-serif; font-size: 30px; min-height: 64px; padding: 0; }
+.pad button.ok { background: var(--lime); }
+.pad button.del { background: #ffe1e1; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 14px; z-index: 50; font-size: 17px; max-width: 90vw; text-align: center; }
+.modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(29,26,46,.55); display: flex; align-items: center; justify-content: center; z-index: 40; padding: 16px; }
+.modal .card { max-width: 440px; width: 100%; }
+.pop { animation: pop .35s ease-out; }
+@keyframes pop { 0% { transform: scale(.7); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+.shake { animation: shake .4s; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(5px); } }
+.confetti { position: fixed; top: -40px; z-index: 60; pointer-events: none; font-size: 26px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+.tip { background: #fff8d6; border: 3px solid var(--ink); border-radius: 18px; padding: 12px 14px; margin: 12px 0; }
+.tip b { color: var(--orange); }
+.badge { text-align: center; border: 3px solid var(--ink); border-radius: 18px; padding: 10px 6px; background: #fff; font-size: 14px; }
+.badge .ic { font-size: 36px; display: block; }
+.badge.no { opacity: .35; filter: grayscale(1); }
+.players button { margin: 6px 0; width: 100%; font-size: 22px; display: flex; align-items: center; gap: 12px; }
+.players button .ic { font-size: 32px; }
+.av { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.av button { font-size: 28px; padding: 0; min-height: 52px; min-width: 0; }
+input[type=text] { font: inherit; font-size: 22px; width: 100%; padding: 10px 14px; border: 3px solid var(--ink); border-radius: 16px; }
+.foot { margin-top: 26px; font-size: 14px; color: var(--soft); text-align: center; }
+.foot a { color: var(--soft); }
+.teacher { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+.teacher .tface { font-size: 50px; line-height: 1; flex: 0 0 auto; filter: drop-shadow(0 3px 0 rgba(29,26,46,.15)); }
+.teacher .tsay { position: relative; flex: 1; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 8px 14px 10px; box-shadow: 0 4px 0 var(--ink); font-size: 18px; }
+.teacher .tsay::before { content: ""; position: absolute; left: -12px; top: 18px; border: 9px solid transparent; border-right-color: var(--ink); border-left: 0; }
+.teacher .tname { display: block; font-size: 13px; font-weight: 800; color: var(--band); text-transform: uppercase; letter-spacing: .5px; }
+.teacher .tsay p { margin: 4px 0; }
+.teacher.hello .tsay { background: #fffdf3; }
+.teacher.coach .tsay { background: #fff8d6; }
+.teacher.cheer .tsay { background: #effbe6; }
+.teacher.small .tface { font-size: 38px; }
+.teacher.small .tsay { font-size: 16px; padding: 6px 12px; }
+.lessonstep { min-height: 92px; }
+
+:root { --band: #e8920c; --band2: #ffd23f; }
+body { background: #fff7e6; }
+.hero { background: linear-gradient(180deg, #f5a623, #e07b0c); }
+.clock { display: block; margin: 4px auto; max-width: 100%; height: auto; }
+.legend { margin: 2px 0 0; }
+.hh { color: #e0660a; font-weight: 800; }
+.mh { color: #2f5bea; font-weight: 800; }
+.q { font-size: 19px; margin: 4px 0 8px; }
+.target { color: var(--band); font-family: "Baloo 2", sans-serif; font-size: 23px; white-space: nowrap; }
+.opts { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.opt { font-family: "Baloo 2", "Nunito", sans-serif; font-size: 23px; }
+.opt.right { background: #c9f2b0; }
+.opt.wrong { background: #ffc0c0; }
+.setrow { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 10px 0; }
+.setrow span { min-width: 84px; text-align: right; }
+.setrow button { min-width: 64px; font-size: 22px; }
+.dbig { font-family: "Baloo 2", "Nunito", sans-serif; font-weight: 800; font-size: 30px; margin: 6px 8px; }
+
+</style>
+</head>
+<body>
+<div id="app"><p style="text-align:center;padding:60px 20px;font:700 20px sans-serif">🕰️<br>Loading Clock Cove…</p></div>
+<script>window.GAME_META = {"id": "clock", "title": "Clock Cove", "voice": true};</script>
+<script>
+(function () {
+'use strict';
+var TEACH = {"name":"Miss Emma","face":"👩🏽‍🏫","talk":{"hello":["Hello! I'm Miss Emma, your teacher. We're going to learn together, one step at a time."],"welcome":["Welcome back! I'm so glad you're here.","Hello again! Let's learn something together.","Lovely to see you! I'm ready when you are."],"trickyFirst":["Shall we start with the ones that were tricky last time?"],"start":["Let's begin. Take your time.","Here we go. You can do this!","Ready? Let's start."],"right":["Yes! That's it.","Spot on.","You worked that out nicely.","Well done!","Brilliant!","That's right!","Good thinking!","Lovely!"],"fast":["Quick as a flash!"],"slowRight":["Good. You took your time and got it right."],"streak3":["Three in a row! You're getting the hang of this."],"streak5":["Five in a row! Your brain is really working hard."],"streak10":["Ten in a row! I'm so proud of you."],"fixed":["You fixed it! That's exactly how we learn.","Yes! You had another go and got it."],"wrong":["Not quite. Let's work it out together.","Nearly! Let's look at it together.","Good try. Mistakes help us learn. Let me show you."],"hint":["Have another look. You're very close.","Try once more. I think you've nearly got it."],"againEnd":["We'll come back to this one at the end."],"endGreat":["What a brilliant round! You should be really proud of yourself."],"endGood":["Good work! You're getting better every time."],"endTry":["Well done for keeping going. It gets easier with practice. Let's try again soon."],"practise":["Let's practise the tricky ones together."],"yourTurn":["Now it's your turn."],"listen":["Listen carefully."],"bye":["See you next time!"]}};
+var DATA = {"voice":["Stage complete!","What time does this clock show?","Set the clock to the time shown."],"explain":{"read":"Look at the short hand first for the hour, then the long hand for the minutes.","set":"Let's check: the short hand shows the hour, and the long hand shows the minutes.","d24":"Remember: in the afternoon and evening, add 12 to the hour.","elapsed":"Let's count on from the start time, to the next o'clock first."},"stages":[{"id":"oclock","title":"O'clock","icon":"🕒","age":"6+","lesson":["This is a clock. It has two hands: a short hand and a long hand.","The short hand shows the hour. The long hand shows the minutes.","When the long hand points straight up to 12, it's something o'clock. Here the short hand points to 3, so it's 3 o'clock.","Let's read some clocks together!"],"memo":"o'clock times"},{"id":"half","title":"Half past","icon":"🕞","age":"6+","lesson":["When the long hand points down to 6, it has gone halfway round the clock. We call that half past.","At half past, the short hand is halfway between two numbers. Here it's between 4 and 5, so it's half past 4.","The hour is the number the short hand has just gone past. Let's try some!"],"memo":"half past"},{"id":"quarter","title":"Quarter past and to","icon":"🕘","age":"7+","lesson":["We can cut a clock into four quarters, like a pizza.","When the long hand points to 3, it's quarter past. When it points to 9, it's quarter to the next hour.","Quarter to 8 means 15 minutes before 8 o'clock, so the short hand is nearly at 8.","Let's practise quarters!"],"memo":"quarter past and quarter to"},{"id":"five","title":"Five minutes","icon":"🕓","age":"7+","lesson":["Each number on the clock is 5 minutes for the long hand. Count in fives: 5, 10, 15, 20.","On the right side of the clock we say past. On the left side we say to, and count back to 12.","When the long hand is on 4, it's 20 past. When it's on 8, it's 20 to.","Let's count in fives!"],"memo":"five-minute times"},{"id":"minute","title":"Any minute","icon":"⏱️","age":"8+","lesson":["Between the numbers are small marks. Each small mark is one minute.","Count in fives to the number just before the long hand, then count on in ones. Four fives is 20, then 3 more makes 23.","A digital clock shows the hour, then the minutes. 3:23 means 23 minutes past 3.","Let's read every minute!"],"memo":"reading every minute"},{"id":"h24","title":"24-hour time","icon":"🌙","age":"9+","lesson":["A day has 24 hours. The 24-hour clock keeps counting after 12 noon instead of starting again.","In the afternoon and evening, add 12 to the hour. 3 in the afternoon is 15:00, and 8 at night is 20:00.","In the morning the hours stay the same, with a zero in front: 9 in the morning is 09:00. Midnight is 00:00.","Look for the sun or the moon to know if it's day or night!"],"memo":"24-hour time"},{"id":"elapsed","title":"How long?","icon":"🚌","age":"9+","lesson":["To find how long something takes, count on from the start time.","Count to the next o'clock first. 10:40 to 11:00 is 20 minutes.","Then add the rest. 11:00 to 12:15 is 1 hour and 15 minutes. So 10:40 to 12:15 is 1 hour and 35 minutes.","Let's work out some times together!"],"memo":"working out how long things take"}]};
+/* Curiosity Cove games kit: shared by every game in /games/ (built by tools/build_games.py).
+   Plain ES2017 (no optional chaining, no modules) so it runs on older iPads. Each game adds VIEWS, ACTS and newPlayer(). */
+var GAME = window.GAME_META || { id: 'game', title: 'Game' };
+var VIEWS = {}, ACTS = {}, AFTER = {};
+var screen = 'home', ctx = {};
+var TEST = /[?&]test=1/.test(location.search);
+function $(s, el) { return (el || document).querySelector(s); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function rint(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function stars(n, of) { var s = ''; for (var i = 0; i < (of || 3); i++) s += i < n ? '⭐' : '☆'; return '<span class="stars">' + s + '</span>'; }
+function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+
+/* ---------- saving (this device only) ---------- */
+var KEY = 'cc-game-' + GAME.id + '-v1';
+var DB = (function () { try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.players) return d; } catch (e) {} return { players: [], cur: null, sound: true, voice: true }; })();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }
+function me() { for (var i = 0; i < DB.players.length; i++) if (DB.players[i].id === DB.cur) return DB.players[i]; return null; }
+var AVATARS = ['🐬', '🐢', '🦀', '🐙', '🐠', '🦈', '🐳', '🐧', '🦩', '🦁', '🐘', '🦒', '🦓', '🐒', '🦉', '🐞', '🦋', '🐝'];
+function addPlayer(name, av) {
+  var p = typeof newPlayer === 'function' ? newPlayer() : {};
+  p.id = 'p' + Date.now().toString(36) + rint(100, 999); p.name = name; p.av = av; p.made = today();
+  DB.players.push(p); DB.cur = p.id; save(); return p;
+}
+
+/* ---------- screens ---------- */
+function go(s, c) { hush(); screen = s; ctx = c || {}; render(); try { window.scrollTo(0, 0); } catch (e) {} }
+function render() {
+  if (!me() && ['players', 'addPlayer', 'gate', 'grown', 'about'].indexOf(screen) < 0) screen = DB.players.length ? 'players' : 'addPlayer';
+  var v = VIEWS[screen] || VIEWS.home;
+  document.getElementById('app').innerHTML = v(ctx) + foot();
+  if (AFTER[screen]) AFTER[screen](ctx);
+  var tc = document.querySelector('.teacher.coach.pop'); /* make sure Miss Emma's help is on screen */
+  if (tc) { try { var r = tc.getBoundingClientRect(); if (r.bottom > window.innerHeight || r.top < 0) tc.scrollIntoView(false); } catch (e) {} }
+}
+function bar(title, back, extra, backCtx) {
+  var p = me();
+  return '<div class="bar">' + (back ? '<button data-go="' + back + '"' + (backCtx ? ' data-ctx=\'' + esc(JSON.stringify(backCtx)) + '\'' : '') + ' aria-label="Back">◀</button>' : '<a class="btn" href="../../" aria-label="Curiosity Cove home">🏠</a>') +
+    '<h2>' + title + '</h2>' + (extra || '') +
+    '<button data-act="sound" aria-label="Sound on or off">' + (DB.sound ? '🔊' : '🔇') + '</button>' +
+    (p && !back ? '<button data-go="players" aria-label="Change player">' + p.av + '</button>' : '') + '</div>';
+}
+function foot() { return screen === 'home' ? '<div class="foot">Curiosity Cove · free, no ads, no sign-up · progress is saved on this device only · <a href="../privacy.html">privacy</a></div>' : ''; }
+var toastT = 0;
+function toast(msg, ms) { var t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, ms || 2200); }
+function confetti(n, chars) {
+  chars = chars || ['🎉', '⭐', '✨', '🐚', '🎊'];
+  for (var i = 0; i < (n || 26); i++) { var s = document.createElement('div'); s.className = 'confetti'; s.textContent = pick(chars); s.style.left = (Math.random() * 96) + 'vw'; s.style.animationDuration = (1.6 + Math.random() * 1.6) + 's'; s.style.animationDelay = (Math.random() * 0.5) + 's'; document.body.appendChild(s); setTimeout((function (el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; })(s), 4200); }
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-act],[data-go]') : null;
+  if (!t || t.disabled) return;
+  if (t.getAttribute('data-go')) { pop(); go(t.getAttribute('data-go'), JSON.parse(t.getAttribute('data-ctx') || '{}')); return; }
+  var a = t.getAttribute('data-act');
+  if (ACTS[a]) { e.preventDefault(); ACTS[a](t, e); }
+});
+document.addEventListener('keydown', function (e) { if (typeof onKey === 'function' && !e.metaKey && !e.ctrlKey && !e.altKey) onKey(e); });
+
+/* ---------- players ---------- */
+VIEWS.players = function () {
+  return bar("Who's playing?", DB.cur && me() ? 'home' : '') + '<div class="card players">' +
+    DB.players.map(function (p) { return '<button data-act="pickPlayer" data-id="' + p.id + '"><span class="ic">' + p.av + '</span>' + esc(p.name) + '</button>'; }).join('') +
+    '<button class="yel" data-go="addPlayer"><span class="ic">➕</span>Add a player</button></div>';
+};
+ACTS.pickPlayer = function (t) { DB.cur = t.getAttribute('data-id'); save(); go('home'); };
+VIEWS.addPlayer = function (c) {
+  var av = c.av || AVATARS[DB.players.length % AVATARS.length];
+  return bar('New player', DB.players.length ? 'players' : '') + '<div class="card"><h3>What\'s your name?</h3><p><input type="text" id="pname" maxlength="16" autocomplete="off" placeholder="Name" value="' + esc(c.name || '') + '"></p>' +
+    '<h3 style="margin-top:14px">Pick an animal</h3><div class="av" style="margin-top:8px">' + AVATARS.map(function (a) { return '<button data-act="pickAv" data-av="' + a + '"' + (a === av ? ' class="on"' : '') + '>' + a + '</button>'; }).join('') + '</div>' +
+    '<p style="margin-top:16px"><button class="prim wide" data-act="makePlayer" data-av="' + av + '">Let\'s play ' + av + '</button></p></div>';
+};
+ACTS.pickAv = function (t) { var n = $('#pname'); go('addPlayer', { av: t.getAttribute('data-av'), name: n ? n.value : '' }); };
+ACTS.makePlayer = function (t) { var n = ($('#pname') || {}).value || ''; n = n.trim() || ('Player ' + (DB.players.length + 1)); addPlayer(n, t.getAttribute('data-av')); fanfare(); go('home'); };
+
+/* ---------- grown-ups check ---------- */
+VIEWS.gate = function (c) {
+  if (!c.a) { c.a = rint(6, 9); c.b = rint(6, 9); c.v = ''; }
+  return bar('Grown-ups', c.back || 'home') + '<div class="card center"><p>For grown-ups: what is</p><div class="big" style="font-size:46px">' + c.a + ' × ' + c.b + '</div>' +
+    '<div class="big" id="gateV" style="font-size:40px;min-height:52px;border-bottom:3px solid var(--ink);margin:8px auto;max-width:160px">' + (c.v || '') + '</div>' + padHtml('gate') + '</div>';
+};
+function padHtml(tag) {
+  var k = [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✓'];
+  return '<div class="pad">' + k.map(function (x) { return '<button data-act="key" data-pad="' + tag + '" data-k="' + x + '"' + (x === '✓' ? ' class="ok" aria-label="Check"' : x === '⌫' ? ' class="del" aria-label="Delete"' : '') + '>' + x + '</button>'; }).join('') + '</div>';
+}
+var PADS = {};
+ACTS.key = function (t) { var f = PADS[t.getAttribute('data-pad')]; if (f) f(t.getAttribute('data-k')); };
+PADS.gate = function (k) {
+  var c = ctx; if (k === '⌫') c.v = (c.v || '').slice(0, -1); else if (k === '✓') { if (+c.v === c.a * c.b) { var to = c.to || 'grown'; go(to, c.toCtx || {}); return; } c.v = ''; oops(); toast('Not quite. Ask a grown-up to help.'); } else if ((c.v || '').length < 3) c.v = (c.v || '') + k;
+  var el = $('#gateV'); if (el) el.textContent = c.v || '';
+};
+VIEWS.grown = function () {
+  var p = me();
+  return bar('Grown-ups', 'home') + (typeof grownExtra === 'function' ? grownExtra() : '') +
+    '<div class="card"><h3>Players</h3>' + DB.players.map(function (q) { return '<div class="row" style="margin:8px 0"><div style="flex:3">' + q.av + ' ' + esc(q.name) + '</div><button data-act="renamePlayer" data-id="' + q.id + '" style="flex:0 0 auto">Rename</button><button data-act="delPlayer" data-id="' + q.id + '" style="flex:0 0 auto">Remove</button></div>'; }).join('') +
+    '<p class="small mut">Removing a player deletes their progress in this game on this device.</p></div>' +
+    '<div class="card"><h3>Sound and voice</h3><div class="row" style="margin-top:8px"><button data-act="sound">' + (DB.sound ? '🔊 Sounds on' : '🔇 Sounds off') + '</button>' + (GAME.voice ? '<button data-act="voice">' + (DB.voice ? '🗣️ Voice on' : '🤐 Voice off') + '</button>' : '') + '</div>' +
+    (GAME.voice ? '<p class="small mut">Recorded with Kokoro, a free open-source voice (Apache 2.0). Where a line has no recording, the device\'s own voice reads it.</p>' : '') + '</div>' +
+    (p ? '<div class="card"><h3>Start again</h3><p class="small">Clear ' + esc(p.name) + '\'s progress in this game.</p><button data-act="resetMe">Clear progress</button></div>' : '');
+};
+ACTS.renamePlayer = function (t) { var q = DB.players.filter(function (x) { return x.id === t.getAttribute('data-id'); })[0]; if (!q) return; var n = prompt('New name', q.name); if (n && n.trim()) { q.name = n.trim().slice(0, 16); save(); render(); } };
+ACTS.delPlayer = function (t) { var q = DB.players.filter(function (x) { return x.id === t.getAttribute('data-id'); })[0]; if (!q || !confirm('Remove ' + q.name + ' and their progress in this game?')) return; DB.players = DB.players.filter(function (x) { return x !== q; }); if (DB.cur === q.id) DB.cur = DB.players.length ? DB.players[0].id : null; save(); render(); };
+ACTS.resetMe = function () { var p = me(); if (!p || !confirm('Clear ' + p.name + '\'s progress in this game?')) return; var fresh = typeof newPlayer === 'function' ? newPlayer() : {}; for (var k in fresh) p[k] = fresh[k]; save(); toast('Progress cleared'); go('home'); };
+ACTS.sound = function () { DB.sound = !DB.sound; save(); render(); if (DB.sound) ding(); };
+ACTS.voice = function () { DB.voice = !DB.voice; save(); if (!DB.voice) hush(); render(); };
+
+/* ---------- sounds (tiny synth, no files) ---------- */
+var AC = null;
+function actx() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; } catch (e) { return null; } }
+function tone(f, d, type, vol, when) {
+  if (!DB.sound) return; var c = actx(); if (!c) return;
+  try { var t = c.currentTime + (when || 0), o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.03); } catch (e) {}
+}
+function ding() { tone(880, 0.12, 'triangle', 0.22); tone(1320, 0.2, 'triangle', 0.18, 0.08); }
+function oops() { tone(240, 0.16, 'square', 0.06); tone(190, 0.24, 'square', 0.055, 0.1); }
+function pop() { tone(620, 0.05, 'sine', 0.12); }
+function fanfare() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.24, 'triangle', 0.2, i * 0.12); }); }
+function splash() { for (var i = 0; i < 6; i++) tone(300 + Math.random() * 900, 0.08, 'sine', 0.06, i * 0.03); }
+function unlock() { var c = actx(); if (!c) return; try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {} }
+document.addEventListener('touchend', unlock, true); document.addEventListener('click', unlock, true);
+
+/* ---------- voice: recorded lines (voice/<hash>.mp3), else the device voice ---------- */
+var VOX = {}, VOX_EXT = {}, TVOX = {}, voxBufs = {}, voxSrc = null, voxSeq = 0, ttsVoice = null; /* VOX_EXT: line hash → recording in ../../learn/voice; TVOX: Miss Emma's shared lines in ../teacher/voice */
+function vhash(t) { t = String(t).trim(); var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+function pickVoice() { try { var vs = speechSynthesis.getVoices(), f = function (re, l) { return vs.filter(function (v) { return re.test(v.lang) && (!l || l.test(v.name)); })[0]; }; ttsVoice = f(/en[-_]GB/i, /female|serena|kate|martha|libby|sonia|maisie|stephanie|susan|hazel/i) || f(/en[-_](GB|ZA|IE|AU)/i) || f(/^en/i) || null; } catch (e) {} }
+if (window.speechSynthesis) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
+if (GAME.voice) { try { fetch('voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { VOX = j || {}; }).catch(function () {}); fetch('../teacher/voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { TVOX = j || {}; }).catch(function () {}); } catch (e) {} }
+function voxLoad(t, cb) {
+  var h = vhash(t), ext = VOX_EXT[h], tv = !VOX[h] && !ext && TVOX[h]; if (!VOX[h] && !ext && !tv) return cb(null);
+  var b = voxBufs[h]; if (b && b.buf) return cb(b.buf); if (b) { b.cbs.push(cb); return; }
+  b = voxBufs[h] = { buf: null, cbs: [cb] };
+  var c = actx(), done = function (x) { b.buf = x; if (!x) delete voxBufs[h]; var l = b.cbs; b.cbs = []; l.forEach(function (f) { f(x); }); };
+  if (!c) return done(null);
+  fetch(ext ? '../../learn/voice/' + ext + '.mp3' : tv ? '../teacher/voice/' + h + '.mp3' : 'voice/' + h + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { c.decodeAudioData(a, function (x) { done(x); }, function () { done(null); }); }).catch(function () { done(null); });
+}
+function hush() { voxSeq++; try { if (voxSrc) voxSrc.stop(); } catch (e) {} voxSrc = null; if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {} }
+function say(parts, done) {
+  if (!DB.voice || !GAME.voice) { if (done) done(); return; }
+  hush(); var seq = ++voxSeq, list = [].concat(parts).filter(Boolean), i = 0;
+  (function next() {
+    if (seq !== voxSeq) return; if (i >= list.length) { if (done) done(); return; }
+    var t = list[i++];
+    voxLoad(t, function (buf) { if (seq !== voxSeq) return; if (buf) playBuf(buf, next); else ttsSpeak(t, next); });
+  })();
+}
+function playBuf(buf, cb) { var c = actx(); if (!c) return cb(); try { var s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = function () { if (voxSrc === s) voxSrc = null; setTimeout(cb, 220); }; voxSrc = s; s.start(0); } catch (e) { cb(); } }
+var TTS_LANG = { af: 'af', es: 'es', fr: 'fr', pt: 'pt', zh: 'zh' };
+function ttsSpeak(t, cb) {
+  if (!window.speechSynthesis) return cb && cb();
+  var m = /^(af|es|fr|pt|zh):(.*)$/.exec(t), v = ttsVoice, lang = v ? v.lang : 'en-GB';
+  if (m) { /* a word in another language: only a voice for that language may read it */
+    t = m[2]; v = null; try { var re = new RegExp('^' + TTS_LANG[m[1]] + '([-_]|$)', 'i'); v = speechSynthesis.getVoices().filter(function (x) { return re.test(x.lang); })[0] || null; } catch (e) {}
+    if (!v) return cb && cb(); lang = v.lang;
+  }
+  try { var u = new SpeechSynthesisUtterance(t), fired = false; if (v) u.voice = v; u.lang = lang; u.rate = 0.9; u.onend = u.onerror = function () { if (!fired) { fired = true; if (cb) cb(); } }; speechSynthesis.speak(u); } catch (e) { if (cb) cb(); }
+}
+
+/* ---------- Miss Emma, the teacher ---------- */
+var TALK = TEACH.talk, greeted = false;
+function talk(kind) { var a = TALK[kind] || []; return a.length ? pick(a) : ''; }
+function named(line, p, always) { /* "Well done!" → "Well done, Zoe!" now and then */
+  if (!p || !line || (!always && Math.random() < 0.6)) return line;
+  var m = /^(.*?)([.!?])$/.exec(line); return m && line.length < 40 ? m[1] + ', ' + p.name + m[2] : line;
+}
+function stripTags(h) { return String(h).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"'); }
+function teacher(html, cls) { return '<div class="teacher' + (cls ? ' ' + cls : '') + '"><span class="tface" aria-hidden="true">' + TEACH.face + '</span><div class="tsay"><span class="tname">' + TEACH.name + '</span>' + html + '</div></div>'; }
+/* praise for a right answer: c.streak (after this answer), fixed = right after a mistake, ms = time taken */
+function praise(c, fixed, ms) {
+  var kind = fixed ? 'fixed' : c.streak === 10 ? 'streak10' : c.streak === 5 ? 'streak5' : c.streak === 3 ? 'streak3' : (ms && ms < 2500 && Math.random() < 0.3) ? 'fast' : (ms && ms > 9000) ? 'slowRight' : 'right';
+  var line = talk(kind); return { kind: kind, line: line, text: named(line, me()), big: kind !== 'right' && kind !== 'fast' };
+}
+function reflectKind(acc) { return acc >= 0.9 ? 'endGreat' : acc >= 0.7 ? 'endGood' : 'endTry'; }
+/* the greeting on a game's home screen; memo = what this child found tricky last time */
+function greeting(p, extra) {
+  var first = !p.met, line = first ? talk('hello') : talk('welcome'), memo = p.memo && p.memo.text;
+  var html = '<p>' + esc(first ? line.replace("Hello!", 'Hello, ' + p.name + '!') : named(line, p, true)) + '</p>' + (memo && !first ? '<p>' + esc(memo) + '</p>' : '') + (extra || '');
+  if (!greeted) { greeted = true; setTimeout(function () { if (screen === 'home') say(memo && !first && p.memo.tricky ? [line, talk('trickyFirst')] : [line]); }, 300); }
+  if (first) { p.met = today(); save(); }
+  return teacher(html, 'hello');
+}
+function setMemo(p, text, tricky) { p.memo = { text: text, tricky: !!tricky, when: today() }; }
+/* a short lesson: Miss Emma explains one step at a time (each step's text is a recorded line) */
+function startLesson(o) { go('lesson', { title: o.title, steps: o.steps, i: 0, onDone: o.onDone, doneLabel: o.doneLabel || "Let's start ▶", back: o.back || 'home', backCtx: o.backCtx }); }
+VIEWS.lesson = function (c) {
+  var st = c.steps[c.i], last = c.i >= c.steps.length - 1;
+  return bar(c.title, c.back, '', c.backCtx) + '<div class="row" style="margin:2px 0 4px"><div class="prog" style="flex:5"><i style="width:' + Math.round(100 * (c.i + 1) / c.steps.length) + '%"></i></div><div class="small mut" style="flex:0 0 auto">' + (c.i + 1) + ' of ' + c.steps.length + '</div></div>' +
+    teacher('<p>' + esc(st[0]) + '</p><button class="ghost" data-act="lessonSay" aria-label="Say it again" style="min-height:36px;padding:0">🔊 Again</button>', 'lessonstep pop') + (st[1] ? '<div class="card flat center">' + st[1] + '</div>' : '') +
+    '<div class="grid2" style="margin-top:12px"><button data-act="lessonPrev"' + (c.i ? '' : ' disabled') + '>◀ Back</button><button class="prim" data-act="lessonNext">' + (last ? c.doneLabel : 'Next ▶') + '</button></div>';
+};
+AFTER.lesson = function (c) { say(c.steps[c.i][0]); };
+ACTS.lessonNext = function () { var c = ctx; if (c.i < c.steps.length - 1) { c.i++; render(); } else if (c.onDone) c.onDone(); };
+ACTS.lessonPrev = function () { var c = ctx; if (c.i > 0) { c.i--; render(); } };
+ACTS.lessonSay = function () { say(ctx.steps[ctx.i][0]); };
+
+/* ---------- offline ---------- */
+if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+
+/* ---------- Clock Cove ---------- */
+var STAGES = DATA.stages, PER = 8;
+function newPlayer() { return { st: {}, les: {}, done: 0 }; }
+function pad2(n) { return ('0' + n).slice(-2); }
+function h12(H) { var h = H % 12; return h === 0 ? 12 : h; }
+function nextH(h) { return h % 12 + 1; }
+function words(h, m) {
+  if (m === 0) return h + " o'clock";
+  if (m === 30) return 'half past ' + h;
+  if (m === 15) return 'quarter past ' + h;
+  if (m === 45) return 'quarter to ' + nextH(h);
+  if (m < 30) return m + (m % 5 ? (m === 1 ? ' minute' : ' minutes') : '') + ' past ' + h;
+  var r = 60 - m; return r + (r % 5 ? (r === 1 ? ' minute' : ' minutes') : '') + ' to ' + nextH(h);
+}
+function dig(h, m) { return h + ':' + pad2(m); }
+function d24(H, m) { return pad2(H) + ':' + pad2(m); }
+function period(H) { return H < 12 ? 'in the morning' : H < 18 ? 'in the afternoon' : 'in the evening'; }
+function dayIcon(H) { return H >= 6 && H < 18 ? '☀️' : '🌙'; }
+function dur(min) { var h = Math.floor(min / 60), m = min % 60; return (h ? h + (h === 1 ? ' hour' : ' hours') : '') + (h && m ? ' ' : '') + (m || !h ? m + (m === 1 ? ' minute' : ' minutes') : ''); }
+
+/* ---------- the clock face ---------- */
+function clockSvg(h, m, size, label) {
+  size = size || 230; var c = 120, b = '<circle cx="120" cy="120" r="112" fill="#fff" stroke="#1d1a2e" stroke-width="6"/>';
+  for (var i = 0; i < 60; i++) { var a = i * Math.PI / 30, r1 = i % 5 ? 100 : 94; b += '<line x1="' + (c + r1 * Math.sin(a)).toFixed(1) + '" y1="' + (c - r1 * Math.cos(a)).toFixed(1) + '" x2="' + (c + 106 * Math.sin(a)).toFixed(1) + '" y2="' + (c - 106 * Math.cos(a)).toFixed(1) + '" stroke="#1d1a2e" stroke-width="' + (i % 5 ? 1.5 : 3) + '"/>'; }
+  for (var n = 1; n <= 12; n++) { var an = n * Math.PI / 6; b += '<text x="' + (c + 78 * Math.sin(an)).toFixed(1) + '" y="' + (c - 78 * Math.cos(an) + 8).toFixed(1) + '" text-anchor="middle" font-family="Baloo 2, Nunito, sans-serif" font-weight="800" font-size="24" fill="#1d1a2e">' + n + '</text>'; }
+  var ha = ((h % 12) + m / 60) * Math.PI / 6, ma = m * Math.PI / 30;
+  b += '<line x1="120" y1="120" x2="' + (c + 52 * Math.sin(ha)).toFixed(1) + '" y2="' + (c - 52 * Math.cos(ha)).toFixed(1) + '" stroke="#ff7a1a" stroke-width="10" stroke-linecap="round"/>';
+  b += '<line x1="120" y1="120" x2="' + (c + 86 * Math.sin(ma)).toFixed(1) + '" y2="' + (c - 86 * Math.cos(ma)).toFixed(1) + '" stroke="#2f5bea" stroke-width="6" stroke-linecap="round"/>';
+  b += '<circle cx="120" cy="120" r="8" fill="#1d1a2e"/>';
+  return '<svg class="clock" role="img" aria-label="' + esc(label || 'A clock') + '" width="' + size + '" height="' + size + '" viewBox="0 0 240 240">' + b + '</svg>';
+}
+function legend() { return '<p class="small legend"><span class="hh">short hand: hour</span> · <span class="mh">long hand: minutes</span></p>'; }
+
+/* ---------- tasks ---------- */
+function minsFor(id) { return id === 'oclock' ? [0] : id === 'half' ? [0, 30, 30, 30] : id === 'quarter' ? [0, 15, 30, 45, 15, 45] : id === 'five' ? [5, 10, 20, 25, 35, 40, 50, 55, 15, 45] : null; }
+function optsWords(h, m) {
+  var right = words(h, m), o = [right], tries = 0;
+  var cands = [words(h % 12 + 1, m), words(h === 1 ? 12 : h - 1, m)];
+  if (m > 30) cands.push(words(h, 60 - m)); if (m && m < 30) cands.push(words(h, 60 - m));
+  if (m !== 0) { var mh = Math.round(m / 5) || 12, hm = (h % 12) * 5; if (hm !== m) cands.push(words(mh > 12 ? 12 : mh, hm)); }
+  shuffle(cands).forEach(function (x) { if (o.length < 3 && o.indexOf(x) < 0) o.push(x); });
+  while (o.length < 3 && tries++ < 40) { var x = words(rint(1, 12), m); if (o.indexOf(x) < 0) o.push(x); }
+  return shuffle(o);
+}
+function optsDig(h, m) {
+  var o = [dig(h, m)], tries = 0, c = [dig(h % 12 + 1, m), dig(h, (m + 5) % 60), dig(h, (m + 55) % 60), dig(h === 1 ? 12 : h - 1, m)];
+  shuffle(c).forEach(function (x) { if (o.length < 3 && o.indexOf(x) < 0) o.push(x); });
+  while (o.length < 3 && tries++ < 40) { var x = dig(h, rint(0, 59)); if (o.indexOf(x) < 0) o.push(x); }
+  return shuffle(o);
+}
+var GEN = {
+  basic: function (id, i) {
+    var h = rint(1, 12), ms = minsFor(id), m = ms ? pick(ms) : rint(1, 59);
+    if (id === 'minute' && m % 5 === 0) m = (m + rint(1, 4)) % 60;
+    var mode = i % 2 ? 'set' : 'read';
+    return { kind: mode, h: h, m: m, text: id === 'minute' ? dig(h, m) : words(h, m), opts: mode === 'read' ? (id === 'minute' ? optsDig(h, m) : optsWords(h, m)) : null, step: id === 'oclock' ? 0 : id === 'minute' ? 1 : id === 'half' ? 30 : id === 'quarter' ? 15 : 5 };
+  },
+  h24: function (id, i) {
+    var H = pick([rint(13, 23), rint(13, 23), rint(1, 11), 0, 12]), m = H === 0 || H === 12 ? 0 : rint(0, 11) * 5, h = h12(H), right = d24(H, m);
+    var o = [right], c = [d24((H + 12) % 24, m), d24(h, m), d24((H + 1) % 24, m), d24(H, (m + 30) % 60)];
+    shuffle(c).forEach(function (x) { if (o.length < 3 && o.indexOf(x) < 0) o.push(x); });
+    var ask = i % 2 ? 'convert' : 'clock';
+    return { kind: 'pick', ask: ask, H: H, h: h, m: m, answer: right, opts: shuffle(o), text: dig(h, m) + ' ' + (H === 0 ? 'at midnight' : H === 12 && m === 0 ? 'at noon' : period(H)) };
+  },
+  elapsed: function (id, i) {
+    var sH = rint(7, 16), sm = rint(0, 11) * 5, len = pick([15, 20, 25, 35, 40, 45, 50, 55, 65, 70, 75, 85, 90, 95, 105, 110]), e = sH * 60 + sm + len, eH = Math.floor(e / 60), em = e % 60;
+    var thing = pick([['🚌', 'The bus leaves at', 'the trip takes', 'When does it arrive?'], ['⚽', 'The match starts at', 'it lasts', 'When does it end?'], ['🎬', 'The film starts at', 'it is', 'When does it finish?'], ['🍰', 'The cake goes into the oven at', 'it bakes for', 'When is it ready?']]);
+    if (i % 2) { var o = [dur(len)], c = [dur(len + 5), dur(len - 5), dur(len + 60), dur(Math.abs(len - 60)), dur(len + 10)]; shuffle(c).forEach(function (x) { if (o.length < 3 && o.indexOf(x) < 0 && x.indexOf('0 minutes') !== 0) o.push(x); });
+      return { kind: 'pick', ask: 'howlong', icon: thing[0], start: [sH, sm], end: [eH, em], len: len, answer: dur(len), opts: shuffle(o) }; }
+    var right = d24(eH, em), o2 = [right], c2 = [d24(eH, (em + 5) % 60), d24(eH + 1, em), d24(eH - 1 < 0 ? 23 : eH - 1, em), d24(sH + Math.floor(len / 60), (sm + len) % 60)];
+    shuffle(c2).forEach(function (x) { if (o2.length < 3 && o2.indexOf(x) < 0) o2.push(x); });
+    return { kind: 'pick', ask: 'endtime', icon: thing[0], words: thing, start: [sH, sm], end: [eH, em], len: len, answer: right, opts: shuffle(o2) };
+  }
+};
+function makeTasks(id) { var out = []; for (var i = 0; i < PER; i++) out.push(id === 'h24' ? GEN.h24(id, i) : id === 'elapsed' ? GEN.elapsed(id, i) : GEN.basic(id, i)); return out; }
+
+/* ---------- home ---------- */
+VIEWS.home = function () {
+  var p = me(), total = 0; STAGES.forEach(function (s) { total += p.st[s.id] || 0; });
+  return bar('Clock Cove') + '<div class="hero"><h1>🕰️ Clock Cove</h1><p>Learn to tell the time with Miss Emma.</p><p class="small">⭐ ' + total + ' of ' + STAGES.length * 3 + ' stars</p></div>' + greeting(p) +
+    '<div class="menu">' + STAGES.map(function (s, i) { var got = p.st[s.id] || 0; return '<button data-act="stage" data-i="' + i + '"' + (got ? '' : ' class="yel"') + '><span class="ic">' + s.icon + '</span><span style="flex:1">' + (i + 1) + '. ' + s.title + '<small>Ages ' + s.age + '</small></span>' + stars(got) + '</button>'; }).join('') +
+    '<button data-go="gate" data-ctx=\'{"to":"grown"}\'><span class="ic">⚙️</span><span>Grown-ups<small>Players, how it works.</small></span></button></div>';
+};
+function lessonVisual(st, k) {
+  var V = { oclock: [[3, 0], [3, 0], [3, 0]], half: [[4, 30], [4, 30]], quarter: [[7, 15], [7, 45], [7, 45]], five: [[3, 20], [3, 20], [3, 40]], minute: [[3, 23], [3, 23], [3, 23]] }[st.id];
+  if (V) { var t = V[Math.min(k, V.length - 1)]; return clockSvg(t[0], t[1], 190, words(t[0], t[1])) + legend(); }
+  if (st.id === 'h24') return '<div class="row" style="justify-content:center"><span class="dbig">☀️ 3:00 → 15:00</span><span class="dbig">🌙 8:00 → 20:00</span></div>';
+  return '<p class="dbig">10:40 → 11:00 → 12:15</p>';
+}
+ACTS.stage = function (t) { var i = +t.getAttribute('data-i'), p = me(); if (!p.les[STAGES[i].id]) return stageLesson(i); go('intro', { si: i }); };
+function stageLesson(i) {
+  var st = STAGES[i];
+  startLesson({ title: st.icon + ' ' + st.title, steps: st.lesson.map(function (l, k) { return [l, lessonVisual(st, k)]; }), doneLabel: "▶️ Let's start", onDone: function () { var p = me(); p.les[st.id] = today(); save(); startStage(i); } });
+}
+VIEWS.intro = function (c) {
+  var st = STAGES[c.si];
+  return bar(st.icon + ' ' + st.title, 'home') + teacher('<p>' + esc(named(talk('start'), me())) + '</p><p class="small">' + esc(st.lesson[1]) + '</p>', 'hello') + '<div class="center">' + lessonVisual(st, 1) + '</div>' +
+    '<div class="grid2" style="margin-top:12px"><button data-act="relesson">💡 Show me again</button><button class="prim" data-act="begin">▶️ Start</button></div>';
+};
+AFTER.intro = function () { say(talk('start')); };
+ACTS.relesson = function () { stageLesson(ctx.si); };
+ACTS.begin = function () { startStage(ctx.si); };
+function startStage(i) { go('task', { si: i, tasks: makeTasks(STAGES[i].id), i: 0, miss: 0, tries: 0, streak: 0, first: true }); }
+
+/* ---------- one question ---------- */
+VIEWS.task = function (c) {
+  var st = STAGES[c.si], T = c.tasks[c.i], h = '<div class="row" style="margin:4px 0 8px"><div class="prog" style="flex:5"><i style="width:' + Math.round(100 * c.i / PER) + '%"></i></div><div style="flex:0 0 auto">' + (c.i + 1) + '/' + PER + '</div></div>', locked = c.show || c.okNow;
+  if (T.kind === 'read') {
+    h += '<div class="card center"><p class="q">What time does this clock show?</p>' + clockSvg(T.h, T.m, 230, 'A clock') + (c.si <= 1 ? legend() : '') + '</div><div class="opts">' +
+      T.opts.map(function (o) { return '<button class="opt' + (c.show && o === T.text ? ' right' : '') + (c.picked === o && o !== T.text ? ' wrong' : '') + '" data-act="opt" data-v="' + esc(o) + '"' + (locked ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>';
+  } else if (T.kind === 'set') {
+    if (c.sh == null) { c.sh = T.h === 12 && T.m === 0 ? 6 : 12; c.sm = 0; }
+    h += '<div class="card center"><p class="q">Set the clock to <b class="target">' + esc(T.text) + '</b></p>' + clockSvg(c.sh, c.sm, 220, 'Your clock') + (c.si <= 1 ? legend() : '') + (c.show ? '<p class="small">You set ' + esc(words(c.sh, c.sm)) + '.</p>' : '') + '</div>' +
+      (locked ? '' : '<div class="setrow"><span class="hh">Hour</span><button data-act="adj" data-h="-1">◀</button><button data-act="adj" data-h="1">▶</button></div>' +
+        (T.step ? '<div class="setrow"><span class="mh">Minutes</span>' + (T.step === 1 ? '<button data-act="adj" data-m="-5">−5</button><button data-act="adj" data-m="-1">−1</button><button data-act="adj" data-m="1">+1</button><button data-act="adj" data-m="5">+5</button>' : '<button data-act="adj" data-m="' + (-T.step) + '">◀</button><button data-act="adj" data-m="' + T.step + '">▶</button>') + '</div>' : '') +
+        '<p><button class="prim wide" data-act="checkSet">✓ Check my clock</button></p>');
+  } else {
+    var q = T.ask === 'clock' ? '<p class="q">' + dayIcon(T.H) + ' It is ' + esc(T.H === 0 ? 'midnight' : T.H === 12 && T.m === 0 ? 'noon' : period(T.H).replace('in the ', '')) + '. What is this in 24-hour time?</p>' + clockSvg(T.h, T.m, 200, 'A clock')
+      : T.ask === 'convert' ? '<p class="q">Write <b class="target">' + esc(T.text) + '</b> in 24-hour time.</p><p class="dbig">' + dayIcon(T.H) + '</p>'
+      : T.ask === 'endtime' ? '<p class="dbig">' + T.icon + '</p><p class="q">' + esc(T.words[1]) + ' <b>' + d24(T.start[0], T.start[1]) + '</b> and ' + esc(T.words[2]) + ' <b>' + esc(dur(T.len)) + '</b>. ' + esc(T.words[3]) + '</p>'
+      : '<p class="dbig">' + T.icon + '</p><p class="q">It starts at <b>' + d24(T.start[0], T.start[1]) + '</b> and ends at <b>' + d24(T.end[0], T.end[1]) + '</b>. How long does it take?</p>';
+    h += '<div class="card center">' + q + '</div><div class="opts">' + T.opts.map(function (o) { return '<button class="opt' + (c.show && o === T.answer ? ' right' : '') + (c.picked === o && o !== T.answer ? ' wrong' : '') + '" data-act="opt" data-v="' + esc(o) + '"' + (locked ? ' disabled' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>';
+  }
+  if (c.msg) h += teacher('<p>' + c.msg + '</p>', (c.okNow ? 'cheer' : 'coach') + ' pop');
+  if (c.show) h += '<button class="prim wide" data-act="nextTask">Next ▶</button>';
+  return bar(st.icon + ' ' + st.title, 'home') + h;
+};
+AFTER.task = function (c) { if (c.first) { c.first = false; var T = c.tasks[0]; say(T.kind === 'set' ? 'Set the clock to the time shown.' : 'What time does this clock show?'); } };
+ACTS.adj = function (t) {
+  var c = ctx, dh = +(t.getAttribute('data-h') || 0), dm = +(t.getAttribute('data-m') || 0); if (c.show || c.okNow) return;
+  var tot = ((c.sh % 12) * 60 + c.sm + dh * 60 + dm + 720) % 720; c.sh = Math.floor(tot / 60) || 12; c.sm = tot % 60; c.msg = ''; pop(); render();
+};
+ACTS.opt = function (t) { var c = ctx, T = c.tasks[c.i], v = t.getAttribute('data-v'); if (c.show || c.okNow) return; c.picked = v; check(c, v === (T.kind === 'read' ? T.text : T.answer), true); };
+ACTS.checkSet = function () { var c = ctx, T = c.tasks[c.i]; if (c.show || c.okNow) return; check(c, c.sh % 12 === T.h % 12 && c.sm === T.m, false); };
+function explainTask(T, c) {
+  if (T.kind === 'read' || T.kind === 'set') {
+    var m = T.m, h = T.h, k = m / 5;
+    var hour = m === 0 ? 'The long hand points to 12, so it is o\'clock, and the short hand points to ' + h + '.' : m <= 30 ? 'The short hand has just gone past ' + h + ', so the hour is ' + h + '.' : 'The short hand is nearly at ' + nextH(h) + ', so we count to ' + nextH(h) + '.';
+    var mins = m === 0 ? '' : m % 5 === 0 ? ' The long hand points to ' + (k === 0 ? 12 : k) + ', which is ' + (m <= 30 ? m + ' minutes past.' : (60 - m) + ' minutes to.') : ' The long hand is ' + m + ' small marks round from 12: ' + m + ' minutes.';
+    return (T.kind === 'set' && c ? 'You set ' + esc(words(c.sh, c.sm)) + '. ' : '') + hour + mins + ' So it is <b>' + esc(T.kind === 'read' && T.text.indexOf(':') > 0 ? T.text : words(h, m)) + '</b>.';
+  }
+  if (T.ask === 'clock' || T.ask === 'convert') return T.H >= 13 ? T.h + ' ' + esc(period(T.H)) + ' is after 12 noon, so add 12: ' + T.h + ' + 12 = ' + T.H + '. That is <b>' + T.answer + '</b>.' : T.H === 0 ? 'Midnight starts a new day, so it is <b>' + T.answer + '</b>.' : T.H === 12 ? '12 noon stays 12: <b>' + T.answer + '</b>.' : 'In the morning the hour stays the same, with a zero in front: <b>' + T.answer + '</b>.';
+  var s = T.start[0] * 60 + T.start[1], toHour = (60 - T.start[1]) % 60, rest = T.len - toHour;
+  var steps = toHour && rest > 0 ? 'From ' + d24(T.start[0], T.start[1]) + ' to ' + d24(T.start[0] + 1, 0) + ' is ' + toHour + ' minutes, then ' + esc(dur(rest)) + ' more' : 'Count on ' + esc(dur(T.len));
+  return steps + (T.ask === 'endtime' ? ' takes us to <b>' + T.answer + '</b>.' : ': altogether <b>' + esc(T.answer) + '</b>.');
+}
+function check(c, ok, oneTry) {
+  var T = c.tasks[c.i], st = STAGES[c.si];
+  if (ok) {
+    if (c.tries === 0) c.streak++; else c.streak = 0;
+    var pr = praise(c, c.tries > 0, null); c.okNow = true; c.msg = esc(pr.text); ding(); say(pr.line); render();
+    setTimeout(function () { if (screen === 'task' && ctx === c) nextTask(c); }, 1400); return;
+  }
+  c.tries++; if (c.tries === 1) c.miss++; c.streak = 0; oops();
+  var ek = T.kind === 'read' ? 'read' : T.kind === 'set' ? 'set' : (T.ask === 'clock' || T.ask === 'convert') ? 'd24' : 'elapsed';
+  if (oneTry || c.tries >= 2) { var wl = talk('wrong'); c.show = true; c.msg = esc(named(wl, me())) + '</p><p>' + explainTask(T, c); say([wl, DATA.explain[ek]]); render(); return; }
+  var hl = talk('hint'); c.msg = esc(hl) + '</p><p>' + (T.kind === 'set' ? 'Your clock says ' + esc(words(c.sh, c.sm)) + '. Check the ' + (c.sm !== T.m ? '<span class="mh">long hand</span> first.' : '<span class="hh">short hand</span>.') : ''); say(hl); render();
+  var el = $('.clock'); if (el) el.classList.add('shake');
+}
+ACTS.nextTask = function () { nextTask(ctx); };
+function nextTask(c) { c.i++; c.tries = 0; c.msg = ''; c.show = false; c.okNow = false; c.picked = null; c.sh = null; if (c.i >= PER) return finishStage(c); render(); }
+function finishStage(c) {
+  var p = me(), st = STAGES[c.si], s = c.miss <= 1 ? 3 : c.miss <= 3 ? 2 : 1;
+  if (s > (p.st[st.id] || 0)) p.st[st.id] = s; p.done++;
+  setMemo(p, 'Last time we worked on ' + st.memo + (c.miss >= 3 ? ', and some clocks were tricky.' : ', and you did really well.'), c.miss >= 3); save();
+  var rk = reflectKind((PER - c.miss) / PER);
+  go('stageDone', { si: c.si, stars: s, miss: c.miss, rk: rk }); say(['Stage complete!', talk(rk)]);
+  if (s === 3) { fanfare(); confetti(24, ['🕰️', '⭐', '✨', '🎉']); } else ding();
+}
+VIEWS.stageDone = function (c) {
+  var p = me(), st = STAGES[c.si], nx = STAGES[c.si + 1];
+  return bar('Stage complete', 'home') + teacher('<p>' + esc(named(TALK[c.rk][0], p, true)) + '</p>' + (c.miss >= 3 ? '<p>' + esc(st.lesson[1]) + '</p>' : ''), 'cheer') +
+    '<div class="card center pop"><div style="font-size:44px">' + stars(c.stars) + '</div><h2>' + st.icon + ' ' + st.title + '</h2><p>' + (PER - c.miss) + ' of ' + PER + ' right first time.</p></div>' +
+    (nx ? '<div class="grid2"><button class="yel" data-act="stage" data-i="' + c.si + '">🔁 Again</button><button class="prim" data-act="stage" data-i="' + (c.si + 1) + '">Next: ' + nx.icon + ' ' + nx.title + '</button></div>' : '<p><button class="yel wide" data-act="stage" data-i="' + c.si + '">🔁 Again</button></p>') + '<p><button class="wide" data-go="home">🏠 Menu</button></p>';
+};
+function onKey(e) {
+  if (screen === 'task' && !ctx.show && !ctx.okNow && /^[1-3]$/.test(e.key)) { var b = document.querySelectorAll('[data-act=opt]')[+e.key - 1]; if (b) ACTS.opt(b); }
+  else if (screen === 'task' && ctx.show && e.key === 'Enter') ACTS.nextTask();
+  else if (screen === 'gate') { if (/^[0-9]$/.test(e.key)) PADS.gate(e.key); else if (e.key === 'Backspace') PADS.gate('⌫'); else if (e.key === 'Enter') PADS.gate('✓'); }
+}
+function grownExtra() {
+  return '<div class="card"><h3>How it works</h3><p class="small">Seven stages, from o\'clock to 24-hour time and working out how long things take. Each stage starts with a short lesson from Miss Emma. Questions switch between reading a clock and setting the hands with the buttons. A wrong answer gets a hint and a second try where possible, then Miss Emma explains it step by step. Times are written the South African way: 15:00 for 3 in the afternoon.</p></div>';
+}
+if (TEST) window.__g = { ctx: function () { return ctx; }, DB: DB, GEN: GEN, words: words, makeTasks: makeTasks };
+render();
+
+})();
+</script>
+</body>
+</html>

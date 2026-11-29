@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lingo Lagoon</title>
+<meta name="description" content="Lingo Lagoon: a free picture-word game for ages 5 to 12 in Afrikaans, Spanish, French, Portuguese and Mandarin, with every word read by a free native voice. No ads, no sign-up.">
+<meta name="theme-color" content="#7a4fd8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lingo Lagoon">
+<meta property="og:title" content="Lingo Lagoon"><meta property="og:description" content="Lingo Lagoon: a free picture-word game for ages 5 to 12 in Afrikaans, Spanish, French, Portuguese and Mandarin, with every word read by a free native voice. No ads, no sign-up."><meta property="og:image" content="https://firewolf84.github.io/curiositycove-site/games/lingo/icons/og.png"><meta property="og:url" content="https://firewolf84.github.io/curiositycove-site/games/lingo/">
+<script>window.onerror=function(m,s,l){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#1d1a2e;border:3px solid #1d1a2e;border-radius:12px;padding:10px;font:14px/1.4 sans-serif';(document.body||document.documentElement).appendChild(d)}d.textContent='Oops, the game hit a problem on this device. Please send a screenshot of this message to Curiosity Cove: '+m+' (line '+l+')'}catch(x){}};</script>
+<style>
+@font-face { font-family: "Baloo 2"; font-weight: 600 700; font-style: normal; font-display: swap; src: url(../../play/fonts/Baloo2-700.ttf) format("truetype"); }
+@font-face { font-family: "Baloo 2"; font-weight: 800; font-style: normal; font-display: swap; src: url(../../play/fonts/Baloo2-800.ttf) format("truetype"); }
+@font-face { font-family: "Nunito"; font-weight: 400; font-style: normal; font-display: swap; src: url(../../play/fonts/Nunito-400.ttf) format("truetype"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-style: normal; font-display: swap; src: url(../../play/fonts/Nunito-700.ttf) format("truetype"); }
+@font-face { font-family: "Nunito"; font-weight: 800; font-style: normal; font-display: swap; src: url(../../play/fonts/Nunito-800.ttf) format("truetype"); }
+:root { --ink: #1d1a2e; --bg: #fff8ee; --card: #ffffff; --soft: #6a6480; --orange: #ff7a1a; --yellow: #ffd23f; --blue: #2f5bea; --sky: #4fc3ff; --lime: #7ccf3f; --pink: #ff5ca8; --purple: #9b5cff; --red: #e5484d; --green: #2fa84f; --band: #ff7a1a; --band2: #ffd23f; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 700 19px/1.35 "Nunito", system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; min-height: 100vh; }
+h1, h2, h3, .big { font-family: "Baloo 2", "Nunito", system-ui, sans-serif; font-weight: 800; line-height: 1.1; margin: 0; }
+h1 { font-size: 34px; } h2 { font-size: 27px; } h3 { font-size: 22px; }
+p { margin: 8px 0; }
+button { font: inherit; color: var(--ink); cursor: pointer; border: 3px solid var(--ink); border-radius: 18px; background: #fff; box-shadow: 0 5px 0 var(--ink); min-height: 56px; min-width: 56px; padding: 8px 14px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+button:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+button:disabled { opacity: .45; cursor: default; transform: none; box-shadow: 0 5px 0 var(--ink); }
+button.prim { background: var(--band); color: #fff; }
+button.yel { background: var(--yellow); }
+button.lime { background: var(--lime); }
+button.sky { background: var(--sky); }
+button.pink { background: var(--pink); color: #fff; }
+button.ghost { background: transparent; box-shadow: none; border-color: transparent; text-decoration: underline; min-height: 44px; }
+button.wide { width: 100%; }
+button.on { background: var(--yellow); }
+a { color: var(--blue); }
+a.btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); border: 3px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 0 5px 0 var(--ink); min-height: 48px; min-width: 48px; padding: 4px 10px; font-size: 20px; }
+a.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
+#app { max-width: 600px; margin: 0 auto; padding: 0 14px calc(28px + env(safe-area-inset-bottom)); }
+.bar { display: flex; align-items: center; gap: 10px; padding: calc(10px + env(safe-area-inset-top)) 0 10px; }
+.bar h2 { flex: 1; font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar button { min-height: 48px; min-width: 48px; padding: 4px 10px; border-radius: 14px; font-size: 20px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border: 3px solid var(--ink); border-radius: 99px; background: #fff; font-size: 16px; }
+.card { background: var(--card); border: 3px solid var(--ink); border-radius: 22px; padding: 16px; margin: 12px 0; box-shadow: 0 5px 0 var(--ink); }
+.card.flat { box-shadow: none; }
+.hero { background: var(--band); color: #fff; border: 3px solid var(--ink); border-radius: 26px; padding: 18px 16px; margin: 12px 0; box-shadow: 0 6px 0 var(--ink); position: relative; overflow: hidden; }
+.hero h1 { font-size: 38px; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
+.hero p { margin: 6px 0 0; font-size: 17px; }
+.mut { color: var(--soft); }
+.small { font-size: 15px; }
+.center { text-align: center; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.row > * { flex: 1 1 auto; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.menu button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin: 10px 0; padding: 12px 16px; font-size: 21px; }
+.menu button .ic { font-size: 34px; line-height: 1; }
+.menu button small { display: block; font-size: 15px; font-weight: 700; color: var(--soft); }
+.menu button.prim small { color: #fff; opacity: .9; }
+.stars { letter-spacing: 2px; font-size: 22px; }
+.prog { height: 14px; border: 3px solid var(--ink); border-radius: 99px; background: #fff; overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--lime); border-radius: 99px; transition: width .3s; }
+.pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+.pad button { font-family: "Baloo 2", "Nunito", sans-serif; font-size: 30px; min-height: 64px; padding: 0; }
+.pad button.ok { background: var(--lime); }
+.pad button.del { background: #ffe1e1; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 14px; z-index: 50; font-size: 17px; max-width: 90vw; text-align: center; }
+.modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(29,26,46,.55); display: flex; align-items: center; justify-content: center; z-index: 40; padding: 16px; }
+.modal .card { max-width: 440px; width: 100%; }
+.pop { animation: pop .35s ease-out; }
+@keyframes pop { 0% { transform: scale(.7); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+.shake { animation: shake .4s; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(5px); } }
+.confetti { position: fixed; top: -40px; z-index: 60; pointer-events: none; font-size: 26px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+.tip { background: #fff8d6; border: 3px solid var(--ink); border-radius: 18px; padding: 12px 14px; margin: 12px 0; }
+.tip b { color: var(--orange); }
+.badge { text-align: center; border: 3px solid var(--ink); border-radius: 18px; padding: 10px 6px; background: #fff; font-size: 14px; }
+.badge .ic { font-size: 36px; display: block; }
+.badge.no { opacity: .35; filter: grayscale(1); }
+.players button { margin: 6px 0; width: 100%; font-size: 22px; display: flex; align-items: center; gap: 12px; }
+.players button .ic { font-size: 32px; }
+.av { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.av button { font-size: 28px; padding: 0; min-height: 52px; min-width: 0; }
+input[type=text] { font: inherit; font-size: 22px; width: 100%; padding: 10px 14px; border: 3px solid var(--ink); border-radius: 16px; }
+.foot { margin-top: 26px; font-size: 14px; color: var(--soft); text-align: center; }
+.foot a { color: var(--soft); }
+.teacher { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0; }
+.teacher .tface { font-size: 50px; line-height: 1; flex: 0 0 auto; filter: drop-shadow(0 3px 0 rgba(29,26,46,.15)); }
+.teacher .tsay { position: relative; flex: 1; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 8px 14px 10px; box-shadow: 0 4px 0 var(--ink); font-size: 18px; }
+.teacher .tsay::before { content: ""; position: absolute; left: -12px; top: 18px; border: 9px solid transparent; border-right-color: var(--ink); border-left: 0; }
+.teacher .tname { display: block; font-size: 13px; font-weight: 800; color: var(--band); text-transform: uppercase; letter-spacing: .5px; }
+.teacher .tsay p { margin: 4px 0; }
+.teacher.hello .tsay { background: #fffdf3; }
+.teacher.coach .tsay { background: #fff8d6; }
+.teacher.cheer .tsay { background: #effbe6; }
+.teacher.small .tface { font-size: 38px; }
+.teacher.small .tsay { font-size: 16px; padding: 6px 12px; }
+.lessonstep { min-height: 92px; }
+
+:root { --band: #7a4fd8; --band2: #b89cff; }
+body { background: #f3eeff; }
+.hero { background: linear-gradient(180deg, #8a5be8, #6a3fc8); }
+.topics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.topic { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; min-height: 112px; }
+.topic .ic { font-size: 36px; line-height: 1.1; }
+.topic b { font-size: 17px; line-height: 1.15; }
+.topic .stars { font-size: 16px; }
+button.lang { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; font-size: 21px; }
+button.lang span { font-family: "Baloo 2", sans-serif; color: var(--band); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.lcard { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 6px; min-height: 140px; }
+.lcard.heard { background: #f1e9ff; }
+.lcard .en { color: var(--soft); font-size: 13px; }
+.pic { font-size: 44px; line-height: 1.1; }
+.pic.big { font-size: 92px; }
+.swatch { display: inline-block; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--ink); }
+.swatch.big { width: 110px; height: 110px; }
+.wd { display: inline-flex; flex-direction: column; align-items: center; font-family: "Baloo 2", "Nunito", sans-serif; font-weight: 800; font-size: 22px; line-height: 1.15; }
+.wd .py { font-family: "Nunito", sans-serif; font-weight: 700; font-size: 14px; color: var(--soft); }
+.wd.big { font-size: 34px; }
+.wd.huge { font-size: 46px; }
+.wd.huge .py, .wd.big .py { font-size: 18px; }
+.qbox { min-height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.hearbig { font-size: 52px; width: 110px; height: 110px; border-radius: 50%; padding: 0; }
+.opt { min-height: 96px; padding: 6px; }
+.optp .pic { font-size: 54px; }
+.opt.right { background: #c9f2b0; }
+.opt.wrong { background: #ffc0c0; }
+.mcols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mitem { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 72px; margin: 6px 0; padding: 4px; }
+.mitem .pic { font-size: 40px; }
+.mitem .swatch { width: 40px; height: 40px; }
+.mitem.on { background: var(--yellow); }
+.mitem.done { background: #c9f2b0; opacity: .75; }
+.pic.small { font-size: 26px; vertical-align: -4px; }
+.swatch.small { width: 24px; height: 24px; vertical-align: -5px; }
+
+</style>
+</head>
+<body>
+<div id="app"><p style="text-align:center;padding:60px 20px;font:700 20px sans-serif">🗣️<br>Loading Lingo Lagoon…</p></div>
+<script>window.GAME_META = {"id": "lingo", "title": "Lingo Lagoon", "voice": true};</script>
+<script>
+(function () {
+'use strict';
+var TEACH = {"name":"Miss Emma","face":"👩🏽‍🏫","talk":{"hello":["Hello! I'm Miss Emma, your teacher. We're going to learn together, one step at a time."],"welcome":["Welcome back! I'm so glad you're here.","Hello again! Let's learn something together.","Lovely to see you! I'm ready when you are."],"trickyFirst":["Shall we start with the ones that were tricky last time?"],"start":["Let's begin. Take your time.","Here we go. You can do this!","Ready? Let's start."],"right":["Yes! That's it.","Spot on.","You worked that out nicely.","Well done!","Brilliant!","That's right!","Good thinking!","Lovely!"],"fast":["Quick as a flash!"],"slowRight":["Good. You took your time and got it right."],"streak3":["Three in a row! You're getting the hang of this."],"streak5":["Five in a row! Your brain is really working hard."],"streak10":["Ten in a row! I'm so proud of you."],"fixed":["You fixed it! That's exactly how we learn.","Yes! You had another go and got it."],"wrong":["Not quite. Let's work it out together.","Nearly! Let's look at it together.","Good try. Mistakes help us learn. Let me show you."],"hint":["Have another look. You're very close.","Try once more. I think you've nearly got it."],"againEnd":["We'll come back to this one at the end."],"endGreat":["What a brilliant round! You should be really proud of yourself."],"endGood":["Good work! You're getting better every time."],"endTry":["Well done for keeping going. It gets easier with practice. Let's try again soon."],"practise":["Let's practise the tricky ones together."],"yourTurn":["Now it's your turn."],"listen":["Listen carefully."],"bye":["See you next time!"]}};
+var DATA = {"voice":["Listen, then tap the right picture.","Read the word, then tap the right picture.","Look at the picture, then tap the right word.","Find the pairs.","Tap each card to hear the word. Say it out loud after me.","Round complete!"],"langs":[["af","Afrikaans","Hallo!","af-ZA","Afrikaans"],["es","Español","¡Hola!","es-ES","Spanish"],["fr","Français","Bonjour !","fr-FR","French"],["pt","Português","Olá!","pt-PT","Portuguese"],["zh","中文 (Mandarin)","你好！","zh-CN","Mandarin"]],"topics":[{"id":"numbers","title":"Numbers 1–10","icon":"🔢","words":[{"e":"1️⃣","en":"one","af":"een","es":"uno","fr":"un","pt":"um","zh":"一","py":"yī"},{"e":"2️⃣","en":"two","af":"twee","es":"dos","fr":"deux","pt":"dois","zh":"二","py":"èr"},{"e":"3️⃣","en":"three","af":"drie","es":"tres","fr":"trois","pt":"três","zh":"三","py":"sān"},{"e":"4️⃣","en":"four","af":"vier","es":"cuatro","fr":"quatre","pt":"quatro","zh":"四","py":"sì"},{"e":"5️⃣","en":"five","af":"vyf","es":"cinco","fr":"cinq","pt":"cinco","zh":"五","py":"wǔ"},{"e":"6️⃣","en":"six","af":"ses","es":"seis","fr":"six","pt":"seis","zh":"六","py":"liù"},{"e":"7️⃣","en":"seven","af":"sewe","es":"siete","fr":"sept","pt":"sete","zh":"七","py":"qī"},{"e":"8️⃣","en":"eight","af":"agt","es":"ocho","fr":"huit","pt":"oito","zh":"八","py":"bā"},{"e":"9️⃣","en":"nine","af":"nege","es":"nueve","fr":"neuf","pt":"nove","zh":"九","py":"jiǔ"},{"e":"🔟","en":"ten","af":"tien","es":"diez","fr":"dix","pt":"dez","zh":"十","py":"shí"}]},{"id":"colours","title":"Colours","icon":"🎨","words":[{"sw":"#e5484d","en":"red","af":"rooi","es":"rojo","fr":"rouge","pt":"vermelho","zh":"红色","py":"hóngsè"},{"sw":"#2f6fe0","en":"blue","af":"blou","es":"azul","fr":"bleu","pt":"azul","zh":"蓝色","py":"lánsè"},{"sw":"#2fa84f","en":"green","af":"groen","es":"verde","fr":"vert","pt":"verde","zh":"绿色","py":"lǜsè"},{"sw":"#ffd23f","en":"yellow","af":"geel","es":"amarillo","fr":"jaune","pt":"amarelo","zh":"黄色","py":"huángsè"},{"sw":"#ff8a1a","en":"orange","af":"oranje","es":"naranja","fr":"orange","pt":"laranja","zh":"橙色","py":"chéngsè"},{"sw":"#8e4fd8","en":"purple","af":"pers","es":"morado","fr":"violet","pt":"roxo","zh":"紫色","py":"zǐsè"},{"sw":"#ff8cc6","en":"pink","af":"pienk","es":"rosa","fr":"rose","pt":"cor-de-rosa","zh":"粉红色","py":"fěnhóngsè"},{"sw":"#1d1a2e","en":"black","af":"swart","es":"negro","fr":"noir","pt":"preto","zh":"黑色","py":"hēisè"},{"sw":"#ffffff","en":"white","af":"wit","es":"blanco","fr":"blanc","pt":"branco","zh":"白色","py":"báisè"},{"sw":"#8a5a32","en":"brown","af":"bruin","es":"marrón","fr":"marron","pt":"castanho","zh":"棕色","py":"zōngsè"}]},{"id":"family","title":"Family","icon":"👨‍👩‍👧","words":[{"e":"👩","en":"mother","af":"ma","es":"la madre","fr":"la mère","pt":"a mãe","zh":"妈妈","py":"māma"},{"e":"👨","en":"father","af":"pa","es":"el padre","fr":"le père","pt":"o pai","zh":"爸爸","py":"bàba"},{"e":"👦","en":"brother","af":"broer","es":"el hermano","fr":"le frère","pt":"o irmão","zh":"哥哥","py":"gēge","zhen":"older brother"},{"e":"👧","en":"sister","af":"suster","es":"la hermana","fr":"la sœur","pt":"a irmã","zh":"姐姐","py":"jiějie","zhen":"older sister"},{"e":"👵","en":"grandmother","af":"ouma","es":"la abuela","fr":"la grand-mère","pt":"a avó","zh":"奶奶","py":"nǎinai"},{"e":"👴","en":"grandfather","af":"oupa","es":"el abuelo","fr":"le grand-père","pt":"o avô","zh":"爷爷","py":"yéye"},{"e":"👶","en":"baby","af":"baba","es":"el bebé","fr":"le bébé","pt":"o bebé","zh":"宝宝","py":"bǎobao"},{"e":"👪","en":"family","af":"familie","es":"la familia","fr":"la famille","pt":"a família","zh":"家","py":"jiā"}]},{"id":"animals","title":"Animals","icon":"🐶","words":[{"e":"🐶","en":"dog","af":"hond","es":"el perro","fr":"le chien","pt":"o cão","zh":"狗","py":"gǒu"},{"e":"🐱","en":"cat","af":"kat","es":"el gato","fr":"le chat","pt":"o gato","zh":"猫","py":"māo"},{"e":"🐦","en":"bird","af":"voël","es":"el pájaro","fr":"l'oiseau","pt":"o pássaro","zh":"鸟","py":"niǎo"},{"e":"🐟","en":"fish","af":"vis","es":"el pez","fr":"le poisson","pt":"o peixe","zh":"鱼","py":"yú"},{"e":"🐴","en":"horse","af":"perd","es":"el caballo","fr":"le cheval","pt":"o cavalo","zh":"马","py":"mǎ"},{"e":"🐮","en":"cow","af":"koei","es":"la vaca","fr":"la vache","pt":"a vaca","zh":"牛","py":"niú"},{"e":"🐰","en":"rabbit","af":"konyn","es":"el conejo","fr":"le lapin","pt":"o coelho","zh":"兔子","py":"tùzi"},{"e":"🦁","en":"lion","af":"leeu","es":"el león","fr":"le lion","pt":"o leão","zh":"狮子","py":"shīzi"},{"e":"🐵","en":"monkey","af":"aap","es":"el mono","fr":"le singe","pt":"o macaco","zh":"猴子","py":"hóuzi"},{"e":"🐘","en":"elephant","af":"olifant","es":"el elefante","fr":"l'éléphant","pt":"o elefante","zh":"大象","py":"dàxiàng"}]},{"id":"food","title":"Food","icon":"🍎","words":[{"e":"🍞","en":"bread","af":"brood","es":"el pan","fr":"le pain","pt":"o pão","zh":"面包","py":"miànbāo"},{"e":"🍎","en":"apple","af":"appel","es":"la manzana","fr":"la pomme","pt":"a maçã","zh":"苹果","py":"píngguǒ"},{"e":"🍌","en":"banana","af":"piesang","es":"el plátano","fr":"la banane","pt":"a banana","zh":"香蕉","py":"xiāngjiāo"},{"e":"🧀","en":"cheese","af":"kaas","es":"el queso","fr":"le fromage","pt":"o queijo","zh":"奶酪","py":"nǎilào"},{"e":"🥛","en":"milk","af":"melk","es":"la leche","fr":"le lait","pt":"o leite","zh":"牛奶","py":"niúnǎi"},{"e":"💧","en":"water","af":"water","es":"el agua","fr":"l'eau","pt":"a água","zh":"水","py":"shuǐ"},{"e":"🥚","en":"egg","af":"eier","es":"el huevo","fr":"l'œuf","pt":"o ovo","zh":"鸡蛋","py":"jīdàn"},{"e":"🍗","en":"chicken","af":"hoender","es":"el pollo","fr":"le poulet","pt":"o frango","zh":"鸡肉","py":"jīròu"},{"e":"🍰","en":"cake","af":"koek","es":"el pastel","fr":"le gâteau","pt":"o bolo","zh":"蛋糕","py":"dàngāo"},{"e":"🍚","en":"rice","af":"rys","es":"el arroz","fr":"le riz","pt":"o arroz","zh":"米饭","py":"mǐfàn"}]},{"id":"school","title":"At school","icon":"🏫","words":[{"e":"📕","en":"book","af":"boek","es":"el libro","fr":"le livre","pt":"o livro","zh":"书","py":"shū"},{"e":"✏️","en":"pencil","af":"potlood","es":"el lápiz","fr":"le crayon","pt":"o lápis","zh":"铅笔","py":"qiānbǐ"},{"e":"🖊️","en":"pen","af":"pen","es":"el bolígrafo","fr":"le stylo","pt":"a caneta","zh":"笔","py":"bǐ"},{"e":"🪑","en":"chair","af":"stoel","es":"la silla","fr":"la chaise","pt":"a cadeira","zh":"椅子","py":"yǐzi"},{"e":"🎒","en":"school bag","af":"skooltas","es":"la mochila","fr":"le cartable","pt":"a mochila","zh":"书包","py":"shūbāo"},{"e":"📏","en":"ruler","af":"liniaal","es":"la regla","fr":"la règle","pt":"a régua","zh":"尺子","py":"chǐzi"},{"e":"🧑‍🏫","en":"teacher","af":"onderwyser","es":"el profesor","fr":"le professeur","pt":"o professor","zh":"老师","py":"lǎoshī"},{"e":"🏫","en":"school","af":"skool","es":"la escuela","fr":"l'école","pt":"a escola","zh":"学校","py":"xuéxiào"},{"e":"✂️","en":"scissors","af":"skêr","es":"las tijeras","fr":"les ciseaux","pt":"a tesoura","zh":"剪刀","py":"jiǎndāo"}]},{"id":"body","title":"My body","icon":"🧍","words":[{"e":"👀","en":"eyes","af":"oë","es":"los ojos","fr":"les yeux","pt":"os olhos","zh":"眼睛","py":"yǎnjing"},{"e":"👃","en":"nose","af":"neus","es":"la nariz","fr":"le nez","pt":"o nariz","zh":"鼻子","py":"bízi"},{"e":"👄","en":"mouth","af":"mond","es":"la boca","fr":"la bouche","pt":"a boca","zh":"嘴","py":"zuǐ"},{"e":"👂","en":"ear","af":"oor","es":"la oreja","fr":"l'oreille","pt":"a orelha","zh":"耳朵","py":"ěrduo"},{"e":"✋","en":"hand","af":"hand","es":"la mano","fr":"la main","pt":"a mão","zh":"手","py":"shǒu"},{"e":"🦶","en":"foot","af":"voet","es":"el pie","fr":"le pied","pt":"o pé","zh":"脚","py":"jiǎo"},{"e":"💪","en":"arm","af":"arm","es":"el brazo","fr":"le bras","pt":"o braço","zh":"胳膊","py":"gēbo"},{"e":"🦵","en":"leg","af":"been","es":"la pierna","fr":"la jambe","pt":"a perna","zh":"腿","py":"tuǐ"},{"e":"🦷","en":"tooth","af":"tand","es":"el diente","fr":"la dent","pt":"o dente","zh":"牙","py":"yá"}]},{"id":"clothes","title":"Clothes","icon":"👕","words":[{"e":"👕","en":"T-shirt","af":"T-hemp","es":"la camiseta","fr":"le t-shirt","pt":"a t-shirt","zh":"T恤","py":"T xù"},{"e":"👖","en":"trousers","af":"broek","es":"los pantalones","fr":"le pantalon","pt":"as calças","zh":"裤子","py":"kùzi"},{"e":"👗","en":"dress","af":"rok","es":"el vestido","fr":"la robe","pt":"o vestido","zh":"连衣裙","py":"liányīqún"},{"e":"👟","en":"shoes","af":"skoene","es":"los zapatos","fr":"les chaussures","pt":"os sapatos","zh":"鞋","py":"xié"},{"e":"🧦","en":"socks","af":"sokkies","es":"los calcetines","fr":"les chaussettes","pt":"as meias","zh":"袜子","py":"wàzi"},{"e":"👒","en":"hat","af":"hoed","es":"el sombrero","fr":"le chapeau","pt":"o chapéu","zh":"帽子","py":"màozi"},{"e":"🧥","en":"jacket","af":"baadjie","es":"la chaqueta","fr":"la veste","pt":"o casaco","zh":"外套","py":"wàitào"},{"e":"🧣","en":"scarf","af":"serp","es":"la bufanda","fr":"l'écharpe","pt":"o cachecol","zh":"围巾","py":"wéijīn"},{"e":"🩳","en":"shorts","af":"kortbroek","es":"los pantalones cortos","fr":"le short","pt":"os calções","zh":"短裤","py":"duǎnkù"}]},{"id":"weather","title":"Weather","icon":"🌦️","words":[{"e":"☀️","en":"sun","af":"son","es":"el sol","fr":"le soleil","pt":"o sol","zh":"太阳","py":"tàiyáng"},{"e":"🌧️","en":"rain","af":"reën","es":"la lluvia","fr":"la pluie","pt":"a chuva","zh":"雨","py":"yǔ"},{"e":"❄️","en":"snow","af":"sneeu","es":"la nieve","fr":"la neige","pt":"a neve","zh":"雪","py":"xuě"},{"e":"🌬️","en":"wind","af":"wind","es":"el viento","fr":"le vent","pt":"o vento","zh":"风","py":"fēng"},{"e":"☁️","en":"cloud","af":"wolk","es":"la nube","fr":"le nuage","pt":"a nuvem","zh":"云","py":"yún"},{"e":"🌈","en":"rainbow","af":"reënboog","es":"el arcoíris","fr":"l'arc-en-ciel","pt":"o arco-íris","zh":"彩虹","py":"cǎihóng"},{"e":"🥵","en":"it is hot","af":"dit is warm","es":"hace calor","fr":"il fait chaud","pt":"está calor","zh":"热","py":"rè","zhen":"hot"},{"e":"🥶","en":"it is cold","af":"dit is koud","es":"hace frío","fr":"il fait froid","pt":"está frio","zh":"冷","py":"lěng","zhen":"cold"}]},{"id":"home","title":"At home","icon":"🏠","words":[{"e":"🏠","en":"house","af":"huis","es":"la casa","fr":"la maison","pt":"a casa","zh":"房子","py":"fángzi"},{"e":"🚪","en":"door","af":"deur","es":"la puerta","fr":"la porte","pt":"a porta","zh":"门","py":"mén"},{"e":"🪟","en":"window","af":"venster","es":"la ventana","fr":"la fenêtre","pt":"a janela","zh":"窗户","py":"chuānghu"},{"e":"🛏️","en":"bed","af":"bed","es":"la cama","fr":"le lit","pt":"a cama","zh":"床","py":"chuáng"},{"e":"🛁","en":"bath","af":"bad","es":"la bañera","fr":"la baignoire","pt":"a banheira","zh":"浴缸","py":"yùgāng"},{"e":"🛋️","en":"couch","af":"rusbank","es":"el sofá","fr":"le canapé","pt":"o sofá","zh":"沙发","py":"shāfā"},{"e":"🍳","en":"kitchen","af":"kombuis","es":"la cocina","fr":"la cuisine","pt":"a cozinha","zh":"厨房","py":"chúfáng"},{"e":"🌻","en":"garden","af":"tuin","es":"el jardín","fr":"le jardin","pt":"o jardim","zh":"花园","py":"huāyuán"},{"e":"💡","en":"lamp","af":"lamp","es":"la lámpara","fr":"la lampe","pt":"o candeeiro","zh":"灯","py":"dēng"},{"e":"🕰️","en":"clock","af":"horlosie","es":"el reloj","fr":"l'horloge","pt":"o relógio","zh":"钟","py":"zhōng"}]}],"ext":{"3b7d534c":"3b7d534c","61a1b1f3":"61a1b1f3","f093e7a6":"f093e7a6","bf9cc743":"bf9cc743","33da8e2d":"33da8e2d","20db8727":"20db8727","14b062a1":"14b062a1","6209390b":"6209390b","fe477c18":"fe477c18","a7db44c9":"a7db44c9","23767c70":"23767c70","3290e2d7":"3290e2d7","69b95b00":"69b95b00","628057ac":"628057ac","2ada8002":"2ada8002","5cd08e36":"5cd08e36","01ef50cf":"01ef50cf","f7db1a07":"f7db1a07","833be6e5":"833be6e5","d8e829ec":"d8e829ec","921bb949":"921bb949","a873b14b":"a873b14b","bc7e47b8":"bc7e47b8","cb1fe963":"cb1fe963","9fdb3831":"9fdb3831","ab9f7171":"ab9f7171","34317401":"34317401","bbd536df":"bbd536df","7bed8369":"7bed8369","46ef2316":"46ef2316","5009a908":"5009a908","470072db":"a145013b","42c488ad":"42c488ad","723669c6":"723669c6","30da8974":"30da8974","f63ce82c":"f63ce82c","8e8c5e3a":"0be5a91a","7e247ad7":"7e247ad7","6ef438a8":"6ef438a8","48ef263c":"48ef263c","50a31a2d":"50a31a2d","d42514da":"47b4c53a","445a78e3":"445a78e3","4acf17ff":"4acf17ff","56dac546":"56dac546","3823f8c4":"3823f8c4","0014d415":"7fe887f5","cb6766fe":"cb6766fe","81f67cdc":"81f67cdc","72ec425a":"72ec425a","a1a00a4b":"a1a00a4b","6d174d3d":"6d174d3d","d9298829":"d9298829","3aa1ff45":"3aa1ff45","671e15cf":"671e15cf","b6ec1756":"b6ec1756","b958cbff":"b958cbff","a366af01":"a366af01","2ac18137":"2ac18137","bd5e955c":"bd5e955c","512cd9f1":"512cd9f1","47022751":"47022751","32986366":"32986366","8bb6d139":"8bb6d139","5d7abfb6":"5d7abfb6","26fd0295":"26fd0295","5d53f9b4":"d5860094","d42d70c2":"d42d70c2","8b6f36a2":"8b6f36a2","ee1baea9":"ee1baea9","1c6b430f":"1c6b430f","29067847":"29067847","37fabe12":"37fabe12","406c0fa0":"406c0fa0","4ce44a30":"4ce44a30","27c44ce9":"3a690fc9","b7d40176":"b7d40176","17d16703":"17d16703","77dd530a":"77dd530a","93545ece":"132812ae","dc3d1af2":"dc3d1af2","eca97593":"eca97593","709b6156":"709b6156","28d66eeb":"28d66eeb","54d9b94e":"54d9b94e","ba8464fd":"ba8464fd","ca9ca667":"ca9ca667","fc01bd08":"fc01bd08","fa5ecdc4":"fa5ecdc4","4e51722e":"60f6350e","894ea18d":"894ea18d","440ce1fc":"440ce1fc","506880fc":"506880fc","a0090f4c":"a0090f4c","ed6e11ea":"ed6e11ea","5ead8244":"5ead8244","d93e2a96":"d93e2a96","a520ecfa":"a520ecfa","8969945b":"8969945b","5ab9b027":"5ab9b027","dd8116cf":"dd8116cf","07235c17":"07235c17","d7f93a68":"d7f93a68","21d9f807":"21d9f807","48b70eb6":"48b70eb6","0b90c61b":"0b90c61b","b6aa20ca":"b6aa20ca","8711bb91":"8711bb91","0bcf0f44":"0bcf0f44","99203123":"99203123","14603173":"14603173","d4276617":"d4276617","a48fe3de":"a48fe3de","ac14bbf3":"ac14bbf3","e7960ae4":"e7960ae4","30a3a627":"30a3a627","c8aa6007":"c8aa6007","dfdad47e":"dfdad47e","7f2d702f":"7f2d702f","26dc3e7d":"26dc3e7d","cff6ffb8":"cff6ffb8","39109136":"39109136","9c1b00f4":"9c1b00f4","3171b637":"3171b637","7df8ebab":"7df8ebab","ea362bc3":"ea362bc3","dd9ee708":"dd9ee708","a40879db":"a40879db","dd20dc38":"dd20dc38","7845e7e8":"7845e7e8","1370b07d":"1370b07d","28e06aac":"28e06aac","b5468513":"b5468513","091dfb7c":"091dfb7c","c84494ec":"c84494ec","2c6ebc39":"2c6ebc39","df92715a":"df92715a","c5263285":"c5263285","1621cd60":"1621cd60","84f49562":"84f49562","0435b257":"0435b257","81e8569d":"81e8569d","eb400d6b":"eb400d6b","39252a79":"39252a79","43e43c05":"43e43c05","c88f7353":"c88f7353","7c895c6a":"7c895c6a","492869a9":"492869a9","6273ed38":"6273ed38","600529d7":"600529d7","991a2f1d":"991a2f1d","59200c6c":"59200c6c","d50d8e44":"d50d8e44","8eb1b390":"8eb1b390","736cef7c":"736cef7c","2657f6f3":"2657f6f3","6d151721":"6d151721","8f43e734":"8f43e734","e5662083":"e5662083","f64bf2b6":"f64bf2b6","2417e5e2":"2417e5e2","e00a884d":"e00a884d","da716b6d":"da716b6d","1e63b714":"1e63b714","6ecf4f6e":"6ecf4f6e","791c5e7e":"791c5e7e","bcb5cccc":"bcb5cccc","fcf73c76":"fcf73c76","46a1bfea":"46a1bfea","6db4b864":"6db4b864","60e63ab4":"60e63ab4","27066b6a":"27066b6a","5ac6b631":"5ac6b631","a1155007":"a1155007","66924d8f":"66924d8f","c1620241":"c1620241","e8f148ec":"e8f148ec","1884ac49":"1884ac49","e8d1287d":"e8d1287d","2dc21f33":"2dc21f33","ebf2c344":"ebf2c344","7e597bfb":"7e597bfb","67e5f7ee":"67e5f7ee","4cda41c6":"4cda41c6","2daf4a7d":"2daf4a7d","70b0ed1e":"70b0ed1e","000fc251":"000fc251","c55caeb1":"c55caeb1","a308d016":"a308d016","039a1e20":"039a1e20","a16c1f63":"a16c1f63","c02e5d29":"c02e5d29","d55ef243":"d55ef243","a560509f":"a560509f","636897c9":"636897c9","6473f05e":"6473f05e","a874cb6e":"a874cb6e","def99728":"def99728","3f2ab9de":"3f2ab9de","34460a62":"34460a62","b7794a83":"b7794a83","428e9514":"428e9514","5dbc0f6b":"5dbc0f6b","447d667f":"447d667f","2da4c2a0":"2da4c2a0","69a44378":"69a44378","12f16d72":"12f16d72","4ddab71b":"4ddab71b","e681ad69":"e681ad69","93b0c798":"93b0c798","a7ad2323":"a7ad2323","66a6a025":"66a6a025","ea858cd6":"ea858cd6","202ab7b1":"202ab7b1","4bff8f75":"4bff8f75","e04c7413":"e04c7413","a52a566f":"a52a566f","3b74e93a":"3b74e93a","991a83f8":"991a83f8","58a6f09d":"58a6f09d","ad951b3a":"ad951b3a","3865ff8c":"3865ff8c","0a880f86":"0a880f86","c55acb90":"c55acb90","42c70486":"42c70486","8d7f0db2":"8d7f0db2","77664dd6":"77664dd6","e3eac8dc":"e3eac8dc","f92fcefa":"f92fcefa","020759d5":"020759d5","f8a3334e":"f8a3334e","60482ace":"60482ace","d7e92ea6":"d7e92ea6","859a2ba0":"859a2ba0","6f9bbcc6":"6f9bbcc6","32775e55":"32775e55","a096de3b":"a096de3b","d1be492c":"d1be492c","dce5fb14":"dce5fb14","c8b94d1e":"c8b94d1e","83147646":"83147646","fb69ecfb":"fb69ecfb","ffe6d451":"ffe6d451","b2078ed0":"b2078ed0","ff2bd903":"ff2bd903","3e06532d":"3e06532d","353c585f":"353c585f","83698ae9":"83698ae9","6906f59c":"6906f59c","d57bcc22":"d57bcc22","e6349d84":"e6349d84","8ec92679":"8ec92679","1b03ec3f":"1b03ec3f","13213f56":"13213f56","52551f22":"52551f22","91f0643f":"91f0643f","7f42d932":"7f42d932","21352d8b":"21352d8b","2c3f7b1e":"2c3f7b1e","5b200f92":"5b200f92","7acc75bb":"7acc75bb","9388980f":"9388980f","41b703b1":"41b703b1","dd28b35b":"dd28b35b","e81e6d72":"e81e6d72","b2970e43":"b2970e43","2f562d4c":"2f562d4c","9641870c":"9641870c","dede69de":"dede69de","f5a2e1c7":"f5a2e1c7","f455bf75":"f455bf75","7b4bb504":"7b4bb504","aa148b5c":"aa148b5c","c4b59c6f":"c4b59c6f","84aa855d":"84aa855d","4ea1c7b4":"4ea1c7b4","c12a2e6b":"c12a2e6b","e842f490":"e842f490","34d98abd":"34d98abd","c55f5b9e":"c55f5b9e","369198c2":"369198c2","7c0773fc":"7c0773fc","16fb9a4f":"16fb9a4f","00320400":"00320400","0e597354":"0e597354","46fcceea":"46fcceea","c63175b4":"c63175b4","58ee68f3":"58ee68f3","969045d8":"969045d8","383b4232":"383b4232","0a30e454":"0a30e454","ade21be2":"ade21be2","c7575112":"c7575112","e9808e5b":"2cbf68bb","5ed86727":"5ed86727","679de06b":"679de06b","c723df96":"c723df96","39fa5146":"95887626","9d4b7e98":"9d4b7e98","6623cb5a":"6623cb5a","7cef7818":"7cef7818","3a5a561f":"3a5a561f","cd687e51":"cd687e51","d40d4ac0":"d40d4ac0","2dc1ed2c":"2dc1ed2c","0c76064c":"0c76064c","b72b5dce":"b72b5dce","cd17e875":"cd17e875","5d0dbbfd":"5d0dbbfd","a61051e8":"a61051e8","3d42270b":"3d42270b","bd83135d":"bd83135d","8636f047":"8636f047","0fd5fc3a":"0fd5fc3a","a9f477ef":"a9f477ef","a48eca84":"a48eca84","63bd0ad8":"63bd0ad8","b346adf4":"b346adf4","ce962a3e":"ce962a3e","4c0daac6":"4c0daac6","b6daf61f":"b6daf61f"}};
+/* Curiosity Cove games kit: shared by every game in /games/ (built by tools/build_games.py).
+   Plain ES2017 (no optional chaining, no modules) so it runs on older iPads. Each game adds VIEWS, ACTS and newPlayer(). */
+var GAME = window.GAME_META || { id: 'game', title: 'Game' };
+var VIEWS = {}, ACTS = {}, AFTER = {};
+var screen = 'home', ctx = {};
+var TEST = /[?&]test=1/.test(location.search);
+function $(s, el) { return (el || document).querySelector(s); }
+function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function rint(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function stars(n, of) { var s = ''; for (var i = 0; i < (of || 3); i++) s += i < n ? '⭐' : '☆'; return '<span class="stars">' + s + '</span>'; }
+function today() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+
+/* ---------- saving (this device only) ---------- */
+var KEY = 'cc-game-' + GAME.id + '-v1';
+var DB = (function () { try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.players) return d; } catch (e) {} return { players: [], cur: null, sound: true, voice: true }; })();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} }
+function me() { for (var i = 0; i < DB.players.length; i++) if (DB.players[i].id === DB.cur) return DB.players[i]; return null; }
+var AVATARS = ['🐬', '🐢', '🦀', '🐙', '🐠', '🦈', '🐳', '🐧', '🦩', '🦁', '🐘', '🦒', '🦓', '🐒', '🦉', '🐞', '🦋', '🐝'];
+function addPlayer(name, av) {
+  var p = typeof newPlayer === 'function' ? newPlayer() : {};
+  p.id = 'p' + Date.now().toString(36) + rint(100, 999); p.name = name; p.av = av; p.made = today();
+  DB.players.push(p); DB.cur = p.id; save(); return p;
+}
+
+/* ---------- screens ---------- */
+function go(s, c) { hush(); screen = s; ctx = c || {}; render(); try { window.scrollTo(0, 0); } catch (e) {} }
+function render() {
+  if (!me() && ['players', 'addPlayer', 'gate', 'grown', 'about'].indexOf(screen) < 0) screen = DB.players.length ? 'players' : 'addPlayer';
+  var v = VIEWS[screen] || VIEWS.home;
+  document.getElementById('app').innerHTML = v(ctx) + foot();
+  if (AFTER[screen]) AFTER[screen](ctx);
+  var tc = document.querySelector('.teacher.coach.pop'); /* make sure Miss Emma's help is on screen */
+  if (tc) { try { var r = tc.getBoundingClientRect(); if (r.bottom > window.innerHeight || r.top < 0) tc.scrollIntoView(false); } catch (e) {} }
+}
+function bar(title, back, extra, backCtx) {
+  var p = me();
+  return '<div class="bar">' + (back ? '<button data-go="' + back + '"' + (backCtx ? ' data-ctx=\'' + esc(JSON.stringify(backCtx)) + '\'' : '') + ' aria-label="Back">◀</button>' : '<a class="btn" href="../../" aria-label="Curiosity Cove home">🏠</a>') +
+    '<h2>' + title + '</h2>' + (extra || '') +
+    '<button data-act="sound" aria-label="Sound on or off">' + (DB.sound ? '🔊' : '🔇') + '</button>' +
+    (p && !back ? '<button data-go="players" aria-label="Change player">' + p.av + '</button>' : '') + '</div>';
+}
+function foot() { return screen === 'home' ? '<div class="foot">Curiosity Cove · free, no ads, no sign-up · progress is saved on this device only · <a href="../privacy.html">privacy</a></div>' : ''; }
+var toastT = 0;
+function toast(msg, ms) { var t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, ms || 2200); }
+function confetti(n, chars) {
+  chars = chars || ['🎉', '⭐', '✨', '🐚', '🎊'];
+  for (var i = 0; i < (n || 26); i++) { var s = document.createElement('div'); s.className = 'confetti'; s.textContent = pick(chars); s.style.left = (Math.random() * 96) + 'vw'; s.style.animationDuration = (1.6 + Math.random() * 1.6) + 's'; s.style.animationDelay = (Math.random() * 0.5) + 's'; document.body.appendChild(s); setTimeout((function (el) { return function () { if (el.parentNode) el.parentNode.removeChild(el); }; })(s), 4200); }
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-act],[data-go]') : null;
+  if (!t || t.disabled) return;
+  if (t.getAttribute('data-go')) { pop(); go(t.getAttribute('data-go'), JSON.parse(t.getAttribute('data-ctx') || '{}')); return; }
+  var a = t.getAttribute('data-act');
+  if (ACTS[a]) { e.preventDefault(); ACTS[a](t, e); }
+});
+document.addEventListener('keydown', function (e) { if (typeof onKey === 'function' && !e.metaKey && !e.ctrlKey && !e.altKey) onKey(e); });
+
+/* ---------- players ---------- */
+VIEWS.players = function () {
+  return bar("Who's playing?", DB.cur && me() ? 'home' : '') + '<div class="card players">' +
+    DB.players.map(function (p) { return '<button data-act="pickPlayer" data-id="' + p.id + '"><span class="ic">' + p.av + '</span>' + esc(p.name) + '</button>'; }).join('') +
+    '<button class="yel" data-go="addPlayer"><span class="ic">➕</span>Add a player</button></div>';
+};
+ACTS.pickPlayer = function (t) { DB.cur = t.getAttribute('data-id'); save(); go('home'); };
+VIEWS.addPlayer = function (c) {
+  var av = c.av || AVATARS[DB.players.length % AVATARS.length];
+  return bar('New player', DB.players.length ? 'players' : '') + '<div class="card"><h3>What\'s your name?</h3><p><input type="text" id="pname" maxlength="16" autocomplete="off" placeholder="Name" value="' + esc(c.name || '') + '"></p>' +
+    '<h3 style="margin-top:14px">Pick an animal</h3><div class="av" style="margin-top:8px">' + AVATARS.map(function (a) { return '<button data-act="pickAv" data-av="' + a + '"' + (a === av ? ' class="on"' : '') + '>' + a + '</button>'; }).join('') + '</div>' +
+    '<p style="margin-top:16px"><button class="prim wide" data-act="makePlayer" data-av="' + av + '">Let\'s play ' + av + '</button></p></div>';
+};
+ACTS.pickAv = function (t) { var n = $('#pname'); go('addPlayer', { av: t.getAttribute('data-av'), name: n ? n.value : '' }); };
+ACTS.makePlayer = function (t) { var n = ($('#pname') || {}).value || ''; n = n.trim() || ('Player ' + (DB.players.length + 1)); addPlayer(n, t.getAttribute('data-av')); fanfare(); go('home'); };
+
+/* ---------- grown-ups check ---------- */
+VIEWS.gate = function (c) {
+  if (!c.a) { c.a = rint(6, 9); c.b = rint(6, 9); c.v = ''; }
+  return bar('Grown-ups', c.back || 'home') + '<div class="card center"><p>For grown-ups: what is</p><div class="big" style="font-size:46px">' + c.a + ' × ' + c.b + '</div>' +
+    '<div class="big" id="gateV" style="font-size:40px;min-height:52px;border-bottom:3px solid var(--ink);margin:8px auto;max-width:160px">' + (c.v || '') + '</div>' + padHtml('gate') + '</div>';
+};
+function padHtml(tag) {
+  var k = [1, 2, 3, 4, 5, 6, 7, 8, 9, '⌫', 0, '✓'];
+  return '<div class="pad">' + k.map(function (x) { return '<button data-act="key" data-pad="' + tag + '" data-k="' + x + '"' + (x === '✓' ? ' class="ok" aria-label="Check"' : x === '⌫' ? ' class="del" aria-label="Delete"' : '') + '>' + x + '</button>'; }).join('') + '</div>';
+}
+var PADS = {};
+ACTS.key = function (t) { var f = PADS[t.getAttribute('data-pad')]; if (f) f(t.getAttribute('data-k')); };
+PADS.gate = function (k) {
+  var c = ctx; if (k === '⌫') c.v = (c.v || '').slice(0, -1); else if (k === '✓') { if (+c.v === c.a * c.b) { var to = c.to || 'grown'; go(to, c.toCtx || {}); return; } c.v = ''; oops(); toast('Not quite. Ask a grown-up to help.'); } else if ((c.v || '').length < 3) c.v = (c.v || '') + k;
+  var el = $('#gateV'); if (el) el.textContent = c.v || '';
+};
+VIEWS.grown = function () {
+  var p = me();
+  return bar('Grown-ups', 'home') + (typeof grownExtra === 'function' ? grownExtra() : '') +
+    '<div class="card"><h3>Players</h3>' + DB.players.map(function (q) { return '<div class="row" style="margin:8px 0"><div style="flex:3">' + q.av + ' ' + esc(q.name) + '</div><button data-act="renamePlayer" data-id="' + q.id + '" style="flex:0 0 auto">Rename</button><button data-act="delPlayer" data-id="' + q.id + '" style="flex:0 0 auto">Remove</button></div>'; }).join('') +
+    '<p class="small mut">Removing a player deletes their progress in this game on this device.</p></div>' +
+    '<div class="card"><h3>Sound and voice</h3><div class="row" style="margin-top:8px"><button data-act="sound">' + (DB.sound ? '🔊 Sounds on' : '🔇 Sounds off') + '</button>' + (GAME.voice ? '<button data-act="voice">' + (DB.voice ? '🗣️ Voice on' : '🤐 Voice off') + '</button>' : '') + '</div>' +
+    (GAME.voice ? '<p class="small mut">Recorded with Kokoro, a free open-source voice (Apache 2.0). Where a line has no recording, the device\'s own voice reads it.</p>' : '') + '</div>' +
+    (p ? '<div class="card"><h3>Start again</h3><p class="small">Clear ' + esc(p.name) + '\'s progress in this game.</p><button data-act="resetMe">Clear progress</button></div>' : '');
+};
+ACTS.renamePlayer = function (t) { var q = DB.players.filter(function (x) { return x.id === t.getAttribute('data-id'); })[0]; if (!q) return; var n = prompt('New name', q.name); if (n && n.trim()) { q.name = n.trim().slice(0, 16); save(); render(); } };
+ACTS.delPlayer = function (t) { var q = DB.players.filter(function (x) { return x.id === t.getAttribute('data-id'); })[0]; if (!q || !confirm('Remove ' + q.name + ' and their progress in this game?')) return; DB.players = DB.players.filter(function (x) { return x !== q; }); if (DB.cur === q.id) DB.cur = DB.players.length ? DB.players[0].id : null; save(); render(); };
+ACTS.resetMe = function () { var p = me(); if (!p || !confirm('Clear ' + p.name + '\'s progress in this game?')) return; var fresh = typeof newPlayer === 'function' ? newPlayer() : {}; for (var k in fresh) p[k] = fresh[k]; save(); toast('Progress cleared'); go('home'); };
+ACTS.sound = function () { DB.sound = !DB.sound; save(); render(); if (DB.sound) ding(); };
+ACTS.voice = function () { DB.voice = !DB.voice; save(); if (!DB.voice) hush(); render(); };
+
+/* ---------- sounds (tiny synth, no files) ---------- */
+var AC = null;
+function actx() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); return AC; } catch (e) { return null; } }
+function tone(f, d, type, vol, when) {
+  if (!DB.sound) return; var c = actx(); if (!c) return;
+  try { var t = c.currentTime + (when || 0), o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.03); } catch (e) {}
+}
+function ding() { tone(880, 0.12, 'triangle', 0.22); tone(1320, 0.2, 'triangle', 0.18, 0.08); }
+function oops() { tone(240, 0.16, 'square', 0.06); tone(190, 0.24, 'square', 0.055, 0.1); }
+function pop() { tone(620, 0.05, 'sine', 0.12); }
+function fanfare() { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, 0.24, 'triangle', 0.2, i * 0.12); }); }
+function splash() { for (var i = 0; i < 6; i++) tone(300 + Math.random() * 900, 0.08, 'sine', 0.06, i * 0.03); }
+function unlock() { var c = actx(); if (!c) return; try { var b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); } catch (e) {} }
+document.addEventListener('touchend', unlock, true); document.addEventListener('click', unlock, true);
+
+/* ---------- voice: recorded lines (voice/<hash>.mp3), else the device voice ---------- */
+var VOX = {}, VOX_EXT = {}, TVOX = {}, voxBufs = {}, voxSrc = null, voxSeq = 0, ttsVoice = null; /* VOX_EXT: line hash → recording in ../../learn/voice; TVOX: Miss Emma's shared lines in ../teacher/voice */
+function vhash(t) { t = String(t).trim(); var h = 0x811c9dc5; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+function pickVoice() { try { var vs = speechSynthesis.getVoices(), f = function (re, l) { return vs.filter(function (v) { return re.test(v.lang) && (!l || l.test(v.name)); })[0]; }; ttsVoice = f(/en[-_]GB/i, /female|serena|kate|martha|libby|sonia|maisie|stephanie|susan|hazel/i) || f(/en[-_](GB|ZA|IE|AU)/i) || f(/^en/i) || null; } catch (e) {} }
+if (window.speechSynthesis) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) {} }
+if (GAME.voice) { try { fetch('voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { VOX = j || {}; }).catch(function () {}); fetch('../teacher/voice/index.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { TVOX = j || {}; }).catch(function () {}); } catch (e) {} }
+function voxLoad(t, cb) {
+  var h = vhash(t), ext = VOX_EXT[h], tv = !VOX[h] && !ext && TVOX[h]; if (!VOX[h] && !ext && !tv) return cb(null);
+  var b = voxBufs[h]; if (b && b.buf) return cb(b.buf); if (b) { b.cbs.push(cb); return; }
+  b = voxBufs[h] = { buf: null, cbs: [cb] };
+  var c = actx(), done = function (x) { b.buf = x; if (!x) delete voxBufs[h]; var l = b.cbs; b.cbs = []; l.forEach(function (f) { f(x); }); };
+  if (!c) return done(null);
+  fetch(ext ? '../../learn/voice/' + ext + '.mp3' : tv ? '../teacher/voice/' + h + '.mp3' : 'voice/' + h + '.mp3').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (a) { c.decodeAudioData(a, function (x) { done(x); }, function () { done(null); }); }).catch(function () { done(null); });
+}
+function hush() { voxSeq++; try { if (voxSrc) voxSrc.stop(); } catch (e) {} voxSrc = null; if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) {} }
+function say(parts, done) {
+  if (!DB.voice || !GAME.voice) { if (done) done(); return; }
+  hush(); var seq = ++voxSeq, list = [].concat(parts).filter(Boolean), i = 0;
+  (function next() {
+    if (seq !== voxSeq) return; if (i >= list.length) { if (done) done(); return; }
+    var t = list[i++];
+    voxLoad(t, function (buf) { if (seq !== voxSeq) return; if (buf) playBuf(buf, next); else ttsSpeak(t, next); });
+  })();
+}
+function playBuf(buf, cb) { var c = actx(); if (!c) return cb(); try { var s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = function () { if (voxSrc === s) voxSrc = null; setTimeout(cb, 220); }; voxSrc = s; s.start(0); } catch (e) { cb(); } }
+var TTS_LANG = { af: 'af', es: 'es', fr: 'fr', pt: 'pt', zh: 'zh' };
+function ttsSpeak(t, cb) {
+  if (!window.speechSynthesis) return cb && cb();
+  var m = /^(af|es|fr|pt|zh):(.*)$/.exec(t), v = ttsVoice, lang = v ? v.lang : 'en-GB';
+  if (m) { /* a word in another language: only a voice for that language may read it */
+    t = m[2]; v = null; try { var re = new RegExp('^' + TTS_LANG[m[1]] + '([-_]|$)', 'i'); v = speechSynthesis.getVoices().filter(function (x) { return re.test(x.lang); })[0] || null; } catch (e) {}
+    if (!v) return cb && cb(); lang = v.lang;
+  }
+  try { var u = new SpeechSynthesisUtterance(t), fired = false; if (v) u.voice = v; u.lang = lang; u.rate = 0.9; u.onend = u.onerror = function () { if (!fired) { fired = true; if (cb) cb(); } }; speechSynthesis.speak(u); } catch (e) { if (cb) cb(); }
+}
+
+/* ---------- Miss Emma, the teacher ---------- */
+var TALK = TEACH.talk, greeted = false;
+function talk(kind) { var a = TALK[kind] || []; return a.length ? pick(a) : ''; }
+function named(line, p, always) { /* "Well done!" → "Well done, Zoe!" now and then */
+  if (!p || !line || (!always && Math.random() < 0.6)) return line;
+  var m = /^(.*?)([.!?])$/.exec(line); return m && line.length < 40 ? m[1] + ', ' + p.name + m[2] : line;
+}
+function stripTags(h) { return String(h).replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&quot;/g, '"'); }
+function teacher(html, cls) { return '<div class="teacher' + (cls ? ' ' + cls : '') + '"><span class="tface" aria-hidden="true">' + TEACH.face + '</span><div class="tsay"><span class="tname">' + TEACH.name + '</span>' + html + '</div></div>'; }
+/* praise for a right answer: c.streak (after this answer), fixed = right after a mistake, ms = time taken */
+function praise(c, fixed, ms) {
+  var kind = fixed ? 'fixed' : c.streak === 10 ? 'streak10' : c.streak === 5 ? 'streak5' : c.streak === 3 ? 'streak3' : (ms && ms < 2500 && Math.random() < 0.3) ? 'fast' : (ms && ms > 9000) ? 'slowRight' : 'right';
+  var line = talk(kind); return { kind: kind, line: line, text: named(line, me()), big: kind !== 'right' && kind !== 'fast' };
+}
+function reflectKind(acc) { return acc >= 0.9 ? 'endGreat' : acc >= 0.7 ? 'endGood' : 'endTry'; }
+/* the greeting on a game's home screen; memo = what this child found tricky last time */
+function greeting(p, extra) {
+  var first = !p.met, line = first ? talk('hello') : talk('welcome'), memo = p.memo && p.memo.text;
+  var html = '<p>' + esc(first ? line.replace("Hello!", 'Hello, ' + p.name + '!') : named(line, p, true)) + '</p>' + (memo && !first ? '<p>' + esc(memo) + '</p>' : '') + (extra || '');
+  if (!greeted) { greeted = true; setTimeout(function () { if (screen === 'home') say(memo && !first && p.memo.tricky ? [line, talk('trickyFirst')] : [line]); }, 300); }
+  if (first) { p.met = today(); save(); }
+  return teacher(html, 'hello');
+}
+function setMemo(p, text, tricky) { p.memo = { text: text, tricky: !!tricky, when: today() }; }
+/* a short lesson: Miss Emma explains one step at a time (each step's text is a recorded line) */
+function startLesson(o) { go('lesson', { title: o.title, steps: o.steps, i: 0, onDone: o.onDone, doneLabel: o.doneLabel || "Let's start ▶", back: o.back || 'home', backCtx: o.backCtx }); }
+VIEWS.lesson = function (c) {
+  var st = c.steps[c.i], last = c.i >= c.steps.length - 1;
+  return bar(c.title, c.back, '', c.backCtx) + '<div class="row" style="margin:2px 0 4px"><div class="prog" style="flex:5"><i style="width:' + Math.round(100 * (c.i + 1) / c.steps.length) + '%"></i></div><div class="small mut" style="flex:0 0 auto">' + (c.i + 1) + ' of ' + c.steps.length + '</div></div>' +
+    teacher('<p>' + esc(st[0]) + '</p><button class="ghost" data-act="lessonSay" aria-label="Say it again" style="min-height:36px;padding:0">🔊 Again</button>', 'lessonstep pop') + (st[1] ? '<div class="card flat center">' + st[1] + '</div>' : '') +
+    '<div class="grid2" style="margin-top:12px"><button data-act="lessonPrev"' + (c.i ? '' : ' disabled') + '>◀ Back</button><button class="prim" data-act="lessonNext">' + (last ? c.doneLabel : 'Next ▶') + '</button></div>';
+};
+AFTER.lesson = function (c) { say(c.steps[c.i][0]); };
+ACTS.lessonNext = function () { var c = ctx; if (c.i < c.steps.length - 1) { c.i++; render(); } else if (c.onDone) c.onDone(); };
+ACTS.lessonPrev = function () { var c = ctx; if (c.i > 0) { c.i--; render(); } };
+ACTS.lessonSay = function () { say(ctx.steps[ctx.i][0]); };
+
+/* ---------- offline ---------- */
+if ('serviceWorker' in navigator && location.protocol === 'https:') { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+
+/* ---------- Lingo Lagoon ---------- */
+var LANGS = DATA.langs, TOPICS = DATA.topics;
+VOX_EXT = DATA.ext || {};
+var MODES = [['listen', '🎧', 'Listen and tap', 'Hear a word, tap its picture.'], ['read', '👀', 'Read and tap', 'Read a word, tap its picture.'], ['pic', '🖼️', 'Picture to word', 'See a picture, tap its word.']];
+var PROMPT = { listen: 'Listen, then tap the right picture.', read: 'Read the word, then tap the right picture.', pic: 'Look at the picture, then tap the right word.', match: 'Find the pairs.' };
+function newPlayer() { return { lang: null, st: {}, tricky: {} }; }
+function langOf(code) { return LANGS.filter(function (l) { return l[0] === code; })[0]; }
+function word(w, lg) { return w[lg]; }
+function line(w, lg) { return lg + ':' + w[lg]; }
+function enOf(w, lg) { return lg === 'zh' && w.zhen ? w.zhen : w.en; }
+function picHtml(w, big) { var k = big === 'small' ? ' small' : big ? ' big' : ''; return w.sw ? '<span class="swatch' + k + '" style="background:' + w.sw + '" aria-label="' + esc(w.en) + '"></span>' : '<span class="pic' + k + '" aria-label="' + esc(w.en) + '">' + w.e + '</span>'; }
+function wordHtml(w, lg, cls) { return '<span class="wd ' + (cls || '') + '">' + esc(w[lg]) + (lg === 'zh' ? '<small class="py">' + esc(w.py) + '</small>' : '') + '</span>'; }
+function topicStars(p, lg, t) { var s = p.st[lg + ':' + t.id] || {}, n = 0; MODES.forEach(function (m) { if ((s[m[0]] || 0) >= 0.8) n++; }); return n; }
+function trickyList(p, lg) { var tr = p.tricky[lg] || {}; return Object.keys(tr).filter(function (k) { return tr[k] > 0; }).sort(function (a, b) { return tr[b] - tr[a]; }); }
+function wordByKey(k) { var m = k.split('#'), t = TOPICS.filter(function (x) { return x.id === m[0]; })[0]; return t ? t.words[+m[1]] : null; }
+
+/* ---------- home ---------- */
+VIEWS.home = function () {
+  var p = me(); if (!p.lang) return VIEWS.langs({ first: true });
+  var L = langOf(p.lang), tr = trickyList(p, p.lang).length, total = 0;
+  TOPICS.forEach(function (t) { total += topicStars(p, p.lang, t); });
+  return bar('Lingo Lagoon') +
+    '<div class="hero"><h1>🗣️ Lingo Lagoon</h1><p>Learning <b>' + esc(L[4]) + '</b> with Miss Emma: ' + esc(L[2]) + '</p><p class="small">⭐ ' + total + ' of ' + TOPICS.length * 3 + ' stars</p>' +
+    '<button class="yel" data-go="langs" style="min-height:44px;margin-top:6px">🌍 Change language</button></div>' +
+    greeting(p) + (tr ? '<div class="menu"><button class="yel" data-act="trickyRound"><span class="ic">🎯</span><span>My tricky words (' + tr + ')<small>Words you are still learning.</small></span></button></div>' : '') +
+    '<div class="topics">' + TOPICS.map(function (t, i) { return '<button class="topic" data-act="openTopic" data-i="' + i + '"><span class="ic">' + t.icon + '</span><b>' + esc(t.title) + '</b>' + stars(topicStars(p, p.lang, t)) + '</button>'; }).join('') + '</div>' +
+    '<div class="menu"><button data-go="gate" data-ctx=\'{"to":"grown"}\'><span class="ic">⚙️</span><span>Grown-ups<small>Players, voices, how it works.</small></span></button></div>';
+};
+VIEWS.langs = function (c) {
+  var p = me();
+  return bar('Choose a language', c && c.first ? '' : 'home') + '<div class="card"><h3>Which language would you like to learn?</h3>' +
+    LANGS.map(function (l) { return '<button class="wide lang' + (p.lang === l[0] ? ' on' : '') + '" data-act="pickLang" data-l="' + l[0] + '"><b>' + esc(l[1]) + '</b><span>' + esc(l[2]) + '</span></button>'; }).join('') +
+    '<p class="small mut">You can change language any time. Stars are kept for each language.</p></div>';
+};
+ACTS.pickLang = function (t) { var p = me(); p.lang = t.getAttribute('data-l'); save(); go('home'); };
+ACTS.openTopic = function (t) { go('topic', { ti: +t.getAttribute('data-i') }); };
+
+/* ---------- a topic ---------- */
+VIEWS.topic = function (c) {
+  var p = me(), t = TOPICS[c.ti], s = p.st[p.lang + ':' + t.id] || {};
+  return bar(t.icon + ' ' + esc(t.title), 'home') + '<div class="menu">' +
+    '<button class="prim" data-act="learnWords"><span class="ic">📖</span><span>Learn the words<small>Tap each card to hear it. Start here.</small></span></button>' +
+    MODES.map(function (m) { var b = s[m[0]]; return '<button data-act="quiz" data-m="' + m[0] + '"><span class="ic">' + m[1] + '</span><span style="flex:1">' + m[2] + '<small>' + m[3] + '</small></span>' + (b != null ? '<span class="chip">' + (b >= 0.8 ? '⭐ ' : '') + Math.round(b * 100) + '%</span>' : '') + '</button>'; }).join('') +
+    '<button data-act="matchGame"><span class="ic">🧩</span><span style="flex:1">Match pairs<small>Join each picture to its word.</small></span>' + (s.match ? '<span class="chip">✓</span>' : '') + '</button></div>' +
+    '<p class="small mut center">Score 80% or more in a game to win its star.</p>';
+};
+ACTS.learnWords = function () { go('learn', { ti: ctx.ti }); };
+VIEWS.learn = function (c) {
+  var p = me(), t = TOPICS[c.ti], lg = p.lang;
+  return bar('📖 ' + esc(t.title), 'topic', '', { ti: c.ti }) + teacher('<p>Let\'s learn ' + esc(t.title.toLowerCase()) + ' in ' + esc(langOf(lg)[4]) + '! Tap each card to hear the word. Say it out loud after me.</p>', 'hello small') + '<div class="cards">' +
+    t.words.map(function (w, i) { return '<button class="lcard" data-act="hearCard" data-i="' + i + '">' + picHtml(w) + wordHtml(w, lg) + '<small class="en">' + esc(enOf(w, lg)) + '</small></button>'; }).join('') + '</div>' +
+    '<p><button class="prim wide" data-act="quiz" data-m="listen">🎧 I\'m ready: Listen and tap</button></p>';
+};
+AFTER.learn = function () { say('Tap each card to hear the word. Say it out loud after me.'); };
+ACTS.hearCard = function (t) { var p = me(), w = TOPICS[ctx.ti].words[+t.getAttribute('data-i')]; t.classList.add('heard'); say(line(w, p.lang)); };
+
+/* ---------- quiz rounds ---------- */
+function startQuiz(mode, items, title, ti) {
+  go('quiz', { mode: mode, ti: ti, title: title, items: items, n: items.length, i: 0, right: 0, again: {}, phase: 'ask', first: true });
+}
+ACTS.quiz = function (t) { var ti = ctx.ti, tp = TOPICS[ti]; startQuiz(t.getAttribute('data-m'), shuffle(tp.words.map(function (w, i) { return { w: w, k: tp.id + '#' + i, ti: ti }; })), tp.icon + ' ' + tp.title, ti); };
+ACTS.trickyRound = function () { var p = me(), ks = trickyList(p, p.lang).slice(0, 10); if (!ks.length) return; startQuiz('listen', shuffle(ks.map(function (k) { var w = wordByKey(k); return w ? { w: w, k: k, ti: TOPICS.map(function (x) { return x.id; }).indexOf(k.split('#')[0]) } : null; }).filter(Boolean)), '🎯 Tricky words', -1); };
+function choicesFor(c) {
+  if (c.opts && c.optsFor === c.i) return c.opts;
+  var it = c.items[c.i], pool = (it.ti >= 0 ? TOPICS[it.ti].words : TOPICS.reduce(function (a, t) { return a.concat(t.words); }, [])).filter(function (w) { return w !== it.w; });
+  c.opts = shuffle([it.w].concat(shuffle(pool).slice(0, 3))); c.optsFor = c.i; return c.opts;
+}
+VIEWS.quiz = function (c) {
+  var p = me(), lg = p.lang, it = c.items[c.i], opts = choicesFor(c), done = c.phase !== 'ask';
+  var h = '<div class="row" style="margin:4px 0 8px"><div class="prog" style="flex:5"><i style="width:' + Math.round(100 * Math.min(c.i, c.n) / c.n) + '%"></i></div><div style="flex:0 0 auto">' + Math.min(c.i + 1, c.n) + '/' + c.n + (c.i >= c.n ? ' +' : '') + '</div></div>';
+  var q = c.mode === 'listen' ? '<button class="sky hearbig" data-act="hearQ" aria-label="Hear the word">🔊</button>' + (done ? '<div>' + wordHtml(it.w, lg, 'big') + '</div>' : '<p class="small mut">Tap 🔊 to hear it again</p>')
+    : c.mode === 'read' ? wordHtml(it.w, lg, 'huge') : picHtml(it.w, true);
+  h += '<div class="card center qbox">' + q + '</div>';
+  var cls = function (w) { return done ? (w === it.w ? ' right' : (w === c.picked ? ' wrong' : '')) : ''; };
+  if (c.mode === 'pic') h += '<div class="grid2">' + opts.map(function (w, i) { return '<button class="opt optw' + cls(w) + '" data-act="pick" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' + wordHtml(w, lg) + '</button>'; }).join('') + '</div>';
+  else h += '<div class="grid2">' + opts.map(function (w, i) { return '<button class="opt optp' + cls(w) + '" data-act="pick" data-i="' + i + '"' + (done ? ' disabled' : '') + '>' + picHtml(w) + '</button>'; }).join('') + '</div>';
+  if (c.phase === 'right') h += teacher('<p>' + esc(c.msg) + '</p>', 'cheer small pop');
+  if (c.phase === 'wrong') h += teacher('<p>' + esc(c.coach) + ' ' + picHtml(it.w, 'small') + ' is <b>' + esc(it.w[lg]) + '</b>' + (lg === 'zh' ? ' (' + esc(it.w.py) + ')' : '') + '. Say it after me.</p><p class="small mut">' + esc(talk('againEnd')) + '</p>', 'coach pop') + '<button class="prim wide" data-act="nextQ">Next ▶</button>';
+  return bar(esc(c.title), c.ti >= 0 ? 'topic' : 'home', '', c.ti >= 0 ? { ti: c.ti } : null) + h;
+};
+AFTER.quiz = function (c) {
+  if (c.phase !== 'ask') return;
+  var p = me(), it = c.items[c.i];
+  if (c.first) { c.first = false; say(c.mode === 'listen' ? [PROMPT.listen, line(it.w, p.lang)] : PROMPT[c.mode]); return; }
+  if (c.mode === 'listen') say(line(it.w, p.lang));
+};
+ACTS.hearQ = function () { var c = ctx, p = me(); say(line(c.items[c.i].w, p.lang)); };
+ACTS.pick = function (t) {
+  var c = ctx, p = me(), it = c.items[c.i], w = choicesFor(c)[+t.getAttribute('data-i')], tr = p.tricky[p.lang] || (p.tricky[p.lang] = {});
+  if (c.phase !== 'ask') return; c.picked = w;
+  if (w === it.w) {
+    if (!it.again) { c.right++; if (tr[it.k]) { tr[it.k]--; if (tr[it.k] <= 0) delete tr[it.k]; } }
+    c.streak = it.again ? 0 : (c.streak || 0) + 1; var pr = praise(c, !!it.again, null);
+    save(); c.phase = 'right'; c.msg = pr.text; render(); ding(); say(pr.big ? [line(it.w, p.lang), pr.line] : line(it.w, p.lang));
+    setTimeout(function () { if (screen === 'quiz' && ctx === c) ACTS.nextQ(); }, 1400); return;
+  }
+  tr[it.k] = (tr[it.k] || 0) + 1;
+  if (!it.again) c.items.push({ w: it.w, k: it.k, ti: it.ti, again: true });
+  c.streak = 0; var wl = talk('wrong'); c.coach = named(wl, me());
+  save(); c.phase = 'wrong'; render(); oops(); say([wl, line(it.w, p.lang)]);
+};
+ACTS.nextQ = function () { var c = ctx; if (screen !== 'quiz') return; c.i++; c.phase = 'ask'; c.picked = null; if (c.i >= c.items.length) return finishQuiz(c); render(); };
+function onKey(e) {
+  if (screen === 'quiz' && ctx.phase === 'ask' && /^[1-4]$/.test(e.key)) { var b = document.querySelectorAll('[data-act=pick]')[+e.key - 1]; if (b) ACTS.pick(b); }
+  else if (screen === 'quiz' && ctx.phase === 'wrong' && e.key === 'Enter') ACTS.nextQ();
+  else if (screen === 'gate') { if (/^[0-9]$/.test(e.key)) PADS.gate(e.key); else if (e.key === 'Backspace') PADS.gate('⌫'); else if (e.key === 'Enter') PADS.gate('✓'); }
+}
+function finishQuiz(c) {
+  var p = me(), acc = c.right / c.n, before = 0, after = 0, t = c.ti >= 0 ? TOPICS[c.ti] : null;
+  if (t) { var key = p.lang + ':' + t.id, s = p.st[key] || (p.st[key] = {}); before = topicStars(p, p.lang, t); if (acc > (s[c.mode] || 0)) s[c.mode] = acc; after = topicStars(p, p.lang, t); }
+  var missed = c.items.filter(function (x) { return x.again; });
+  if (missed.length) setMemo(p, 'Last time, ' + missed.slice(0, 3).map(function (x) { return x.w[p.lang]; }).join(' and ') + (missed.length > 1 ? ' were tricky.' : ' was tricky.'), true); else setMemo(p, 'Last time you knew every word in the round!', false);
+  var rk = reflectKind(acc);
+  save(); go('qdone', { ti: c.ti, mode: c.mode, right: c.right, n: c.n, star: after > before, rk: rk });
+  say(['Round complete!', talk(rk)]); if (after > before) { fanfare(); confetti(24, ['⭐', '🗣️', '✨', '🎉']); } else ding();
+}
+VIEWS.qdone = function (c) {
+  var p = me(), t = c.ti >= 0 ? TOPICS[c.ti] : null, nxt = MODES.filter(function (m) { return t && (((p.st[p.lang + ':' + t.id] || {})[m[0]] || 0) < 0.8); })[0];
+  return bar('Round done', 'home') + (c.rk ? teacher('<p>' + esc(named(TALK[c.rk][0], p, true)) + '</p>', 'cheer') : '') + '<div class="card center pop"><h2>' + c.right + ' out of ' + c.n + ' right first time</h2>' +
+    (t ? '<p>' + t.icon + ' ' + esc(t.title) + ': ' + stars(topicStars(p, p.lang, t)) + '</p>' : '') + (c.star ? '<p><b>You won a star!</b></p>' : (c.right / c.n < 0.8 ? '<p class="small">Score 80% to win this game\'s star. Learning the words first helps.</p>' : '')) + '</div>' +
+    '<div class="grid2">' + (t ? '<button class="yel" data-act="quizAgain" data-m="' + c.mode + '">🔁 Again</button>' + (nxt ? '<button class="prim" data-act="quizAgain" data-m="' + nxt[0] + '">' + nxt[1] + ' ' + nxt[2] + '</button>' : '<button class="prim" data-act="matchGame">🧩 Match pairs</button>') : '<button class="yel" data-act="trickyRound">🔁 Again</button><button data-go="home">🏠 Menu</button>') + '</div>' +
+    '<p><button class="wide" data-go="home">🏠 Topics</button></p>';
+};
+ACTS.quizAgain = function (t) { ctx.ti = ctx.ti; ACTS.quiz(t); };
+
+/* ---------- match pairs ---------- */
+ACTS.matchGame = function () { var ti = ctx.ti, ws = shuffle(TOPICS[ti].words).slice(0, 10); go('match', { ti: ti, sets: [ws.slice(0, 5), ws.slice(5, 10)].filter(function (x) { return x.length; }), si: 0, sel: null, doneW: [], miss: 0, first: true }); };
+VIEWS.match = function (c) {
+  var p = me(), lg = p.lang, ws = c.sets[c.si], t = TOPICS[c.ti];
+  if (!c.order) c.order = { L: shuffle(ws), R: shuffle(ws) };
+  var item = function (w, side) { var d = c.doneW.indexOf(w) >= 0, s = c.sel && c.sel.side === side && c.sel.w === w; return '<button class="mitem' + (d ? ' done' : '') + (s ? ' on' : '') + '" data-act="mpick" data-side="' + side + '" data-i="' + ws.indexOf(w) + '"' + (d ? ' disabled' : '') + '>' + (side === 'L' ? picHtml(w) : wordHtml(w, lg)) + '</button>'; };
+  return bar('🧩 ' + esc(t.title), 'topic', '', { ti: c.ti }) + '<p class="center small mut">Tap a picture, then its word. Set ' + (c.si + 1) + ' of ' + c.sets.length + '.</p>' +
+    '<div class="mcols"><div>' + c.order.L.map(function (w) { return item(w, 'L'); }).join('') + '</div><div>' + c.order.R.map(function (w) { return item(w, 'R'); }).join('') + '</div></div>';
+};
+AFTER.match = function (c) { if (c.first) { c.first = false; say(PROMPT.match); } };
+ACTS.mpick = function (t) {
+  var c = ctx, p = me(), ws = c.sets[c.si], w = ws[+t.getAttribute('data-i')], side = t.getAttribute('data-side');
+  if (side === 'R') say(line(w, p.lang));
+  if (!c.sel || c.sel.side === side) { c.sel = { side: side, w: w }; pop(); render(); return; }
+  if (c.sel.w === w) { c.doneW.push(w); c.sel = null; ding(); if (side === 'L') say(line(w, p.lang)); render();
+    if (ws.every(function (x) { return c.doneW.indexOf(x) >= 0; })) setTimeout(function () { if (screen !== 'match' || ctx !== c) return; if (c.si + 1 < c.sets.length) { c.si++; c.order = null; c.doneW = []; render(); } else finishMatch(c); }, 900);
+    return; }
+  c.miss++; c.sel = null; oops(); render(); var el = document.querySelector('.mcols'); if (el) el.classList.add('shake');
+};
+function finishMatch(c) {
+  var p = me(), t = TOPICS[c.ti], key = p.lang + ':' + t.id, s = p.st[key] || (p.st[key] = {}); s.match = 1; save();
+  go('qdone', { ti: c.ti, mode: 'match', right: Math.max(0, 10 - c.miss), n: 10, star: false, rk: c.miss <= 1 ? 'endGreat' : 'endGood' }); fanfare(); confetti(18, ['🧩', '✨', '⭐']); say(talk(c.miss <= 1 ? 'endGreat' : 'endGood'));
+}
+
+/* ---------- grown-ups ---------- */
+function grownExtra() {
+  return '<div class="card"><h3>How it works</h3><p class="small">Each topic starts with word cards to tap and hear. Then three games practise the same words: listen and tap the picture, read and tap the picture, and picture to word, plus a matching game. A game\'s star needs 80%. Missed words come back at the end of the round and go into "My tricky words" until they are right first time.</p>' +
+    '<p class="small mut">Words are read by free voices: Kokoro (Apache 2.0) for Spanish, French, Portuguese and Mandarin, and Mimic 3 af_ZA (CC BY-SA 4.0) for Afrikaans, the same voices as Curiosity Cove Learning. Mandarin shows characters with pinyin. Portuguese uses European words (the voice is Brazilian).</p></div>';
+}
+
+if (TEST) window.__g = { ctx: function () { return ctx; }, DB: DB, TOPICS: TOPICS, VOX_EXT: VOX_EXT };
+render();
+
+})();
+</script>
+</body>
+</html>

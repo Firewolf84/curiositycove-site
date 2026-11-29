@@ -1,31 +1,308 @@
 {
-  "voice": ["Well done!", "Lovely!", "Super shopping!", "Spot on!", "Thank you! Come again!", "Not quite. Let's look together.", "Nearly! Have another look.", "Stage complete!"],
-  "items": [
-    ["🍞", "a loaf of bread", 14, 22], ["🥛", "milk", 12, 25], ["🍌", "a banana", 2, 5], ["🍎", "an apple", 3, 6], ["🥚", "eggs", 18, 35],
-    ["🍬", "sweets", 1, 5], ["🍭", "a lollipop", 2, 6], ["🧃", "a juice box", 6, 12], ["🍪", "biscuits", 9, 18], ["🥔", "potatoes", 15, 35],
-    ["🍚", "rice", 20, 45], ["🧀", "cheese", 25, 45], ["🥤", "a cool drink", 10, 20], ["🍫", "a chocolate", 8, 20], ["🧼", "soap", 8, 16],
-    ["🕯️", "candles", 6, 15], ["🍅", "tomatoes", 8, 18], ["🧅", "onions", 6, 14], ["🥕", "carrots", 6, 14], ["🍊", "an orange", 3, 6],
-    ["🍿", "popcorn", 6, 14], ["🥜", "peanuts", 7, 16], ["🍯", "jam", 18, 32], ["🧻", "toilet paper", 12, 30]
+ "voice": [
+  "Stage complete!"
+ ],
+ "items": [
+  [
+   "🍞",
+   "a loaf of bread",
+   14,
+   22
   ],
-  "people": ["👩🏾", "👨🏽", "👵🏿", "🧒🏻", "👴🏼", "👦🏿", "👧🏽", "🧑🏾", "👨🏻", "👩🏽", "👨🏿", "👵🏻", "👧🏿", "🧔🏽", "👩🏼"],
-  "stages": [
-    {"id": "count", "title": "Coin counter", "icon": "🪙", "age": "6+", "say": "Count the money. How much is it?",
-     "how": "Start with the biggest coin, then count on. R5, then R7, then R8."},
-    {"id": "notes", "title": "Notes and coins", "icon": "💵", "age": "7+", "say": "Count the notes and coins. How much is it?",
-     "how": "Count the notes first, then count on with the coins. R20, R30, then R32, R33."},
-    {"id": "pay", "title": "Pay the price", "icon": "🛒", "age": "7+", "say": "Tap the money to pay the exact price. Then press Pay.",
-     "how": "Use big notes and coins first, then smaller ones to make the exact price. Tap money on the counter to take it back."},
-    {"id": "add", "title": "Add the shopping", "icon": "➕", "age": "8+", "say": "Add up the shopping. How much is it altogether?",
-     "how": "Add the tens, then the ones. R18 + R9: 18 + 2 = 20, then 7 more is 27."},
-    {"id": "change", "title": "Give change", "icon": "🔁", "age": "8+", "say": "The customer pays with a note. Give the right change.",
-     "how": "Count up from the price to the note. R37 up to R40 is R3, R40 up to R50 is R10, so the change is R13."},
-    {"id": "cents", "title": "Rands and cents", "icon": "🪙", "age": "9+", "say": "Pay the exact price, rands and cents.",
-     "how": "There are 100 cents in R1. R4,50 means 4 rand and 50 cents: pay R4, then 50 cents."},
-    {"id": "centschange", "title": "Change with cents", "icon": "💰", "age": "10+", "say": "Give the right change, rands and cents.",
-     "how": "Count up to the next whole rand first. R12,50 up to R13 is 50 cents, then R13 up to R20 is R7: change R7,50."},
-    {"id": "fewest", "title": "Fewest coins", "icon": "🎯", "age": "10+", "say": "Pay with as few notes and coins as you can.",
-     "how": "Always take the biggest note or coin that still fits, then the next biggest."},
-    {"id": "budget", "title": "Shopping budget", "icon": "📋", "age": "10+", "say": "You have this much money. Buy the shopping. How much is left?",
-     "how": "Add up the shopping, then take it away from your money. Count up if that is easier."}
+  [
+   "🥛",
+   "milk",
+   12,
+   25
+  ],
+  [
+   "🍌",
+   "a banana",
+   2,
+   5
+  ],
+  [
+   "🍎",
+   "an apple",
+   3,
+   6
+  ],
+  [
+   "🥚",
+   "eggs",
+   18,
+   35
+  ],
+  [
+   "🍬",
+   "sweets",
+   1,
+   5
+  ],
+  [
+   "🍭",
+   "a lollipop",
+   2,
+   6
+  ],
+  [
+   "🧃",
+   "a juice box",
+   6,
+   12
+  ],
+  [
+   "🍪",
+   "biscuits",
+   9,
+   18
+  ],
+  [
+   "🥔",
+   "potatoes",
+   15,
+   35
+  ],
+  [
+   "🍚",
+   "rice",
+   20,
+   45
+  ],
+  [
+   "🧀",
+   "cheese",
+   25,
+   45
+  ],
+  [
+   "🥤",
+   "a cool drink",
+   10,
+   20
+  ],
+  [
+   "🍫",
+   "a chocolate",
+   8,
+   20
+  ],
+  [
+   "🧼",
+   "soap",
+   8,
+   16
+  ],
+  [
+   "🕯️",
+   "candles",
+   6,
+   15
+  ],
+  [
+   "🍅",
+   "tomatoes",
+   8,
+   18
+  ],
+  [
+   "🧅",
+   "onions",
+   6,
+   14
+  ],
+  [
+   "🥕",
+   "carrots",
+   6,
+   14
+  ],
+  [
+   "🍊",
+   "an orange",
+   3,
+   6
+  ],
+  [
+   "🍿",
+   "popcorn",
+   6,
+   14
+  ],
+  [
+   "🥜",
+   "peanuts",
+   7,
+   16
+  ],
+  [
+   "🍯",
+   "jam",
+   18,
+   32
+  ],
+  [
+   "🧻",
+   "toilet paper",
+   12,
+   30
   ]
+ ],
+ "people": [
+  "👩🏾",
+  "👨🏽",
+  "👵🏿",
+  "🧒🏻",
+  "👴🏼",
+  "👦🏿",
+  "👧🏽",
+  "🧑🏾",
+  "👨🏻",
+  "👩🏽",
+  "👨🏿",
+  "👵🏻",
+  "👧🏿",
+  "🧔🏽",
+  "👩🏼"
+ ],
+ "stages": [
+  {
+   "id": "count",
+   "title": "Coin counter",
+   "icon": "🪙",
+   "age": "6+",
+   "say": "Count the money. How much is it?",
+   "how": "Start with the biggest coin, then count on. R5, then R7, then R8.",
+   "lesson": [
+    "Let's count money together! Look at the coins: each one shows how much it is worth.",
+    "The trick is to start with the biggest coin, then count on. R5, then the R2 makes R7, then the R1 makes R8.",
+    "Now you count the customer's money. Take your time!"
+   ],
+   "memo": "counting coins"
+  },
+  {
+   "id": "notes",
+   "title": "Notes and coins",
+   "icon": "💵",
+   "age": "7+",
+   "say": "Count the notes and coins. How much is it?",
+   "how": "Count the notes first, then count on with the coins. R20, R30, then R32, R33.",
+   "lesson": [
+    "Notes are worth more than coins. Here we have a R20 note and a R10 note.",
+    "Count the notes first: R20, then R30. Then count on with the coins: R32, then R33.",
+    "Your turn. Notes first, then coins!"
+   ],
+   "memo": "counting notes and coins"
+  },
+  {
+   "id": "pay",
+   "title": "Pay the price",
+   "icon": "🛒",
+   "age": "7+",
+   "say": "Tap the money to pay the exact price. Then press Pay.",
+   "how": "Use big notes and coins first, then smaller ones to make the exact price. Tap money on the counter to take it back.",
+   "lesson": [
+    "This time you are the shopper, and you need to pay the exact price.",
+    "Start with the biggest note or coin that isn't too much, then add smaller ones until you reach the price.",
+    "If you put down too much, just tap that money on the counter to take it back.",
+    "Let's go shopping!"
+   ],
+   "memo": "paying the exact price"
+  },
+  {
+   "id": "add",
+   "title": "Add the shopping",
+   "icon": "➕",
+   "age": "8+",
+   "say": "Add up the shopping. How much is it altogether?",
+   "how": "Add the tens, then the ones. R18 + R9: 18 + 2 = 20, then 7 more is 27.",
+   "lesson": [
+    "This customer wants more than one thing, so we add up the prices.",
+    "Add the tens first, then the ones. For R18 and R9: 18 and 2 makes 20, then 7 more makes 27.",
+    "Type the total on the number pad. You can do it!"
+   ],
+   "memo": "adding up the shopping"
+  },
+  {
+   "id": "change",
+   "title": "Give change",
+   "icon": "🔁",
+   "age": "8+",
+   "say": "The customer pays with a note. Give the right change.",
+   "how": "Count up from the price to the note. R37 up to R40 is R3, R40 up to R50 is R10, so the change is R13.",
+   "lesson": [
+    "When a customer pays with a note that's worth more than the shopping, we give them change.",
+    "The easiest way is to count up from the price to the note. Say the shopping costs R37 and the customer pays with R50.",
+    "R37 up to R40 is R3. R40 up to R50 is R10. So the change is R3 and R10, which is R13.",
+    "Now you give the change. Count up from the price!"
+   ],
+   "memo": "giving change"
+  },
+  {
+   "id": "cents",
+   "title": "Rands and cents",
+   "icon": "🪙",
+   "age": "9+",
+   "say": "Pay the exact price, rands and cents.",
+   "how": "There are 100 cents in R1. R4,50 means 4 rand and 50 cents: pay R4, then 50 cents.",
+   "lesson": [
+    "Small coins are cents. There are 100 cents in one rand.",
+    "R4,50 means 4 rand and 50 cents. So you pay R4, and then 50 cents.",
+    "Let's pay with rands and cents."
+   ],
+   "memo": "paying with rands and cents"
+  },
+  {
+   "id": "centschange",
+   "title": "Change with cents",
+   "icon": "💰",
+   "age": "10+",
+   "say": "Give the right change, rands and cents.",
+   "how": "Count up to the next whole rand first. R12,50 up to R13 is 50 cents, then R13 up to R20 is R7: change R7,50.",
+   "lesson": [
+    "Change with cents works the same way: count up from the price.",
+    "First count up to the next whole rand. R12,50 up to R13 is 50 cents.",
+    "Then count up to the note. R13 up to R20 is R7. So the change is R7,50.",
+    "Your turn. Cents first, then rands!"
+   ],
+   "memo": "giving change with cents"
+  },
+  {
+   "id": "fewest",
+   "title": "Fewest coins",
+   "icon": "🎯",
+   "age": "10+",
+   "say": "Pay with as few notes and coins as you can.",
+   "how": "Always take the biggest note or coin that still fits, then the next biggest.",
+   "lesson": [
+    "A good shopkeeper doesn't hand over a big pile of small coins. Let's pay with as few notes and coins as we can.",
+    "Always take the biggest note or coin that still fits. R28 is R20, then R5, then R2, then R1: just four pieces.",
+    "Let's see how few you can use!"
+   ],
+   "memo": "paying with the fewest coins"
+  },
+  {
+   "id": "budget",
+   "title": "Shopping budget",
+   "icon": "📋",
+   "age": "10+",
+   "say": "You have this much money. Buy the shopping. How much is left?",
+   "how": "Add up the shopping, then take it away from your money. Count up if that is easier.",
+   "lesson": [
+    "Now you have a budget: an amount of money to spend.",
+    "Add up the shopping first. Then take it away from your money to find out how much is left.",
+    "If taking away is tricky, count up from the shopping total to your money instead.",
+    "Let's go shopping with a budget!"
+   ],
+   "memo": "shopping on a budget"
+  }
+ ],
+ "explain": {
+  "choose": "Let's count it together: biggest first, then count on.",
+  "pay": "Here's one way to pay: start with the biggest note or coin that fits.",
+  "give": "Let's count up from the price to the note together.",
+  "fewest": "Biggest first! Here's how to use the fewest pieces.",
+  "add": "Let's add up the prices together.",
+  "budget": "Let's add up the shopping, then take it away from your money."
+ }
 }
