@@ -17,3 +17,7 @@ A grown-up adds it in **Grown-ups corner → Settings → Afrikaans voice**. Fil
 - **Trained on:** "High quality TTS data for four South African languages" (Afrikaans part), collected by North-West University and Google, https://openslr.org/32/ (copyright 2017 Google, Inc.).
 - **Licence:** Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
 - **Changes made:** the model's weights were converted to 8-bit integers (text encoder and flows) and 16-bit floats (decoder and duration predictor). The changed model in this folder is shared under the same licence, CC BY-SA 4.0.
+
+## Lesson recordings
+
+The recorded Afrikaans lesson lines in `learn/voice/` are made with this same model (speaker 4, "Voice 1") by `tools/make_af_recordings.py`; they are shared under the same licence, CC BY-SA 4.0. See `learn/voice/CREDITS.md`.
