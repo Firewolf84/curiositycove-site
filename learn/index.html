@@ -12004,6 +12004,210 @@ Object.assign(ILL, {
     ilHBars([['pay cash', 2000, IC.green], ['on credit', 2600, IC.coral]], 'Buying on credit costs more (example)', 'Example: R2 000 in cash or R2 600 on credit', v => 'R' + fmtN(v))]
 });
 /* ---------- end v50 ---------- */
+/* ---------- v51: illustrated coding lessons ---------- */
+const IL_BLK = { hat: '#FFBF00', motion: '#4C97FF', looks: '#9966FF', sound: '#CF63CF', control: '#FFAB19', sense: '#5CB1D6', op: '#59C059', var: '#FF8C1A' };
+/* block code: rows [[text, kind, depth]]; 'control' opens a C-block, 'else' splits it, 'end' closes it */
+const ilBlocks = (rows, cap, label) => { let b = '', y = 10; const open = [];
+  rows.forEach(([t, kind, d]) => { const x = 14 + (d || 0) * 20;
+    if (kind === 'end' || kind === 'else') { const o = open[open.length - 1]; if (!o) return;
+      b += `<rect x="${o.x}" y="${o.y + 26}" width="20" height="${y - o.y - 26 + 2}" fill="${o.c}"/>` + `<rect x="${o.x}" y="${y}" width="${kind === 'end' ? 120 : o.w}" height="${kind === 'end' ? 14 : 26}" rx="5" fill="${o.c}" stroke="#00000022"/>` + (kind === 'else' ? svgT(o.x + 10, y + 18, 'else', { a: 'start', b: 1, s: 12, c: '#fff' }) : '');
+      if (kind === 'end') { open.pop(); y += 20; } else { o.y = y; y += 32; } return; }
+    const w = Math.max(110, t.length * 7.2 + 26), c = IL_BLK[kind] || IL_BLK.motion;
+    b += kind === 'hat' ? `<path d="M${x} ${y + 8} Q${x + 30} ${y - 8} ${x + 60} ${y + 4} H${x + w - 6} Q${x + w} ${y + 4} ${x + w} ${y + 10} V${y + 22} Q${x + w} ${y + 28} ${x + w - 6} ${y + 28} H${x + 6} Q${x} ${y + 28} ${x} ${y + 22} Z" fill="${c}" stroke="#00000022"/>`
+      : `<rect x="${x}" y="${y}" width="${w}" height="26" rx="5" fill="${c}" stroke="#00000022"/><rect x="${x + 14}" y="${y - 1}" width="16" height="4" rx="2" fill="#FFFFFF55"/>`;
+    b += svgT(x + 10, y + 18, t, { a: 'start', b: 1, s: 12, c: '#fff' });
+    if (kind === 'control') open.push({ x, y, w, c });
+    y += kind === 'hat' ? 34 : 32; });
+  return svgWrap(330, y + (cap ? 24 : 4), b + (cap ? svgT(165, y + 14, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* robot grid: { cols, rows, start, goal, rocks, path: 'RRDD…', bug: index of a wrong step, code: text, cap }; the goal is a shell, as in the game */
+const ilRobotGrid = (o, label) => { const s = 34, cols = o.cols || 6, rows = o.rows || 4, W = cols * s, x0 = (330 - W) / 2, y0 = 8; let b = '';
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) b += `<rect x="${x0 + c * s}" y="${y0 + r * s}" width="${s}" height="${s}" fill="${(r + c) % 2 ? '#F4F6F6' : '#FBFCFC'}" stroke="#D5DBDB"/>`;
+  const C = ([c, r]) => [x0 + c * s + s / 2, y0 + r * s + s / 2];
+  (o.rocks || []).forEach(p => { const [x, y] = C(p); b += ilEmo(x, y + 8, '🪨', 20); });
+  let p = o.start.slice(); const pts = [C(p)];
+  (o.path || '').split('').forEach(m => { p = [p[0] + (m === 'R') - (m === 'L'), p[1] + (m === 'D') - (m === 'U')]; pts.push(C(p)); });
+  b += `<polyline points="${pts.map(q => q.join(',')).join(' ')}" fill="none" stroke="${IC.coral}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>`;
+  if (o.bug != null && pts[o.bug + 1]) { const [x, y] = pts[o.bug + 1]; b += ilEmo(x + 10, y - 4, '🐞', 16); }
+  const [gx, gy] = C(o.goal); b += ilEmo(gx, gy + 8, '🐚', 22); const [sx, sy] = C(o.start); b += ilEmo(sx, sy + 8, '🤖', 22);
+  const H = y0 + rows * s; if (o.code) b += svgT(165, H + 24, o.code, { b: 1, s: 15, c: IC.ink });
+  if (o.cap) b += svgT(165, H + (o.code ? 46 : 22), o.cap, { b: 1, s: 12, c: IC.sea });
+  return svgWrap(330, H + (o.code ? 24 : 0) + (o.cap ? 30 : 8), b, label); };
+/* code listing: lines (leading spaces kept), title, optional highlighted line */
+const ilCode = (lines, title, label, hl) => { const H = 34 + lines.length * 19 + 10; let b = `<rect x="10" y="6" width="310" height="${H - 12}" rx="10" fill="#F4F6F7" stroke="#AAB7B8" stroke-width="1.5"/>` + svgT(22, 24, title || 'code', { a: 'start', b: 1, s: 11, c: '#5B7479' });
+  lines.forEach((l, i) => { const y = 44 + i * 19; if (hl === i) b += `<rect x="12" y="${y - 13}" width="306" height="18" fill="#FCF3CF"/>`;
+    b += `<text x="22" y="${y}" font-size="11" fill="#AAB7B8" font-family="Menlo,Consolas,monospace">${i + 1}</text><text x="40" y="${y}" font-size="12.5" fill="${IC.ink}" font-family="Menlo,Consolas,monospace">${esc(l.replace(/^ +/, m => ' '.repeat(m.length)))}</text>`; });
+  return svgWrap(330, H, b, label); };
+/* bulbs for binary: bits [1,0,…], place values */
+const ilBulbs = (bits, places, cap, label) => { const n = bits.length, w = 300 / n; let b = '';
+  bits.forEach((v, i) => { const x = 15 + i * w + w / 2; b += svgT(x, 22, places[i], { b: 1, s: 13, c: IC.sea }) + (v ? `<circle cx="${x}" cy="54" r="22" fill="${IC.sun}" opacity="0.35"/>` : '') + `<circle cx="${x}" cy="54" r="15" fill="${v ? IC.sun : '#D5DBDB'}" stroke="${IC.ink}" stroke-width="2"/><rect x="${x - 6}" y="68" width="12" height="8" rx="2" fill="#85929E"/>` + svgT(x, 100, v, { b: 1, s: 16 }); });
+  return svgWrap(330, cap ? 128 : 108, b + (cap ? svgT(165, 122, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* pixel picture from rows of 0/1, with the code beside each row */
+const ilPixels = (rows, cap, label) => { const n = rows[0].length, s = Math.min(24, Math.floor(150 / n)), x0 = 30; let b = '';
+  rows.forEach((r, j) => { r.split('').forEach((v, i) => { b += `<rect x="${x0 + i * s}" y="${8 + j * s}" width="${s}" height="${s}" fill="${v === '1' ? IC.ink : '#fff'}" stroke="#AAB7B8"/>`; }); b += `<text x="${x0 + n * s + 22}" y="${8 + j * s + s * 0.7}" font-size="13" font-weight="700" fill="${IC.sea}" font-family="Menlo,Consolas,monospace">${r}</text>`; });
+  const H = 8 + rows.length * s; return svgWrap(330, H + (cap ? 30 : 8), b + (cap ? svgT(165, H + 22, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* the flowchart shapes */
+const ilFlowKey = label => { const t = (x, y, s) => svgT(x, y, s, { b: 1, s: 12 }); let b = '';
+  b += `<rect x="20" y="12" width="120" height="36" rx="18" fill="#D5F5E3" stroke="${IC.ink}" stroke-width="2"/>` + t(80, 35, 'Start / End') + svgT(250, 35, 'oval', { s: 12, c: IC.sea, b: 1 });
+  b += `<rect x="20" y="62" width="120" height="36" fill="#D6EAF8" stroke="${IC.ink}" stroke-width="2"/>` + t(80, 85, 'do a step') + svgT(250, 85, 'rectangle: process', { s: 12, c: IC.sea, b: 1 });
+  b += `<path d="M80 110 L140 132 L80 154 L20 132 Z" fill="#FCF3CF" stroke="${IC.ink}" stroke-width="2"/>` + t(80, 136, 'yes / no?') + svgT(250, 136, 'diamond: decision', { s: 12, c: IC.sea, b: 1 });
+  b += `<path d="M30 168 H130 L120 200 H20 Z" fill="#FADBD8" stroke="${IC.ink}" stroke-width="2"/>` + t(75, 189, 'input / output') + svgT(250, 189, 'parallelogram', { s: 12, c: IC.sea, b: 1 });
+  return svgWrap(330, 210, b, label); };
+/* a yes/no decision with two results */
+const ilIfElse = (q, yes, no, label) => { let b = `<path d="M165 8 L255 44 L165 80 L75 44 Z" fill="#FCF3CF" stroke="${IC.ink}" stroke-width="2"/>` + svgT(165, 49, q, { b: 1, s: 12 });
+  b += `<path d="M75 44 H40 V100 M255 44 H290 V100" fill="none" stroke="${IC.coral}" stroke-width="3"/>` + ilArrowHead(40, 104, 0, 1, IC.coral) + ilArrowHead(290, 104, 0, 1, IC.coral) + svgT(56, 36, 'yes', { b: 1, s: 11, c: IC.green }) + svgT(274, 36, 'no', { b: 1, s: 11, c: IC.coral });
+  b += `<rect x="6" y="108" width="140" height="40" rx="10" fill="#D5F5E3" stroke="${IC.ink}" stroke-width="2"/>` + svgT(76, 133, yes, { b: 1, s: 12 }) + `<rect x="184" y="108" width="140" height="40" rx="10" fill="#FADBD8" stroke="${IC.ink}" stroke-width="2"/>` + svgT(254, 133, no, { b: 1, s: 12 });
+  return svgWrap(330, 156, b, label); };
+/* star network: centre and devices [[emoji, name]] */
+const ilStarNet = (centre, devices, cap, label) => { const cx = 165, cy = 104, R = 64; let b = '';
+  devices.forEach(([e, t], i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / devices.length, x = cx + R * 1.6 * Math.cos(a), y = cy + R * Math.sin(a), side = Math.abs(Math.cos(a)) > 0.5;
+    b += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${IC.sea}" stroke-width="3" stroke-dasharray="7 4"/>` + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="20" fill="#fff" stroke="${IC.sea}" stroke-width="2"/>` + ilEmo(x, y + 8, e, 20)
+      + (side ? svgT(x, y + 36, t, { b: 1, s: 11 }) : svgT(x + 26, y + 5, t, { a: 'start', b: 1, s: 11 })); });
+  b += `<rect x="${cx - 38}" y="${cy - 18}" width="76" height="36" rx="10" fill="${IC.sun}" stroke="${IC.ink}" stroke-width="2"/>` + svgT(cx, cy + 5, centre, { b: 1, s: 13 });
+  return svgWrap(330, cap ? 222 : 200, b + (cap ? svgT(165, 214, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* turtle drawing a regular shape with n sides */
+const ilTurtle = (n, cap, label) => { const cx = 165, cy = 84, R = 62, pts = []; for (let i = 0; i < n; i++) { const a = Math.PI / 2 + Math.PI / n + i * 2 * Math.PI / n; pts.push([cx + R * Math.cos(a), cy + R * Math.sin(a)]); }
+  let b = `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="#EBF5FB" stroke="${IC.sea}" stroke-width="4" stroke-linejoin="round"/>`;
+  pts.forEach(([x, y]) => { b += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${IC.coral}"/>`; });
+  const [x0, y0] = pts[0]; b += ilEmo(x0 - 4, y0 + 22, '🐢', 22) + svgT(x0 + 24, y0 + 16, 'turn ' + Math.round(360 / n) + '°', { a: 'start', b: 1, s: 12, c: IC.coral });
+  return svgWrap(330, cap ? 182 : 164, b + (cap ? svgT(165, 174, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* beat grid: rows [[emoji, [0/1 ×8]]] */
+const ilBeat = (rows, cap, label) => { const s = 30, x0 = 50; let b = ''; for (let i = 0; i < 8; i++) b += svgT(x0 + i * s + s / 2, 18, i + 1, { b: 1, s: 11, c: '#5B7479' });
+  rows.forEach(([e, cells], j) => { const y = 26 + j * (s + 6); b += ilEmo(26, y + 22, e, 20); cells.forEach((v, i) => { b += `<rect x="${x0 + i * s + 2}" y="${y}" width="${s - 4}" height="${s}" rx="6" fill="${v ? IC.coral : '#F4F6F6'}" stroke="#AAB7B8"/>`; }); });
+  const H = 26 + rows.length * (s + 6); return svgWrap(330, H + (cap ? 26 : 6), b + (cap ? svgT(165, H + 16, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* a variable box changing: steps [[code line, value]] */
+const ilVarBox = (name, steps, cap, label) => { let b = '';
+  steps.forEach(([code, v], i) => { const y = 10 + i * 44; b += `<text x="18" y="${y + 24}" font-size="13" font-weight="700" fill="${IC.ink}" font-family="Menlo,Consolas,monospace">${esc(code)}</text>` + ilArrow(196, y + 19, 222, y + 19, IC.coral, 2.5) + `<rect x="232" y="${y}" width="80" height="34" rx="6" fill="${IC.sun}" stroke="${IC.ink}" stroke-width="2"/>` + `<rect x="232" y="${y - 2}" width="44" height="13" rx="3" fill="${IC.ink}"/>` + svgT(254, y + 8, name, { b: 1, s: 9, c: '#fff' }) + svgT(272, y + 27, v, { b: 1, s: 15 }); });
+  const H = 10 + steps.length * 44; return svgWrap(330, H + (cap ? 22 : 2), b + (cap ? svgT(165, H + 12, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* a small spreadsheet: data rows (first row = column letters A, B, …), formula shown in the bar */
+const ilSheet = (cells, formula, label) => { const cw = 92, rh = 26, x0 = 40, y0 = 40; let b = `<rect x="10" y="6" width="310" height="26" rx="5" fill="#fff" stroke="#AAB7B8"/>` + svgT(20, 24, 'fx', { a: 'start', b: 1, s: 12, c: IC.sea }) + `<text x="44" y="24" font-size="12.5" fill="${IC.ink}" font-family="Menlo,Consolas,monospace">${esc(formula)}</text>`;
+  const cols = cells[0].length; for (let i = 0; i < cols; i++) b += `<rect x="${x0 + i * cw}" y="${y0}" width="${cw}" height="${rh}" fill="#EAEDED" stroke="#AAB7B8"/>` + svgT(x0 + i * cw + cw / 2, y0 + 18, String.fromCharCode(65 + i), { b: 1, s: 11 });
+  cells.forEach((r, j) => { const y = y0 + (j + 1) * rh; b += `<rect x="12" y="${y}" width="28" height="${rh}" fill="#EAEDED" stroke="#AAB7B8"/>` + svgT(26, y + 18, j + 1, { b: 1, s: 11 }); r.forEach((v, i) => { const hl = typeof v === 'object'; b += `<rect x="${x0 + i * cw}" y="${y}" width="${cw}" height="${rh}" fill="${hl ? '#FCF3CF' : '#fff'}" stroke="#AAB7B8"/>` + svgT(x0 + i * cw + cw - 8, y + 18, hl ? v.v : v, { a: 'end', s: 12, b: hl ? 1 : 0 }); }); });
+  return svgWrap(330, y0 + (cells.length + 1) * rh + 8, b, label); };
+/* Caesar shift: the alphabet and the shifted alphabet */
+const ilShift = (n, cap, label) => { const A = 'ABCDEFGHIJ', w = 30, x0 = 15; let b = '';
+  for (let i = 0; i < A.length; i++) { const x = x0 + i * w; b += `<rect x="${x}" y="10" width="${w - 4}" height="28" rx="5" fill="#fff" stroke="${IC.ink}" stroke-width="1.5"/>` + svgT(x + 13, 30, A[i], { b: 1, s: 14 }) + `<rect x="${x}" y="64" width="${w - 4}" height="28" rx="5" fill="${IC.sun}" stroke="${IC.ink}" stroke-width="1.5"/>` + svgT(x + 13, 84, String.fromCharCode(65 + (i + n) % 26), { b: 1, s: 14 }); if (i < 3) b += ilArrow(x + 13, 40, x + 13, 62, IC.coral, 2.5); }
+  return svgWrap(330, cap ? 122 : 100, b + (cap ? svgT(165, 114, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* list boxes with their index numbers */
+const ilIndex = (items, name, cap, label) => { const w = Math.min(64, 250 / items.length), x0 = Math.max(56, (330 - w * items.length) / 2 + 16); let b = svgT(x0, 18, name + ' =', { a: 'start', b: 1, s: 12, c: '#5B7479' });
+  items.forEach((v, i) => { const x = x0 + i * w; b += `<rect x="${x}" y="26" width="${w - 6}" height="36" rx="6" fill="#fff" stroke="${IC.ink}" stroke-width="2"/>` + svgT(x + (w - 6) / 2, 50, v, { b: 1, s: 14 }) + svgT(x + (w - 6) / 2, 80, i, { b: 1, s: 12, c: IC.coral }); });
+  b += svgT(x0 - 4, 80, 'index', { a: 'end', b: 1, s: 10, c: IC.coral });
+  return svgWrap(330, cap ? 110 : 90, b + (cap ? svgT(165, 102, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* number cards with a swap arc between two neighbours */
+const ilCards = (nums, k, cap, label) => { const w = 56, x0 = (330 - w * nums.length) / 2; let b = '';
+  nums.forEach((v, i) => { const x = x0 + i * w; b += `<rect x="${x + 4}" y="40" width="${w - 8}" height="56" rx="8" fill="${i === k || i === k + 1 ? IC.sun : '#fff'}" stroke="${IC.ink}" stroke-width="2"/>` + svgT(x + w / 2, 76, v, { b: 1, s: 20 }); });
+  const xa = x0 + k * w + w / 2, xb = xa + w; b += `<path d="M${xa} 36 Q${(xa + xb) / 2} 6 ${xb} 36" fill="none" stroke="${IC.coral}" stroke-width="3"/>` + ilArrowHead(xb, 38, 0.3, 1, IC.coral) + ilArrowHead(xa, 38, -0.3, 1, IC.coral);
+  return svgWrap(330, cap ? 128 : 106, b + (cap ? svgT(165, 120, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* an email address in parts */
+const ilEmail = (user, domain, label) => { const t = user + '@' + domain, x0 = 165 - t.length * 5.4; let b = `<rect x="10" y="20" width="310" height="44" rx="10" fill="#fff" stroke="${IC.ink}" stroke-width="2"/><text x="${x0}" y="49" font-size="18" font-weight="700" fill="${IC.ink}" font-family="Menlo,Consolas,monospace">${esc(t)}</text>`;
+  const xu = x0 + user.length * 5.4, xat = x0 + (user.length + 0.5) * 10.8, xd = x0 + (user.length + 1 + domain.length / 2) * 10.8;
+  b += svgT(xu, 88, 'username', { b: 1, s: 12, c: IC.sea }) + svgT(xat, 14, '@ ("at")', { b: 1, s: 12, c: IC.coral }) + svgT(xd, 88, 'domain', { b: 1, s: 12, c: IC.sea });
+  return svgWrap(330, 96, b, label); };
+
+Object.assign(ILL, {
+  robot: () => [ilRobotGrid({ cols: 5, rows: 4, start: [0, 2], goal: [3, 0], rocks: [[1, 0]], path: 'RRRUU', code: '→ → → ↑ ↑', cap: 'Each arrow moves the robot one square' }, 'The robot goes three squares right and two up to reach the shell: one arrow for each square')],
+  robot_g1: () => [ilRobotGrid({ cols: 6, rows: 4, start: [0, 0], goal: [5, 3], rocks: [[2, 0], [4, 1], [1, 3]], path: 'RDRRDRRD', code: '→ ↓ → → ↓ → → ↓', cap: 'One arrow for each square' }, 'A robot path around rocks to a shell, written as one arrow per square')],
+  robot_g3: () => [ilRobotGrid({ cols: 7, rows: 5, start: [0, 4], goal: [6, 0], rocks: [[2, 3], [2, 1], [3, 3], [5, 2], [3, 0]], path: 'RUURRRUURR', cap: 'Look for rocks, then trace the path' }, 'A longer robot path around five rocks to a shell')],
+  c0_meet: () => [ilBoxGrid([['🤖', 'robot: follows code'], ['🔋', 'battery: power'], ['⚙️', 'motors and wheels'], ['🧑‍💻', 'coder: writes code']], 2, 'A robot follows code; a battery gives power; motors and wheels move it; a coder writes the code')],
+  c1_shorten: () => [ilCompare(['📜', 'long code', ['~→ → → → ↓ ↓']], ['✂️', 'with a loop', ['~4 × →   2 × ↓']], 'A loop repeats steps, so the code is shorter', 'Long code with six arrows, and the same path written with loops')],
+  c1_ifthen: () => [ilIfElse('Is it raining?', '☂️ take an umbrella', '🧢 take a cap', 'IF it is raining THEN take an umbrella, ELSE take a cap')],
+  c2_debug: () => [ilRobotGrid({ cols: 6, rows: 4, start: [0, 1], goal: [5, 1], rocks: [[2, 1], [3, 3]], path: 'RR', bug: 1, code: '→ → ✗', cap: 'Follow the code until the robot goes wrong' }, 'The code sends the robot into a rock: that step is the bug')],
+  c2_events: () => [ilBlocks([['when button pressed', 'hat', 0], ['jump', 'motion', 0], ['play sound boing', 'sound', 0]], 'WHEN this happens, the code runs', 'Event block: when the button is pressed, jump and play a sound')],
+  c3_debug: () => [ilRobotGrid({ cols: 7, rows: 4, start: [0, 3], goal: [6, 0], rocks: [[2, 2], [4, 1]], path: 'RRU', bug: 2, code: '→ → ↑ ↑ …', cap: 'Trace square by square to find the bug' }, 'The third step sends the robot into a rock: that step is the bug')],
+  c3_vars: () => [ilVarBox('score', [['score = 0', '0'], ['score = score + 2', '2'], ['score = score + 2', '4']], 'A variable is a labelled box', 'The variable score starts at 0, then 2 is added twice')],
+  c3_sensors: () => [ilCap(ilBoxGrid([['💡', 'light'], ['📏', 'distance'], ['✋', 'touch'], ['🔊', 'sound']], 2, 'Robot sensors: light, distance, touch and sound'), 'IF it sees a wall, turn; ELSE keep going')],
+  c4_debug: () => [ilRobotGrid({ cols: 6, rows: 5, start: [0, 0], goal: [4, 4], rocks: [[1, 2], [3, 3], [5, 1]], path: 'DDR', bug: 2, code: '↓ ↓ → …', cap: 'Predict each step and compare it with the map' }, 'Predict where the robot is after each step to find the bug')],
+  c4_vars: () => [ilVarBox('x', [['x = 5', '5'], ['x = x * 2', '10'], ['x = x - 3', '7']], 'Write the new value after each line', 'x starts at 5, is doubled to 10, then 3 is taken away to give 7')],
+  c4_binary: () => [ilBulbs([1, 0, 1, 0], [8, 4, 2, 1], 'Add the places that are switched on (1)', 'Four bulbs worth 8, 4, 2 and 1; the 8 and the 2 are on')],
+  c4_robots: () => [ilChain([['📡', 'sensors'], ['🧠', 'controller'], ['⚙️', 'motors']], 'input  →  process  →  output', 'Input from sensors, processing in a controller, output from motors')],
+  c4_loops: () => [ilTurtle(4, 'repeat 4: move, turn', 'A square: repeat move and turn 4 times')],
+  c5_trace: () => [ilCode(['x = 3', 'y = x + 4', 'x = y * 2', 'print(x)'], 'Python', 'Code to trace line by line: x, then y, then x again')],
+  c6_trace: () => [ilCode(['for i in range(1, 5):', '    print(i * 10)'], 'Python: range(1, 5) gives 1, 2, 3, 4', 'A for loop over range(1, 5), printing i times 10 each time')],
+  c7_trace: () => [ilCode(['n = 9', 'if n % 3 == 0:', '    print("yes")', 'else:', '    print("no")'], 'Python: % gives the remainder', 'An if statement that checks whether n divides exactly by 3')],
+  c8_trace: () => [ilIndex(['4', '8', '15', '16', '23'], 'nums', 'The first item is at index 0', 'A list of five numbers with their indexes 0 to 4')],
+  c9_trace: () => [ilCode(['n = 2', 'while n < 15:', '    n = n + 4', 'print(n)'], 'Python: stop when the condition is false', 'A while loop that adds 4 to n while n is less than 15')],
+  c10_trace: () => [ilCap(ilTable([['pass', 'i', 'x'], ['start', '–', '10'], ['1', '0', '10'], ['2', '1', '9'], ['3', '2', '7']], null, 'A trace table with a column for each variable and a row for each loop pass', [80, 60, 80]), 'x = 10, then for i in range(3): x = x - i')],
+  c11_trace: () => [ilCode(['for i in range(0):', '    print(i)', 'print("done")'], 'Edge case: a loop that runs zero times', 'A loop over range(0) runs zero times, then done is printed')],
+  c7_hex: () => [ilTable([['hex', 'binary', 'decimal'], ['9', '1001', '9'], ['A', '1010', '10'], ['F', '1111', '15']], null, 'Hex digits and their binary and decimal values: 9, A and F', [70, 100, 90])],
+  c9_hex: () => [ilTable([['hex 0x1A', '1', 'A'], ['place value', '16', '1'], ['value', '16', '10']], null, 'Hex 0x1A: 1 sixteen and 10 ones make 26', [110, 70, 70])],
+  g9_it_net: () => [ilStarNet('router', [['💻', 'laptop'], ['📱', 'phone'], ['🖨️', 'printer'], ['🖥️', 'PC']], 'A small network (LAN)', 'A router connecting a laptop, phone, printer and PC')],
+  g10_it_db: () => [ilCap(ilTable([['id (key)', 'name', 'grade'], ['1', 'Thandi', '11'], ['2', 'Pieter', '10'], ['3', 'Aisha', '11']], null, 'A database table with three records and three fields', [90, 110, 80]), 'Records are rows; fields are columns')],
+  g11_it_oop: () => [ilTree3('class Dog', 'a blueprint', [['object', 'rex', 'age 3'], ['object', 'bella', 'age 5'], ['object', 'max', 'age 1']], 'A class is a blueprint; rex, bella and max are objects made from it')],
+  v14_g5_code_alg: () => [ilFlowKey('Flowchart shapes: oval for start and end, rectangle for a step, diamond for a decision, parallelogram for input and output')],
+  v14_g5_code_safe: () => [ilBoxGrid([['🔒', 'keep details private'], ['🔑', 'strong passwords'], ['🤔', 'think, then post'], ['👣', 'footprints last']], 2, 'Online safety: keep details private, use strong passwords, think before you post; your digital footprint lasts')],
+  v14_g5_code_data: () => [ilCap(ilBoxGrid([['📊', 'bar graph: compare'], ['📈', 'line graph: change'], ['🥧', 'pie chart: parts']], 2, 'Bar graphs compare, line graphs show change, pie charts show parts of a whole'), 'Showing data with graphs')],
+  v14_g6_code_scr: () => [ilChain([['⌨️', 'input'], ['📦', 'variable'], ['🖥️', 'output']], 'Data goes in, is stored, and comes out', 'Input goes into a variable and comes out as output')],
+  v14_g6_code_ai: () => [ilChain([['🖼️', 'examples'], ['🧠', 'patterns'], ['🎯', 'predictions']], 'AI learns from data, and can make mistakes', 'AI learns patterns from many examples to make predictions')],
+  v14_g6_code_rob: () => [ilChain([['👀', 'sense'], ['🧠', 'think'], ['🦾', 'act']], 'sensors → controller → actuators', 'A robot senses with sensors, thinks with a controller and acts with actuators')],
+  v14_g7_code_list: () => [ilCode(['def greet(name):', '    print("Hi", name)', '', 'greet("Sam")', 'greet("Lindi")'], 'Python: define once, call many times', 'A function greet defined once and called twice')],
+  v14_g7_code_hw: () => [ilBoxGrid([['🧠', 'CPU: processes'], ['⚡', 'RAM: while you work'], ['💾', 'storage: keeps files'], ['⌨️', 'input devices'], ['🖥️', 'output devices']], 2, 'Hardware: CPU, RAM, storage, input and output devices')],
+  v14_g8_code_alg: () => [ilCap(ilLists([['sorted list', ['3', '8', '12', '19', '25', '31', '40']]], ['19'], 'A sorted list with the middle item highlighted'), 'Binary search: check the middle, keep one half')],
+  v14_g8_code_web: () => [ilCode(['<h1>My page</h1>', '<p>Hello!</p>', '<a href="games.html">Games</a>', '<img src="cat.png">'], 'HTML', 'HTML tags for a heading, a paragraph, a link and an image')],
+  v14_g8_code_ethic: () => [ilNote('🔐', 'POPIA protects personal information', ['name, ID number and address', 'photos and location', 'Organisations must keep it safe.'], 'POPIA protects personal information such as your name, ID number, address, photos and location', IC.sea)],
+  v14_g9_code_alg: () => [ilCode(['INPUT temp', 'IF temp > 25 THEN', '    OUTPUT "Wear a hat"', 'ELSE', '    OUTPUT "Take a jersey"', 'ENDIF'], 'Pseudocode', 'Pseudocode with INPUT, IF THEN ELSE and OUTPUT')],
+  v14_g10_it_alg: () => [ilIndex(['Ann', 'Ben', 'Cal', 'Dee'], 'names', 'names[0] is the first item', 'An array of four names with indexes 0 to 3')],
+  v14_g10_it_sys: () => [ilCompare(['⚙️', 'system software', ['operating system', 'utilities', 'drivers']], ['🦠', 'threats', ['malware', 'phishing', 'hacking']], '', 'System software and security threats')],
+  v14_g11_it_sql: () => [ilCode(['SELECT subject, AVG(mark)', 'FROM tblResults', 'GROUP BY subject', 'ORDER BY AVG(mark) DESC;'], 'SQL', 'An SQL query that finds the average mark for each subject, highest first')],
+  v14_g11_it_soc: () => [ilBoxGrid([['🌐', 'digital divide'], ['🔐', 'privacy (POPIA)'], ['🕵️', 'cybercrime'], ['©️', 'copyright'], ['🗑️', 'e-waste'], ['🤖', 'AI and jobs']], 2, 'Social and ethical issues: the digital divide, privacy, cybercrime, copyright, e-waste, AI and jobs')],
+  v15_g0_code_words: () => [ilBoxGrid([['📝', 'algorithm: steps'], ['🐞', 'bug: a mistake'], ['🔧', 'debugging: fixing'], ['🔁', 'loop: again!']], 2, 'Coding words: algorithm, bug, debugging and loop')],
+  v15_g0_code_safe: () => [ilCap(ilBoxGrid([['✅', 'approved apps only'], ['🤫', 'keep details private'], ['🗣️', 'tell a grown-up']], 2, 'Use apps a grown-up says are okay, keep your details private, tell a grown-up if something upsets you'), 'Safe on screens')],
+  f10_it_hw: () => [ilCycle([['📥', 'fetch'], ['🔍', 'decode'], ['⚙️', 'execute']], 'The fetch–decode–execute cycle', 'The CPU repeats fetch, decode, execute')],
+  f10_it_sw: () => [ilCompare(['⚙️', 'system software', ['operating systems', 'utilities', 'drivers']], ['📱', 'applications', ['word processors', 'browsers', 'games']], '', 'System software runs the computer; application software does tasks for users')],
+  f10_it_ss: () => [ilSheet([['marks', ''], [62, ''], [75, ''], [81, ''], [{ v: 81 }, '']], 'A5: =MAX(A2:A4)', 'A spreadsheet with marks in A2 to A4 and the formula =MAX(A2:A4) in A5')],
+  f10_it_inet: () => [ilBoxGrid([['🌐', 'World Wide Web'], ['📧', 'email'], ['☁️', 'cloud storage'], ['🎥', 'video calls'], ['💬', 'instant messages'], ['🛒', 'e-commerce']], 2, 'Internet services: the web, email, cloud storage, video calls, instant messages, e-commerce')],
+  f11_it_hw: () => [ilCap(ilBoxGrid([['🧠', 'CPU cores and speed'], ['⚡', 'RAM size'], ['🗄️', 'cache'], ['💾', 'SSD or HDD']], 2, 'Performance depends on CPU cores and speed, RAM, cache and storage type'), 'What makes a computer fast')],
+  f11_it_net: () => [ilStarNet('switch', [['🖥️', 'PC 1'], ['🖥️', 'PC 2'], ['🖨️', 'printer'], ['💻', 'laptop'], ['🗄️', 'server']], 'Star topology: every device links to a switch', 'A star topology: five devices connected to a central switch')],
+  f11_it_valid: () => [ilTable([['check', 'example'], ['range', 'age 5 to 18'], ['type', 'a number'], ['length', '6 characters'], ['presence', 'not empty'], ['format', 'dd/mm/yyyy']], null, 'Validation checks: range, type, length, presence and format', [100, 150])],
+  f11_it_ecom: () => [ilTable([['type', 'who sells to whom'], ['B2C', 'business → consumer'], ['B2B', 'business → business'], ['C2C', 'consumer → consumer']], null, 'E-commerce types: B2C, B2B and C2C', [70, 190])],
+  f12_it_sdlc: () => [ilSteps(['1. Analysis', '2. Design', '3. Coding', '4. Testing', '5. Implementation', '6. Maintenance, then repeat'], 'The software development life cycle: analysis, design, coding, testing, implementation, maintenance, then round again')],
+  f12_it_emerge: () => [ilBoxGrid([['🤖', 'AI and ML'], ['🏠', 'Internet of Things'], ['☁️', 'cloud computing'], ['⛓️', 'blockchain'], ['🥽', 'VR and AR'], ['🖨️', '3D printing']], 2, 'Emerging technologies: AI and machine learning, the Internet of Things, cloud computing, blockchain, VR and AR, 3D printing')],
+  f12_it_cloud: () => [ilTable([['service', 'you get', 'example'], ['SaaS', 'software', 'online email'], ['PaaS', 'a platform', 'app hosting'], ['IaaS', 'infrastructure', 'virtual servers']], null, 'Cloud services: SaaS, PaaS and IaaS', [70, 110, 120])],
+  f12_it_design: () => [ilCompare(['🐢', 'linear search', ['checks every item', 'slow on big lists']], ['🐇', 'binary search', ['needs sorted data', 'halves each time']], '', 'Linear search checks every item; binary search halves a sorted list each time')],
+  s6_code_scratch: () => [ilBlocks([['when green flag clicked', 'hat', 0], ['next costume', 'looks', 0], ['move 10 steps', 'motion', 0], ['play sound pop', 'sound', 0]], '', 'A script: when the green flag is clicked, change costume, move 10 steps, play a sound')],
+  s6_code_loops: () => [ilBlocks([['when green flag clicked', 'hat', 0], ['repeat 4', 'control', 0], ['move 100 steps', 'motion', 1], ['turn 90 degrees', 'motion', 1], ['', 'end', 0]], 'A repeat loop makes the code shorter', 'Repeat 4: move 100 steps and turn 90 degrees')],
+  s6_code_binary: () => [ilBulbs([0, 1, 1, 0, 1], [16, 8, 4, 2, 1], 'Place values double from the right', 'Binary place values 16, 8, 4, 2 and 1, with the 8, the 4 and the 1 switched on')],
+  s6_code_if: () => [ilBlocks([['if score > 10 then', 'control', 0], ['say You win!', 'looks', 1], ['', 'else', 0], ['say Try again', 'looks', 1], ['', 'end', 0]], 'if / else: one of two paths runs', 'If score is more than 10 say You win, else say Try again')],
+  s7_code_ss: () => [ilSheet([['item', 'cost'], ['pens', 12], ['book', 35], ['ruler', 8], ['total', { v: 55 }]], 'B5: =SUM(B2:B4)', 'A spreadsheet adding three costs with =SUM(B2:B4)')],
+  s7_code_inet: () => [ilEmail('thandi', 'family.co.za', 'An email address: the username thandi, the @ sign and the domain family.co.za')],
+  s7_code_search: () => [ilCap(ilLists([['list', ['7', '3', '9', '4', '6']]], ['9'], 'A list where the search finds 9 after checking 7 and 3'), 'Linear search: check each item in order')],
+  s7_code_cyber: () => [ilCap(ilBoxGrid([['🦠', 'viruses'], ['🪱', 'worms'], ['🕵️', 'spyware'], ['🔒', 'ransomware']], 2, 'Kinds of malware: viruses, worms, spyware and ransomware'), 'Kinds of malware')],
+  s8_code_str: () => [ilIndex(['d', 'o', 'g'], 'word', 'Each character has an index from 0', 'The string dog with indexes 0, 1 and 2')],
+  s8_code_db: () => [ilCap(ilTable([['ID', 'book', 'author'], ['1', 'Robot Rescue', 'T. Mokoena'], ['2', 'Ocean Days', 'A. Smit'], ['3', 'Star Maps', 'L. Naidoo']], null, 'A library table with three records', [50, 130, 120]), 'Each record has a unique primary key (ID)')],
+  s8_code_net: () => [ilStarNet('router', [['💻', 'laptop'], ['📱', 'phone'], ['📺', 'smart TV'], ['🖥️', 'PC']], 'Wi-Fi: devices connect to a router', 'Devices connected to a Wi-Fi router')],
+  s8_code_pixels: () => [ilPixels(['001100', '011110', '110011', '111111', '110011', '110011'], 'Pictures are made of tiny squares: pixels', 'A pixel picture of a letter A with the 1s and 0s for each row')],
+  s9_code_py: () => [ilCode(['fruits = ["apple", "pear", "fig"]', 'for f in fruits:', '    print(f)', 'fruits.append("kiwi")', 'print(len(fruits))'], 'Python', 'A list of fruits, a loop over it, append and len')],
+  s9_code_types: () => [ilTable([['type', 'example'], ['int', '25'], ['float', '0.5'], ['str', '"hi"'], ['bool', 'False']], null, 'Python data types: int, float, str and bool', [80, 120])],
+  s9_code_crime: () => [ilCap(ilBoxGrid([['🎣', 'phishing'], ['🕵️', 'identity theft'], ['💻', 'hacking'], ['💳', 'online fraud']], 2, 'Cybercrimes: phishing, identity theft, hacking and online fraud'), 'Illegal under the Cybercrimes Act (2020)')],
+  s9_code_db: () => [ilCode(['SELECT title, author', 'FROM tblBooks', 'WHERE year > 2015', 'ORDER BY title;'], 'Query', 'A query for books published after 2015, sorted by title')],
+  c0_order: () => [ilChain([['🥣', 'bowl'], ['🥄', 'cereal'], ['🥛', 'milk']], 'Steps in the right order', 'Get a bowl, add the cereal, then pour the milk')],
+  c0_pixel: () => [ilPixels(['1000', '1100', '1110', '1111'], '1 = colour it, 0 = leave it blank', 'A 4 by 4 pixel staircase with its 1s and 0s')],
+  c1_order: () => [ilSteps(['Put the gift in a box', 'Close the lid', 'Wrap it in paper', 'Stick on a bow'], 'Wrapping a present: put the gift in a box, close the lid, wrap it in paper, stick on a bow')],
+  c1_pixel: () => [ilPixels(['01010', '01010', '00000', '10001', '01110'], 'Read each row from left to right', 'A 5 by 5 pixel smiley face with the code for each row')],
+  c2_loop: () => [ilRobotGrid({ cols: 6, rows: 4, start: [0, 3], goal: [3, 0], rocks: [[1, 1], [4, 2]], path: 'RRRUUU', code: '3 × →   3 × ↑', cap: 'Loops mean fewer blocks' }, 'A path of three steps right and three up, written with two loops')],
+  c2_pixel: () => [ilPixels(['000100', '001100', '011100', '000100', '111111', '011110'], 'Decode one row at a time', 'A 6 by 6 pixel sailboat with its binary rows')],
+  c3_loop: () => [ilRobotGrid({ cols: 7, rows: 5, start: [0, 0], goal: [6, 4], rocks: [[1, 1], [4, 2], [5, 3]], path: 'RRDDDDRRRR', code: '2 × →   4 × ↓   4 × →', cap: 'One looped block for each straight line' }, 'A path written with three loops')],
+  c3_order: () => [ilSteps(['Scrape the plates', 'Fill the sink with soapy water', 'Wash each dish', 'Rinse it in clean water', 'Dry it and put it away'], 'Washing the dishes: scrape, fill the sink, wash, rinse, then dry and put away')],
+  c0_sorter: () => [ilIfElse('Is it round?', '⚽ → 🟢 bin', '📦 → 🔵 bin', 'IF it is round, it goes in the green bin; ELSE the blue bin')],
+  c0_beat: () => [ilBeat([['🥁', [0, 1, 0, 0, 0, 1, 0, 0]], ['👏', [0, 0, 0, 1, 0, 0, 0, 1]]], 'Each column is one beat', 'A beat grid of 8 columns: drum on 2 and 6, clap on 4 and 8')],
+  c1_turtle: () => [ilCap(ilBoxGrid([['⬆️', 'forward one dot'], ['↻', 'turn right'], ['↺', 'turn left'], ['🔁', 'repeat']], 2, 'Turtle commands: forward one dot, turn right, turn left and repeat'), 'The turtle draws a line wherever it moves')],
+  c1_sorter: () => [ilIfElse('Does it have wheels?', '🛴 → 🟢 bin', '🎈 → 🔵 bin', 'An IF/ELSE rule with two paths: IF it has wheels, the green bin; ELSE the blue bin')],
+  c1_machine: () => [ilFlow('3', '+ 4', '7', '', 'A function machine with the rule add 4: 3 goes in and 7 comes out')],
+  c2_turtle: () => [ilBlocks([['repeat 4', 'control', 0], ['forward', 'motion', 1], ['turn right 90°', 'motion', 1], ['', 'end', 0]], 'Find the part that repeats, then loop it', 'A loop: repeat 4 times forward and turn right')],
+  c2_beat: () => [ilBeat([['👏', [1, 0, 0, 0, 1, 0, 0, 0]], ['🥁', [0, 1, 0, 0, 0, 1, 0, 0]]], 'repeat 2 times: 👏, 🥁, rest, rest', 'Clap, drum, rest, rest, repeated twice to fill 8 beats')],
+  c2_swap: () => [ilCards([5, 2, 8, 1], 0, 'You may swap two cards next to each other', 'Cards 5, 2, 8, 1 with the first two about to swap')],
+  c2_sorter: () => [ilCompare(['🤝', 'AND', ['both parts', '~must be true']], ['✌️', 'OR', ['at least one part', '~must be true']], '', 'AND: both parts must be true. OR: at least one part must be true')],
+  c3_logic: () => [ilGates('Logic gates: AND is on only when both inputs are on; OR is on when at least one is on')],
+  c3_machine: () => [ilCap(ilTable([['in', 'out'], ['1', '4'], ['2', '8'], ['3', '12']], null, 'A machine table: 1 gives 4, 2 gives 8, 3 gives 12', [80, 80]), 'A jump of 4 each time, and 1 → 4: the rule is × 4')],
+  c3_swap: () => [ilCap(ilLists([['start', ['5', '3', '8', '2']], ['after one swap', ['3', '5', '8', '2']]], ['3', '5'], 'Bubble sort: 5 and 3 swap places'), 'Swap neighbours that are in the wrong order')],
+  c3_turtle: () => [ilTurtle(3, '3 turns of 120° make a full circle', 'A turtle draws a triangle, turning 120 degrees at each corner')],
+  c4_logic: () => [ilTable([['A', 'NOT A'], ['0', '1'], ['1', '0']], null, 'NOT flips the value: 0 becomes 1 and 1 becomes 0', [80, 80])],
+  c4_cipher: () => [ilShift(3, 'Shift every letter 3 places along', 'A Caesar cipher with a shift of 3: A becomes D, B becomes E')],
+  c4_turtle: () => [ilTurtle(6, '6 turns of 60° make a full circle', 'A turtle draws a hexagon, turning 60 degrees six times')],
+  c4_sorter: () => [ilCode(['IF size = big THEN bin 1', 'ELSE IF colour = red THEN bin 2', 'ELSE bin 3'], 'Rules: check them in order', 'ELSE IF rules checked in order: big goes to bin 1, else red to bin 2, else bin 3')],
+  c4_machine: () => [ilFlow('4', '× 3, + 1', '13', '', 'A two-step machine: 4 times 3 is 12, plus 1 gives 13')]
+});
+['robot_g2'].forEach(id => { ILL[id] = ILL.robot_g1; });
+['robot_g4'].forEach(id => { ILL[id] = ILL.robot_g3; });
+/* ---------- end v51 ---------- */
 if (S.active && P()) screen = 'home';
 render();
 })();
