@@ -5785,7 +5785,7 @@ const scaleNote = () => ((P() || {}).cur || 'caps') === 'caps' ? 'CAPS scale: 7 
 function capsLevel(pct) { if (((P() || {}).cur || 'caps') !== 'caps') return CAM_BANDS.find(x => pct >= x[0]); return [[80, 7, 'Outstanding'], [70, 6, 'Meritorious'], [60, 5, 'Substantial'], [50, 4, 'Adequate'], [40, 3, 'Moderate'], [30, 2, 'Elementary'], [0, 1, 'Not achieved']].find(x => pct >= x[0]); }
 
 /* ---------- screens ---------- */
-const top = (title, backTo = 'home', extra = '') => `<div class="top"><button class="back" data-go="${backTo}" aria-label="Back">‹</button><h2>${title}</h2>${extra}${typeof voxBtn === 'function' ? voxBtn() : ''}</div>`;
+const top = (title, backTo = 'home', extra = '') => `<div class="top"><button class="back" ${String(backTo).indexOf('act:') === 0 ? 'data-act="' + backTo.slice(4) + '"' : 'data-go="' + backTo + '"'} aria-label="Back">‹</button><h2>${title}</h2>${extra}${typeof voxBtn === 'function' ? voxBtn() : ''}</div>`;
 const scene = () => `<svg viewBox="0 0 400 190" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD3E0"/><stop offset="1" stop-color="#C9F0F2"/></linearGradient></defs>
 <rect width="400" height="190" fill="url(#sk)"/><circle cx="330" cy="46" r="26" fill="#FFC845"/><circle cx="330" cy="46" r="36" fill="#FFC845" opacity=".25"/>
 <path d="M210 120 Q260 40 320 118 Z" fill="#3FA34D"/><path d="M228 118 Q262 70 300 118Z" fill="#2E8A3E"/><path d="M262 70 q-4 -26 6 -40 M268 30 q14 -4 22 6 M268 30 q-14 -6 -22 4 M268 30 q4 12 14 16 M268 30 q-6 12 -16 14" stroke="#1F6B2E" stroke-width="4" fill="none" stroke-linecap="round"/>
@@ -5794,11 +5794,11 @@ const scene = () => `<svg viewBox="0 0 400 190" aria-hidden="true"><defs><linear
 
 function viewStart() {
   if (S.profiles.length) {
-    return `<div class="sitecorner"><a class="back sitehome" href="../" aria-label="Curiosity Cove home page">🏠</a></div><div style="padding-top:4px"><h1>Curiosity Cove</h1><p class="mut">Who's learning today?</p>
+    return `<div class="sitecorner"><a class="back sitehome" href="../" aria-label="Curiosity Cove home page">🏠</a></div><div style="padding-top:4px"><h1>Curiosity Cove</h1>${profUndoBanner()}<p class="mut">Who's learning today?</p>
     <div class="list">${S.profiles.map(p => `<button class="item" data-act="pickp" data-id="${p.id}"><span class="ic">${p.av}</span><span class="t"><b>${esc(p.name)}</b><span>${CUR[p.cur].flag} ${CUR[p.cur].name} · ${CUR[p.cur].grades[p.grade]}</span></span><span class="pill">⭐ ${p.stars || 0}</span></button>`).join('')}</div>
-    <button class="btn coral" data-act="family">👪 Parents: see your children's progress</button><button class="btn alt" data-act="newchild">+ Add a child</button></div>`;
+    <button class="btn coral" data-act="family">👪 Parents: see your children's progress</button><button class="btn alt" data-act="newchild">+ Add a child</button><button class="btn alt" data-act="prof-manage" style="font-size:15px">👤 Manage or remove profiles</button></div>`;
   }
-  return `<div class="sitecorner"><a class="back sitehome" href="../" aria-label="Curiosity Cove home page">🏠</a></div><div class="hero" style="margin-top:8px">${scene()}<div class="hi"><h1>Curiosity Cove</h1></div></div>
+  return `<div class="sitecorner"><a class="back sitehome" href="../" aria-label="Curiosity Cove home page">🏠</a></div><div class="hero" style="margin-top:8px">${scene()}<div class="hi"><h1>Curiosity Cove</h1></div></div>${profUndoBanner()}
   <h2 style="margin-top:20px">Learning that feels like playing</h2>
   <p class="mut">10 curricula in one place (CAPS, US, UK, Cambridge, IB, Australia, New Zealand, Canada, India and Singapore), with step-by-step tutorials, games, progress tracking, assessments and a Career Compass.</p>
   <button class="btn" data-act="newchild">Let's start</button>${typeof syOn === 'function' && syOn() ? `<button class="btn alt" data-act="family">👪 Parents: ${syLinked() ? 'see your children\'s progress' : 'link this phone to your child\'s device'}</button>` : ''}<p class="small mut" style="text-align:center">Prototype · Grade 1 to matric, every core subject, with full lessons and assessments.</p>`;
@@ -6675,7 +6675,7 @@ function viewCompass() {
 }
 
 /* ----- parents ----- */
-function viewGate() { const a = rint(11, 19), b = rint(5, 9); ctx.ans = a + b; return top('👪 Grown-ups only', ctx.to === 'family' && famFrom === 'start' ? 'start' : 'home') + `<div class="card"><p>Please solve this to continue:</p><h2>${a} + ${b} = ?</h2><input type="number" id="gate" inputmode="numeric" style="margin-top:10px"><button class="btn" data-act="gate">Enter</button></div>`; }
+function viewGate() { const a = rint(11, 19), b = rint(5, 9); ctx.ans = a + b; return top('👪 Grown-ups only', (ctx.to === 'family' && famFrom === 'start') || (ctx.to === 'profiles' && profFrom === 'start') ? 'start' : 'home') + `<div class="card"><p>Please solve this to continue:</p><h2>${a} + ${b} = ?</h2><input type="number" id="gate" inputmode="numeric" style="margin-top:10px"><button class="btn" data-act="gate">Enter</button></div>`; }
 function viewParent() {
   const p = P(), c = CUR[p.cur];
   const needs = ACTS.filter(a => { const k = (p.skills || {})[a.id]; return k && k.a >= 5 && k.c / k.a < 0.6; });
@@ -6698,13 +6698,13 @@ function viewParent() {
   <button class="btn" data-act="s-save">Save settings</button>${afvBox()}</div>
   <button class="btn coral" data-act="planner">🗓️ Parent planner: week, term and year</button><button class="btn coral" data-act="plans">📚 Lesson plans for every subject</button>
   <div class="card"><h3>Level finder</h3><p class="small mut" style="margin:4px 0 0">The same level (${ageOf(p.grade)}) in every curriculum:</p><table>${Object.values(CUR).map(x => `<tr><td>${x.flag} ${x.name}</td><td class="n">${x.grades[p.grade]}</td></tr>`).join('')}</table></div>
-  <button class="btn alt" data-act="newchild">+ Add another child</button><button class="btn alt" data-act="reset" style="color:var(--bad)">Reset ${esc(p.name)}'s progress</button>
+  <button class="btn alt" data-act="newchild">+ Add another child</button><button class="btn alt" data-act="reset" style="color:var(--bad)">Reset ${esc(p.name)}'s progress</button><button class="btn alt" data-act="prof-here" style="color:var(--bad)">🗑️ Remove ${esc(p.name)}'s profile</button>
   <p class="small mut" style="margin-top:14px">Prototype. Progress is saved on this device only. Topics follow CAPS (Grades 1–12), and Cambridge Primary Stages 4–6 follow the Cambridge curriculum frameworks; all content should be reviewed by a qualified teacher before launch.</p>`;
 }
 
 /* ---------- render + events ---------- */
 function render() {
-  if (screen !== 'start' && screen !== 'onboard' && screen !== 'gate' && screen !== 'family' && screen !== 'kidReport' && screen !== 'linkConsent' && screen !== 'linkShow' && screen !== 'linkEnter' && !P()) screen = 'start';
+  if (screen !== 'start' && screen !== 'onboard' && screen !== 'gate' && screen !== 'family' && screen !== 'kidReport' && screen !== 'linkConsent' && screen !== 'linkShow' && screen !== 'linkEnter' && screen !== 'profiles' && screen !== 'profRemove' && !P()) screen = 'start';
   const V = { start: viewStart, onboard: viewOnboard, home: viewHome, subject: viewSubject, quiz: viewQuiz, result: viewResult, assess: viewAssessIntro, assessResult: viewAssessResult, trace: viewTrace, learn: viewLearn, order: viewOrder, pixel: viewPixel, draw: viewDraw, rhythm: viewRhythm, move: viewMove, robot: viewRobot, compass: viewCompass, gate: viewGate, parent: viewParent };
   app.innerHTML = (V[screen] || XVIEWS[screen] || viewHome)();
   if (screen === 'trace') setupPad('#pad', TRACE[ctx.i || 0]);
@@ -6999,7 +6999,7 @@ NOTES_CACHE && Object.keys(NOTES_CACHE).forEach(k => delete NOTES_CACHE[k]);
 
 /* ---------- v21: read-aloud voice (recorded Emily voice where available, device voice otherwise) ---------- */
 const vhash = t => { let h = 2166136261; t = String(t).trim(); for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); };
-let VOX = {}, voxCtx = null, voxSrc = null, voxSeq = 0;
+let VOX = {}, VOX_ST = 'loading', voxCtx = null, voxSrc = null, voxSeq = 0;
 /* v24: language lessons are read by a native voice for that language (af, es, fr, zh, pt) */
 const voxLT = t => String(t || '').replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s*\([^)]*\)/g, '').replace(/…|_{2,}|▢/g, ' ').replace(/\s+\/\s+/g, ', ').replace(/\s+/g, ' ').trim();
 const SUBJ_LANG = { afr: 'af', spa: 'es', fre: 'fr', man: 'zh', por: 'pt' };
@@ -7039,7 +7039,7 @@ const qSay = (q, a) => { const l = a && SUBJ_LANG[a.s]; if (l && q && q.form ===
   if (q.text !== false && q.options) q.options.forEach(o => { const t = voxLT(o.html); if (t && /[a-z0-9À-ɏ一-鿿]/i.test(t)) parts.push([t, optL(t)]); });
   return parts; };
 const voxBufs = {};
-try { fetch('voice/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(j => { VOX = j || {}; }).catch(() => {}); } catch (e) { }
+try { fetch('voice/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(j => { VOX = j || {}; VOX_ST = Object.keys(VOX).length ? 'ok' : 'none'; }).catch(() => { VOX_ST = 'none'; }); } catch (e) { }
 const voxOn = () => S.voice !== false;
 const voxSplit = t => sentencesOf(plainT(t)).map(x => x.trim()).filter(Boolean);
 const voxCtxGet = () => { try { if (!voxCtx) voxCtx = new (window.AudioContext || window.webkitAudioContext)(); if (voxCtx.state === 'suspended') voxCtx.resume(); return voxCtx; } catch (e) { return null; } };
@@ -10649,12 +10649,12 @@ function famCard(k) { const st = kidStats(k), c = CUR[k.cur] || CUR.caps;
 XVIEWS.family = () => { const back = famFrom === 'parent' && P() ? 'parent' : famFrom === 'start' || !P() ? 'start' : 'home';
   if (syLinked() && Date.now() - syLastTry > 60000) { syLastTry = Date.now(); sySync(false, true).then(() => { if (screen === 'family') render(); }); }
   const rk = syLinked() ? (SY.kids || []) : [], none = !S.profiles.length && !rk.length;
-  return top('👪 Family progress', back) + `<p class="small mut" style="margin:2px 0 0">How each child is doing this year. Open a full report to see every topic and score, add your notes and print a record.</p>` + (none ? syCard() : '') + (S.profiles.length ? S.profiles.map(famCard).join('') : none ? '<div class="card"><p>No children on this device yet. Add one to get started.</p></div>' : '') + rk.map(famCard).join('') + (none ? '' : syCard()) + `<button class="btn alt" data-act="newchild">+ Add a child</button><p class="small mut" style="margin-top:14px">${syLinked() ? 'Children from linked devices update when those devices are open and online.' : 'Progress is saved on this device. If a child also learns on another device, that device keeps its own record.'}</p>`; };
+  return top('👪 Family progress', back) + `<p class="small mut" style="margin:2px 0 0">How each child is doing this year. Open a full report to see every topic and score, add your notes and print a record.</p>` + (none ? syCard() : '') + (S.profiles.length ? S.profiles.map(famCard).join('') : none ? '<div class="card"><p>No children on this device yet. Add one to get started.</p></div>' : '') + rk.map(famCard).join('') + (none ? '' : syCard()) + `<button class="btn alt" data-act="newchild">+ Add a child</button>${S.profiles.length ? '<button class="btn alt" data-act="prof-open" data-from="family" style="font-size:15px">👤 Manage or remove profiles</button>' : ''}<p class="small mut" style="margin-top:14px">${syLinked() ? 'Children from linked devices update when those devices are open and online.' : 'Progress is saved on this device. If a child also learns on another device, that device keeps its own record.'}</p>`; };
 let syLastTry = 0;
 XVIEWS.kidReport = () => { const k = S.profiles.find(x => x.id === ctx.pid) || syKid(ctx.pid); if (!k) return XVIEWS.family();
   return withKid(k, () => { const st = kidStats(k), c = CUR[k.cur] || CUR.caps, sk = k.skills || {}, wr = k.written || {}, as = (k.assess || []).slice(-8).reverse(), pp = (k.papers || []).slice(-8).reverse();
     const topic = a => { const q = sk[a.id], w = wr[a.id], best = q ? q.best || 0 : 0; return `<tr><td>${a.ic} ${esc(a.t)}</td><td class="n" style="color:var(--sun)">${best ? starStr(best) : q && q.a ? '<span class="small mut">tried</span>' : '<span class="small mut">–</span>'}</td><td class="n small">${w ? '✍️ ' + w.best + '%' : ''}</td></tr>`; };
-    return top('📄 Progress report', 'family') + `<div class="card"><div class="row"><span style="font-size:44px">${k.av}</span><div style="flex:1"><h2>${esc(k.name)}</h2><span class="small mut">${c.full} · ${c.grades[k.grade]}</span><br><span class="small mut">Report date: ${zaDate(Date.now(), { day: 'numeric', month: 'long', year: 'numeric' })}</span></div></div>
+    return top('📄 Progress report', ctx.rb ? 'act:prof-rback' : 'family') + `<div class="card"><div class="row"><span style="font-size:44px">${k.av}</span><div style="flex:1"><h2>${esc(k.name)}</h2><span class="small mut">${c.full} · ${c.grades[k.grade]}</span><br><span class="small mut">Report date: ${zaDate(Date.now(), { day: 'numeric', month: 'long', year: 'numeric' })}</span></div></div>
     <div class="bar" style="margin-top:14px;height:14px"><i style="width:${st.pct}%"></i></div><p class="small" style="margin:4px 0 0"><b>${st.done} of ${st.all}</b> of this year's lessons done (${st.pct}%)</p>
     <div class="row" style="margin-top:12px;justify-content:space-around;text-align:center;align-items:flex-start;gap:6px">${kpi(Math.round(k.minutes || 0), 'minutes learning')}${kpi(k.stars || 0, 'stars')}${kpi(as.length ? as[0].pct + '%' : '–', 'last quick check')}${kpi(pp.length, 'papers written')}</div></div>
     <div class="card"><h3>Last 14 days</h3>${dayBars(st.days, 'Activities each day for the last 14 days')}<p class="small mut" style="margin:6px 0 0;text-align:center">${st.act14} of 14 days active · ${st.days.reduce((x, o) => x + o.n, 0)} activities${st.hasMin ? ' · ' + Math.round(st.m14) + ' minutes' : ''}</p></div>
@@ -10670,7 +10670,7 @@ EXT['family'] = () => { famFrom = 'start'; go('gate', { to: 'family' }); };
 EXT['fam-open'] = () => { famFrom = 'parent'; go('family'); };
 EXT['fam-report'] = b => go('kidReport', { pid: b.dataset.id });
 EXT['fam-set'] = b => { S.active = b.dataset.id; save(); go('parent'); };
-EXT['kr-back'] = () => go('family');
+EXT['kr-back'] = () => ctx.rb ? go('profRemove', ctx.rb) : go('family');
 EXT['kr-note'] = () => { const k = S.profiles.find(x => x.id === ctx.pid) || syKid(ctx.pid), el = $('#kr-note'); if (k && el) { krNote(k, el.value); toast('Notes saved'); } };
 /* notes: newest wins between devices (noteT); a linked child's notes are saved online */
 const krNote = (k, v) => { k.note = String(v).slice(0, 4000); k.noteT = Date.now(); if (k.remote) { sySave(); fsSet('families/' + SY.fid + '/children/' + k.rid, { note: k.note, noteT: k.noteT }, { mask: true }).catch(e => toast('Notes saved here; could not save online (' + (e.message || e) + ')')); } else save(); };
@@ -11365,7 +11365,7 @@ const afvBox = () => { const c = afvCfg(), on = afvOn(); afvProbe();
   if (afvScroll) { afvScroll = false; setTimeout(() => { const e = document.getElementById('afv-box'); if (e) e.scrollIntoView({ block: 'center' }); }, 80); }
   return `<div id="afv-box" style="margin-top:12px;padding:12px;border:2px solid var(--line);border-radius:14px">
   <b>🗣️ Afrikaans voice</b>
-  <p class="small mut" style="margin:6px 0 0">Lesson words are read by Adri, a recorded Afrikaans voice, when there is internet. The free voice below runs on this device for every other Afrikaans word, and offline.</p>
+  <p class="small mut" style="margin:6px 0 0">${VOX_ST === 'none' ? 'This copy of the app has no recorded voices, so the free voice below reads all the Afrikaans here. It runs on this device, even offline.' : 'Lesson words are read by Adri, a recorded Afrikaans voice, when there is internet. The free voice below runs on this device for every other Afrikaans word, and offline.'}</p>
   <p class="small" id="afv-st" style="margin:8px 0 0">${esc(afvStatus())}</p>
   ${on && AFV.st === 'loading' ? `<div class="bar" style="margin-top:6px"><i id="afv-bar" style="width:${Math.round(AFV.p * 100)}%"></i></div>` : ''}
   ${!on ? `<button class="btn alt" data-act="afv-add" style="margin-top:10px">⬇️ Add the free Afrikaans voice (about ${AFV_MB} MB, once)</button>`
@@ -11625,6 +11625,75 @@ const syCard = () => { if (!syOn()) return '';
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn alt" data-act="sy-sync" style="flex:1">🔄 Sync now</button><button class="btn alt" data-act="sy-start-show" style="flex:1">➕ Link another device</button></div>
     <details style="margin-top:10px"><summary class="small" style="cursor:pointer;min-height:36px">More options</summary><button class="btn alt" data-act="sy-unlink">Unlink this device</button><button class="btn alt" data-act="sy-wipe" style="color:var(--bad)">Delete our family's online information</button></details></div>`; };
 
+/* ---------- v46.1: manage and remove children's profiles ----------
+   Entry points (all behind the grown-ups check): "Manage or remove profiles" on the start screen (gate),
+   the family progress page, and "Remove <name>'s profile" in the Grown-ups corner.
+   Removing asks first, then offers Undo for 10 minutes (until the app is closed). When online saving is on,
+   this device's copy in the family's online record is deleted too (syDropKid). */
+let profFrom = 'start', profUndo = null;
+const PROF_UNDO_MS = 10 * 60 * 1000;
+const profUndoBanner = () => !profUndo || Date.now() - profUndo.t > PROF_UNDO_MS ? '' : `<div class="banner" role="status" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="flex:1;min-width:150px">🗑️ ${esc(profUndo.p.name)}'s profile was removed.</span><button class="btn alt" data-act="prof-undo" style="width:auto;margin:0;padding:8px 14px">↩️ Undo</button></div>`;
+const profLast = p => { let t = 0; for (const h of (p.history || [])) if (h && +h.t > t) t = +h.t; return t ? 'last active ' + new Date(t).toLocaleDateString() : 'not started yet'; };
+const profGrade = p => { const c = CUR[p.cur] || CUR.caps; return esc(c.grades[p.grade] || c.grades[0]); };
+XVIEWS.profiles = () => {
+  const back = profFrom === 'parent' && P() ? 'parent' : profFrom === 'family' ? 'family' : 'start';
+  const rk = syLinked() ? (SY.kids || []) : [];
+  const row = p => `<div class="row" style="padding:12px 0;border-top:1px solid var(--line);gap:10px"><span style="font-size:34px">${p.av}</span><div style="flex:1;min-width:0"><b>${esc(p.name)}</b><br><span class="small mut">${profGrade(p)} · ⭐ ${p.stars || 0} · ${profLast(p)}</span></div><button class="btn alt" data-act="prof-ask" data-id="${esc(p.id)}" style="width:auto;margin:0;padding:10px 12px;color:var(--bad)" aria-label="Remove ${esc(p.name)}'s profile">🗑️ Remove</button></div>`;
+  return top('👤 Children\'s profiles', back) + profUndoBanner() + `<div class="card"><p class="small mut" style="margin:0 0 4px">${S.profiles.length ? 'The children on this device. Removing a profile deletes that child\'s progress from this device.' : 'There are no children on this device.'}</p>${S.profiles.map(row).join('')}
+  ${rk.length ? `<p class="small mut" style="margin:12px 0 0">The family page also shows ${rk.map(k => esc(k.name) + (k.devLabel ? ' (' + esc(k.devLabel) + ')' : '')).join(', ')} from your other devices. To remove one of those, use the device it belongs to.</p>` : ''}</div>
+  <button class="btn alt" data-act="newchild">+ Add a child</button>`;
+};
+XVIEWS.profRemove = () => {
+  const p = S.profiles.find(x => x.id === ctx.pid), back = ctx.from === 'parent' && P() ? 'parent' : 'profiles';
+  if (!p) return top('👤 Remove a profile', 'profiles') + '<div class="card"><p>This profile is no longer on this device.</p><button class="btn" data-act="prof-list">Back to the profiles</button></div>';
+  const n = esc(p.name), acts = (p.history || []).length;
+  return top('🗑️ Remove ' + n + '?', back) + `<div class="card"><div class="row" style="gap:10px"><span style="font-size:44px">${p.av}</span><div style="flex:1;min-width:0"><h2 style="margin:0">${n}</h2><span class="small mut">${profGrade(p)} · ⭐ ${p.stars || 0} · ${acts} activit${acts === 1 ? 'y' : 'ies'} · ${Math.round(p.minutes || 0)} min</span></div></div>
+  <p style="margin:14px 0 0">This deletes ${n}'s profile from this device, with all of ${n}'s stars, progress, written answers, papers and your notes.</p>
+  <p class="small mut" style="margin:8px 0 0">You can undo it straight afterwards. To keep a record, open ${n}'s report first and print it or save it as a PDF.</p>
+  <button class="btn alt" data-act="prof-report" data-id="${esc(p.id)}">📄 Open ${n}'s report</button>
+  <button class="btn" data-act="prof-rm" data-id="${esc(p.id)}" style="background:var(--bad);color:#fff">🗑️ Yes, remove ${n}</button>
+  <button class="btn alt" data-act="prof-keep">Keep ${n}</button></div>`;
+};
+/* When online saving is on: delete this device's copy of the child; the child's record goes when no device has a copy left */
+function syDropKid(id) {
+  try { if (SY.sig) { delete SY.sig[id]; sySave(); } } catch (e) { }
+  if (!syLinked() || !SY.uid) return;
+  const path = 'families/' + SY.fid + '/children/' + id, back = () => S.profiles.some(p => p.id === id);
+  Promise.resolve(syBusy).catch(() => { }).then(async () => {
+    if (back()) return;
+    await fsDel(path + '/progress/' + SY.uid);
+    const left = await fsList(path + '/progress');
+    if (!left.length) await fsDel(path);
+    if (back()) { if (SY.sig) delete SY.sig[id]; sySave(); if (typeof sySoon === 'function') sySoon(); } // undone while deleting: upload again
+  }).catch(e => { SY.err = String((e && e.message) || e).slice(0, 90); sySave(); });
+}
+EXT['prof-manage'] = () => { profFrom = 'start'; go('gate', { to: 'profiles' }); };
+EXT['prof-open'] = b => { profFrom = (b && b.dataset.from) || 'parent'; go('profiles'); };
+EXT['prof-list'] = () => go('profiles');
+EXT['prof-ask'] = b => go('profRemove', { pid: b.dataset.id, from: 'profiles' });
+EXT['prof-here'] = () => { const p = P(); if (p && !p.remote) go('profRemove', { pid: p.id, from: 'parent' }); };
+EXT['prof-keep'] = () => go(ctx.from === 'parent' && P() ? 'parent' : 'profiles');
+EXT['prof-report'] = b => go('kidReport', { pid: b.dataset.id, rb: { pid: b.dataset.id, from: ctx.from } });
+EXT['prof-rback'] = () => go('profRemove', ctx.rb || {});
+EXT['prof-rm'] = b => {
+  const id = b.dataset.id, i = S.profiles.findIndex(x => x.id === id);
+  if (i < 0) return go('profiles');
+  const p = S.profiles[i], wasActive = S.active === id;
+  try { hush(); } catch (e) { }
+  S.profiles.splice(i, 1);
+  if (wasActive) S.active = null;
+  profUndo = { p, i, active: wasActive, t: Date.now() };
+  save(); syDropKid(id);
+  toast(p.name + '\'s profile was removed');
+  return go(S.profiles.length ? 'profiles' : 'start');
+};
+EXT['prof-undo'] = () => {
+  const u = profUndo; profUndo = null;
+  if (!u) return render();
+  if (!S.profiles.some(x => x.id === u.p.id)) S.profiles.splice(Math.min(u.i, S.profiles.length), 0, u.p);
+  if (u.active && !P()) S.active = u.p.id;
+  save(); toast(u.p.name + '\'s profile is back'); render();
+};
 if (S.active && P()) screen = 'home';
 render();
 })();
