@@ -11712,6 +11712,202 @@ EXT['prof-undo'] = () => {
   if (u.active && !P()) S.active = u.p.id;
   save(); toast(u.p.name + '\'s profile is back'); render();
 };
+/* ---------- v48: illustrated Global Perspectives (Stages 4–6) and Life Skills (Grades 1–6) ---------- */
+/* speech bubbles: [[emoji, line1, line2?]] (lines under about 36 characters) */
+const ilSay = (items, cap, label) => { let b = '', y = 8;
+  items.forEach(([e, t1, t2]) => { const h = t2 ? 46 : 30, m = y + h / 2; b += ilEmo(25, m + 9, e, 26) + `<rect x="50" y="${y}" width="272" height="${h}" rx="12" fill="#fff" stroke="${IC.sea}" stroke-width="2"/><path d="M52 ${m - 6} L41 ${m} L52 ${m + 6}" fill="#fff" stroke="${IC.sea}" stroke-width="2"/>` + svgT(186, y + 20, t1, { s: 12, b: 1 }) + (t2 ? svgT(186, y + 37, t2, { s: 12, b: 1 }) : ''); y += h + 10; });
+  return svgWrap(330, y + (cap ? 20 : 0), b + (cap ? svgT(165, y + 10, cap, { b: 1, s: 12, c: IC.sea }) : ''), label); };
+/* feelings faces in a row, with a tip underneath */
+const ilFeelings = (faces, tip, label) => { const w = 314 / faces.length; let b = '';
+  faces.forEach(([e, t], i) => { const x = 8 + i * w + w / 2; b += ilEmo(x, 46, e, 34) + svgT(x, 72, t, { s: 12, b: 1 }); });
+  if (tip) b += `<rect x="20" y="86" width="290" height="30" rx="15" fill="${IC.sand}" stroke="${IC.sun}" stroke-width="2"/>` + svgT(165, 106, tip, { s: 12, b: 1 });
+  return svgWrap(330, tip ? 124 : 82, b, label); };
+/* a healthy plate: half fruit and vegetables, a quarter starch, a quarter protein; dairy and water beside it */
+const ilPlate = label => { const cx = 98, cy = 94, r = 72, P = a => (cx + r * Math.cos(a)).toFixed(1) + ' ' + (cy + r * Math.sin(a)).toFixed(1);
+  const sec = (a0, a1, col) => `<path d="M${cx} ${cy} L${P(a0)} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${P(a1)} Z" fill="${col}" stroke="#fff" stroke-width="3"/>`;
+  let b = `<circle cx="${cx}" cy="${cy}" r="${r + 9}" fill="#fff" stroke="${IC.grey}" stroke-width="3"/>` + sec(Math.PI / 2, 3 * Math.PI / 2, '#ABEBC6') + sec(-Math.PI / 2, 0, '#FCF3CF') + sec(0, Math.PI / 2, '#FADBD8');
+  b += ilEmo(62, 88, '🥦🍎', 20) + svgT(62, 108, 'fruit and', { s: 10, b: 1 }) + svgT(62, 121, 'vegetables', { s: 10, b: 1 }) + ilEmo(126, 66, '🍞', 20) + svgT(126, 84, 'starch', { s: 10, b: 1 }) + ilEmo(126, 122, '🥚', 20) + svgT(126, 140, 'protein', { s: 10, b: 1 });
+  b += ilEmo(212, 64, '🥛', 26) + svgT(232, 58, 'dairy', { a: 'start', b: 1, s: 12 }) + svgT(232, 73, 'milk, yoghurt', { a: 'start', s: 10 }) + ilEmo(212, 124, '💧', 26) + svgT(232, 118, 'water', { a: 'start', b: 1, s: 12 }) + svgT(232, 133, 'to drink', { a: 'start', s: 10 });
+  return svgWrap(330, 188, b, label || 'A healthy plate'); };
+/* paint pots: rows of [title, [[colour, name] ×3], [op1, op2] or null] */
+const ilMix = (rows, label) => { let b = '', y = 6;
+  rows.forEach(([title, items, ops]) => { if (title) { b += svgT(165, y + 14, title, { b: 1, s: 12, c: IC.sea }); y += 20; }
+    items.forEach(([c, t], j) => { const x = 50 + j * 115; b += `<circle cx="${x}" cy="${y + 24}" r="20" fill="${c}" stroke="${IC.ink}" stroke-width="2"/>` + svgT(x, y + 60, t, { s: 11, b: 1 }); if (ops && ops[j]) b += svgT(x + 57, y + 32, ops[j], { s: 24, b: 1 }); });
+    y += 70; });
+  return svgWrap(330, y, b, label); };
+/* colour swatches with names */
+const ilSwatches = (cols, title, sub, label) => { const w = 300 / cols.length; let b = svgT(165, 20, title, { b: 1, s: 13 });
+  cols.forEach(([c, t], i) => { const x = 15 + i * w; b += `<rect x="${(x + 6).toFixed(1)}" y="32" width="${(w - 12).toFixed(1)}" height="44" rx="10" fill="${c}" stroke="${IC.ink}" stroke-width="1.5"/>` + svgT(x + w / 2, 94, t, { s: 11, b: 1 }); });
+  return svgWrap(330, sub ? 128 : 104, b + (sub ? svgT(165, 118, sub, { s: 11, b: 1, c: IC.sea }) : ''), label); };
+/* an outlined circle and a shaded ball */
+const ilShade = label => svgWrap(330, 152, `<defs><radialGradient id="ilShG" cx="35%" cy="32%" r="72%"><stop offset="0" stop-color="#FDFEFE"/><stop offset="0.5" stop-color="#85C1E9"/><stop offset="1" stop-color="#1B4F72"/></radialGradient></defs><circle cx="85" cy="64" r="46" fill="none" stroke="${IC.ink}" stroke-width="2.5"/><ellipse cx="250" cy="120" rx="38" ry="6" fill="#D5DBDB"/><circle cx="245" cy="64" r="46" fill="url(#ilShG)" stroke="${IC.ink}" stroke-width="1.5"/>` + ilArrow(142, 64, 190, 64, IC.coral, 3) + svgT(85, 144, 'outline only', { s: 12, b: 1 }) + svgT(245, 144, 'shaded: light to dark', { s: 12, b: 1 }), label);
+/* rhythm: 'ta' = one long clap, 'ti' = two quick claps */
+const ilRhythm = (pat, label) => { let x = 10, b = '';
+  pat.forEach(p => { if (p === 'ta') b += `<rect x="${x}" y="14" width="62" height="42" rx="10" fill="${IC.sun}" stroke="${IC.ink}" stroke-width="2"/>` + ilEmo(x + 31, 43, '👏', 22) + svgT(x + 31, 76, 'ta', { s: 13, b: 1 });
+    else { for (let k = 0; k < 2; k++) b += `<rect x="${x + k * 33}" y="14" width="29" height="42" rx="8" fill="${IC.blue}" stroke="${IC.ink}" stroke-width="2"/>` + ilEmo(x + k * 33 + 14.5, 41, '👏', 14); b += svgT(x + 31, 76, 'ti-ti', { s: 13, b: 1 }); }
+    x += 72; });
+  return svgWrap(x + 6, 86, b, label); };
+/* drawing a person from big shapes, in four steps */
+const ilDrawSteps = label => { const names = ['big shapes', 'arms, legs', 'details', 'colour last'];
+  const P = (i, body) => { const x = 8 + i * 79; return `<rect x="${x}" y="6" width="73" height="116" rx="10" fill="#fff" stroke="#AAB7B8" stroke-width="1.5"/><g transform="translate(${x + 36.5} 0)">${body}</g>` + svgT(x + 36.5, 138, (i + 1) + '. ' + names[i], { s: 10, b: 1 }); };
+  const head = f => `<circle cx="0" cy="34" r="14" fill="${f || 'none'}" stroke="${IC.ink}" stroke-width="2"/>`, body = f => `<ellipse cx="0" cy="70" rx="13" ry="20" fill="${f || 'none'}" stroke="${IC.ink}" stroke-width="2"/>`;
+  const limbs = `<path d="M-12 60 L-25 80 M12 60 L25 80 M-6 88 L-10 110 M6 88 L10 110" stroke="${IC.ink}" stroke-width="2.5" stroke-linecap="round"/>`;
+  const face = `<circle cx="-5" cy="32" r="1.8" fill="${IC.ink}"/><circle cx="5" cy="32" r="1.8" fill="${IC.ink}"/><path d="M-5 39 Q0 43 5 39" fill="none" stroke="${IC.ink}" stroke-width="1.6"/><path d="M-14 28 Q0 12 14 28" fill="none" stroke="${IC.ink}" stroke-width="3"/>`;
+  return svgWrap(330, 146, P(0, head() + body()) + P(1, head() + body() + limbs) + P(2, head() + body() + limbs + face) + P(3, head('#F5CBA7') + body(IC.coral) + limbs + face), label); };
+/* one number on the ground, seen from opposite sides */
+const ilTwoViews = (cap, label) => { const bub = (x, y, t) => `<rect x="${x}" y="${y}" width="74" height="28" rx="12" fill="#fff" stroke="${IC.sea}" stroke-width="2"/>` + svgT(x + 37, y + 19, t, { s: 12, b: 1 });
+  const b = `<rect x="120" y="52" width="90" height="66" rx="10" fill="${IC.sand}" stroke="${IC.ink}" stroke-width="2"/><text x="165" y="103" font-size="50" font-weight="900" text-anchor="middle" fill="${IC.ink}">6</text>`
+    + `<path d="M58 132 L120 112 M272 56 L210 60" stroke="#AAB7B8" stroke-width="2" stroke-dasharray="4 4"/>` + ilEmo(38, 156, '🧒🏽', 30) + ilEmo(292, 48, '👧🏻', 30) + bub(66, 132, 'It\'s a 6!') + bub(190, 14, 'It\'s a 9!') + (cap ? svgT(165, 182, cap, { s: 12, b: 1, c: IC.sea }) : '');
+  return svgWrap(330, cap ? 190 : 168, b, label); };
+/* nested places: [[emoji, name] outer → inner] */
+const ilRings = (names, label) => { const f = ['#D6EAF8', '#D5F5E3', '#FCF3CF'], s = [IC.blue, IC.green, IC.sun]; let b = '';
+  names.forEach(([e, t], i) => { const x = 10 + i * 24, y = 8 + i * 34, w = 310 - i * 48, h = 164 - i * 46; b += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${18 - i * 3}" fill="${f[i]}" stroke="${s[i]}" stroke-width="2"/>` + ilEmo(x + 20, y + 25, e, 18) + svgT(x + 36, y + 22, t, { a: 'start', b: 1, s: 12 }); });
+  return svgWrap(330, 180, b, label); };
+/* a questionnaire card: [[question, [options], ticked index]] */
+const ilForm = (title, qs, label) => { let b = `<rect x="20" y="6" width="290" height="${qs.length * 56 + 36}" rx="10" fill="#fff" stroke="${IC.ink}" stroke-width="2"/>` + svgT(165, 28, title, { b: 1, s: 13 }), y = 40;
+  qs.forEach(([q, opts, tick]) => { b += svgT(36, y + 12, q, { a: 'start', b: 1, s: 11 }); let x = 40;
+    opts.forEach((o, j) => { b += `<rect x="${x}" y="${y + 22}" width="15" height="15" rx="3" fill="#fff" stroke="${IC.ink}" stroke-width="1.5"/>` + (j === tick ? `<path d="M${x + 3} ${y + 30} l3.5 4 l6 -8" fill="none" stroke="${IC.coral}" stroke-width="2.5"/>` : '') + svgT(x + 21, y + 34, o, { a: 'start', s: 11 }); x += 36 + o.length * 6.5; });
+    y += 56; });
+  return svgWrap(330, y + 8, b, label); };
+/* simplified: Earth's average temperature rising since 1900 (no numbers) */
+const ilWarming = label => { let b = `<line x1="40" y1="22" x2="40" y2="130" stroke="${IC.ink}" stroke-width="2"/><line x1="40" y1="130" x2="308" y2="130" stroke="${IC.ink}" stroke-width="2"/>` + ilArrowHead(40, 16, 0, -1, IC.ink) + ilArrowHead(314, 130, 1, 0, IC.ink);
+  const pts = []; for (let i = 0; i <= 26; i++) { const t = i / 26, y = 112 - 72 * Math.pow(t, 2.2) + 6 * Math.sin(i * 1.7); pts.push((46 + i * 10) + ',' + y.toFixed(1)); }
+  b += `<polyline points="${pts.join(' ')}" fill="none" stroke="${IC.coral}" stroke-width="3" stroke-linejoin="round"/>` + svgT(46, 146, '1900', { a: 'start', s: 11, b: 1 }) + svgT(306, 146, 'today', { a: 'end', s: 11, b: 1 }) + svgT(50, 30, 'warmer', { a: 'start', s: 11, b: 1, c: IC.coral }) + svgT(165, 166, 'Earth\'s average temperature (simplified)', { s: 11, b: 1, c: IC.sea });
+  return svgWrap(330, 174, b, label); };
+/* a band of repeated diamonds */
+const ilRepeat = (cap, label) => { let b = ''; const cols = [IC.coral, IC.sun, IC.blue];
+  for (let i = 0; i < 6; i++) { const x = 15 + i * 50; b += `<rect x="${x}" y="10" width="50" height="62" fill="#fff" stroke="${IC.ink}" stroke-width="2"/><path d="M${x + 25} 17 L${x + 44} 41 L${x + 25} 65 L${x + 6} 41 Z" fill="${cols[i % 3]}" stroke="${IC.ink}" stroke-width="2"/><path d="M${x} 10 h12 L${x} 24 Z M${x + 50} 10 h-12 L${x + 50} 24 Z M${x} 72 h12 L${x} 58 Z M${x + 50} 72 h-12 L${x + 50} 58 Z" fill="${IC.ink}"/>`; }
+  return svgWrap(330, cap ? 100 : 80, b + (cap ? svgT(165, 92, cap, { s: 11, b: 1, c: IC.sea }) : ''), label); };
+/* a design with a fold line down the middle */
+const ilMirror = (cap, label) => { const half = t => `<g transform="${t}"><path d="M0 18 L-62 40 L-42 92 L0 112 Z" fill="${IC.sun}" stroke="${IC.ink}" stroke-width="2"/><circle cx="-30" cy="62" r="11" fill="${IC.coral}" stroke="${IC.ink}" stroke-width="2"/><path d="M-12 30 L-24 50 L-4 50 Z" fill="${IC.blue}" stroke="${IC.ink}" stroke-width="1.5"/><path d="M0 112 L-32 130 L-12 130 Z" fill="${IC.green}" stroke="${IC.ink}" stroke-width="1.5"/></g>`;
+  return svgWrap(330, cap ? 160 : 140, half('translate(165 0)') + half('translate(165 0) scale(-1 1)') + `<line x1="165" y1="6" x2="165" y2="136" stroke="${IC.sea}" stroke-width="3" stroke-dasharray="8 5"/>` + (cap ? svgT(165, 154, cap, { s: 11, b: 1, c: IC.sea }) : ''), label); };
+
+Object.assign(ILL, {
+  /* Global Perspectives, Stage 4 */
+  gp4_research: () => [ilSay([['🤔', 'How do people in other countries', 'get their water?'], ['🧐', 'Why do some animals sleep', 'all winter?']], 'Wonder about the world', 'Two example research questions: how do people in other countries get their water, and why do some animals sleep all winter?'),
+    ilBoxGrid([['📚', 'books'], ['💻', 'trusted websites'], ['🗣️', 'asking people'], ['👀', 'observing']], 2, 'Ways to find information: books, trusted websites, asking people and observing'),
+    ilNote('📝', 'My research notes', ['Key words: water, wells, rain', 'In my own words: …', 'Source: a library book, page 12'], 'A note card with key words, the fact in my own words, and the source of the fact')],
+  gp4_views: () => [ilTwoViews('Same thing, seen differently', 'Two children look at a number painted on the ground from opposite sides: one sees a 6, the other sees a 9'),
+    ilBoxGrid([['🎂', 'age'], ['💼', 'job'], ['🎉', 'culture'], ['🏡', 'where they live'], ['🧳', 'experiences']], 2, 'Things that shape a point of view: age, job, culture, where people live and their experiences'),
+    ilSay([['🙂', 'Tell me more about why', 'you think that.'], ['😊', 'I see it differently, because…']], 'Respectful ways to talk', 'Respectful ways to talk: tell me more about why you think that; I see it differently, because…')],
+  gp4_team: () => [ilCap(ilBoxGrid([['🧑🏾', 'Amara: digs the bed'], ['👦🏻', 'Ben: plants seeds'], ['👧🏽', 'Lina: waters'], ['🧒🏼', 'Sam: makes signs']], 2, 'A garden job shared out: Amara digs, Ben plants seeds, Lina waters and Sam makes signs'), 'One big job, shared out'),
+    ilBoxGrid([['🧭', 'leader'], ['📝', 'recorder'], ['⏱️', 'timekeeper'], ['📢', 'reporter']], 2, 'Four team roles: leader, recorder, timekeeper and reporter'),
+    ilNote('🤝', 'Our team promise', ['We take turns.', 'We encourage each other.', 'We agree on decisions together.'], 'A team promise: we take turns, encourage each other and agree on decisions together', IC.green)],
+  gp4_present: () => [ilChain([['👋', 'beginning'], ['💡', 'middle'], ['🏁', 'end']], 'Plan a beginning, a middle and an end', 'A talk plan: beginning, middle and end'),
+    ilRow([['🔊', 'speak up'], ['🐢', 'go slowly'], ['👀', 'look at the audience'], ['🖼️', 'pictures']], 'Presenting tips: speak up, go slowly, look at the audience and use pictures'),
+    ilBoxGrid([['🎤', 'a talk'], ['📄', 'a leaflet'], ['🎬', 'a video'], ['🏗️', 'a model'], ['🎭', 'a drama'], ['💻', 'slides']], 3, 'Ways to share ideas: a talk, a leaflet, a video, a model, a drama or slides')],
+  gp4_water: () => [ilCap(ilRow([['🌳', 'plants'], ['🐄', 'animals'], ['🧒🏾', 'people']], 'Plants, animals and people'), 'Every living thing needs water'),
+    ilChain([['🚶🏾‍♀️', 'walk far'], ['🪣', 'fill buckets'], ['🏠', 'carry home']], 'Some people walk a long way for water', 'Some people walk far, fill buckets and carry water home'),
+    ilBoxGrid([['⏱️', 'shorter showers'], ['🔧', 'fix leaks'], ['🌧️', 'collect rainwater'], ['🪴', 'reuse on plants']], 2, 'Ways to save water: shorter showers, fix leaks, collect rainwater and reuse water on plants')],
+  gp4_waste: () => [ilChain([['🛍️', 'litter'], ['🌊', 'river'], ['🐢', 'sea animals']], 'Litter can travel to the sea and harm animals', 'Litter can wash into rivers and the sea and harm animals'),
+    ilRow([['📉', 'Reduce: use less'], ['🔁', 'Reuse: use again'], ['♻️', 'Recycle: make new things']], 'Reduce means use less, reuse means use again, recycle means make new things from old materials'),
+    ilBoxGrid([['🛍️', 'take a reusable bag'], ['🗑️', 'sort your rubbish'], ['🍂', 'compost food scraps'], ['🚰', 'refill a bottle']], 2, 'Small actions: take a reusable bag, sort your rubbish, compost food scraps and refill a bottle')],
+  gp4_culture: () => [ilBoxGrid([['👗', 'clothes'], ['🎶', 'music'], ['🙏', 'beliefs'], ['📖', 'stories']], 2, 'Parts of a culture include clothes, music, beliefs and stories'),
+    ilBoxGrid([['🪔', 'Diwali'], ['🌙', 'Eid'], ['🎄', 'Christmas'], ['🧧', 'Chinese New Year'], ['🕎', 'Hanukkah'], ['🥁', 'Heritage Day']], 2, 'Celebrations: Diwali, Eid, Christmas, Chinese New Year, Hanukkah and Heritage Day'),
+    ilBoxGrid([['👨‍👩‍👧', 'families'], ['🍲', 'food'], ['🎶', 'music'], ['🎉', 'special days']], 2, 'Things many cultures share: families, food, music and special days')],
+  gp4_reflect: () => [ilNote('⭐', 'Two stars and a wish', ['⭐ I planned my poster well.', '⭐ I asked good questions.', '🌠 Next time I will check my facts.'], 'Two stars and a wish: two things that went well and one wish for next time', IC.sun),
+    ilSay([['🤔', 'What did I learn?'], ['😊', 'What went well?'], ['😅', 'What was hard?']], '', 'Reflection questions: what did I learn, what went well, what was hard?'),
+    ilSay([['💭', 'I used to think all deserts', 'are hot…'], ['💡', '…but now I know some deserts', 'are cold.']], 'Changing your mind', 'I used to think all deserts are hot, but now I know some deserts are cold')],
+  /* Global Perspectives, Stage 5 */
+  gp5_questions: () => [ilForm('A quick survey', [['Do you have a pet?', ['yes', 'no'], 0], ['Do you like rainy days?', ['yes', 'no'], 1]], 'A survey card with two yes-or-no questions and tick boxes'),
+    ilSay([['🎤', 'What do you enjoy about reading?'], ['👧🏽', 'I love finding out what happens', 'next, and stories about animals!']], 'A longer, more detailed answer', 'Asked what she enjoys about reading, a girl gives a long, detailed answer'),
+    ilHBars([['yes, we recycle', 18, IC.green], ['no, we don\'t', 7, IC.coral]], 'Yes and no answers are easy to count', 'Survey results: 18 people said they recycle and 7 said they do not', v => v + ' people')],
+  gp5_causes: () => [ilChain([['🌧️', 'heavy rain'], ['🌊', 'flooding']], 'cause  →  consequence', 'Cause: heavy rain. Consequence: flooding.'),
+    ilChain([['☀️', 'no rain'], ['🌾', 'crops fail'], ['🥫', 'less food'], ['💸', 'higher prices']], 'One consequence leads to another', 'No rain, so crops fail, so there is less food, so prices go up'),
+    ilNote('🗑️', 'Why is there litter in the park?', ['There are not enough bins.', 'People are in a hurry.', 'The wind blows rubbish out of bins.'], 'Several causes of litter in a park: not enough bins, people in a hurry, wind blowing rubbish out of bins')],
+  gp5_solutions: () => [ilChain([['😟', 'litter'], ['💡', 'more bins']], 'From a problem to a solution', 'Problem: litter in the park. Solution: put up more bins.'),
+    ilBoxGrid([['✅', 'Will it work?'], ['⚖️', 'Is it fair?'], ['⏱️', 'Can it be done soon?'], ['⚠️', 'What could go wrong?']], 2, 'Questions to judge a solution: will it work, is it fair, can it be done soon, what could go wrong?'),
+    ilTable([['who', 'example'], ['me and my family', 'turn off taps'], ['my community', 'a clean-up day'], ['the government', 'new laws']], null, 'Solutions at different levels: a family turns off taps, a community holds a clean-up day, a government makes new laws', [140, 150])],
+  gp5_health: () => [ilBoxGrid([['🥗', 'healthy food'], ['🏃', 'exercise'], ['😴', 'sleep'], ['🧼', 'hygiene'], ['🩺', 'a doctor or nurse']], 2, 'Health depends on healthy food, exercise, sleep, hygiene and seeing a doctor or nurse'),
+    ilCompare(['🏙️', 'clinic nearby', ['a short walk', 'quick help']], ['🏞️', 'clinic far away', ['a long journey', 'help is harder to get']], '', 'Some people live near a clinic; for others the clinic is far away'),
+    ilBoxGrid([['🍎', 'fruit and vegetables'], ['💧', 'drink water'], ['⚽', 'play outside'], ['🧼', 'wash your hands']], 2, 'Healthy choices: fruit and vegetables, drinking water, playing outside and washing hands')],
+  gp5_digital: () => [ilCap(ilRow([['📚', 'learn'], ['🎮', 'play'], ['🛡️', 'stay safe'], ['💛', 'be kind']], 'Online we can learn and play, safely and kindly'), 'Online: learn and play, safely and kindly'),
+    ilNote('🔒', 'Online safety rules', ['Keep personal details private.', 'Never meet someone you only know online.', 'Tell a trusted adult if something worries you.'], 'Online safety rules: keep personal details private, never meet someone you only know online, tell a trusted adult if something worries you', IC.sea),
+    ilCap(ilRow([['⏸️', 'take breaks'], ['🤔', 'check if it is true'], ['🌳', 'play offline']], 'Take breaks, check if what you read is true, and play offline too'), 'Look after yourself online')],
+  gp5_trade: () => [ilTable([['product', 'often from'], ['🍫 cocoa', 'West Africa'], ['📱 phones', 'Asia (put together)'], ['☕ coffee', 'South America']], null, 'Where things come from: cocoa from West Africa, phones put together in Asia, coffee from South America', [120, 180]),
+    ilCompare(['⬇️', 'import', ['brought into', '~a country', 'e.g. phones']], ['⬆️', 'export', ['sent out of', '~a country', 'e.g. gold']], '', 'An import is brought into a country, for example phones; an export is sent out of a country, for example gold'),
+    ilCompare(['🚜', 'local food', ['grown nearby', 'travels a short way']], ['✈️', 'imported food', ['grown far away', 'travels thousands of km']], 'Food miles: how far food travels', 'Local food travels a short way; imported food can travel thousands of kilometres')],
+  gp5_community: () => [ilBoxGrid([['👨‍👩‍👧', 'my family'], ['🏫', 'my school'], ['🏘️', 'my neighbourhood'], ['⚽', 'my sports club']], 2, 'Communities: my family, my school, my neighbourhood, my sports club'),
+    ilCap(ilBoxGrid([['🧑🏽‍⚕️', 'nurse'], ['🧑🏻‍🏫', 'teacher'], ['🛒', 'shopkeeper'], ['🙋🏾', 'volunteer']], 2, 'Nurses, teachers, shopkeepers and volunteers'), 'People who help a community'),
+    ilCap(ilRow([['👋', 'say hello'], ['🪑', 'make space'], ['📛', 'learn their name']], 'Say hello, make space and learn their name'), 'Help a new learner feel welcome')],
+  gp5_reflect: () => [ilNote('🪞', 'My team checklist', ['✅ I listened to others.', '✅ I shared my ideas.', '➡️ Next time I will…'], 'A personal checklist after teamwork: I listened, I shared my ideas, next time I will…'),
+    ilCap(ilBoxGrid([['🛑', 'stop doing'], ['▶️', 'start doing'], ['🔁', 'keep doing']], 3, 'A team review: what to stop doing, start doing and keep doing'), 'A team review'),
+    ilSay([['🧑🏽', 'I thought school should start later.'], ['👩🏻‍🏫', 'The buses only run early, though.'], ['💡', 'Oh! Now I see why it starts early.']], 'Views can change', 'A learner changes his mind after hearing that the buses only run early')],
+  /* Global Perspectives, Stage 6 */
+  gp6_sources: () => [ilCompare(['📘', 'more reliable', ['an encyclopaedia', 'a government report', 'a scientist\'s book']], ['💬', 'less reliable', ['a chain message', 'an advert', 'a joke website']], '', 'More reliable sources: an encyclopaedia, a government report, a scientist\'s book. Less reliable: a chain message, an advert, a joke website'),
+    ilBoxGrid([['🧑‍🔬', 'Who wrote it?'], ['📅', 'When was it written?'], ['🎯', 'Why was it written?']], 2, 'Questions to ask about a source: who wrote it, when, and why?'),
+    ilBoxGrid([['🕰️', 'very old'], ['💰', 'trying to sell'], ['👤', 'no author'], ['📷', 'photos can be edited']], 2, 'Warning signs: very old, trying to sell something, no author, photos that may be edited')],
+  gp6_data: () => [ilForm('How do you get to school?', [['Tick one:', ['walk', 'bus', 'car', 'bike'], 1]], 'A questionnaire with answer choices: walk, bus, car or bike'),
+    ilCap(ilRow([['👧🏾', 'girls'], ['👦🏻', 'boys'], ['👵🏽', 'older people'], ['🧑🏼', 'adults']], 'Girls, boys, older people and adults'), 'Ask a fair mix of people'),
+    ilPie([['walk', 12], ['bus', 8], ['car', 6], ['bike', 4]], 'How our class gets to school: walk 12, bus 8, car 6, bike 4', v => ' ' + v)],
+  gp6_scales: () => [ilRings([['🌍', 'the world'], ['🗺️', 'my country'], ['🏘️', 'my town']], 'Three sizes of place: my town is inside my country, which is inside the world'),
+    ilTable([['scale', 'example'], ['local', 'potholes, park litter'], ['national', 'unemployment'], ['global', 'ocean plastic']], null, 'Examples: local issues such as potholes and park litter, a national issue such as unemployment, a global issue such as ocean plastic', [100, 180]),
+    ilHBars([['1 family', 50], ['1 000 families', 50000]], 'If each family saves 50 L of water a day', 'One family saves 50 litres a day; a thousand families save 50 000 litres a day', v => fmtN(v) + ' L')],
+  gp6_discuss: () => [ilSay([['🧑🏽', 'I think our school needs a garden,'], ['🧑🏽', 'because fresh food is healthy.'], ['🧑🏽', 'For example, we could grow spinach.']], 'I think… because… for example…', 'I think our school needs a garden, because fresh food is healthy. For example, we could grow spinach.'),
+    ilSay([['👧🏻', 'I agree with Sam, and I would add…'], ['🧑🏾', 'Could you explain what you mean?']], 'Build on ideas politely', 'Polite phrases: I agree with Sam, and I would add…; Could you explain what you mean?'),
+    ilSteps(['Listen to all the views', 'Sum up the main points', 'Look for an agreement'], 'End a discussion: listen to all the views, sum up the main points, look for an agreement')],
+  gp6_plan: () => [ilBoxGrid([['🥕', 'a vegetable garden'], ['♻️', 'a recycling drive'], ['📚', 'a book swap'], ['🌳', 'a tree-planting day']], 2, 'Action project ideas: a vegetable garden, a recycling drive, a book swap, a tree-planting day'),
+    ilTable([['job', 'who'], ['make posters', 'Ayanda'], ['collect cans', 'everyone'], ['count the cans', 'Ben']], null, 'A plan: jobs and who does them', [150, 120]),
+    ilHBars([['target', 50, IC.grey], ['collected so far', 35, IC.green]], 'Target: 50 books in 3 weeks', 'Progress towards a target of 50 books in 3 weeks: 35 collected so far', v => v + ' books')],
+  gp6_climate: () => [ilWarming('A simplified graph: Earth\'s average temperature has risen since 1900'),
+    ilCap(ilRow([['🏭', 'power stations'], ['🚗', 'cars and trucks'], ['🪓', 'cutting forests']], 'Power stations, cars and trucks, and cutting down forests'), 'Where greenhouse gases come from'),
+    ilBoxGrid([['🏜️', 'more droughts'], ['🌧️', 'more floods'], ['🥵', 'heatwaves'], ['🌊', 'rising sea levels'], ['🐾', 'harm to wildlife']], 2, 'Consequences of climate change: more droughts, more floods, heatwaves, rising sea levels and harm to wildlife')],
+  gp6_rights: () => [ilNote('🧒🏾', 'The Rights of the Child', ['Agreed by the United Nations', 'for every child under 18'], 'The UN Convention on the Rights of the Child covers every child under 18', IC.blue),
+    ilBoxGrid([['🩺', 'health care'], ['🍲', 'food and clean water'], ['🛡️', 'safety'], ['⚽', 'play'], ['📛', 'name and nationality'], ['🗣️', 'to be heard']], 2, 'Some children\'s rights: health care, food and clean water, safety, play, a name and nationality, to be heard'),
+    ilTable([['right', 'responsibility'], ['to learn', 'let others learn'], ['to play', 'share and take turns'], ['to be heard', 'listen to others']], null, 'Rights and responsibilities: to learn and let others learn; to play and share; to be heard and listen to others', [110, 180])],
+  gp6_sdgs: () => [ilChain([['🤝', '2015: agreed'], ['🌱', 'work together'], ['🎯', '2030: target']], 'The Global Goals: 2015 to 2030', 'The Global Goals were agreed in 2015, with 2030 as the target'),
+    ilBoxGrid([['🍞', 'zero hunger'], ['🩺', 'good health'], ['🚰', 'clean water'], ['☀️', 'clean energy'], ['🌍', 'climate action'], ['🐠', 'life below water']], 2, 'Some Global Goals: zero hunger, good health, clean water, clean energy, climate action, life below water'),
+    ilCap(ilBoxGrid([['💧', 'save water'], ['♻️', 'reduce waste'], ['💛', 'be kind'], ['🤝', 'include others']], 2, 'Save water, reduce waste, be kind, include others'), 'Small things that help')],
+
+  /* Life Skills, Grades 1–6 (CAPS) */
+  g0_school: () => [ilBoxGrid([['👂', 'listen'], ['🔄', 'take turns'], ['💬', 'use kind words'], ['🧹', 'keep it tidy']], 2, 'Class rules: listen, take turns, use kind words and keep the classroom tidy')],
+  g0_clean: () => [ilBoxGrid([['🧼', 'wash hands with soap'], ['🛁', 'bath or shower'], ['🪥', 'brush your teeth'], ['👕', 'wear clean clothes']], 2, 'Keeping clean: wash hands with soap, bath or shower, brush your teeth, wear clean clothes')],
+  g1_helpers: () => [ilBoxGrid([['🧑‍🚒', 'firefighter'], ['🧑‍⚕️', 'nurse'], ['👮', 'police officer'], ['🧑‍🏫', 'teacher'], ['🧑‍🌾', 'farmer']], 2, 'Community helpers: firefighter, nurse, police officer, teacher and farmer')],
+  g1_water: () => [ilRow([['🚰', 'turn off taps'], ['🚿', 'short showers'], ['💧', 'save every drop']], 'Saving water: turn off taps, take short showers, save every drop')],
+  g1_transport: () => [ilBoxGrid([['🚌', 'road: bus, car'], ['🚆', 'rail: train'], ['🚢', 'water: ship'], ['✈️', 'air: aeroplane']], 2, 'Transport on roads, rails, water and in the air')],
+  g2_sa: () => [ilBoxGrid([['🐾', 'springbok: animal'], ['🌸', 'king protea: flower'], ['🐦', 'blue crane: bird'], ['🐟', 'galjoen: fish'], ['🌳', 'yellowwood: tree']], 2, 'South Africa\'s national symbols: springbok (animal), king protea (flower), blue crane (bird), galjoen (fish) and real yellowwood (tree)')],
+  g3_health: () => [ilBoxGrid([['🏃', 'move every day'], ['🍽️', 'eat a balanced meal'], ['🤧', 'cover sneezes'], ['🗣️', 'report bullying']], 2, 'Health and safety: move every day, eat a balanced meal, cover sneezes, report bullying to a trusted adult')],
+  g3_festivals: () => [ilBoxGrid([['🪔', 'Diwali'], ['🌙', 'Eid'], ['🎄', 'Christmas'], ['🕎', 'Hanukkah'], ['🧧', 'Chinese New Year'], ['🥁', 'Heritage Day']], 2, 'Festivals and celebrations: Diwali, Eid, Christmas, Hanukkah, Chinese New Year and Heritage Day')],
+  g3_firstaid: () => [ilSteps(['Stay calm', 'Make sure you are safe', 'Call an adult', 'Phone 112 from a cellphone'], 'First aid: stay calm, make sure you are safe, call an adult, phone 112 from a cellphone')],
+  g4_rights: () => [ilCompare(['📜', 'rights', ['to learn', 'to be safe']], ['🤝', 'responsibilities', ['respect others', 'help at home']], '', 'Rights such as learning and safety come with responsibilities such as respecting others and helping at home')],
+  g4_online: () => [ilBoxGrid([['🔒', 'keep details private'], ['🔑', 'strong passwords'], ['💛', 'be kind online'], ['🗣️', 'tell a trusted adult']], 2, 'Staying safe online: keep details private, use strong passwords, be kind, tell a trusted adult')],
+  g4_fairplay: () => [ilRow([['🔥', 'warm up'], ['💧', 'drink water'], ['🧘', 'cool down'], ['🤝', 'play fair']], 'Warm up, drink water, cool down and play fair')],
+  g5_life_choices: () => [ilCap(ilRow([['✋', 'say no'], ['🚶', 'walk away'], ['🗣️', 'talk to a trusted adult']], 'Say no, walk away and talk to a trusted adult'), 'It is always okay to say no')],
+  v14_g5_lo_body: () => [ilBoxGrid([['🚿', 'wash every day'], ['🧴', 'use deodorant'], ['👕', 'wear clean clothes'], ['🪥', 'brush your teeth']], 2, 'A daily hygiene routine: wash every day, use deodorant, wear clean clothes, brush your teeth')],
+  v14_g5_lo_rel: () => [ilSteps(['Stay calm', 'Use "I feel…" sentences', 'Listen to each other', 'Find a compromise'], 'Solving a conflict: stay calm, use I feel sentences, listen to each other, find a compromise')],
+  v14_g5_lo_safe: () => [ilCompare(['🏠', 'at home', ['medicines up high', 'matches out of reach']], ['🚸', 'on the road', ['use crossings', 'wear a seatbelt', 'be seen at night']], 'Emergency: 10111 police · 112 from a cellphone', 'Safety at home and on the road; emergency numbers 10111 for the police and 112 from any cellphone')],
+  v15_g3_life_food: () => [ilPlate('A healthy plate: half fruit and vegetables, a quarter starch, a quarter protein, with dairy and water beside it')],
+  v15_g3_life_feel: () => [ilFeelings([['😊', 'happy'], ['😢', 'sad'], ['😠', 'angry'], ['😨', 'scared'], ['🤩', 'excited']], 'Angry? Stop · breathe · talk about it', 'Feelings: happy, sad, angry, scared, excited. When angry: stop, breathe, talk about it')],
+  v15_g4_life_hyg: () => [ilChain([['💧', 'wet'], ['🧼', 'soap'], ['👐', 'scrub 20 s'], ['🚰', 'rinse']], 'Wash your hands for 20 seconds', 'Handwashing: wet, soap, scrub for 20 seconds, rinse')],
+  v15_g4_life_cult: () => [ilBoxGrid([['🗣️', 'languages'], ['🍲', 'food'], ['🎶', 'music'], ['👗', 'clothing'], ['🎉', 'special days'], ['🙏', 'beliefs']], 2, 'Cultures share languages, food, music, clothing, special days and beliefs')],
+  s6_life_rights: () => [ilTable([['right', 'responsibility'], ['education', 'attend school'], ['safety', 'do not hurt others'], ['to be heard', 'listen to others'], ['health care', 'look after your body']], null, 'Children\'s rights with matching responsibilities', [110, 200])],
+  s6_life_heritage: () => [ilCap(ilBoxGrid([['🗣️', 'languages'], ['🎶', 'music'], ['🍲', 'food'], ['📖', 'stories'], ['🏝️', 'Robben Island'], ['🦴', 'Cradle of Humankind']], 2, 'Heritage: languages, music, food, stories, and places such as Robben Island and the Cradle of Humankind'), 'Heritage Day: 24 September')],
+  s6_life_pe: () => [ilCompare(['🤝', 'teamwork', ['communicate', 'support teammates', 'play your position']], ['⚖️', 'fair play', ['follow the rules', 'respect the referee', 'win or lose well']], '', 'Teamwork and fair play')],
+  s6_life_music: () => [ilTable([['element', 'what it means'], ['beat', 'steady pulse'], ['rhythm', 'long and short sounds'], ['tempo', 'speed'], ['dynamics', 'loud and soft'], ['pitch', 'high and low'], ['timbre', 'an instrument\'s sound']], null, 'The elements of music', [100, 200])],
+  /* Life Skills TEACH lessons */
+  p3_ls4_art: () => [ilMix([['the primary colours', [['#E74C3C', 'red'], ['#F4D03F', 'yellow'], ['#3498DB', 'blue']], null], ['mixing two of them', [['#F4D03F', 'yellow'], ['#3498DB', 'blue'], ['#27AE60', 'green']], ['+', '=']]], 'The primary colours are red, yellow and blue. Yellow and blue make green.'),
+    ilSwatches([['#E74C3C', 'red'], ['#E67E22', 'orange'], ['#F4D03F', 'yellow']], 'Warm colours', 'bright and full of energy', 'Warm colours: red, orange and yellow'),
+    ilShade('A circle with an outline only, and a ball shaded from light to dark')],
+  p3_ls4_pe: () => [ilCap(ilRow([['🏃', 'run'], ['🐸', 'hop'], ['🦘', 'jump'], ['🐎', 'gallop']], 'Run, hop, jump and gallop'), 'Moving from place to place'),
+    ilCap(ilRow([['🤾', 'throw'], ['⚽', 'kick'], ['🏀', 'dribble'], ['🎾', 'bounce']], 'Throw, kick, dribble and bounce'), 'Ball skills'),
+    ilCap(ilBoxGrid([['📏', 'follow the rules'], ['🔄', 'take turns'], ['👏', 'cheer for others'], ['🤝', 'win or lose well']], 2, 'Follow the rules, take turns, cheer for others, win or lose well'), 'Be a good sport')],
+  p3_ls5_drama: () => [ilCap(ilRow([['🗣️', 'voice'], ['😮', 'face'], ['🧍', 'body'], ['🚶', 'movement']], 'Voice, face, body and movement'), 'An actor\'s tools'),
+    ilCompare(['😃', 'happy character', ['loud, quick voice', 'big smile', 'open arms']], ['😢', 'sad character', ['soft, slow voice', 'eyes looking down', 'drooping shoulders']], '', 'Showing feelings: a happy character has a loud, quick voice and a big smile; a sad character has a soft, slow voice and drooping shoulders'),
+    ilChain([['🎬', 'beginning'], ['⚡', 'middle'], ['🏁', 'end']], 'A short play has three parts', 'A short play: beginning, middle and end')],
+  p3_ls5_strengths: () => [ilCap(ilBoxGrid([['🎨', 'drawing'], ['⚽', 'sport'], ['📚', 'reading'], ['💛', 'being kind'], ['🎵', 'singing'], ['🧩', 'solving puzzles']], 2, 'Strengths: drawing, sport, reading, being kind, singing, solving puzzles'), 'Everyone has strengths'),
+    ilSteps(['Choose a book', 'Read 15 minutes a day', 'Finish a chapter a week', 'Goal: the whole book!'], 'Small steps to a big goal: choose a book, read 15 minutes a day, finish a chapter a week, read the whole book'),
+    ilSay([['😣', 'I can\'t do it.'], ['💪', 'I can\'t do it yet!']], 'One small word: yet', 'I can\'t do it, changed to I can\'t do it yet')],
+  p3_ls6_bully: () => [ilBoxGrid([['✋', 'physical: hitting'], ['💬', 'verbal: name-calling'], ['🚪', 'social: leaving out'], ['📱', 'online: mean posts']], 2, 'Kinds of bullying: physical, verbal, social and online'),
+    ilSteps(['Stay calm', 'Say "Stop!" firmly', 'Walk away', 'Tell a trusted adult'], 'If you are bullied: stay calm, say Stop firmly, walk away, tell a trusted adult'),
+    ilCap(ilRow([['🤝', 'stand with them'], ['🙋', 'get an adult'], ['💬', 'check on them later']], 'Stand with them, get an adult, check on them later'), 'Ways to help someone')],
+  p3_ls6_design: () => [ilRepeat('The same shapes and colours, again and again', 'A band of the same diamond shapes and colours, repeated'),
+    ilMirror('Fold here: both sides match', 'A design with a dashed fold line down the middle; both sides match'),
+    ilSteps(['Brainstorm ideas', 'Sketch a plan', 'Choose colours and materials', 'Make it', 'Evaluate it'], 'Designing: brainstorm, sketch, choose colours and materials, make it, evaluate it')]
+});
+['draw_g1', 'draw_g2', 'draw_g3', 'draw_g4'].forEach(id => { ILL[id] = () => [ilDrawSteps('Drawing a person: big shapes first, then arms and legs, then details, colour last')]; });
+['rhythm_g1', 'rhythm_g2', 'rhythm_g3', 'rhythm_g4'].forEach(id => { ILL[id] = () => [ilCap(ilRhythm(['ta', 'ta', 'ti', 'ta'], 'A rhythm: ta, ta, ti-ti, ta'), 'Listen, then tap the same pattern')]; });
+['move_g1', 'move_g2', 'move_g3', 'move_g4'].forEach(id => { ILL[id] = () => [ilRow([['🧍', 'make space'], ['🔥', 'warm up'], ['🕺', 'move carefully'], ['💪', 'every day']], 'Make space, warm up, move carefully, and move every day')]; });
+/* ---------- end v48 ---------- */
 if (S.active && P()) screen = 'home';
 render();
 })();
