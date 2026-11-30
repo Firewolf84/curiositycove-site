@@ -1,6 +1,6 @@
-:root { --band: #2f9e5b; --band2: #7fe0a0; }
+:root { --band: #4F8A66; --band2: #B6D9C1; }
 body { background: #ecf9f0; }
-.hero { background: linear-gradient(180deg, #38b26a, #24824a); }
+.hero { background: linear-gradient(180deg, #6FA383, #4F8A66); }
 .pool { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px; background: #fff; border: 3px dashed #9fcbb0; border-radius: 18px; min-height: 64px; }
 .chip2 { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 8px; min-height: 52px; border-radius: 16px; font-size: 16px; }
 .chip2 .e { font-size: 30px; line-height: 1; }

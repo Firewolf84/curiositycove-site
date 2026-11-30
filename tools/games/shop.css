@@ -1,6 +1,6 @@
-:root { --band: #e0583a; --band2: #ffb347; }
+:root { --band: #C76B5C; --band2: #F5B8A8; }
 body { background: #fff4e8; }
-.hero { background: linear-gradient(180deg, #ff9a3c, #e0583a); padding-top: 10px; }
+.hero { background: linear-gradient(180deg, #DE8E7E, #C76B5C); padding-top: 10px; }
 .shopfront { font-size: 70px; text-align: center; line-height: 1.1; }
 .decor { font-size: 26px; text-align: center; letter-spacing: 4px; min-height: 34px; }
 .cust { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0 10px; }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spelling Splash</title>
 <meta name="description" content="Spelling Splash: a free spelling game for ages 5 to 10. Listen to a word, build it from letter tiles and learn the spelling patterns, from cat to beautiful. No ads, no sign-up.">
-<meta name="theme-color" content="#13a39a">
+<meta name="theme-color" content="#4A8E86">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -14,16 +14,18 @@
 <meta property="og:title" content="Spelling Splash"><meta property="og:description" content="Spelling Splash: a free spelling game for ages 5 to 10. Listen to a word, build it from letter tiles and learn the spelling patterns, from cat to beautiful. No ads, no sign-up."><meta property="og:image" content="https://firewolf84.github.io/curiositycove-site/games/spell/icons/og.png"><meta property="og:url" content="https://firewolf84.github.io/curiositycove-site/games/spell/">
 <script>window.onerror=function(m,s,l){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#1d1a2e;border:3px solid #1d1a2e;border-radius:12px;padding:10px;font:14px/1.4 sans-serif';(document.body||document.documentElement).appendChild(d)}d.textContent='Oops, the game hit a problem on this device. Please send a screenshot of this message to Curiosity Cove: '+m+' (line '+l+')'}catch(x){}};</script>
 <style>
-@font-face { font-family: "Baloo 2"; font-weight: 600 700; font-style: normal; font-display: swap; src: url(../../play/fonts/Baloo2-700.ttf) format("truetype"); }
-@font-face { font-family: "Baloo 2"; font-weight: 800; font-style: normal; font-display: swap; src: url(../../play/fonts/Baloo2-800.ttf) format("truetype"); }
-@font-face { font-family: "Nunito"; font-weight: 400; font-style: normal; font-display: swap; src: url(../../play/fonts/Nunito-400.ttf) format("truetype"); }
-@font-face { font-family: "Nunito"; font-weight: 700; font-style: normal; font-display: swap; src: url(../../play/fonts/Nunito-700.ttf) format("truetype"); }
-@font-face { font-family: "Nunito"; font-weight: 800; font-style: normal; font-display: swap; src: url(../../play/fonts/Nunito-800.ttf) format("truetype"); }
-:root { --ink: #1d1a2e; --bg: #fff8ee; --card: #ffffff; --soft: #6a6480; --orange: #ff7a1a; --yellow: #ffd23f; --blue: #2f5bea; --sky: #4fc3ff; --lime: #7ccf3f; --pink: #ff5ca8; --purple: #9b5cff; --red: #e5484d; --green: #2fa84f; --band: #ff7a1a; --band2: #ffd23f; }
+/* Curiosity Cove brand: Fredoka headings, Nunito text (site brand/fonts) */
+@font-face { font-family: "Fredoka"; font-weight: 500; font-style: normal; font-display: swap; src: url(../../brand/fonts/fredoka-500.woff2) format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 600; font-style: normal; font-display: swap; src: url(../../brand/fonts/fredoka-600.woff2) format("woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; font-style: normal; font-display: swap; src: url(../../brand/fonts/fredoka-700.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; font-style: normal; font-display: swap; src: url(../../brand/fonts/nunito-400.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 700; font-style: normal; font-display: swap; src: url(../../brand/fonts/nunito-700.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 800; font-style: normal; font-display: swap; src: url(../../brand/fonts/nunito-800.woff2) format("woff2"); }
+:root { --ink: #3A2942; --bg: #FCF9F4; --card: #ffffff; --soft: #76687A; --rose: #C28D91; --sage: #8EB599; --orange: #F58E7C; --yellow: #FCD89E; --blue: #4A84A6; --sky: #A9D3E6; --lime: #9CC97A; --pink: #E7A3B4; --purple: #9C86B5; --red: #D9534F; --green: #4F8A66; --band: #C28D91; --band2: #FCD89E; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 700 19px/1.35 "Nunito", system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; min-height: 100vh; }
-h1, h2, h3, .big { font-family: "Baloo 2", "Nunito", system-ui, sans-serif; font-weight: 800; line-height: 1.1; margin: 0; }
+h1, h2, h3, .big { font-family: "Fredoka", "Nunito", system-ui, sans-serif; font-weight: 600; line-height: 1.1; margin: 0; }
 h1 { font-size: 34px; } h2 { font-size: 27px; } h3 { font-size: 22px; }
 p { margin: 8px 0; }
 button { font: inherit; color: var(--ink); cursor: pointer; border: 3px solid var(--ink); border-radius: 18px; background: #fff; box-shadow: 0 5px 0 var(--ink); min-height: 56px; min-width: 56px; padding: 8px 14px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
@@ -65,7 +67,7 @@ a.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
 .prog { height: 14px; border: 3px solid var(--ink); border-radius: 99px; background: #fff; overflow: hidden; }
 .prog i { display: block; height: 100%; background: var(--lime); border-radius: 99px; transition: width .3s; }
 .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-.pad button { font-family: "Baloo 2", "Nunito", sans-serif; font-size: 30px; min-height: 64px; padding: 0; }
+.pad button { font-family: "Fredoka", "Nunito", sans-serif; font-size: 30px; min-height: 64px; padding: 0; }
 .pad button.ok { background: var(--lime); }
 .pad button.del { background: #ffe1e1; }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 14px; z-index: 50; font-size: 17px; max-width: 90vw; text-align: center; }
@@ -77,7 +79,7 @@ a.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ink); }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(5px); } }
 .confetti { position: fixed; top: -40px; z-index: 60; pointer-events: none; font-size: 26px; animation: fall linear forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
-.tip { background: #fff8d6; border: 3px solid var(--ink); border-radius: 18px; padding: 12px 14px; margin: 12px 0; }
+.tip { background: #FBF4DC; border: 3px solid var(--ink); border-radius: 18px; padding: 12px 14px; margin: 12px 0; }
 .tip b { color: var(--orange); }
 .badge { text-align: center; border: 3px solid var(--ink); border-radius: 18px; padding: 10px 6px; background: #fff; font-size: 14px; }
 .badge .ic { font-size: 36px; display: block; }
@@ -96,15 +98,18 @@ input[type=text] { font: inherit; font-size: 22px; width: 100%; padding: 10px 14
 .teacher .tname { display: block; font-size: 13px; font-weight: 800; color: var(--band); text-transform: uppercase; letter-spacing: .5px; }
 .teacher .tsay p { margin: 4px 0; }
 .teacher.hello .tsay { background: #fffdf3; }
-.teacher.coach .tsay { background: #fff8d6; }
+.teacher.coach .tsay { background: #FBF4DC; }
 .teacher.cheer .tsay { background: #effbe6; }
 .teacher.small .tface { font-size: 38px; }
 .teacher.small .tsay { font-size: 16px; padding: 6px 12px; }
 .lessonstep { min-height: 92px; }
 
-:root { --band: #13a39a; --band2: #7fe0d0; }
+/* brand footer */
+.foot .ccbrand { display: block; margin: 0 auto 6px; width: 150px; height: auto; border-radius: 14px; }
+
+:root { --band: #4A8E86; --band2: #B5DDD6; }
 body { background: #eafaf7; }
-.hero { background: linear-gradient(180deg, #13a39a, #0d7f8f); }
+.hero { background: linear-gradient(180deg, #5FA59C, #4A8E86); }
 .tank { margin-top: 10px; background: rgba(255,255,255,.18); border: 3px solid rgba(255,255,255,.6); border-radius: 18px; padding: 8px 10px; font-size: 30px; min-height: 52px; letter-spacing: 3px; }
 .stg { margin: 18px 4px 0; font-size: 22px; }
 .wordcard { padding: 12px; }
@@ -177,7 +182,7 @@ function bar(title, back, extra, backCtx) {
     '<button data-act="sound" aria-label="Sound on or off">' + (DB.sound ? '🔊' : '🔇') + '</button>' +
     (p && !back ? '<button data-go="players" aria-label="Change player">' + p.av + '</button>' : '') + '</div>';
 }
-function foot() { return screen === 'home' ? '<div class="foot">Curiosity Cove · free, no ads, no sign-up · progress is saved on this device only · <a href="../privacy.html">privacy</a></div>' : ''; }
+function foot() { return screen === 'home' ? '<div class="foot"><a href="../../" aria-label="Curiosity Cove home"><img class="ccbrand" src="../../brand/wordmark.webp" alt="Curiosity Cove" width="640" height="192"></a>Free, no ads, no sign-up · progress is saved on this device only · <a href="../privacy.html">privacy</a></div>' : ''; }
 var toastT = 0;
 function toast(msg, ms) { var t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, ms || 2200); }
 function confetti(n, chars) {

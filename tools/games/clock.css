@@ -1,6 +1,6 @@
-:root { --band: #e8920c; --band2: #ffd23f; }
+:root { --band: #B98330; --band2: #FCD89E; }
 body { background: #fff7e6; }
-.hero { background: linear-gradient(180deg, #f5a623, #e07b0c); }
+.hero { background: linear-gradient(180deg, #D6A050, #B98330); }
 .clock { display: block; margin: 4px auto; max-width: 100%; height: auto; }
 .legend { margin: 2px 0 0; }
 .hh { color: #e0660a; font-weight: 800; }

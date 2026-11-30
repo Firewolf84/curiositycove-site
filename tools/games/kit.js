@@ -41,7 +41,7 @@ function bar(title, back, extra, backCtx) {
     '<button data-act="sound" aria-label="Sound on or off">' + (DB.sound ? '🔊' : '🔇') + '</button>' +
     (p && !back ? '<button data-go="players" aria-label="Change player">' + p.av + '</button>' : '') + '</div>';
 }
-function foot() { return screen === 'home' ? '<div class="foot">Curiosity Cove · free, no ads, no sign-up · progress is saved on this device only · <a href="../privacy.html">privacy</a></div>' : ''; }
+function foot() { return screen === 'home' ? '<div class="foot"><a href="../../" aria-label="Curiosity Cove home"><img class="ccbrand" src="../../brand/wordmark.webp" alt="Curiosity Cove" width="640" height="192"></a>Free, no ads, no sign-up · progress is saved on this device only · <a href="../privacy.html">privacy</a></div>' : ''; }
 var toastT = 0;
 function toast(msg, ms) { var t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, ms || 2200); }
 function confetti(n, chars) {

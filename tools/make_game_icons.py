@@ -7,15 +7,15 @@ from playwright.async_api import async_playwright
 
 SITE = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 FONT = "file://" + os.path.join(SITE, "play", "fonts", "Baloo2-800.ttf")
-INK = "#1d1a2e"
+INK = "#3A2942"
 
 ART = {
-    "tables": dict(bg="#1f8fd6", title="Times Table Tide", sub="Times tables for ages 7 to 12", emo="🌊 ✖️ ➗ 🐚 🏰", svg=f"""
+    "tables": dict(bg="#4A84A6", title="Times Table Tide", sub="Times tables for ages 7 to 12", emo="🌊 ✖️ ➗ 🐚 🏰", svg=f"""
       <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
       <path d="M40 360 Q 104 320 168 360 T 296 360 T 424 360 T 552 360 V 520 H 40 Z" fill="#4fc3ff" stroke="{INK}" stroke-width="10"/>
       <path d="M40 410 Q 104 375 168 410 T 296 410 T 424 410 T 552 410 V 520 H 40 Z" fill="#2f5bea" opacity=".55"/>
       <text x="256" y="300" text-anchor="middle" font-family="B" font-size="190" fill="#fff" stroke="{INK}" stroke-width="12" paint-order="stroke">7×8</text>"""),
-    "shop": dict(bg="#e0583a", title="Spaza Shop", sub="Money and change for ages 6 to 11", emo="🛒 🪙 💵 🍞 🧃", svg=f"""
+    "shop": dict(bg="#C76B5C", title="Spaza Shop", sub="Money and change for ages 6 to 11", emo="🛒 🪙 💵 🍞 🧃", svg=f"""
       <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
       <g transform="rotate(-12 230 300)"><rect x="70" y="230" width="300" height="160" rx="18" fill="#3f9e5a" stroke="{INK}" stroke-width="12"/>
       <circle cx="220" cy="310" r="46" fill="none" stroke="#ffffff" stroke-width="8" opacity=".7"/>
@@ -23,26 +23,26 @@ ART = {
       <circle cx="350" cy="220" r="110" fill="#e9b04a" stroke="{INK}" stroke-width="12"/>
       <circle cx="350" cy="220" r="74" fill="#f6e3a8" stroke="{INK}" stroke-width="6"/>
       <text x="350" y="252" text-anchor="middle" font-family="B" font-size="92" fill="{INK}">R5</text>"""),
-    "spell": dict(bg="#13a39a", title="Spelling Splash", sub="Spelling for ages 5 to 10", emo="🔤 🐱 🚢 🎂 🐠", svg=f"""
+    "spell": dict(bg="#4A8E86", title="Spelling Splash", sub="Spelling for ages 5 to 10", emo="🔤 🐱 🚢 🎂 🐠", svg=f"""
       <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
       <g transform="rotate(-10 140 270)"><rect x="66" y="196" width="148" height="148" rx="26" fill="#ffd23f" stroke="{INK}" stroke-width="12"/><text x="140" y="306" text-anchor="middle" font-family="B" font-size="120" fill="{INK}">c</text></g>
       <g><rect x="182" y="150" width="148" height="148" rx="26" fill="#ffd23f" stroke="{INK}" stroke-width="12"/><text x="256" y="262" text-anchor="middle" font-family="B" font-size="120" fill="{INK}">a</text></g>
       <g transform="rotate(10 372 270)"><rect x="298" y="196" width="148" height="148" rx="26" fill="#ffd23f" stroke="{INK}" stroke-width="12"/><text x="372" y="306" text-anchor="middle" font-family="B" font-size="120" fill="{INK}">t</text></g>
       <circle cx="140" cy="410" r="16" fill="#fff" opacity=".8"/><circle cx="196" cy="438" r="10" fill="#fff" opacity=".8"/><circle cx="372" cy="420" r="13" fill="#fff" opacity=".8"/>"""),
-    "lingo": dict(bg="#7a4fd8", title="Lingo Lagoon", sub="Words in 5 languages, ages 5 to 12", emo="🗣️ 🐶 🍎 🎨 🏠", svg=f"""
+    "lingo": dict(bg="#7E6699", title="Lingo Lagoon", sub="Words in 5 languages, ages 5 to 12", emo="🗣️ 🐶 🍎 🎨 🏠", svg=f"""
       <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
       <path d="M70 120 h230 a30 30 0 0 1 30 30 v90 a30 30 0 0 1 -30 30 h-150 l-50 44 v-44 h-30 a30 30 0 0 1 -30 -30 v-90 a30 30 0 0 1 30 -30 z" fill="#ffd23f" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>
       <text x="185" y="228" text-anchor="middle" font-family="B" font-size="82" fill="{INK}">Hallo!</text>
       <path d="M212 270 h230 a30 30 0 0 1 30 30 v80 a30 30 0 0 1 -30 30 h-30 v44 l-50 -44 h-150 a30 30 0 0 1 -30 -30 v-80 a30 30 0 0 1 30 -30 z" fill="#ffffff" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>
       <text x="327" y="370" text-anchor="middle" font-family="B" font-size="82" fill="{INK}">Hola!</text>"""),
-    "clock": dict(bg="#e8920c", title="Clock Cove", sub="Telling the time, ages 6 to 10", emo="🕰️ ☀️ 🌙 🚌 ⏱️", svg=f"""
+    "clock": dict(bg="#B98330", title="Clock Cove", sub="Telling the time, ages 6 to 10", emo="🕰️ ☀️ 🌙 🚌 ⏱️", svg=f"""
       <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
       <circle cx="256" cy="262" r="170" fill="#ffffff" stroke="{INK}" stroke-width="14"/>
       {''.join(f'<line x1="{256 + 150 * __import__("math").sin(i * 0.5236):.1f}" y1="{262 - 150 * __import__("math").cos(i * 0.5236):.1f}" x2="{256 + 128 * __import__("math").sin(i * 0.5236):.1f}" y2="{262 - 128 * __import__("math").cos(i * 0.5236):.1f}" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>' for i in range(12))}
       <line x1="256" y1="262" x2="190" y2="200" stroke="#ff7a1a" stroke-width="22" stroke-linecap="round"/>
       <line x1="256" y1="262" x2="352" y2="160" stroke="#2f5bea" stroke-width="14" stroke-linecap="round"/>
       <circle cx="256" cy="262" r="16" fill="{INK}"/>"""),
-    "sort": dict(bg="#2f9e5b", title="Science Sort", sub="Sort, think and explain, ages 6 to 12", emo="🔬 🐘 🧲 🧊 🦁", svg=f"""
+    "sort": dict(bg="#4F8A66", title="Science Sort", sub="Sort, think and explain, ages 6 to 12", emo="🔬 🐘 🧲 🧊 🦁", svg=f"""
       <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
       <rect x="72" y="300" width="160" height="130" rx="20" fill="#ffd23f" stroke="{INK}" stroke-width="12"/>
       <rect x="280" y="300" width="160" height="130" rx="20" fill="#4fc3ff" stroke="{INK}" stroke-width="12"/>
