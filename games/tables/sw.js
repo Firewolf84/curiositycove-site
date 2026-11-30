@@ -1,5 +1,5 @@
 // Times Table Tide offline support (built by tools/build_games.py)
-const CACHE = "cc-tables-47f4f2ad9a";
+const CACHE = "cc-tables-96c3c3555d";
 const VOICE = "cc-tables-voice";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "../../play/fonts/Baloo2-700.ttf", "../../play/fonts/Baloo2-800.ttf", "../../play/fonts/Nunito-400.ttf", "../../play/fonts/Nunito-700.ttf", "../../play/fonts/Nunito-800.ttf"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

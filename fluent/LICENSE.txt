@@ -1,0 +1,4 @@
+Fluent Emoji (flat) by Microsoft Corporation, MIT License.
+https://github.com/microsoft/fluentui-emoji
+Packaged by @lobehub/fluent-emoji-flat (MIT).
+Note: the medium-light (1F3FC) and medium (1F3FD) skin-tone files are swapped back here; the package has them the wrong way round.
