@@ -296,12 +296,21 @@ function say(parts, done) {
   })();
 }
 function playBuf(buf, cb) { var c = actx(); if (!c) return cb(); try { var s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = function () { if (voxSrc === s) voxSrc = null; setTimeout(cb, 220); }; voxSrc = s; s.start(0); } catch (e) { cb(); } }
-var TTS_LANG = { af: 'af', es: 'es', fr: 'fr', pt: 'pt', zh: 'zh' };
+/* a device voice only reads its own language: best variety first (zh-CN before zh-TW, never Cantonese), joke voices last */
+var VPREF = { af: ['af-za', 'af'], es: ['es-es', 'es-mx', 'es-us', 'es'], fr: ['fr-fr', 'fr-ca', 'fr-be', 'fr'], pt: ['pt-pt', 'pt-br', 'pt'], zh: ['zh-cn', 'cmn-cn', 'cmn-hans-cn', 'zh-sg', 'zh-tw', 'zh', 'cmn'] };
+var VJOKE = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|pipe organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|fred|kathy)\b/i;
+function langVoice(code) {
+  try { var vs = speechSynthesis.getVoices(), prefs = VPREF[code] || [code];
+    for (var i = 0; i < prefs.length; i++) { var p = prefs[i], c = vs.filter(function (x) { var l = String(x.lang || '').replace(/_/g, '-').toLowerCase(); return (l === p || l.indexOf(p + '-') === 0) && !(code === 'zh' && /hk|yue|-mo\b/.test(l)); });
+      if (c.length) { c.sort(function (a, b) { return (VJOKE.test(a.name) ? 1 : 0) - (VJOKE.test(b.name) ? 1 : 0); }); return c[0]; } }
+  } catch (e) {}
+  return null;
+}
 function ttsSpeak(t, cb) {
   if (!window.speechSynthesis) return cb && cb();
   var m = /^(af|es|fr|pt|zh):(.*)$/.exec(t), v = ttsVoice, lang = v ? v.lang : 'en-GB';
   if (m) { /* a word in another language: only a voice for that language may read it */
-    t = m[2]; v = null; try { var re = new RegExp('^' + TTS_LANG[m[1]] + '([-_]|$)', 'i'); v = speechSynthesis.getVoices().filter(function (x) { return re.test(x.lang); })[0] || null; } catch (e) {}
+    t = m[2]; v = langVoice(m[1]);
     if (!v) return cb && cb(); lang = v.lang;
   }
   try { var u = new SpeechSynthesisUtterance(t), fired = false; if (v) u.voice = v; u.lang = lang; u.rate = 0.9; u.onend = u.onerror = function () { if (!fired) { fired = true; if (cb) cb(); } }; speechSynthesis.speak(u); } catch (e) { if (cb) cb(); }

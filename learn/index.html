@@ -137,9 +137,18 @@ const P = () => S.profiles.find(p => p.id === S.active) || (typeof syKid === 'fu
 let voices = [];
 const loadVoices = () => { try { voices = speechSynthesis.getVoices() || []; } catch (e) {} };
 if ('speechSynthesis' in window) { loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {} }
+/* v52: a device voice is only used for its own language (never an English voice reading Afrikaans, never Cantonese for
+   Mandarin); within a language the best variety comes first and joke voices (Bells, Grandpa, Zarvox…) are skipped */
+const VOICE_PREFS = { af: ['af-za', 'af'], es: ['es-es', 'es-mx', 'es-us', 'es'], fr: ['fr-fr', 'fr-ca', 'fr-be', 'fr-ch', 'fr'], pt: ['pt-pt', 'pt-br', 'pt'], zh: ['zh-cn', 'cmn-cn', 'cmn-hans-cn', 'zh-sg', 'zh-tw', 'cmn-hant-tw', 'zh', 'cmn'], en: ['en-za', 'en-gb', 'en-au', 'en-ie', 'en-nz', 'en-us', 'en'] };
+const VOICE_JOKE = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|pipe organ|ralph|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|fred|kathy)\b/i;
+const vLang = v => String((v && v.lang) || '').replace(/_/g, '-').toLowerCase();
+const vScore = v => { const n = (v.name || '') + ' ' + (v.voiceURI || ''); return (VOICE_JOKE.test(v.name || '') || /eloquence|speech\.synthesis\.voice\./i.test(v.voiceURI || '') ? -10 : 0) + (/premium|enhanced|natural|neural|google|siri/i.test(n) ? 3 : 0) + (/compact/i.test(n) ? -1 : 0); };
 const voiceFor = lang => {
-  const prefs = ['af', 'es', 'fr', 'zh', 'pt'].includes(lang) ? [lang] : ['en-za', 'en-gb', 'en-au', 'en-us', 'en'];
-  for (const p of prefs) { const v = voices.find(x => (x.lang || '').replace('_', '-').toLowerCase().startsWith(p)); if (v) return v; }
+  const prefs = VOICE_PREFS[lang] || [String(lang || '').toLowerCase()];
+  for (const p of prefs) {
+    const c = voices.filter(x => { const l = vLang(x); return (l === p || l.indexOf(p + '-') === 0) && !(lang === 'zh' && /hk|yue|-mo\b/.test(l)); });
+    if (c.length) return c.slice().sort((a, b) => vScore(b) - vScore(a))[0];
+  }
   return null;
 };
 const hasAf = () => !!voiceFor('af');
@@ -5220,7 +5229,7 @@ function teachPagesView(a, head, next, skip, N) {
   ctx.chk = ctx.chk || {}; ctx.exs2 = ctx.exs2 || {};
   const c = pg.c ? pg.c.split('|') : null; if (c && !ctx.chk[i]) ctx.chk[i] = { order: shuffle(c.slice(1)), wrong: [], done: false };
   const st = ctx.chk[i], v = (typeof pg.v === 'function' ? pg.v() : (pg.v || '')) || ((typeof illFor === 'function' && illFor(a)[i]) ? ilBox(illFor(a)[i]) : '');
-  const spk = a.id + ':' + i; if (ctx._sp !== spk) { ctx._sp = spk; setTimeout(() => { if (screen === 'teach' && ctx._sp === spk) { const L = SUBJ_LANG[a.s]; voxSay(L ? voxMix(pg.t, L).concat(c ? voxMix(c[0], L) : []) : [[pg.t, 'en']].concat(c ? [[c[0], 'en']] : [])); } }, 350); }
+  const spk = a.id + ':' + i; if (ctx._sp !== spk) { ctx._sp = spk; setTimeout(() => { if (screen === 'teach' && ctx._sp === spk) voxSay([[pg.t, 'en']].concat(c ? [[c[0], 'en']] : [])); }, 350); }
   const dots = `<div class="dots">${pages.map((_, j) => `<i class="${j < i ? 'done' : j === i ? 'on' : ''}"></i>`).join('')}</div>`;
   const ex = pg.ex ? `<div class="card" style="border-left:6px solid var(--sea)"><h3 style="margin-top:0">✏️ Worked example</h3><p class="story" style="margin:0">${mdT(pg.ex.q)}</p>${ctx.exs2[i] ? `<ol style="margin:8px 0 0;padding-left:22px">${pg.ex.s.map(x => `<li style="margin:4px 0">${mdT(x)}</li>`).join('')}</ol><p style="margin:6px 0 0"><b>Answer: ${mdT(pg.ex.a)}</b></p>` : `<div style="margin-top:8px">${BTN('tp-ex', 'Show me the steps')}</div>`}</div>` : '';
   const chk = c ? `<div class="card"><h3 style="margin-top:0">🤔 Check you understood</h3><p class="story" style="margin:0 0 8px">${mdT(c[0])}</p><div class="opts text">${st.order.map((o, j) => `<button class="opt ${st.done && o === c[1] ? 'ok' : ''} ${st.wrong.includes(o) ? 'no' : ''}" data-act="tp-chk" data-v="${esc(o)}" ${st.done || st.wrong.includes(o) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>${st.wrong.length && !st.done ? `<div class="banner">💡 ${mdT(pg.h2 || 'Not quite. Read the explanation above again, then try another answer.')}</div>` : ''}${st.done ? `<p class="story" style="margin:8px 0 0">${st.wrong.length ? '👍 Now you know.' : '🌟 Correct!'} ${pg.ce ? mdT(pg.ce) : ''}</p>` : ''}</div>` : '';
@@ -6694,7 +6703,7 @@ function viewParent() {
   <label class="choice" style="margin-top:6px;cursor:pointer"><input type="radio" name="s-mode" value="free" ${p.mode !== 'structured' ? 'checked' : ''} style="width:22px;height:22px"><span><b>🗺️ Unstructured (explore)</b><br><span class="small mut">The whole year's syllabus is open. Your child picks any lesson, in any order, in their own time.</span></span></label>
   <label class="choice" style="cursor:pointer"><input type="radio" name="s-mode" value="structured" ${p.mode === 'structured' ? 'checked' : ''} style="width:22px;height:22px"><span><b>🧭 Structured (guided path)</b><br><span class="small mut">Lessons follow the lesson plan, term by term. Each one unlocks when the one before it is completed.</span></span></label>
   <label class="row small" style="margin-top:14px"><input type="checkbox" id="s-sound" ${S.sound ? 'checked' : ''} style="width:24px;height:24px"> Sound effects</label>
-  <label class="row small" style="margin-top:8px"><input type="checkbox" id="s-voice" ${S.voice !== false ? 'checked' : ''} style="width:24px;height:24px"> Read aloud (voice for lessons, videos and questions)</label><p class="small mut" style="margin:4px 0 0 32px">Recorded with free, open-source voices: Kokoro (Apache 2.0) and, for Afrikaans, Mimic 3 (CC BY-SA 4.0).</p>
+  <label class="row small" style="margin-top:8px"><input type="checkbox" id="s-voice" ${S.voice !== false ? 'checked' : ''} style="width:24px;height:24px"> Read aloud (voice for lessons, videos and questions)</label><p class="small mut" style="margin:4px 0 0 32px">Every language is read by its own free, open-source voice, the same on iPads, Android, computers and Chromebooks: Kokoro (Apache 2.0) for English, Spanish, French, Portuguese and Mandarin, and Mimic 3 (CC BY-SA 4.0) for Afrikaans. A word is never read by another language's voice: if something has no recording yet, only a device voice for that same language may read it.</p>
   <button class="btn" data-act="s-save">Save settings</button>${afvBox()}</div>
   <button class="btn coral" data-act="planner">🗓️ Parent planner: week, term and year</button><button class="btn coral" data-act="plans">📚 Lesson plans for every subject</button>
   <div class="card"><h3>Level finder</h3><p class="small mut" style="margin:4px 0 0">The same level (${ageOf(p.grade)}) in every curriculum:</p><table>${Object.values(CUR).map(x => `<tr><td>${x.flag} ${x.name}</td><td class="n">${x.grades[p.grade]}</td></tr>`).join('')}</table></div>
@@ -6949,7 +6958,7 @@ XVIEWS.video = () => {
   </div>
   <div style="display:flex;margin:10px 0 6px">${segs}</div>
   <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center">${cb('vid-prev', '⏮', 'Previous part')}${cb('vid-play', VID.playing ? '⏸ Pause' : VID.done ? '↻ Watch again' : '▶ Play', 'Play or pause')}${cb('vid-next', '⏭', 'Next part')}${cb('vid-rate', VID.rate + '×', 'Speed')}${cb('vid-voice', voxOn() ? '🔊 Voice on' : '🔇 Voice off', 'Narration')}<span class="small mut" style="margin-left:auto">${mmss(el)} / ${mmss(VID.total)}</span></div>
-  <p class="small mut" style="margin:8px 0">Captions are always shown, so the video works with the sound off too. Voice: Emma, a free open-source voice, where recorded, otherwise this device's voice. Grown-ups can pause at any time to talk it through.</p>
+  <p class="small mut" style="margin:8px 0">Captions are always shown, so the video works with the sound off too. Voices: free open-source voices, each language in its own voice (Emma for English, a native voice for Afrikaans, Spanish, French, Portuguese and Mandarin). Grown-ups can pause at any time to talk it through.</p>
   <button class="btn coral" data-act="vid-quiz">🚀 Start the questions</button><button class="btn alt" data-act="start" data-id="${a.id}">🏫 Back to the step-by-step lesson</button>`;
 };
 EXT['vid-open'] = b => { vidStop(); const a = actBy(b.dataset.id) || ctx.act || (run && run.act); VID = null; go('video', { act: a }); VID.playing = true; render(); vidStep(); };
@@ -7018,6 +7027,11 @@ const lexBuild = () => { LEX = {}; const F = l => (LEX[l] = LEX[l] || { f: new S
       if (LANG_NAME_RE.test(q)) { [ans, ...wr].forEach(x => addF(l, x)); if (qq) addE(l, qq); }
       else if (/\bmeans?…?\s*$|means…/i.test(q) && qq) { addF(l, qq); [ans, ...wr].forEach(x => addE(l, x)); } } }
   if (typeof AF !== 'undefined') for (const k in AF) for (const [w, , e] of AF[k]) { addF('af', w); addE('af', e); }
+  /* v52: in a language lesson, "potlood (pencil)" / "Las frutas (Fruit)" means the words before the brackets are that language's */
+  try { for (const a of ACTS) { const l = SUBJ_LANG[a.s], T = TEACH[a.id]; if (!l || l === 'zh') continue;
+    const tm = String(a.t || '').match(/^(.+?) \(([^()]+)\)$/); if (tm) { addF(l, tm[1]); addE(l, tm[2]); } // titles: "In die klaskamer (In the classroom)"
+    if (T && T.pages) for (const pg of T.pages) String(plainT(pg.t)).replace(/([A-Za-zÀ-ɏ'’\-]+(?: [A-Za-zÀ-ɏ'’\-]+){0,3}) \(([^()]{1,40})\)/g, (m, f, e) => {
+      const w = f.split(' '); while (w.length && EN_SET.has(w[0].toLowerCase())) w.shift(); if (w.length) { addF(l, w.join(' ')); addE(l, e); } return m; }); } } catch (e) { }
   for (const L of Object.values(LEX)) for (const w of EN_SET) L.e.add(w); };
 const isEn = (t, l) => { if (!LEX) lexBuild(); const w = lexWords(t); if (!w.length) return true; if (/[一-鿿]/.test(t)) return false;
   const L = LEX[l] || { f: new Set(), e: EN_SET }; let en = 0, fx = 0;
@@ -7030,7 +7044,7 @@ const voxMix = (t, l) => { t = String(t || ''); const out = [], re = /["“]([^"
   if (LANG_NAME_RE.test(t)) return [[t, 'en']];
   while ((m = re.exec(t))) { any = true; if (m.index > i) { const x = t.slice(i, m.index); out.push([x, !/[a-z]/i.test(x) || isEnStrict(x, l) ? 'en' : l]); } const seg = m[1] || m[2]; out.push([seg, /^\s*means?\b|^\s*beteken/i.test(t.slice(re.lastIndex)) || !isEnStrict(seg, l) ? l : 'en']); i = re.lastIndex; }
   if (l === 'zh') { const z = []; String(t).replace(/\s*\([^)]*\)/g, '').split(/([\u4e00-\u9fff，。！？、…]+)/).forEach(x => { if (!/\S/.test(x)) return; z.push([x, /[\u4e00-\u9fff]/.test(x) ? 'zh' : 'en']); }); if (!any && z.length) return z; }
-  if (!any) { const pm = t.match(/^\s*(Choose|Complete|Fill in|Kies|Voltooi)\s*:\s*/i); if (pm && t.length > pm[0].length) return [[pm[0], 'en'], [t.slice(pm[0].length), l]]; return [[t, isEnStrict(t, l) ? 'en' : l]]; }
+  if (!any) { const pm = t.match(/^\s*(Choose|Complete|Fill in|Answer|Kies|Voltooi|Antwoord)\s*:\s*/i); if (pm && t.length > pm[0].length) return [[pm[0], l === 'af' && /^\s*(Kies|Voltooi|Antwoord)/i.test(pm[0]) ? 'af' : 'en'], [t.slice(pm[0].length), l]]; return [[t, isEnStrict(t, l) ? 'en' : l]]; }
   if (i < t.length && /[a-z0-9]/i.test(t.slice(i))) out.push([t.slice(i), 'en']);
   return out.filter(p => /\S/.test(p[0])); };
 const qSay = (q, a) => { const l = a && SUBJ_LANG[a.s]; if (l && q && q.form === 'rev' && q.options) return [[String(q.say || ''), 'en']].concat(q.options.map(o => [voxLT(o.html), l])); if (!l || !q || !/^(mc|tf):/.test(q.form || '')) return q && q.say;
@@ -7040,6 +7054,37 @@ const qSay = (q, a) => { const l = a && SUBJ_LANG[a.s]; if (l && q && q.form ===
   if (tf) { const c = body.slice(body.lastIndexOf('|') + 1); parts.push([c, optL(c)]); return parts; }
   if (q.text !== false && q.options) q.options.forEach(o => { const t = voxLT(o.html); if (t && /[a-z0-9À-ɏ一-鿿]/i.test(t)) parts.push([t, optL(t)]); });
   return parts; };
+/* v52: one place decides which voice reads each part. In a language lesson every English part is checked again:
+   quoted/bold words, "The answer is …" answers and words that only exist in that language go to the language's own voice. */
+const voxCtxLang = () => { try { const a = (screen === 'quiz' || screen === 'reteach' || screen === 'result') ? run && (run.rtAct || run.act) : (screen === 'teach' || screen === 'learn' || screen === 'video') ? ctx.act : null; return (a && SUBJ_LANG[a.s]) || null; } catch (e) { return null; } };
+let EN_VOCAB = null;
+const enVocab = () => { if (EN_VOCAB) return EN_VOCAB; EN_VOCAB = new Set(EN_SET);
+  try { for (const a of ACTS) { if (SUBJ_LANG[a.s]) continue; const T = TEACH[a.id]; if (T && T.pages) for (const pg of T.pages) lexWords(plainT(pg.t)).forEach(w => EN_VOCAB.add(w)); } } catch (e) { }
+  return EN_VOCAB; };
+const voxAnsRe = /^((?:So )?[Tt]he answer is:? )(.+?)(\.?)(\s+Now it is your turn!)?$/;
+/* base 'en': an English part; words that only exist in language L (and the words between them) go to L's voice, or the
+   whole part when most words are L's. base L: a part tagged L that is mostly English words goes back to English. */
+const voxForeign = (t, L, base) => { if (!LEX) lexBuild(); const X = LEX[L]; t = String(t); base = base || 'en'; if (!X || L === 'zh' || !/[a-zà-ɏ]/i.test(t)) return [[t, base]];
+  const V = enVocab(), toks = t.split(/(\s+)/), cls = toks.map(w => { const k = (w.toLowerCase().match(/[a-zà-ɏ']+/g) || []).join(''); if (!k) return ''; if (EN_SET.has(k) && !(EN_SKIP[L] || /^$/).test(k)) return 'E'; const f = X.f.has(k), e = X.e.has(k) || V.has(k); return f && !e ? 'F' : e && !f ? 'E' : 'A'; });
+  const nF = cls.filter(c => c === 'F').length, nE = cls.filter(c => c === 'E').length;
+  if (base === 'en') { if (!nF) return [[t, 'en']]; if (nF > nE) return [[t, L]]; }
+  else { if (nE <= nF) return [[t, L]]; if (!nF) return [[t, 'en']]; }
+  const lg = []; let prev = null; for (let i = 0; i < toks.length; i++) { if (cls[i] === 'F' || cls[i] === 'E') prev = cls[i]; lg[i] = prev; }
+  for (let i = 0; i < toks.length; i++) { if (cls[i] !== 'A' || lg[i] === 'F') continue; let j = i; while (j < toks.length && (cls[j] === 'A' || cls[j] === '')) j++;
+    if (cls[j] !== 'F') continue; const before = toks.slice(0, i).join('').trim(); if (/^[A-ZÀ-Þ]/.test(toks[i]) || !before || /[:;,("“(—–-]$/.test(before) || (j === i + 2 && toks[i].replace(/[^A-Za-zÀ-ɏ]/g, '').length <= 3)) for (let k = i; k < j; k++) lg[k] = 'F'; }
+  /* a gloss in brackets with no foreign word in it is English: "skêr (scissors)" */
+  for (let i = 0; i < toks.length; i++) { if (!/^\(/.test(toks[i])) continue; let j = i; while (j < toks.length && !/\)/.test(toks[j])) j++;
+    if (j < toks.length && !cls.slice(i, j + 1).includes('F')) for (let k = i; k <= j; k++) if (cls[k]) lg[k] = 'E'; }
+  let nxt = null; for (let i = toks.length - 1; i >= 0; i--) { if (cls[i] === 'F' || cls[i] === 'E') nxt = cls[i]; else if (!lg[i]) lg[i] = nxt || 'E'; }
+  const out = []; for (let i = 0; i < toks.length; i++) { const l = lg[i] === 'F' ? L : 'en'; if (out.length && (out[out.length - 1][1] === l || !/[a-zà-ɏ0-9]/i.test(toks[i]))) out[out.length - 1][0] += toks[i]; else out.push([toks[i], l]); }
+  return out.map(p => [p[0].trim(), p[1]]).filter(p => /[a-zà-ɏ0-9]/i.test(p[0])); };
+const voxTag = (parts, L) => { if (!parts) return []; if (typeof parts === 'string') parts = [[parts, 'en']];
+  if (!L) return parts.filter(p => p && p[0] && /\S/.test(p[0]));
+  const out = []; for (const p of parts) { if (!p || !p[0] || !/\S/.test(p[0])) continue; const t = String(p[0]), l = p[1] || 'en';
+    if (l !== 'en') { (l === L ? voxForeign(t, L, L) : [[t, l]]).forEach(r => out.push(r)); continue; }
+    const m = t.trim().match(voxAnsRe); if (m && !isEnStrict(m[2], L)) { out.push([m[1].trim(), 'en'], [m[2], L]); if (m[4]) out.push([m[4].trim(), 'en']); continue; }
+    for (const q of voxMix(t, L)) { if (q[1] === 'en' || q[1] === L) voxForeign(q[0], L, q[1]).forEach(r => out.push(r)); else out.push(q); } }
+  return out; };
 const voxBufs = {};
 try { fetch('voice/index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(j => { VOX = j || {}; VOX_ST = Object.keys(VOX).length ? 'ok' : 'none'; }).catch(() => { VOX_ST = 'none'; }); } catch (e) { }
 const voxOn = () => S.voice !== false;
@@ -7051,13 +7096,19 @@ const voxLoad = (h, cb) => { const b = voxBufs[h]; if (b && b.buf) return cb(b.b
   const e = voxBufs[h] = { buf: null, cbs: [cb] }, done = x => { e.buf = x; if (!x) delete voxBufs[h]; const l = e.cbs; e.cbs = []; l.forEach(f => f(x)); }, c = voxCtxGet();
   if (!c) return done(null);
   fetch('voice/' + h + '.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(a => c.decodeAudioData(a, x => done(x), () => done(null))).catch(() => done(null)); };
-const voxPrefetch = lines => { for (const l of lines) for (const s of voxSplit(l)) { const h = vhash(s); if (VOX[h] && !voxBufs[h]) voxLoad(h, () => {}); } };
+const voxPrefetch = lines => { const L = voxCtxLang(); for (const l of lines) for (const [t, lg] of voxTag(typeof l === 'string' ? [[l, 'en']] : l, L)) (lg === 'en' ? voxSplit(t) : [t]).forEach(x => { const h = lg === 'en' ? vhash(x) : vhash(lg + ':' + voxLT(x)); if (VOX[h] && !voxBufs[h]) voxLoad(h, () => {}); }); };
 const voxEnVoice = () => { const f = (re, nm) => voices.find(v => re.test(v.lang || '') && (!nm || nm.test(v.name))); return f(/en[-_]GB/i, /female|serena|kate|martha|libby|sonia|maisie|stephanie|susan|hazel/i) || f(/en[-_]IE/i) || f(/en[-_](GB|ZA|AU)/i) || voiceFor('en'); }; // British, like the recorded voice (Emma)
 function hush() { voxSeq++; try { if (voxSrc) voxSrc.stop(); } catch (e) { } voxSrc = null; try { speechSynthesis.cancel(); } catch (e) { } }
+const VOX_MISS = []; // lines that had no recording and no voice for their language on this device (tests read this)
 function voxTTS(text, lang, done) {
   if (!('speechSynthesis' in window)) return done();
+  if (!voices.length) loadVoices();
+  const v = lang === 'en' ? voxEnVoice() : voiceFor(lang);
+  /* v52: no voice for this language on this device: say nothing rather than read it with another language's voice
+     (English may use the device's default voice while the voice list is still loading) */
+  if (!v && (lang !== 'en' || voices.length)) { if (VOX_MISS.length < 300) VOX_MISS.push(lang + ':' + text); return done(); }
   let fin = false; const end = () => { if (!fin) { fin = true; done(); } };
-  try { const u = new SpeechSynthesisUtterance(text), v = lang === 'en' ? voxEnVoice() : voiceFor(lang); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = { af: 'af-ZA', es: 'es-ES', fr: 'fr-FR', zh: 'zh-CN', pt: 'pt-PT' }[lang] || 'en-GB';
+  try { const u = new SpeechSynthesisUtterance(text); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
     u.rate = lang === 'en' ? 0.95 : 0.8; u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 1500 + text.length * 120); } catch (e) { end(); }
 }
 function voxOne(text, lang, done) {
@@ -7074,7 +7125,8 @@ function voxSay(parts, done) {
   hush(); const my = voxSeq; done = done || (() => {});
   if (!voxOn() || !parts) return done();
   if (typeof parts === 'string') parts = [[parts, 'en']];
-  const q = []; for (const [t, l] of parts) { if (!t) continue; if ((l || 'en') === 'en') voxSplit(t).forEach(s => q.push([s, 'en'])); else q.push([String(t), l]); }
+  parts = voxTag(parts, voxCtxLang());
+  const q = [], said = x => /[0-9A-Za-zÀ-ɏ\u4e00-\u9fff]/.test(x); for (const [t, l] of parts) { if (!t || !said(t)) continue; if ((l || 'en') === 'en') voxSplit(t).forEach(s => { if (said(s)) q.push([s, 'en']); }); else q.push([String(t), l]); }
   for (const [t, l] of q) { const h = l === 'en' ? vhash(t) : vhash(l + ':' + voxLT(t)), own = l === 'af' && typeof afvPrefer === 'function' && afvPrefer(); if (VOX[h] && !own && !voxBufs[h]) voxLoad(h, () => {}); else if ((own || !VOX[h]) && l === 'af' && typeof afvPre === 'function') afvPre(t, l, h); }
   const next = i => { if (my !== voxSeq) return; if (i >= q.length) return done(); voxOne(q[i][0], q[i][1], () => { if (my === voxSeq) setTimeout(() => next(i + 1), 220); }); };
   next(0);
@@ -7091,8 +7143,24 @@ const voxLinesFor = a => { const out = [], T = TEACH[a.id];
   if (T) { if (T.alt) out.push(T.alt); if (T.xt) out.push(T.xt); if (T.mistake) out.push(T.mistake); }
   return out; };
 const VOX_FIXED = ['Read aloud is on.', 'Nearly! Try again.', 'Brilliant! You got it.', 'Good thinking! Now you know how.', 'Here is the answer. Look carefully.', 'Now it is your turn!', 'That one was tricky. Let\'s slow down and look at the idea differently.', 'Correct!', 'Not quite. Read the explanation above again, then try another answer.', 'Use the buttons to change the picture and watch what happens.'];
-const voxAllLines = filter => { const set = {}; const add = t => voxSplit(t).forEach(s => { set[vhash(s)] = s; });
-  VOX_FIXED.forEach(add); for (const a of ACTS) if (filter(a)) { const L = SUBJ_LANG[a.s]; voxLinesFor(a).forEach(t => { if (L) voxMix(t, L).forEach(p => { if (p[1] === 'en') add(p[0]); }); else add(t); }); } return set; };
+/* v52: everything a lesson can say, as the same parts the app passes to voxSay, so the recordings match what is played */
+const voxSourcesFor = a => { const out = [], T = TEACH[a.id], add = p => { if (p) out.push(typeof p === 'string' ? [[p, 'en']] : p); };
+  /* video lessons: in a language lesson the example and "your turn" scenes come from the question bank, so play the video
+     script many times to collect every line they can say (other subjects' examples use random numbers and stay unrecorded) */
+  const L = SUBJ_LANG[a.s], seen = new Set();
+  for (let k = 0; k < (L ? 14 : 1); k++) { try { for (const x of videoScript(a)) if (L || !/^(👀|✋)/.test(x.title)) x.lines.forEach(t => { if (!seen.has(t)) { seen.add(t); add(t); } }); } catch (e) { } }
+  if (T && T.pages) for (const pg of T.pages) { const c = pg.c ? pg.c.split('|') : null;
+    add([[pg.t, 'en']].concat(c ? [[c[0], 'en']] : [])); if (pg.ex) exLines(pg.ex).forEach(add);
+    if (pg.ce) add(pg.ce); if (c) add('The answer is ' + c[1] + '.'); if (pg.h2) add(pg.h2); }
+  if (T) { if (T.alt) add(T.alt); if (T.xt) add(T.xt); if (T.mistake) add(T.mistake); }
+  return out; };
+const voxQSources = (a, n) => { const out = []; for (let i = 0; i < n; i++) { let q; try { q = G[a.id](i); } catch (e) { continue; }
+  const p = qSay(q, a); if (p) out.push(typeof p === 'string' ? [[p, 'en']] : p); if (q && q.story && STORIES[q.story]) out.push([[STORIES[q.story].text, 'en']]); } return out; };
+const voxAllLines = filter => { const set = {}; const add = t => voxSplit(t).forEach(s => { if (/[0-9A-Za-zÀ-ɏ\u4e00-\u9fff]/.test(s)) set[vhash(s)] = s; });
+  VOX_FIXED.forEach(add); for (const a of ACTS) if (filter(a)) { const L = SUBJ_LANG[a.s];
+    if (!L) { voxLinesFor(a).forEach(add); continue; }
+    voxSourcesFor(a).concat(voxQSources(a, 300)).forEach(p => voxTag(p, L).forEach(([t, l]) => { if (l === 'en') add(t); })); }
+  return set; };
 
 /* ---------- v22: written answers with an answer checker ---------- */
 /* WQ[actId] = [{ q, model, pts: [[keywords, description], ...] }]; each point is worth 1 mark.
@@ -8893,9 +8961,8 @@ WA('s6_code_if', [
 /* v24: every phrase a language lesson says in its own language (used to build the recording list) */
 const voxLangLines = filter => { const set = {}, add = (t, l) => { t = voxLT(t); if (t && l !== 'en') set[vhash(l + ':' + t)] = l + ':' + t; };
   for (const a of ACTS) { const l = SUBJ_LANG[a.s]; if (!l || !filter(a)) continue;
-    for (let i = 0; i < 300; i++) { let q; try { q = G[a.id](i); } catch (e) { continue; } const p = qSay(q, a); if (Array.isArray(p)) p.forEach(([t, ll]) => add(t, ll)); }
+    voxSourcesFor(a).concat(voxQSources(a, 300)).forEach(p => voxTag(p, l).forEach(([t, ll]) => add(t, ll)));
     const T = TEACH[a.id]; if (T && T.pages) for (const pg of T.pages) {
-      voxMix(pg.t, l).forEach(([t, ll]) => add(t, ll)); if (pg.c) voxMix(pg.c.split('|')[0], l).forEach(([t, ll]) => add(t, ll));
       String(pg.v || '').replace(/data-t="([^"]*)" data-l="([a-z]+)"/g, (m, t, ll) => { add(t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'), ll); return m; }); } }
   return set; };
 /* v25: written answers for the new Physical Sciences and Life Sciences lessons */
