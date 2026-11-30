@@ -111,6 +111,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 4px;b
 @media print{.noprint{display:none!important}.printdoc{padding:0!important;font-size:12pt!important}}@media print{.top,.tabs,.btn,nav{display:none!important}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}body{background:#fff}}.brandh{margin:6px 0 0;text-align:center;line-height:0}.brandlogo{width:min(270px,66vw);height:auto;border-radius:26px;background:#FCF9F4}.brandlogo.small{width:min(170px,44vw)}
 .printbrand{display:none}@media print{.printbrand{display:block;border-bottom:3px solid #8EB599;padding-bottom:6px;margin-bottom:10px}.printbrand img{height:42px;width:auto}}
 img.fe{width:1.15em;height:1.15em;vertical-align:-.22em;display:inline-block;object-fit:contain}
+.tnans,.tnans *{font-size:15px!important;display:inline!important;margin:0!important}
 /* v57: printing on A4 and Letter */
 @page{margin:12mm 13mm}
 @media print{html,body{background:#fff!important;padding:0!important}#app{max-width:none!important;padding:0!important;min-height:0!important}.ws{border:0!important;border-radius:0!important;padding:0!important;margin:0!important;font-size:11.5pt!important;box-shadow:none!important}.ws h2{font-size:18pt!important}.ws img.fe{width:1.1em;height:1.1em}.ws>div,.ws table{break-inside:avoid}.ws [style*="break-before:page"]{height:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
@@ -5632,11 +5633,12 @@ XVIEWS.plans = () => {
     <div style="margin-top:10px;font-size:15px"><p><b>🎯 Objective:</b> ${esc(x.goal)}</p><p><b>📖 Key teaching points:</b></p><ul style="margin:0 0 8px;padding-left:20px">${sentencesOf(learnText(x.a)).map(s => `<li>${esc(s)}</li>`).join('')}</ul>
     ${(() => { const L = lessonNotes(x.a); return (L.words.length ? `<p><b>🔑 Key words:</b> ${L.words.map(esc).join(', ')}</p>` : '') + (L.facts.length ? `<p><b>📚 Key facts to cover:</b></p><ol style="margin:0 0 8px;padding-left:20px">${L.facts.slice(0, 8).map(f => `<li>${esc(f)}</li>`).join('')}</ol>` : '') + (L.exs.length ? `<p><b>✏️ Worked example:</b> ${stripH(L.exs[0].prompt)} → <b>${stripH(L.exs[0].ans)}</b></p>` : ''); })()}
     <p><b>☀️ Warm-up:</b> ${esc(x.N.hook)}</p><p><b>🌍 Real-life link:</b> ${esc(x.N.real)}</p><p><b>⚠️ Common mistake:</b> ${esc(x.N.mistake)}</p>
-    <p><b>🧰 Resources:</b> ${esc(x.N.res)}; Curiosity Cove activity "${esc(x.a.t)}".</p><p><b>🤝 Support:</b> ${esc(x.N.support)}</p><p><b>🚀 Extension:</b> ${esc(x.N.extend)}</p><p><b>🏠 Home practice:</b> ${homeTask(x.a, x.N, lessonNotes(x.a)).map(esc).join(' ')}</p><button class="btn alt" style="margin:6px 0 0" data-act="lnotes" data-id="${x.a.id}" data-from="plans">📄 Open full lesson notes</button>
+    <p><b>🧰 Resources:</b> ${esc(x.N.res)}; Curiosity Cove activity "${esc(x.a.t)}".</p><p><b>🤝 Support:</b> ${esc(x.N.support)}</p><p><b>🚀 Extension:</b> ${esc(x.N.extend)}</p><p><b>🏠 Home practice:</b> ${homeTask(x.a, x.N, lessonNotes(x.a)).map(esc).join(' ')}</p><button class="btn alt" style="margin:6px 0 0" data-act="lnotes" data-id="${x.a.id}" data-from="plans">📄 Open full lesson notes</button><button class="btn alt" style="margin:6px 0 0" data-act="tn-open" data-back="plans" data-id="${x.a.id}">🖨️ Print teaching notes</button>
     <p><b>💬 Reflection:</b> ${esc(x.N.talk)}</p><p style="margin-bottom:0"><b>✅ Assessment:</b> stars earned in the activity (3 stars = mastered), plus the term assessment in week 10.</p></div></details>`).join(''); }).join('')}
   <button class="btn" data-act="pl-copy">📋 Copy this subject's plan</button><p class="small mut" style="text-align:center">Paste it into a document or email to print.</p>`;
 };
 EXT['plans'] = () => go('plans', {});
+EXT['s-av'] = b => { const p = P(); if (!p) return; p.av = b.dataset.v; save(); document.querySelectorAll('[data-act="s-av"]').forEach(x => x.classList.toggle('on', x.dataset.v === p.av)); toast(p.av + ' saved'); };
 EXT['pl-sub'] = b => { ctx.ps = b.dataset.v; render(); };
 EXT['pl-copy'] = () => { const p = P(), C = CUR[p.cur], subs = SUBJ.filter(s => actsFor(s.id, p.grade).length && subjShown(s, p)), sid = ctx.ps || subs[0].id, plan = planFor(p, sid, true);
   const txt = [`Curiosity Cove lesson plan: ${sName(sid)}, ${C.grades[p.grade]} (${C.full})`, '', 'Lesson structure (about 40 minutes): ' + PLAN_STEPS.map(r => `${r[1]} ${r[0]}`).join(', '), '']
@@ -5825,20 +5827,33 @@ function viewStart() {
   <button class="btn" data-act="newchild">Let's start</button>${typeof syOn === 'function' && syOn() ? `<button class="btn alt" data-act="family">👪 Parents: ${syLinked() ? 'see your children\'s progress' : 'link this phone to your child\'s device'}</button>` : ''}<p class="small mut" style="text-align:center">Prototype · Grade 1 to matric, every core subject, with full lessons and assessments.</p>`;
 }
 
+/* v58: buddies that grow up with the child (picked after the year) */
+const AV_SETS = {
+  fp: ['🐬','🐢','🦀','🐙','🐳','🦭','🐠','🦩','🐧','🐰','🐶','🐱','🐼','🦁','🐸','🦄'],
+  ip: ['🦊','🐺','🦉','🦖','🐲','🦈','🐯','🦜','🦋','🐝','🚀','🤖','⚽','🎨','🧩','🪁'],
+  sp: ['🎧','🕹️','🛹','🏀','⚽','🎸','📷','🔭','🧪','💻','🦅','🐺','🌙','⚡','🔥','🌊'],
+  fet: ['🎓','📚','☕','🎧','💡','🌍','🧭','🎯','🏆','🌿','🎹','📈','🧬','✈️','🖋️','🌅'] };
+const AV_TITLE = { fp: 'Pick your sea buddy', ip: 'Pick your buddy', sp: 'Pick your avatar', fet: 'Pick your profile icon' };
+const avPhase = g => { g = +g || 0; return g <= 2 ? 'fp' : g <= 5 ? 'ip' : g <= 8 ? 'sp' : 'fet'; };
+const avInitial = n => { const c = String(n || '').trim().charAt(0).toUpperCase(); return /[A-Z]/.test(c) ? c : ''; };
+const avChoices = (g, name) => { const ph = avPhase(g), l = AV_SETS[ph].slice(), i = avInitial(name); if ((ph === 'sp' || ph === 'fet') && i) l.push(i); return l; };
+const avBtns = (list, cur, act) => list.map(a => `<button data-act="${act}" data-v="${a}" class="${cur === a ? 'on' : ''}"${/^[A-Z]$/.test(a) ? ' style="font-family:Fredoka,Nunito,sans-serif;font-weight:700;color:var(--sea)" aria-label="My initial ' + a + '"' : ''}>${a}</button>`).join('');
 function viewOnboard() {
   const o = onb, step = o.step;
-  const head = `<div class="top"><button class="back" data-act="onb-back" aria-label="Back">‹</button><h2>Step ${step + 1} of 4</h2></div><div class="dots">${[0,1,2,3].map(i => `<i class="${i < step ? 'done' : i === step ? 'on' : ''}"></i>`).join('')}</div>`;
+  const head = `<div class="top"><button class="back" data-act="onb-back" aria-label="Back">‹</button><h2>Step ${step + 1} of 5</h2></div><div class="dots">${[0,1,2,3,4].map(i => `<i class="${i < step ? 'done' : i === step ? 'on' : ''}"></i>`).join('')}</div>`;
   if (step === 0) {
-    const avs = ['🐬','🐢','🦀','🐙','🐳','🦭','🐠','🦩'];
     return head + `<h1 style="margin-top:16px">What's your name?</h1><input type="text" id="nm" maxlength="20" placeholder="First name" value="${esc(o.name || '')}" autocomplete="off" style="margin-top:14px">
-    <p class="sec">Pick your sea buddy</p><div class="avs">${avs.map(a => `<button data-act="av" data-v="${a}" class="${o.av === a ? 'on' : ''}">${a}</button>`).join('')}</div>
-    <button class="btn" data-act="onb-next">Next</button>`;
+    <button class="btn" data-act="onb-next" style="margin-top:16px">Next</button>`;
   }
   if (step === 1) return head + `<h1 style="margin-top:16px">Choose a curriculum</h1><p class="mut">You can switch any time. Skills carry over.</p>
     ${Object.entries(CUR).map(([k, c]) => `<button class="choice ${o.cur === k ? 'on' : ''}" data-act="cur" data-v="${k}"><span class="ic">${c.flag}</span><span><b>${c.full}</b><br><span class="small mut">${c.live ? 'Grades 1–12 · all core subjects' : 'Lessons for every year · Career Compass'}</span></span></button>`).join('')}
     <button class="btn" data-act="onb-next">Next</button>`;
   if (step === 2) { const c = CUR[o.cur]; return head + `<h1 style="margin-top:16px">Which year?</h1><p class="mut">${c.full}</p>
     ${c.grades.map((g, i) => `<button class="choice ${o.grade === i ? 'on' : ''}" data-act="grade" data-v="${i}"><span class="ic">${i < 3 ? '🌱' : i < 7 ? '🌿' : '🌳'}</span><span><b>${g}</b><br><span class="small mut">${ageOf(i)} · ${i <= 11 ? 'all subjects ready' : i <= 6 ? 'Maths ready · more coming' : 'Career Compass ready · lessons coming'}</span></span></button>`).join('')}
+    <button class="btn" data-act="onb-next">Next</button>`; }
+  if (step === 3) { const list = avChoices(o.grade, o.name), ph = avPhase(o.grade); if (list.indexOf(o.av) < 0) o.av = list[0];
+    return head + `<h1 style="margin-top:16px">${AV_TITLE[ph]}</h1><p class="mut">${ph === 'fp' ? 'Who will swim with you while you learn?' : ph === 'ip' ? 'Choose the buddy that suits you best.' : 'This shows next to your name. You can change it later in the Grown-ups corner.'}</p>
+    <div class="avs">${avBtns(list, o.av, 'av')}</div>
     <button class="btn" data-act="onb-next">Next</button>`; }
   return head + `<h1 style="margin-top:16px">What do you want to be?</h1><p class="mut">Pick a dream job. You can change it whenever you like.</p>
     <div class="avs" style="grid-template-columns:repeat(2,minmax(0,1fr))">${CAREERS.slice(0, 12).concat(o.goal && CAREERS.findIndex(c => c.id === o.goal) >= 12 ? [careerBy(o.goal)] : []).map(c => `<button data-act="goal" data-v="${c.id}" class="${o.goal === c.id ? 'on' : ''}" style="font-size:16px;font-weight:800;display:flex;gap:8px;align-items:center;justify-content:flex-start;padding:10px"><span style="font-size:30px">${c.ic}</span>${c.n}</button>`).join('')}
@@ -5879,9 +5894,11 @@ const sig = q => String(q.form || '') + '|' + String(q.prompt) + '|' + String(q.
 function genSet(id, n, avoid) { const out = [], seen = new Set(); let tries = 0;
   while (out.length < n && tries < n * 40) { tries++; const q = G[id](out.length), k = sig(q); if (seen.has(k) || (avoid && avoid.has(k) && tries < n * 20)) continue; seen.add(k); out.push({ ...q, skill: id }); }
   while (out.length < n) out.push({ ...G[id](out.length), skill: id }); return out; }
+const QN_PHASE = { fp: 10, ip: 12, sp: 15, fet: 20 };
 function startQuiz(act, mode = 'practice', qs = null) {
-  const n = act.type === 'story' ? 5 : 10, p0 = P();
-  qs = qs || genSet(act.id, n, new Set(((p0 && p0.recent) || {})[act.id] || []));
+  const p0 = P(), n = act.type === 'story' ? 5 : QN_PHASE[avPhase(act.g || 0)] || 10;
+  if (!qs) { qs = genSet(act.id, n, new Set(((p0 && p0.recent) || {})[act.id] || []));
+    if (n > 10) { const ss = new Set(), u = qs.filter(q => { const k = sig(q); if (ss.has(k)) return false; ss.add(k); return true; }); qs = u.length >= 10 ? u : qs.slice(0, 10); } }
   run = { act, mode, qs, i: 0, correct: 0, first: true, t0: Date.now(), bySubj: {} };
   go('quiz');
   setTimeout(() => { if (run && !(run.qs[0].story && !run.storyHeard)) speakQ(); }, 350);
@@ -6710,6 +6727,8 @@ function viewParent() {
   <label class="small mut">Curriculum (switch any time, skills carry over)</label><select id="s-cur">${Object.entries(CUR).map(([k, v]) => `<option value="${k}" ${k === p.cur ? 'selected' : ''}>${v.flag} ${v.full}</option>`).join('')}</select>
   <label class="small mut" style="display:block;margin-top:10px">Year</label><select id="s-grade">${c.grades.map((g, i) => `<option value="${i}" ${i === p.grade ? 'selected' : ''}>${g} (${ageOf(i)})</option>`).join('')}</select>
   <label class="small mut" style="display:block;margin-top:10px">Second language (elective)</label><select id="s-lang2">${L2_OPTS.map(([k, n, ic]) => `<option value="${k}" ${k === lang2Of(p) ? 'selected' : ''}>${ic} ${n}</option>`).join('')}</select>
+  <label class="small mut" style="display:block;margin-top:10px">${AV_TITLE[avPhase(p.grade)].replace('Pick', 'Change')}</label><div class="avs" style="margin-top:6px">${avBtns(avChoices(p.grade, p.name), p.av, 's-av')}</div>${avChoices(p.grade, p.name).indexOf(p.av) < 0 ? `<p class="small mut" style="margin:6px 0 0">Current: <span style="font-size:22px">${p.av}</span> (from a younger age group). Pick a new one above.</p>` : ''}
+  <details style="margin-top:6px"><summary class="small mut" style="cursor:pointer">Show buddies for other ages</summary><div class="avs" style="margin-top:6px">${avBtns(['fp', 'ip', 'sp', 'fet'].filter(x => x !== avPhase(p.grade)).flatMap(x => AV_SETS[x]).filter((v, i, a) => a.indexOf(v) === i), p.av, 's-av')}</div></details>
   <label class="small mut" style="display:block;margin-top:10px">Dream job</label><select id="s-goal"><option value="">Not sure yet</option>${CAREERS.map(x => `<option value="${x.id}" ${x.id === p.goal ? 'selected' : ''}>${x.ic} ${x.n}</option>`).join('')}</select>
   <label class="small mut" style="display:block;margin-top:14px">Learning approach</label>
   <label class="choice" style="margin-top:6px;cursor:pointer"><input type="radio" name="s-mode" value="free" ${p.mode !== 'structured' ? 'checked' : ''} style="width:22px;height:22px"><span><b>🗺️ Unstructured (explore)</b><br><span class="small mut">The whole year's syllabus is open. Your child picks any lesson, in any order, in their own time.</span></span></label>
@@ -6717,7 +6736,7 @@ function viewParent() {
   <label class="row small" style="margin-top:14px"><input type="checkbox" id="s-sound" ${S.sound ? 'checked' : ''} style="width:24px;height:24px"> Sound effects</label>
   <label class="row small" style="margin-top:8px"><input type="checkbox" id="s-voice" ${S.voice !== false ? 'checked' : ''} style="width:24px;height:24px"> Read aloud (voice for lessons and questions)</label><p class="small mut" style="margin:4px 0 0 32px">Every language is read by its own free, open-source voice, the same on iPads, Android, computers and Chromebooks: Kokoro (Apache 2.0) for English, Spanish, French, Portuguese and Mandarin, and Mimic 3 (CC BY-SA 4.0) for Afrikaans. A word is never read by another language's voice: if something has no recording yet, only a device voice for that same language may read it.</p>
   <button class="btn" data-act="s-save">Save settings</button>${afvBox()}</div>
-  <button class="btn coral" data-act="planner">🗓️ Parent planner: week, term and year</button><button class="btn coral" data-act="plans">📚 Lesson plans for every subject</button>
+  <button class="btn coral" data-act="planner">🗓️ Parent planner: week, term and year</button><button class="btn coral" data-act="plans">📚 Lesson plans for every subject</button><button class="btn coral" data-act="tn-list">🖨️ Printable teaching notes</button>
   <div class="card"><h3>Level finder</h3><p class="small mut" style="margin:4px 0 0">The same level (${ageOf(p.grade)}) in every curriculum:</p><table>${Object.values(CUR).map(x => `<tr><td>${x.flag} ${x.name}</td><td class="n">${x.grades[p.grade]}</td></tr>`).join('')}</table></div>
   <button class="btn alt" data-act="newchild">+ Add another child</button><button class="btn alt" data-act="reset" style="color:var(--bad)">Reset ${esc(p.name)}'s progress</button><button class="btn alt" data-act="prof-here" style="color:var(--bad)">🗑️ Remove ${esc(p.name)}'s profile</button>
   <p class="small mut" style="margin-top:14px">Prototype. Progress is saved on this device only. Topics follow CAPS (Grades 1–12), and Cambridge Primary Stages 4–6 follow the Cambridge curriculum frameworks; all content should be reviewed by a qualified teacher before launch.</p>`;
@@ -6779,7 +6798,7 @@ app.addEventListener('click', e => {
   switch (a) {
     case 'newchild': onb = { step: 0, name: '', av: '🐬', cur: 'caps', grade: 0, goal: '' }; return go('onboard');
     case 'pickp': S.active = b.dataset.id; save(); return go('home');
-    case 'av': onb.name = ($('#nm') || {}).value || onb.name; onb.av = b.dataset.v; return render();
+    case 'av': onb.av = b.dataset.v; return render();
     case 'cur': onb.cur = b.dataset.v; return render();
     case 'grade': onb.grade = +b.dataset.v; return render();
     case 'goal': onb.goal = b.dataset.v; return render();
@@ -9146,10 +9165,10 @@ const PARENT_ROLE = {
 /* ---- worksheets ---- */
 const wsLines = n => '<div style="border-bottom:1px solid #999;height:26px"></div>'.repeat(n);
 function buildWorksheet(a, g) {
-  const items = [], seen = new Set(), nMC = g <= 2 ? 6 : 8; let guard = 0;
+  const ph = avPhase(g), items = [], seen = new Set(), nMC = g === 0 ? 6 : { fp: 8, ip: 10, sp: 12, fet: 14 }[ph]; let guard = 0;
   while (items.filter(x => x.kind === 'mc').length < nMC && guard++ < 200) { let q; try { q = G[a.id](rint(0, 30)); } catch (e) { break; } if (!q || !q.options || seen.has(sig(q)) || ((q.form || '').startsWith('tf') && guard < 150)) continue; seen.add(sig(q)); items.push({ kind: 'mc', q }); }
-  if (a.s === 'maths' && g >= 3) { guard = 0; let n = 0; while (n < 4 && guard++ < 200) { let q; try { q = G[a.id](rint(0, 30)); } catch (e) { break; } if (!q || seen.has(sig(q)) || (q.form || '').startsWith('tf')) continue; const raw = String(q.answer).replace(/<[^>]+>/g, '').trim(); const opt = (q.options || []).find(o => String(o.val) === String(q.answer)); const shown = opt ? stripH(opt.html) : raw; if (!shown || shown.length > 24 || (typeof mathTypable === 'function' ? !mathTypable(q) : !/\d/.test(shown))) continue; seen.add(sig(q)); items.push({ kind: 'typed', q, ans: shown }); n++; } }
-  if (typeof WQ !== 'undefined' && WQ[a.id]) WQ[a.id].slice(0, 2).forEach(w => items.push({ kind: 'wq', w }));
+  if (a.s === 'maths' && g >= 3) { guard = 0; let n = 0; const nT = { ip: 4, sp: 6, fet: 8 }[ph] || 4; while (n < nT && guard++ < 300) { let q; try { q = G[a.id](rint(0, 30)); } catch (e) { break; } if (!q || seen.has(sig(q)) || (q.form || '').startsWith('tf')) continue; const raw = String(q.answer).replace(/<[^>]+>/g, '').trim(); const opt = (q.options || []).find(o => String(o.val) === String(q.answer)); const shown = opt ? stripH(opt.html) : raw; if (!shown || shown.length > 24 || (typeof mathTypable === 'function' ? !mathTypable(q) : !/\d/.test(shown))) continue; seen.add(sig(q)); items.push({ kind: 'typed', q, ans: shown }); n++; } }
+  if (typeof WQ !== 'undefined' && WQ[a.id]) WQ[a.id].slice(0, { fp: 1, ip: 2, sp: 3, fet: 4 }[ph]).forEach(w => items.push({ kind: 'wq', w }));
   return items;
 }
 function worksheetHtml(a, p, items) {
@@ -9158,8 +9177,8 @@ function worksheetHtml(a, p, items) {
   const q = items.map(x => { n++; const v = x.q && x.q.vis && x.q.vis.length < 2500 && (/<svg|<table|<img/.test(x.q.vis) || stripH(x.q.vis).length > 14) && stripH(x.q.vis) !== stripH(x.q.prompt) ? `<div style="transform:scale(.7);transform-origin:left top;max-height:150px;overflow:hidden">${x.q.vis}</div>` : '';
     if (x.kind === 'mc' && (x.q.form || '').startsWith('tf:')) { const f = x.q.form.slice(3), k = f.lastIndexOf('|'); return `<div style="margin:8px 0;break-inside:avoid"><b>${n}.</b> True or false? ${esc(f.slice(0, k))} <b>${esc(f.slice(k + 1))}</b><div style="margin-left:18px">A. True &nbsp;&nbsp;&nbsp; B. False</div></div>`; }
     if (x.kind === 'mc') return `<div style="margin:8px 0;break-inside:avoid"><b>${n}.</b> ${x.q.prompt}${v}<div style="margin-left:18px">${x.q.options.map((o, i) => `<span style="display:inline-block;min-width:45%;margin:2px 0">${LET[i]}. ${o.html}</span>`).join('')}</div></div>`;
-    if (x.kind === 'typed') return `<div style="margin:8px 0;break-inside:avoid"><b>${n}.</b> ${x.q.prompt}${v}<div style="font-size:12px;color:#555">Show your working:</div>${wsLines(2)}</div>`;
-    return `<div style="margin:8px 0;break-inside:avoid"><b>${n}.</b> ${esc(x.w.q)} <span style="float:right">(${x.w.pts.length})</span>${wsLines(Math.max(3, x.w.pts.length * 2))}</div>`; }).join('');
+    if (x.kind === 'typed') return `<div style="margin:8px 0;break-inside:avoid"><b>${n}.</b> ${x.q.prompt}${v}<div style="font-size:12px;color:#555">Show your working:</div>${wsLines(g >= 9 ? 4 : g >= 6 ? 3 : 2)}</div>`;
+    return `<div style="margin:8px 0;break-inside:avoid"><b>${n}.</b> ${esc(x.w.q)} <span style="float:right">(${x.w.pts.length})</span>${wsLines(Math.max(3, x.w.pts.length * 2) + ({ fp: 0, ip: 1, sp: 2, fet: 3 }[avPhase(g)]))}</div>`; }).join('');
   n = 0;
   const memo = items.map(x => { n++; if (x.kind === 'mc') { const i = x.q.options.findIndex(o => String(o.val) === String(x.q.answer)); const w = workingFor(x.q, a); return `<div><b>${n}.</b> ${LET[i] || ''} ${i >= 0 ? '(' + x.q.options[i].html + ')' : esc(x.q.answer)}${w ? `<div style="font-size:12px;margin-left:18px">${w.map(esc).join(' → ')}</div>` : ''}</div>`; }
     if (x.kind === 'typed') { const w = workingFor(x.q, a); return `<div><b>${n}.</b> ${esc(x.ans)}${w ? `<div style="font-size:12px;margin-left:18px">${w.map(esc).join(' → ')}</div>` : ''}</div>`; }
@@ -9189,6 +9208,47 @@ XVIEWS.wsList = () => { if (!ctx.s) ctx.s = lastSub; const p = P(), sid = ctx.s,
   return top('🖨️ Worksheets: ' + sName(sid), 'subject') + `<p class="small mut">Every lesson has a printable worksheet with a memo. Print one, or a whole term’s pack.</p>` + [1, 2, 3, 4].map(t => { const r = plan.filter(x => x.term === t && !x.rev); if (!r.length) return '';
     return `<p class="sec">Term ${t}</p><button class="btn alt" data-act="ws-open" data-back="wsList" data-ids="${r.map(x => x.a.id).join(',')}">🖨️ Print the whole Term ${t} pack (${r.length})</button><div class="list">${r.map(x => `<button class="item" data-act="ws-open" data-back="wsList" data-id="${x.a.id}"><span class="ic">${x.a.ic}</span><span class="t"><b>${esc(x.a.t)}</b><span>${x.weeks}</span></span><span>🖨️</span></button>`).join('')}</div>`; }).join(''); };
 EXT['ws-sub'] = () => { go('wsList', { s: ctx.s }); };
+/* ---- v58: printable teaching notes for grown-ups ---- */
+const tnBox = (title, col, bg, body) => `<div style="border:2px solid ${col};background:${bg};border-radius:10px;padding:8px 10px;margin:8px 0;break-inside:avoid"><b style="font-family:Fredoka,Nunito,sans-serif;color:${col}">${title}</b><div style="margin-top:4px">${body}</div></div>`;
+const tnEx = (e, i) => `<div style="margin:4px 0"><b>Example ${i + 1}:</b> ${e.prompt}${e.work ? `<ol style="margin:4px 0 0;padding-left:20px;font-size:13px">${e.work.map(w => `<li>${esc(w)}</li>`).join('')}</ol>` : ''}<div><b>Answer:</b> <span class="tnans">${e.ans}</span></div></div>`;
+function teachNotesHtml(a, p, x) {
+  const C = CUR[p.cur], g = p.grade, ph = avPhase(g), N = (x && x.N) || notesFor(a), L = lessonNotes(a), pts = sentencesOf(learnText(a)), goal = (x && x.goal) || goalOf(a);
+  const ex = L.exs.slice(0, 2), res = String(N.res || '').trim();
+  const steps = [
+    ['5 min', 'Warm-up', esc(N.hook)],
+    ['10 min', 'Teach', `<ol style="margin:0;padding-left:20px">${pts.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`],
+    ['5 min', 'I do', ex[0] ? 'Work through this example aloud, saying each step as you write it:' + tnEx(ex[0], 0) : 'Show your child how you would answer the first question in the app activity, thinking aloud.'],
+    ['5 min', 'We do', ex[1] ? 'Do this one together. Let your child tell you each step; prompt only when they get stuck:' + tnEx(ex[1], 1) : 'Answer the next two app questions together. Ask your child to explain each choice before tapping.'],
+    ['10 min', 'You do', `Your child plays the Curiosity Cove activity “${esc(a.t)}” on their own (aim for 2–3 stars), then does the printed worksheet. Mark it with the memo.`],
+    ['5 min', 'Reflect', esc(N.talk) + (L.checks[0] ? `<br>Then ask: <i>${esc(L.checks[0][0])}</i>` : '')]];
+  return `<div class="ws tn" style="background:#fff;color:#3A2942;padding:16px;border-radius:12px;font-family:Nunito,Arial,sans-serif;font-size:15px;margin-bottom:14px;border:3px solid #8EB599">
+    <div class="row" style="justify-content:space-between;align-items:center;border-bottom:3px solid #C28D91;padding-bottom:6px"><img src="${CC_WORD}" alt="Curiosity Cove" style="height:44px;width:auto"><span style="font-family:Fredoka,Nunito,sans-serif;font-weight:600;color:#A0636A">Teaching notes · ${esc(sName(a.s))} · ${C.grades[g]}</span></div>
+    <h2 style="margin:8px 0 2px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;color:#4A7A5E">${a.ic} ${esc(a.t)}</h2>
+    <div style="font-size:13px;color:#76687A">${x ? `Term ${x.term} · ${esc(x.weeks)} · ` : ''}${esc(a.area || '')} · about 40 minutes</div>
+    ${tnBox('🎯 Learning goal', '#4A7A5E', '#EAF3EC', esc(goal))}
+    ${tnBox('👪 Your role at this age', '#A0636A', '#F8ECE8', esc(PARENT_ROLE[ph]))}
+    ${tnBox('🧰 Before you start', '#4A7A5E', '#fff', `${res ? `<b>You need:</b> ${esc(res)}; the device with the app; the printed worksheet.` : '<b>You need:</b> paper, pencils, the device with the app and the printed worksheet.'}${L.words.length ? `<br><b>Key words to use:</b> ${L.words.map(esc).join(', ')}` : ''}`)}
+    <div style="font-family:Fredoka,Nunito,sans-serif;font-weight:600;color:#A0636A;margin:10px 0 4px">How to teach it</div>
+    <table style="width:100%;border-collapse:collapse;font-size:14px">${steps.map(r => `<tr style="break-inside:avoid"><td style="vertical-align:top;padding:6px 8px 6px 0;width:92px;border-top:1px solid #EBDDD6"><b>${r[1]}</b><br><span style="color:#76687A;font-size:12px">${r[0]}</span></td><td style="vertical-align:top;padding:6px 0;border-top:1px solid #EBDDD6">${r[2]}</td></tr>`).join('')}</table>
+    ${L.facts.length ? tnBox('📚 Key facts to cover', '#4A7A5E', '#fff', `<ol style="margin:0;padding-left:20px">${L.facts.slice(0, g <= 2 ? 6 : 10).map(f => `<li>${esc(f)}</li>`).join('')}</ol>`) : ''}
+    ${tnBox('⚠️ Watch out for this mistake', '#A0636A', '#F8ECE8', esc(N.mistake))}
+    ${L.checks.length ? tnBox('❓ Questions to ask (with answers)', '#4A7A5E', '#fff', L.checks.map((c, i) => `<div style="margin:3px 0"><b>${i + 1}.</b> ${esc(c[0])} <span style="color:#4A7A5E">→ ${esc(c[1])}</span></div>`).join('')) : ''}
+    ${tnBox('🤝 If your child is struggling', '#4A7A5E', '#EAF3EC', esc(N.support))}
+    ${tnBox('🚀 If your child is ready for more', '#4A7A5E', '#EAF3EC', esc(N.extend))}
+    ${tnBox('🌍 Real-life link', '#A0636A', '#fff', esc(N.real))}
+    ${tnBox('🏠 Practise at home', '#A0636A', '#F8ECE8', homeTask(a, N, L).map(esc).join(' '))}
+    <p style="font-size:12px;color:#76687A;margin:8px 0 0">✅ Assessment: 3 stars in the activity means the topic is mastered. Topics below 60% after 5 tries appear under "Needs practice" in the Grown-ups corner.</p></div>`;
+}
+XVIEWS.tnotes = () => { const p = P(), acts = (ctx.tnIds || []).map(actBy).filter(Boolean), rows = {};
+  acts.forEach(a => { const r = planFor(p, a.s).find(x => x.a.id === a.id); if (r) rows[a.id] = r; });
+  return wsPage(acts.length === 1 ? 'Teaching notes' : `Teaching notes (${acts.length} lessons)`, ctx.back || 'parent', acts.map((a, i) => (i ? '<div style="break-before:page;page-break-before:always"></div>' : '') + teachNotesHtml(a, p, rows[a.id])).join(''), 'Each lesson’s teaching notes start on a new page. Use "Save as PDF" in the print window to keep a copy.'); };
+EXT['tn-open'] = b => { const ids = String(b.dataset.ids || b.dataset.id || '').split(',').filter(Boolean); if (!ids.length) return toast('No lessons to print'); wsPrev = { s: screen, c: ctx }; go('tnotes', { tnIds: ids, back: b.dataset.back || screen }); window.scrollTo(0, 0); };
+XVIEWS.tnList = () => { const p = P(), C = CUR[p.cur], subs = SUBJ.filter(s => actsFor(s.id, p.grade).length && subjShown(s, p)), sid = ctx.ps && subs.some(s => s.id === ctx.ps) ? ctx.ps : subs[0].id, plan = planFor(p, sid);
+  return top('🖨️ Teaching notes', 'parent') + `<p class="mut" style="margin:0">${C.flag} ${C.full} · ${C.grades[p.grade]}</p><p class="small mut">A printable guide for every lesson: what to say, worked examples, questions to ask, the mistake to watch for, and what to do if your child struggles or races ahead.</p>
+  <div class="tabs">${subs.map(s => `<button class="${s.id === sid ? 'on' : ''}" data-act="tn-sub" data-v="${s.id}">${s.icon} ${sName(s.id)}</button>`).join('')}</div>` + [1, 2, 3, 4].map(t => { const r = plan.filter(x => x.term === t && !x.rev); if (!r.length) return '';
+    return `<p class="sec">Term ${t}</p><button class="btn alt" data-act="tn-open" data-back="tnList" data-ids="${r.map(x => x.a.id).join(',')}">🖨️ Print all Term ${t} teaching notes (${r.length})</button><div class="list">${r.map(x => `<button class="item" data-act="tn-open" data-back="tnList" data-id="${x.a.id}"><span class="ic">${x.a.ic}</span><span class="t"><b>${esc(x.a.t)}</b><span>${x.weeks}</span></span><span>🖨️</span></button>`).join('')}</div>`; }).join(''); };
+EXT['tn-list'] = () => go('tnList', { ps: ctx.ps });
+EXT['tn-sub'] = b => { ctx.ps = b.dataset.v; render(); };
 /* ---- the parent planner ---- */
 const plWeeks = x => { const m = String(x.weeks).match(/Weeks? (\d+)(?:–(\d+))?/); return m ? [+m[1], +(m[2] || m[1])] : [1, 9]; };
 const weekLessons = (p, t, w) => SUBJ.filter(s => actsFor(s.id, p.grade).length && subjShown(s, p)).map(s => ({ s, ls: planFor(p, s.id).filter(x => x.term === t && !x.rev && w >= plWeeks(x)[0] && w <= plWeeks(x)[1]) })).filter(o => o.ls.length);
@@ -9206,7 +9266,7 @@ function plannerWeek(p, t, w) {
   <div class="card"><h3>🧰 Prepare before Monday</h3><ul style="margin:0;padding-left:20px" class="small">${res.map(r => `<li>${esc(r)}</li>`).join('') || '<li>Paper, pencils and the device with the app.</li>'}<li>Print this week’s worksheets (button below).</li><li>Read the lesson notes for each new topic so you can help.</li></ul></div>`}
   <div class="card"><h3>👪 Your jobs this week</h3><ul style="margin:0;padding-left:20px" class="small"><li>${esc(PARENT_ROLE[ph])}</li><li>Check the ✍️ written answers in the app and adjust marks if needed.</li><li>Look at "Needs practice" in the Grown-ups corner and redo those topics.</li><li>Read together for at least 20 minutes a day${p.grade >= 6 ? ' (or let your child read independently and discuss it)' : ''}.</li><li>Do the theme activity together and talk about the question.</li><li>On Friday, file the week’s worksheets in the portfolio and sign them off.</li></ul></div>
   ${subs.map(o => `<div class="card"><h3>${o.s.icon} ${esc(sName(o.s.id))}</h3>${o.ls.map(x => `<p class="small" style="margin:4px 0"><b>${x.a.ic} ${esc(x.a.t)}</b> · ${x.weeks}<br>🎯 ${esc(x.goal)}<br>☀️ Warm-up: ${esc(x.N.hook)}</p>`).join('')}</div>`).join('')}
-  ${all.length ? `<button class="btn coral noprint" data-act="ws-open" data-back="planner" data-ids="${all.map(x => x.a.id).join(',')}">🖨️ Print this week’s worksheets (${all.length})</button>` : ''}`;
+  ${all.length ? `<button class="btn coral noprint" data-act="ws-open" data-back="planner" data-ids="${all.map(x => x.a.id).join(',')}">🖨️ Print this week’s worksheets (${all.length})</button><button class="btn alt noprint" data-act="tn-open" data-back="planner" data-ids="${all.map(x => x.a.id).join(',')}">🖨️ Print this week’s teaching notes (${all.length})</button>` : ''}`;
 }
 function plannerMonth(p, t) {
   const months = [0, 1, 2].map(i => MONTH_THEMES[(t - 1) * 3 + i]), ph = wsPhase(p.grade);
