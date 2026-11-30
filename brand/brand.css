@@ -1,0 +1,21 @@
+/* Curiosity Cove brand (Nov 2026): logo, colours and fonts from the brand pack.
+   Fredoka = headings and the wordmark; Nunito = body text. Both SIL Open Font License (see fonts/). */
+@font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fonts/fredoka-500.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fonts/fredoka-600.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(fonts/fredoka-700.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(fonts/nunito-400.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(fonts/nunito-700.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(fonts/nunito-800.woff2) format("woff2")}
+:root{
+  --cc-cream:#FCF9F4;  /* background */
+  --cc-plum:#3A2942;   /* text */
+  --cc-rose:#C28D91;   /* "Curiosity" */
+  --cc-rose-d:#A0636A; /* rose for text on cream */
+  --cc-sage:#8EB599;   /* "Cove" */
+  --cc-sage-d:#4A7A5E; /* sage for text on cream */
+  --cc-blush:#F8ECE8;
+  --cc-mint:#EAF3EC;
+  --cc-butter:#FCD89E;
+  --cc-coral:#F58E7C;
+  --cc-navy:#15274E;
+}
