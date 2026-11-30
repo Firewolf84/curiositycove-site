@@ -7078,10 +7078,13 @@ const voxForeign = (t, L, base) => { if (!LEX) lexBuild(); const X = LEX[L]; t =
   let nxt = null; for (let i = toks.length - 1; i >= 0; i--) { if (cls[i] === 'F' || cls[i] === 'E') nxt = cls[i]; else if (!lg[i]) lg[i] = nxt || 'E'; }
   const out = []; for (let i = 0; i < toks.length; i++) { const l = lg[i] === 'F' ? L : 'en'; if (out.length && (out[out.length - 1][1] === l || !/[a-zà-ɏ0-9]/i.test(toks[i]))) out[out.length - 1][0] += toks[i]; else out.push([toks[i], l]); }
   return out.map(p => [p[0].trim(), p[1]]).filter(p => /[a-zà-ɏ0-9]/i.test(p[0])); };
+const voxDe = t => String(t).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&'); // video lines carry HTML entities
 const voxTag = (parts, L) => { if (!parts) return []; if (typeof parts === 'string') parts = [[parts, 'en']];
-  if (!L) return parts.filter(p => p && p[0] && /\S/.test(p[0]));
+  parts = parts.filter(p => p && p[0] && /\S/.test(p[0])).map(p => [voxDe(p[0]), p[1]]);
+  if (!L) return parts;
   const out = []; for (const p of parts) { if (!p || !p[0] || !/\S/.test(p[0])) continue; const t = String(p[0]), l = p[1] || 'en';
-    if (l !== 'en') { (l === L ? voxForeign(t, L, L) : [[t, l]]).forEach(r => out.push(r)); continue; }
+    if (l !== 'en') { if (l === 'zh' && !/[\u4e00-\u9fff]/.test(t) && /[A-Za-z]/.test(t) && !/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü]/i.test(t)) { out.push([t, 'en']); continue; } // English words in a Mandarin list
+      (l === L ? voxForeign(t, L, L) : [[t, l]]).forEach(r => out.push(r)); continue; }
     const m = t.trim().match(voxAnsRe); if (m && !isEnStrict(m[2], L)) { out.push([m[1].trim(), 'en'], [m[2], L]); if (m[4]) out.push([m[4].trim(), 'en']); continue; }
     for (const q of voxMix(t, L)) { if (q[1] === 'en' || q[1] === L) voxForeign(q[0], L, q[1]).forEach(r => out.push(r)); else out.push(q); } }
   return out; };
@@ -8963,7 +8966,7 @@ const voxLangLines = filter => { const set = {}, add = (t, l) => { t = voxLT(t);
   for (const a of ACTS) { const l = SUBJ_LANG[a.s]; if (!l || !filter(a)) continue;
     voxSourcesFor(a).concat(voxQSources(a, 300)).forEach(p => voxTag(p, l).forEach(([t, ll]) => add(t, ll)));
     const T = TEACH[a.id]; if (T && T.pages) for (const pg of T.pages) {
-      String(pg.v || '').replace(/data-t="([^"]*)" data-l="([a-z]+)"/g, (m, t, ll) => { add(t.replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&'), ll); return m; }); } }
+      String(pg.v || '').replace(/data-t="([^"]*)" data-l="([a-z]+)"/g, (m, t, ll) => { voxTag([[t, ll]], l).forEach(([x, y]) => add(x, y)); return m; }); } }
   return set; };
 /* v25: written answers for the new Physical Sciences and Life Sciences lessons */
 WA('p3_ps10_matter', [
