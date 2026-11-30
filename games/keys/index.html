@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Fish Keys</title>
+<meta name="description" content="Fish Keys: a free touch-typing game for ages 6 to 12. Learn where every finger goes, then catch fish by pressing the key each one carries, from the home row to numbers and punctuation. No ads, no sign-up.">
+<meta name="theme-color" content="#2F7FA8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fish Keys">
+<meta property="og:title" content="Fish Keys"><meta property="og:description" content="Fish Keys: a free touch-typing game for ages 6 to 12. Learn where every finger goes, then catch fish by pressing the key each one carries, from the home row to numbers and punctuation. No ads, no sign-up."><meta property="og:image" content="https://firewolf84.github.io/curiositycove-site/games/keys/icons/og.png"><meta property="og:url" content="https://firewolf84.github.io/curiositycove-site/games/keys/">
+<style>
+@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(../../brand/fonts/fredoka-600.woff2) format("woff2")}
+@font-face{font-family:Fredoka;font-weight:700;font-display:swap;src:url(../../brand/fonts/fredoka-700.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../../brand/fonts/nunito-400.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(../../brand/fonts/nunito-700.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../../brand/fonts/nunito-800.woff2) format("woff2")}
+</style>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#06294a;font-family:Nunito,ui-rounded,"Segoe UI",system-ui,sans-serif;color:#1d2a44;-webkit-user-select:none;user-select:none}
+#game{display:flex;flex-direction:column;height:100vh;height:100dvh}
+#hud{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#06294a;color:#fff;flex:0 0 auto}
+#hud .lvl{font-weight:800;font-size:17px;white-space:nowrap}
+#hud .prog{flex:1;height:10px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden;min-width:60px}
+#hud .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4FD1C5,#7BD66B);border-radius:6px;transition:width .25s}
+#hud .score{font-weight:800;font-size:17px;min-width:64px;text-align:right}
+#hud .lives{display:flex;gap:3px}
+#hud .lives svg{width:20px;height:20px}
+#hud .lives svg.lost{opacity:.22}
+#hud button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;width:36px;height:36px;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#hud button svg{width:18px;height:18px}
+#sea{position:relative;flex:1 1 auto;overflow:hidden;background:linear-gradient(180deg,#46C1EE 0%,#1B8FCB 35%,#0E5E98 75%,#0A4677 100%)}
+.ray{position:absolute;top:-10%;width:90px;height:120%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 75%);transform:skewX(-14deg);animation:ray 7s ease-in-out infinite alternate;pointer-events:none}
+@keyframes ray{from{opacity:.35}to{opacity:.8}}
+.bg-bub{position:absolute;bottom:-20px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);animation:rise linear infinite;pointer-events:none}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-120vh)}}
+#floor{position:absolute;left:0;right:0;bottom:0;height:90px;pointer-events:none}
+.weed{transform-origin:bottom center;animation:sway 3.2s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-6deg)}to{transform:skewX(6deg)}}
+#fish{position:absolute;inset:0}
+.fish{position:absolute;left:0;top:0;will-change:transform}
+.fish .inner{position:relative;width:100%;height:100%;animation:bob .5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.fish .flip{width:100%;height:100%}
+.fish.left .flip{transform:scaleX(-1)}
+.fish svg{width:100%;height:100%;overflow:visible;display:block}
+.fish .cap{position:absolute;top:50%;left:58%;transform:translate(-50%,-50%);width:var(--cap);height:var(--cap);background:#fff;border-radius:22%;box-shadow:0 4px 0 #b6c2d6,0 6px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:calc(var(--cap)*.6);color:#1d2a44;line-height:1}
+.fish.left .cap{left:42%}
+.fish.warn .cap{background:#FFE6DA;color:#C0392B;animation:pulse .35s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.12)}}
+.fish.caught .inner{animation:caught .55s ease-out forwards}
+@keyframes caught{0%{transform:scale(1);opacity:1}40%{transform:scale(1.25) rotate(-8deg);opacity:1}100%{transform:scale(.3) translateY(-60px) rotate(20deg);opacity:0}}
+.fish.free .inner{animation:free .9s ease-in forwards}
+@keyframes free{to{transform:translateY(-120px) scale(.6);opacity:0}}
+.pop{position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.9);pointer-events:none;animation:popb .7s ease-out forwards}
+@keyframes popb{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+.float{position:absolute;font-weight:900;color:#fff;font-size:22px;text-shadow:0 2px 0 rgba(0,0,0,.25);pointer-events:none;animation:float .9s ease-out forwards;white-space:nowrap}
+@keyframes float{to{transform:translateY(-50px);opacity:0}}
+#flash{position:absolute;inset:0;background:rgba(255,60,60,.35);opacity:0;pointer-events:none}
+#flash.on{animation:flash .45s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+#sea.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+#banner{position:absolute;left:50%;top:22%;transform:translateX(-50%);text-align:center;color:#fff;pointer-events:none;opacity:0;width:90%}
+#banner.show{animation:banner 2.6s ease-out forwards}
+@keyframes banner{0%{opacity:0;transform:translate(-50%,20px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1}100%{opacity:0}}
+#banner h2{margin:0;font-size:clamp(30px,7vw,52px);font-weight:900;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+#banner p{margin:6px 0 10px;font-size:clamp(16px,3.5vw,22px);font-weight:700}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.kc{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 6px;background:#fff;color:#1d2a44;border-radius:8px;font-weight:900;font-size:19px;box-shadow:0 3px 0 #b6c2d6}
+#ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,41,74,.55);padding:16px;z-index:5}
+#ov.hide{display:none}
+.card{background:#fff;border-radius:22px;padding:22px 22px 18px;max-width:420px;width:100%;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.35);max-height:100%;overflow:auto}
+.card h1{margin:0 0 4px;font-size:34px;font-weight:900;color:#0E5E98}
+.card h1 svg{width:54px;height:32px;vertical-align:-4px;margin-right:6px}
+.card p{margin:8px 0;font-size:16px;line-height:1.45;color:#3b4a66}
+.card .big{font-size:44px;font-weight:900;color:#1d2a44;margin:4px 0}
+.card .stats{display:flex;justify-content:center;gap:18px;margin:10px 0;font-size:14px;color:#5b6a86}
+.card .stats b{display:block;font-size:22px;color:#1d2a44}
+.btn{display:inline-block;border:0;border-radius:14px;padding:13px 30px;font:inherit;font-size:19px;font-weight:900;background:#FF9F43;color:#fff;box-shadow:0 5px 0 #D97A1E;cursor:pointer;margin:8px 4px 4px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #D97A1E}
+.btn.alt{background:#E6EEF8;color:#1d2a44;box-shadow:0 5px 0 #b6c2d6}
+.hint{font-size:13px!important;color:#8090aa!important}
+.lvpick{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 2px}
+.lvpick button{width:38px;height:38px;border-radius:10px;border:2px solid #d5dfeb;background:#fff;font:inherit;font-weight:800;font-size:16px;color:#1d2a44;cursor:pointer}
+.lvpick button.on{background:#0E5E98;border-color:#0E5E98;color:#fff}
+.newbest{color:#E67E22;font-weight:900}
+#kb{flex:0 0 auto;background:#06294a;padding:8px 6px calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;align-items:center}
+#kb .row{display:flex;gap:5px;width:100%;max-width:760px;justify-content:center}
+#kb .r1{padding-left:2%}#kb .r2{padding-left:4%}#kb .r3{padding-left:7%}
+.key{flex:1 1 0;max-width:62px;height:clamp(34px,6.2vh,52px);border:0;border-radius:9px;background:#e9f0f8;color:#1d2a44;font:inherit;font-weight:900;font-size:clamp(14px,2.6vw,20px);box-shadow:0 3px 0 #9fb0c8;cursor:pointer;padding:0;position:relative;transition:background .15s,opacity .2s}
+.key.off{opacity:.28}
+.key.new::before{content:"";position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:50%;background:#FF4D4D}
+.key.hot{outline:3px solid #fff;outline-offset:1px;transform:translateY(-2px);box-shadow:0 5px 0 rgba(0,0,0,.25),0 0 16px rgba(255,255,255,.9)!important}
+.key.space{flex:0 0 46%;max-width:360px;height:28px;font-size:12px;letter-spacing:2px;text-transform:lowercase}
+#hands{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:10;opacity:0;transition:opacity .4s}
+#hands.show{opacity:1}
+#ov.tut{align-items:flex-start;background:rgba(6,41,74,.25)}
+#ov.tut .card{padding:16px 18px 12px}
+#ov.tut h1{font-size:26px}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;text-align:left;font-size:14px;margin:10px 0;color:#3b4a66}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:16px;height:16px;border-radius:5px;flex:0 0 auto}
+.swatch{display:inline-block;width:18px;height:18px;border-radius:6px;vertical-align:-2px;margin-right:6px}
+.target{display:inline-flex;align-items:center;justify-content:center;min-width:66px;height:66px;padding:0 8px;border-radius:14px;background:#fff;font-size:38px;font-weight:900;color:#1d2a44;margin:6px 0;box-shadow:0 5px 0 #b6c2d6;border:3px solid #e3eaf3}
+.dots{display:flex;gap:6px;justify-content:center;margin:6px 0}
+.dots i{width:11px;height:11px;border-radius:50%;background:#d5dfeb}
+.dots i.done{background:#4FB03E}
+.fb{min-height:22px;font-weight:800;font-size:15px;color:#2BA89C}
+.fb.bad{color:#D94848}
+.link{background:none;border:0;font:inherit;color:#8090aa;text-decoration:underline;cursor:pointer;font-size:14px;padding:6px}
+.key.home::after{content:"";position:absolute;left:50%;bottom:6px;width:10px;height:2px;margin-left:-5px;background:#1d2a44;border-radius:2px;opacity:.6}
+.key.down{transform:translateY(3px);box-shadow:0 0 0 #9fb0c8}
+.key.good{background:#7BD66B!important}
+.key.bad{background:#FF8A8A!important}
+#hud .lvl,.card h1,#banner h2,.btn,.target,.kc,.fish .cap,.key,#hud .score{font-family:Fredoka,Nunito,sans-serif}
+#hud a.back{color:#fff;text-decoration:none;font-weight:800;font-size:14px;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;white-space:nowrap}
+.card .home{display:block;margin-top:8px;font-size:14px;color:#8090aa}
+</style>
+</head>
+<body>
+<div id="game">
+  <div id="hud">
+    <a class="back" href="../" aria-label="All games">◀ Games</a>
+    <div class="lvl" id="lvl">Level 1</div>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="lives" id="lives"></div>
+    <div class="score" id="score">0</div>
+    <button id="mute" aria-label="Sound on or off"></button>
+    <button id="pause" aria-label="Pause"></button>
+  </div>
+  <div id="sea">
+    <div class="ray" style="left:12%"></div><div class="ray" style="left:45%;animation-delay:-3s"></div><div class="ray" style="left:76%;animation-delay:-5s"></div>
+    <svg id="floor" viewBox="0 0 1000 90" preserveAspectRatio="none">
+      <g fill="#2E9E6B"><path class="weed" d="M60 90 C40 60 80 40 55 0 C95 35 70 60 85 90Z"/><path class="weed" style="animation-delay:-1s" d="M260 90 C250 55 290 45 270 10 C305 45 285 65 290 90Z"/><path class="weed" style="animation-delay:-2s" d="M640 90 C620 60 660 40 640 5 C680 40 655 60 670 90Z"/><path class="weed" style="animation-delay:-.5s" d="M900 90 C885 60 920 45 905 15 C940 45 920 65 930 90Z"/></g>
+      <g fill="#46B97E"><path class="weed" style="animation-delay:-1.6s" d="M120 90 C110 70 135 55 120 30 C150 55 135 70 140 90Z"/><path class="weed" style="animation-delay:-2.4s" d="M760 90 C750 68 775 55 762 28 C790 55 775 70 780 90Z"/></g>
+      <path d="M0 74 Q120 62 250 72 T500 70 T760 72 T1000 68 V90 H0Z" fill="#E9D3A0"/>
+      <path d="M0 82 Q150 74 320 82 T650 80 T1000 80 V90 H0Z" fill="#D9BE84"/>
+    </svg>
+    <div id="fish"></div>
+    <div id="banner"></div>
+    <div id="flash"></div>
+    <div id="ov"></div>
+  </div>
+  <div id="kb"></div>
+</div>
+<svg id="hands"></svg>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var sea = $('#sea'), layer = $('#fish'), kb = $('#kb'), ov = $('#ov'), banner = $('#banner');
+  var ROWS = ['1234567890-', 'qwertyuiop', "asdfghjkl;'", 'zxcvbnm,./'];
+  var ALL = ROWS.join('');
+  var LETTERS = 'abcdefghijklmnopqrstuvwxyz';
+  var COLORS = [['#FF9F43','#E67E22'],['#FFD93D','#E8B500'],['#FF7AA8','#E0507F'],['#9B8CFF','#7563E8'],['#4FD1C5','#2BA89C'],['#7BD66B','#4FB03E'],['#FF6B6B','#D94848']];
+
+  // time = seconds to cross the screen, max = fish at once, gap = seconds between fish, goal = fish to catch
+  var LEVELS = [
+    { name: 'Index fingers',     keys: 'fjdk',                         time: 10,  max: 1, gap: 2.2,  goal: 8 },
+    { name: 'The home row',      keys: 'asdfjkl;',                     time: 9.2, max: 1, gap: 2.0,  goal: 10 },
+    { name: 'Reach for G and H', keys: 'asdfghjkl;',                   time: 8.5, max: 2, gap: 1.9,  goal: 12 },
+    { name: 'Up to E R U I',     keys: 'asdfghjkl;erui',               time: 7.8, max: 2, gap: 1.75, goal: 14 },
+    { name: 'The top row',       keys: 'asdfghjkl;qwertyuiop',         time: 7.2, max: 2, gap: 1.6,  goal: 16 },
+    { name: 'The bottom row',    keys: 'asdfghjkl;qwertyuiopzxcvbnm',  time: 6.6, max: 3, gap: 1.5,  goal: 18 },
+    { name: 'Fish from both sides', keys: LETTERS,                     time: 6.1, max: 3, gap: 1.35, goal: 20, both: true },
+    { name: 'Numbers',           keys: LETTERS + '1234567890',         time: 5.6, max: 3, gap: 1.25, goal: 22, both: true },
+    { name: 'Punctuation',       keys: LETTERS + "1234567890,./;'-",   time: 5.2, max: 4, gap: 1.15, goal: 24, both: true },
+    { name: 'Shark speed',       keys: ALL,                            time: 4.6, max: 4, gap: 1.0,  goal: 26, both: true }
+  ];
+  function cfgFor(n) {
+    if (n < LEVELS.length) return LEVELS[n];
+    var b = LEVELS[LEVELS.length - 1], k = n - LEVELS.length + 1;
+    return { name: 'Deep sea ' + k, keys: b.keys, both: true,
+      time: Math.max(2.4, b.time * Math.pow(0.93, k)),
+      gap: Math.max(0.55, b.gap * Math.pow(0.94, k)),
+      max: Math.min(6, b.max + Math.floor(k / 2)), goal: 26 + 2 * k };
+  }
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  var best = +store('fishkeys.best') || 0;
+  var reached = +store('fishkeys.reached') || 0;
+  var startLevel = 0;
+
+  var S = { run: false, paused: false, fish: [] };
+  var T = null; // tutorial state
+  var tutDone = store('fishkeys.tut') === '1';
+  var W = 0, H = 0, FW = 120;
+  function measure() { W = sea.clientWidth; H = sea.clientHeight; FW = Math.max(88, Math.min(140, W * 0.2)); if (handsOn) drawHands(handFocus); }
+  measure();
+  addEventListener('resize', measure);
+
+  // ---------- fingers ----------
+  var FINGERS = [
+    { id: 'lp', name: 'Left little finger',   keys: 'aqz1',     col: '#C7B5FF', dk: '#8E74E8' },
+    { id: 'lr', name: 'Left ring finger',     keys: 'swx2',     col: '#9CD2FF', dk: '#4E9FDB' },
+    { id: 'lm', name: 'Left middle finger',   keys: 'dec3',     col: '#A6E3A0', dk: '#55B04B' },
+    { id: 'li', name: 'Left pointer finger',  keys: 'frvtgb45', col: '#FFC488', dk: '#E58A2E' },
+    { id: 'ri', name: 'Right pointer finger', keys: 'jumyhn67', col: '#FFE27A', dk: '#D9B21E' },
+    { id: 'rm', name: 'Right middle finger',  keys: 'ki,8',     col: '#A6E3A0', dk: '#55B04B' },
+    { id: 'rr', name: 'Right ring finger',    keys: 'lo.9',     col: '#9CD2FF', dk: '#4E9FDB' },
+    { id: 'rp', name: 'Right little finger',  keys: ";p/'-0",   col: '#C7B5FF', dk: '#8E74E8' }
+  ];
+  var FINGER_OF = {};
+  FINGERS.forEach(function (f) { f.keys.split('').forEach(function (k) { FINGER_OF[k] = f; }); });
+  var NAMES = { ';': 'semicolon ;', "'": "apostrophe '", ',': 'comma ,', '.': 'full stop .', '/': 'slash /', '-': 'dash -', ' ': 'space' };
+  function label(k) { return NAMES[k] || k.toUpperCase(); }
+
+  // ---------- keyboard ----------
+  var keyEls = {};
+  ROWS.concat([' ']).forEach(function (r, i) {
+    var row = document.createElement('div'); row.className = 'row r' + i;
+    for (var j = 0; j < r.length; j++) {
+      var k = r[j], b = document.createElement('button');
+      b.className = 'key' + (k === 'f' || k === 'j' ? ' home' : '') + (k === ' ' ? ' space' : '');
+      b.dataset.k = k; b.textContent = k === ' ' ? 'space' : k.toUpperCase();
+      var fg = FINGER_OF[k];
+      if (fg) { b.style.background = fg.col; b.style.boxShadow = '0 3px 0 ' + fg.dk; }
+      row.appendChild(b); keyEls[k] = b;
+    }
+    kb.appendChild(row);
+  });
+  kb.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest('.key'); if (!b) return;
+    e.preventDefault(); unlock();
+    if (b.dataset.k === ' ') spaceKey(); else press(b.dataset.k);
+  });
+  function paintKeys() {
+    if (T) {
+      var F = T.step >= 0 && T.step < FINGERS.length ? FINGERS[T.step] : null;
+      for (var q in keyEls) {
+        keyEls[q].classList.toggle('off', !!F && F.keys.indexOf(q) < 0);
+        keyEls[q].classList.toggle('new', false);
+        keyEls[q].classList.toggle('hot', !!F && T.keys && T.keys[T.i] === q);
+      }
+      return;
+    }
+    var keys = S.cfg ? S.cfg.keys : ALL;
+    var hot = {};
+    S.fish.forEach(function (f) { if (!f.done) hot[f.key] = 1; });
+    for (var k in keyEls) {
+      var el = keyEls[k];
+      el.classList.toggle('off', k !== ' ' && keys.indexOf(k) < 0);
+      el.classList.toggle('new', !!S.newKeys && S.newKeys.indexOf(k) >= 0 && !hot[k]);
+      el.classList.toggle('hot', !!hot[k]);
+    }
+  }
+  function blink(k, cls) {
+    var el = keyEls[k]; if (!el) return;
+    el.classList.add('down', cls);
+    setTimeout(function () { el.classList.remove('down', cls); }, 160);
+  }
+
+  // ---------- sound ----------
+  var AC = null, muted = store('fishkeys.muted') === '1';
+  function unlock() {
+    if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } }
+    if (AC && AC.state === 'suspended') AC.resume();
+  }
+  function tone(f, d, type, vol, to) {
+    if (!AC || muted) return;
+    var t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + d);
+    g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + d);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d + 0.05);
+  }
+  function sfx(n) {
+    var c = Math.min(S.combo || 0, 15);
+    if (n === 'catch') tone(520 + c * 35, 0.16, 'sine', 0.25, 940 + c * 45);
+    else if (n === 'wrong') tone(170, 0.16, 'square', 0.06, 120);
+    else if (n === 'miss') tone(260, 0.45, 'triangle', 0.25, 70);
+    else if (n === 'level') [523, 659, 784, 1047].forEach(function (f, i) { setTimeout(function () { tone(f, 0.2, 'triangle', 0.2); }, i * 110); });
+    else if (n === 'over') [392, 330, 262, 196].forEach(function (f, i) { setTimeout(function () { tone(f, 0.3, 'triangle', 0.2); }, i * 160); });
+  }
+
+  // ---------- icons ----------
+  var HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="#FF6B6B"/></svg>';
+  var ICON = {
+    pause: '<svg viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4" width="4" height="16" rx="1.5"/><rect x="14" y="4" width="4" height="16" rx="1.5"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg>',
+    sound: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+    mute: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'
+  };
+  function fishSVG(c) {
+    return '<svg viewBox="0 0 120 70"><path d="M32 35 L4 11 Q11 35 4 59 Z" fill="' + c[1] + '"/>' +
+      '<path d="M58 10 Q72 -6 90 11 Z" fill="' + c[1] + '"/>' +
+      '<ellipse cx="70" cy="35" rx="46" ry="27" fill="' + c[0] + '"/>' +
+      '<path d="M58 52 Q66 68 78 54 Z" fill="' + c[1] + '"/>' +
+      '<ellipse cx="62" cy="22" rx="22" ry="6" fill="#fff" opacity=".28"/>' +
+      '<circle cx="100" cy="28" r="7.5" fill="#fff"/><circle cx="102" cy="28" r="3.8" fill="#1d2a44"/>' +
+      '<path d="M111 41 Q107 45 102 43" stroke="#1d2a44" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>';
+  }
+  $('#pause').addEventListener('click', function () { unlock(); togglePause(); });
+  $('#mute').addEventListener('click', function () { muted = !muted; store('fishkeys.muted', muted ? '1' : '0'); hud(); });
+
+  // ---------- HUD ----------
+  function hud() {
+    $('#lvl').textContent = 'Level ' + ((S.level || 0) + 1);
+    $('#score').textContent = (S.score || 0).toLocaleString();
+    $('#bar').style.width = S.cfg ? Math.min(100, 100 * S.caught / S.cfg.goal) + '%' : '0';
+    var h = '';
+    for (var i = 0; i < 3; i++) h += HEART.replace('<svg', '<svg class="' + (i < (S.lives === undefined ? 3 : S.lives) ? '' : 'lost') + '"');
+    $('#lives').innerHTML = h;
+    $('#mute').innerHTML = muted ? ICON.mute : ICON.sound;
+    $('#pause').innerHTML = S.run && !S.paused ? ICON.pause : ICON.play;
+  }
+
+  // ---------- hands overlay ----------
+  var handsSvg = document.getElementById('hands'), handsOn = false, handFocus = null, handTimer = 0;
+  var HOME = { lp: 'a', lr: 's', lm: 'd', li: 'f', ri: 'j', rm: 'k', rr: 'l', rp: ';' };
+  var FW_SCALE = { lp: 0.6, lr: 0.7, lm: 0.76, li: 0.76, ri: 0.76, rm: 0.76, rr: 0.7, rp: 0.6 };
+  function drawHands(focus) {
+    handFocus = focus;
+    var vw = innerWidth, vh = innerHeight, out = '';
+    handsSvg.setAttribute('viewBox', '0 0 ' + vw + ' ' + vh);
+    var sp = keyEls[' '].getBoundingClientRect();
+    [['lp', 'lr', 'lm', 'li'], ['ri', 'rm', 'rr', 'rp']].forEach(function (ids, side) {
+      var minX = 1e9, maxX = -1e9, kw = 40, fingers = '';
+      ids.forEach(function (id) {
+        var r = keyEls[HOME[id]].getBoundingClientRect(), f = FINGERS.filter(function (x) { return x.id === id; })[0];
+        var cx = r.left + r.width / 2, tip = r.top + r.height * 0.74, w = r.width * FW_SCALE[id];
+        kw = r.width; minX = Math.min(minX, cx); maxX = Math.max(maxX, cx);
+        var op = focus && focus !== id ? 0.25 : 0.92;
+        fingers += '<g opacity="' + op + '">' +
+          '<line x1="' + cx + '" y1="' + (tip + w / 2) + '" x2="' + cx + '" y2="' + (vh + 60) + '" stroke="' + f.dk + '" stroke-width="' + (w + 5) + '" stroke-linecap="round"/>' +
+          '<line x1="' + cx + '" y1="' + (tip + w / 2) + '" x2="' + cx + '" y2="' + (vh + 60) + '" stroke="#F3C6A5" stroke-width="' + w + '" stroke-linecap="round"/>' +
+          '<rect x="' + (cx - w * 0.28) + '" y="' + (tip + w * 0.12) + '" width="' + (w * 0.56) + '" height="' + (w * 0.5) + '" rx="' + (w * 0.2) + '" fill="#fff" opacity=".7"/></g>';
+      });
+      // thumb onto the space bar
+      var tx = sp.left + sp.width * (side ? 0.66 : 0.34), ty = sp.top + sp.height * 0.5;
+      var bx = side ? maxX + kw * 0.6 : minX - kw * 0.6, tw = kw * 0.8;
+      var top = focus ? 0.25 : 0.92;
+      var thumb = '<g opacity="' + top + '"><line x1="' + tx + '" y1="' + ty + '" x2="' + bx + '" y2="' + (vh + 80) + '" stroke="#C98B66" stroke-width="' + (tw + 5) + '" stroke-linecap="round"/>' +
+        '<line x1="' + tx + '" y1="' + ty + '" x2="' + bx + '" y2="' + (vh + 80) + '" stroke="#F3C6A5" stroke-width="' + tw + '" stroke-linecap="round"/></g>';
+      var pcx = (minX + maxX) / 2, prx = (maxX - minX) / 2 + kw * 0.9;
+      var palm = '<ellipse cx="' + pcx + '" cy="' + (vh + kw * 1.2) + '" rx="' + prx + '" ry="' + (kw * 2.2) + '" fill="#F3C6A5" stroke="#C98B66" stroke-width="3" opacity="' + (focus ? 0.3 : 0.85) + '"/>';
+      out += palm + thumb + fingers;
+    });
+    handsSvg.innerHTML = out;
+  }
+  function showHands(on, focus) {
+    clearTimeout(handTimer);
+    handsOn = on;
+    if (on) drawHands(focus || null);
+    handsSvg.classList.toggle('show', on);
+  }
+
+  // ---------- tutorial ----------
+  function tutorial(thenPlay) {
+    S = { run: false, paused: false, fish: [] }; clearFish();
+    T = { step: -1, play: !!thenPlay };
+    tutStep();
+  }
+  function tutStep() {
+    ov.className = 'tut';
+    if (T.step < 0) {
+      var legend = '<div class="legend">' + FINGERS.map(function (f) { return '<span><i style="background:' + f.col + ';border:2px solid ' + f.dk + '"></i>' + f.name + '</span>'; }).join('') + '</div>';
+      ov.innerHTML = '<div class="card"><h1>Where do my hands go?</h1>' +
+        '<p>Rest your left fingers on <b>A S D F</b> and your right fingers on <b>J K L ;</b>. These are the <b>home keys</b>. Your thumbs rest on the space bar.</p>' +
+        '<p class="hint">Feel for the little bumps on F and J. Your pointer fingers go there.</p>' + legend +
+        '<p class="hint">Each finger has its own colour on the keyboard. Next, you will try every finger.</p>' +
+        '<button class="btn" id="tnext">Show me</button><br><button class="link" id="tskip">Skip the lesson</button></div>';
+      $('#tnext').onclick = function () { T.step = 0; tutStep(); };
+      $('#tskip').onclick = function () { tutEnd(T.play); };
+      showHands(true, null);
+    } else if (T.step < FINGERS.length) {
+      var F = FINGERS[T.step], home = HOME[F.id];
+      T.keys = [home].concat(F.keys.split('').filter(function (k) { return k !== home && /[a-z;]/.test(k); }));
+      T.i = 0;
+      tutRender('');
+      showHands(true, F.id);
+    } else {
+      ov.innerHTML = '<div class="card"><h1>Great job!</h1>' +
+        '<p>Two tips for catching fish:</p><p>1. After every key, slide your finger back to its home key.</p><p>2. Try to look at the fish, not at your fingers.</p>' +
+        '<button class="btn" id="tgo">Start the game</button><button class="btn alt" id="tagain">Practise again</button></div>';
+      $('#tgo').onclick = function () { unlock(); tutEnd(true); };
+      $('#tagain').onclick = function () { T.step = 0; tutStep(); };
+      showHands(true, null);
+    }
+    paintKeys();
+  }
+  function where(F, k) {
+    if (k === HOME[F.id]) return 'This is its home key. Rest it here.';
+    if (ROWS[1].indexOf(k) >= 0) return 'Reach up, then come back home.';
+    if (ROWS[3].indexOf(k) >= 0) return 'Reach down, then come back home.';
+    if (ROWS[0].indexOf(k) >= 0) return 'Stretch up high, then come back home.';
+    return 'Stretch sideways, then come back home.';
+  }
+  function tutRender(msg, bad) {
+    var F = FINGERS[T.step], k = T.keys[T.i];
+    var dots = T.keys.map(function (_, i) { return '<i class="' + (i < T.i ? 'done' : '') + '"></i>'; }).join('');
+    ov.innerHTML = '<div class="card"><h1><span class="swatch" style="background:' + F.col + ';border:2px solid ' + F.dk + '"></span>' + F.name + '</h1>' +
+      '<p>It types <b>' + F.keys.split('').map(function (x) { return x.toUpperCase(); }).join(' ') + '</b></p>' +
+      (k ? '<p style="margin:4px 0">Press</p><div class="target" style="border-color:' + F.dk + '">' + k.toUpperCase() + '</div><p class="hint" style="margin:2px 0">' + where(F, k) + '</p>' : '') +
+      '<div class="dots">' + dots + '</div><div class="fb' + (bad ? ' bad' : '') + '">' + msg + '</div>' +
+      '<button class="link" id="tskip">Skip the lesson</button> <button class="link" id="tnextf">Next finger</button></div>';
+    $('#tskip').onclick = function () { tutEnd(T.play); };
+    $('#tnextf').onclick = function () { T.step++; tutStep(); };
+  }
+  function tutPress(k) {
+    if (T.step < 0 || T.step >= FINGERS.length || T.lock) return;
+    var F = FINGERS[T.step], want = T.keys[T.i];
+    if (k === want) {
+      S.combo = T.i; sfx('catch'); blink(k, 'good');
+      T.i++;
+      if (T.i >= T.keys.length) {
+        tutRender('Well done!'); T.lock = true;
+        setTimeout(function () { if (!T) return; T.lock = false; T.step++; tutStep(); }, 700);
+      } else tutRender('Yes!');
+    } else {
+      sfx('wrong'); blink(k, 'bad');
+      var who = FINGER_OF[k];
+      tutRender('That was ' + label(k) + (who && who !== F ? ' (your ' + who.name.toLowerCase() + ')' : '') + '. Try ' + label(want) + '.', true);
+    }
+    paintKeys();
+  }
+  function tutEnd(play) {
+    tutDone = true; store('fishkeys.tut', '1');
+    T = null; showHands(false);
+    if (play) start(startLevel); else menu();
+  }
+  function play() { unlock(); if (!tutDone) tutorial(true); else start(startLevel); }
+  function spaceKey() {
+    if (T) {
+      if (T.step < 0) { T.step = 0; tutStep(); }
+      else if (T.step >= FINGERS.length) tutEnd(true);
+      return;
+    }
+    if (S.run) togglePause(); else play();
+  }
+
+  // ---------- game flow ----------
+  function start(lv) {
+    clearFish();
+    showHands(true, null);
+    handTimer = setTimeout(function () { if (!T) showHands(false); }, 2600);
+    S = { run: true, paused: false, fish: [], level: lv, score: 0, lives: 3, combo: 0, hits: 0, miss: 0, wrong: 0, spawnT: 0, breakT: 0 };
+    ov.className = 'hide';
+    setLevel(true);
+  }
+  function setLevel(first) {
+    S.cfg = cfgFor(S.level); S.caught = 0;
+    var prev = S.level > 0 ? cfgFor(S.level - 1).keys : '';
+    S.newKeys = first && S.level > 0 ? '' : S.cfg.keys.split('').filter(function (k) { return prev.indexOf(k) < 0; }).join('');
+    if (first && S.level > 0) S.newKeys = S.cfg.keys.split('').filter(function (k) { return cfgFor(S.level - 1).keys.indexOf(k) < 0; }).join('');
+    S.breakT = 2.4; S.spawnT = 0;
+    if (S.level > reached) { reached = S.level; store('fishkeys.reached', reached); }
+    var chips = S.newKeys ? '<div class="chips">' + S.newKeys.split('').map(function (k) { var fg = FINGER_OF[k]; return '<span class="kc" style="background:' + fg.col + ';box-shadow:0 3px 0 ' + fg.dk + '">' + k.toUpperCase() + '</span>'; }).join('') + '</div>' : '';
+    var extra = '';
+    if (S.cfg.both && !(S.level > 0 && cfgFor(S.level - 1).both)) extra = 'Watch out: fish swim from both sides now!';
+    else if (S.newKeys) extra = 'New keys:';
+    else extra = 'Faster fish!';
+    banner.innerHTML = '<h2>Level ' + (S.level + 1) + '</h2><p>' + S.cfg.name + '</p>' + (extra ? '<p style="font-size:16px;margin:4px 0 8px">' + extra + '</p>' : '') + chips;
+    banner.classList.remove('show'); void banner.offsetWidth; banner.classList.add('show');
+    paintKeys(); hud();
+  }
+  function levelUp() {
+    S.fish.forEach(function (f) { if (!f.done) { f.done = true; f.el.classList.add('free'); retire(f, 900); } });
+    S.level++;
+    S.lives = Math.min(3, S.lives + 1);
+    sfx('level');
+    setLevel(false);
+  }
+  function gameOver() {
+    S.run = false; sfx('over');
+    var newBest = S.score > best;
+    if (newBest) { best = S.score; store('fishkeys.best', best); }
+    var tries = S.hits + S.miss + S.wrong, acc = tries ? Math.round(100 * S.hits / tries) : 100;
+    ov.innerHTML = '<div class="card"><h1>The fish got away!</h1>' +
+      '<div class="big">' + S.score.toLocaleString() + '</div>' + (newBest ? '<p class="newbest">New best score!</p>' : '<p>Best: ' + best.toLocaleString() + '</p>') +
+      '<div class="stats"><div><b>' + (S.level + 1) + '</b>level</div><div><b>' + S.hits + '</b>fish caught</div><div><b>' + acc + '%</b>accuracy</div></div>' +
+      '<button class="btn" id="again">Play again</button><button class="btn alt" id="menu">Menu</button>' +
+      '<p class="hint">Press Space to play again</p></div>';
+    ov.className = '';
+    $('#again').onclick = function () { unlock(); start(startLevel); };
+    $('#menu').onclick = menu;
+    hud();
+  }
+  function togglePause() {
+    if (!S.run) return;
+    S.paused = !S.paused;
+    if (S.paused) {
+      ov.innerHTML = '<div class="card"><h1>Paused</h1><p>The fish are waiting for you.</p><button class="btn" id="resume">Keep going</button><button class="btn alt" id="quit">Quit</button><p class="hint">Press Space or Esc to keep going</p></div>';
+      ov.className = '';
+      $('#resume').onclick = togglePause;
+      $('#quit').onclick = function () { S.run = false; clearFish(); menu(); };
+      showHands(false);
+    } else { ov.className = 'hide'; last = performance.now(); }
+    hud();
+  }
+  function menu() {
+    S = { run: false, paused: false, fish: [] };
+    paintKeys();
+    var picks = '';
+    var top = Math.min(LEVELS.length - 1, reached);
+    if (top > 0) {
+      picks = '<p style="margin-top:14px;font-weight:700">Start at level</p><div class="lvpick">';
+      for (var i = 0; i <= top; i++) picks += '<button data-l="' + i + '" class="' + (i === startLevel ? 'on' : '') + '">' + (i + 1) + '</button>';
+      picks += '</div>';
+    }
+    ov.innerHTML = '<div class="card"><h1>' + fishSVG(COLORS[0]).replace('<svg', '<svg') + 'Fish Keys</h1>' +
+      '<p>Every fish carries a key. Press that key before the fish swims off the screen.</p>' +
+      '<p>Let 3 fish get away and the game is over. Each level adds new keys and faster fish.</p>' +
+      '<p class="hint">Rest your fingers on F and J (the keys with the little bumps). No keyboard? Tap the keys at the bottom.</p>' +
+      picks +
+      '<button class="btn" id="go">Start</button><button class="btn alt" id="learn">Hand lesson</button>' + (best ? '<p class="hint">Best score: ' + best.toLocaleString() + '</p>' : '<p class="hint">Press Space to start</p>') + '<a class="home" href="../">◀ All Curiosity Cove games</a></div>';
+    ov.className = '';
+    showHands(false);
+    $('#go').onclick = play;
+    $('#learn').onclick = function () { unlock(); tutorial(false); };
+    Array.prototype.forEach.call(ov.querySelectorAll('.lvpick button'), function (b) {
+      b.onclick = function () { startLevel = +b.dataset.l; menu(); };
+    });
+    hud();
+  }
+
+  // ---------- fish ----------
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function spawn() {
+    var c = S.cfg, on = {};
+    S.fish.forEach(function (f) { if (!f.done) on[f.key] = 1; });
+    var pool = c.keys.split('').filter(function (k) { return !on[k]; });
+    if (!pool.length) return;
+    var fresh = pool.filter(function (k) { return S.newKeys.indexOf(k) >= 0; });
+    var key = fresh.length && Math.random() < 0.4 ? pick(fresh) : pick(pool);
+    var dir = c.both && Math.random() < 0.5 ? -1 : 1;
+    var w = FW, h = FW * 0.6;
+    var top = 14, bottom = Math.max(top, H - h - 34);
+    var lanes = Math.max(1, Math.floor((bottom - top) / (h * 1.05)) + 1);
+    var count = []; for (var i = 0; i < lanes; i++) count[i] = 0;
+    S.fish.forEach(function (f) { if (!f.done && f.lane < lanes) count[f.lane] += 2 + (f.dir === dir ? 1 : 0); });
+    var min = Math.min.apply(null, count), options = [];
+    count.forEach(function (n, i) { if (n === min) options.push(i); });
+    var lane = pick(options);
+    var y = lanes > 1 ? top + lane * (bottom - top) / (lanes - 1) : top + (bottom - top) / 2;
+    var amp = S.level < 2 ? 3 : Math.min(h * 0.35, 4 + S.level * 2.5);
+    var el = document.createElement('div');
+    el.className = 'fish' + (dir < 0 ? ' left' : '');
+    el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.setProperty('--cap', Math.round(w * 0.36) + 'px');
+    el.innerHTML = '<div class="inner" style="animation-delay:-' + (Math.random()).toFixed(2) + 's"><div class="flip">' + fishSVG(pick(COLORS)) + '</div><div class="cap" style="border-bottom:6px solid ' + FINGER_OF[key].dk + '">' + key.toUpperCase() + '</div></div>';
+    layer.appendChild(el);
+    var f = { key: key, el: el, dir: dir, w: w, h: h, lane: lane, x: dir > 0 ? -w : W, y: y, t: 0,
+      vx: dir * (W + w) / c.time * (0.9 + Math.random() * 0.2), amp: amp, wf: 1.6 + Math.random(), ph: Math.random() * 6 };
+    S.fish.push(f); place(f); paintKeys();
+  }
+  function place(f) { f.cy = f.y + Math.sin(f.t * f.wf + f.ph) * f.amp; f.el.style.transform = 'translate(' + f.x.toFixed(1) + 'px,' + f.cy.toFixed(1) + 'px)'; }
+  function retire(f, ms) { setTimeout(function () { if (f.el.parentNode) f.el.parentNode.removeChild(f.el); f.gone = true; }, ms); }
+  function clearFish() { layer.innerHTML = ''; S.fish = []; }
+  function bubbles(x, y) {
+    for (var i = 0; i < 7; i++) {
+      var b = document.createElement('div'), s = 6 + Math.random() * 10;
+      b.className = 'pop'; b.style.width = b.style.height = s + 'px';
+      b.style.left = x + 'px'; b.style.top = y + 'px';
+      b.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px'); b.style.setProperty('--dy', (-30 - Math.random() * 60) + 'px');
+      layer.appendChild(b); (function (b) { setTimeout(function () { b.remove(); }, 750); })(b);
+    }
+  }
+  function floatText(x, y, t) {
+    var d = document.createElement('div'); d.className = 'float'; d.textContent = t;
+    d.style.left = x + 'px'; d.style.top = y + 'px'; layer.appendChild(d);
+    setTimeout(function () { d.remove(); }, 950);
+  }
+
+  function press(k) {
+    if (T) { tutPress(k); return; }
+    if (!S.run || S.paused) return;
+    var f = null;
+    S.fish.forEach(function (x) { if (!x.done && x.key === k && !f) f = x; });
+    if (f) {
+      f.done = true; f.el.classList.add('caught'); retire(f, 600);
+      S.combo++; S.hits++; S.caught++;
+      var pts = 10 + S.level * 5 + Math.min(S.combo, 20) * 2;
+      S.score += pts;
+      var cx = f.x + f.w / 2, cy = f.cy + f.h / 2;
+      bubbles(cx, cy);
+      floatText(cx - 20, cy - f.h / 2 - 10, '+' + pts + (S.combo >= 5 && S.combo % 5 === 0 ? '  ' + S.combo + ' in a row!' : ''));
+      sfx('catch'); blink(k, 'good');
+      if (S.caught >= S.cfg.goal) levelUp();
+    } else {
+      S.wrong++; S.combo = 0; sfx('wrong'); blink(k, 'bad');
+    }
+    paintKeys(); hud();
+  }
+  function escaped(f) {
+    f.done = true; retire(f, 0);
+    S.lives--; S.combo = 0; S.miss++;
+    sfx('miss');
+    var fl = $('#flash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
+    sea.classList.remove('shake'); void sea.offsetWidth; sea.classList.add('shake');
+    paintKeys(); hud();
+    if (S.lives <= 0) gameOver();
+  }
+
+  // ---------- loop ----------
+  var last = performance.now();
+  function frame(t) {
+    var dt = Math.min(0.05, Math.max(0, (t - last) / 1000)); last = t;
+    if (S.run && !S.paused) step(dt);
+    requestAnimationFrame(frame);
+  }
+  function step(dt) {
+    var active = 0;
+    S.fish.forEach(function (f) { if (!f.done) active++; });
+    if (S.breakT > 0) S.breakT -= dt;
+    else {
+      S.spawnT -= dt;
+      if (active === 0 && S.spawnT > 0.5) S.spawnT = 0.5;
+      if (S.spawnT <= 0 && active < S.cfg.max && S.caught + active < S.cfg.goal) {
+        spawn(); S.spawnT = S.cfg.gap * (0.8 + Math.random() * 0.4);
+      }
+    }
+    for (var i = 0; i < S.fish.length; i++) {
+      var f = S.fish[i]; if (f.done) continue;
+      f.x += f.vx * dt; f.t += dt; place(f);
+      var prog = f.dir > 0 ? (f.x + f.w) / (W + f.w) : (W - f.x) / (W + f.w);
+      if (prog > 0.75 && !f.warn) { f.warn = true; f.el.classList.add('warn'); }
+      if ((f.dir > 0 && f.x > W) || (f.dir < 0 && f.x < -f.w)) { escaped(f); if (!S.run) return; }
+    }
+    S.fish = S.fish.filter(function (f) { return !f.gone; });
+  }
+
+  addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    unlock();
+    if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') {
+      e.preventDefault();
+      if (e.repeat) return;
+      if (T) { if (e.key === 'Escape') tutEnd(false); else spaceKey(); return; }
+      if (e.key === ' ') spaceKey();
+      else if (e.key === 'Escape') { if (S.run) togglePause(); }
+      else if (!S.run) play();
+      return;
+    }
+    if (e.repeat || e.key.length !== 1) return;
+    var k = e.key.toLowerCase();
+    if (ALL.indexOf(k) < 0) return;
+    e.preventDefault(); press(k);
+  });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && S.run && !S.paused) togglePause(); });
+  addEventListener('blur', function () { if (S.run && !S.paused) togglePause(); });
+
+  // background bubbles
+  for (var i = 0; i < 14; i++) {
+    var b = document.createElement('div'), s = 6 + Math.random() * 16;
+    b.className = 'bg-bub'; b.style.width = b.style.height = s + 'px';
+    b.style.left = (Math.random() * 100) + '%';
+    b.style.animationDuration = (8 + Math.random() * 10) + 's';
+    b.style.animationDelay = (-Math.random() * 18) + 's';
+    sea.insertBefore(b, layer);
+  }
+
+  menu();
+  requestAnimationFrame(frame);
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Draws the icons for the games in games/<id>/icons/ (icon-192, icon-512, apple-touch-icon, og).
-Needs Playwright with Chrome; run by hand after changing the art:  python3 tools/make_game_icons.py
+Needs Playwright with Chrome; run by hand after changing the art:  python3 tools/make_game_icons.py [id ...]
 """
 import asyncio, os
 from playwright.async_api import async_playwright
@@ -50,6 +50,16 @@ ART = {
       <path d="M152 140 q30 50 0 100 q-30 -50 0 -100 z" fill="#2f9e5b" stroke="{INK}" stroke-width="6"/>
       <polygon points="360,128 420,236 300,236" fill="#ff8a8a" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>
       <path d="M152 262 v28 M360 250 v40" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>"""),
+    "keys": dict(bg="#2F7FA8", title="Fish Keys", sub="Touch typing for ages 6 to 12", emo="🐟 ⌨️ 🫧 🐠 🌊", svg=f"""
+      <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
+      <path d="M150 256 L52 168 Q80 256 52 344 Z" fill="#E67E22" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>
+      <path d="M230 150 Q280 80 340 150 Z" fill="#E67E22" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>
+      <ellipse cx="290" cy="256" rx="168" ry="108" fill="#FF9F43" stroke="{INK}" stroke-width="12"/>
+      <circle cx="398" cy="226" r="24" fill="#fff" stroke="{INK}" stroke-width="8"/><circle cx="404" cy="226" r="11" fill="{INK}"/>
+      <rect x="206" y="186" width="140" height="140" rx="28" fill="#fff" stroke="{INK}" stroke-width="10"/>
+      <rect x="213" y="294" width="126" height="26" rx="10" fill="#E58A2E"/>
+      <text x="276" y="296" text-anchor="middle" font-family="B" font-size="112" fill="{INK}">F</text>
+      <circle cx="120" cy="120" r="18" fill="#fff" opacity=".8"/><circle cx="160" cy="80" r="11" fill="#fff" opacity=".8"/><circle cx="420" cy="420" r="15" fill="#fff" opacity=".8"/>"""),
 }
 
 
@@ -66,7 +76,9 @@ def page(bg, svg, w, h, title=None, sub=None, emo=None):
 async def main():
     async with async_playwright() as pw:
         b = await pw.chromium.launch(channel="chrome", args=["--no-sandbox", "--allow-file-access-from-files"])
+        import sys
         for gid, a in ART.items():
+            if sys.argv[1:] and gid not in sys.argv[1:]: continue
             d = os.path.join(SITE, "games", gid, "icons"); os.makedirs(d, exist_ok=True)
             for name, size in (("icon-512.png", 512), ("icon-192.png", 192), ("apple-touch-icon.png", 180)):
                 pg = await b.new_page(viewport={"width": size, "height": size})
