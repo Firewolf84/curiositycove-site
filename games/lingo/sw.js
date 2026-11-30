@@ -1,5 +1,5 @@
 // Lingo Lagoon offline support (built by tools/build_games.py)
-const CACHE = "cc-lingo-8f8c4bbce0";
+const CACHE = "cc-lingo-173e540c3b";
 const VOICE = "cc-lingo-voice";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "../../play/fonts/Baloo2-700.ttf", "../../play/fonts/Baloo2-800.ttf", "../../play/fonts/Nunito-400.ttf", "../../play/fonts/Nunito-700.ttf", "../../play/fonts/Nunito-800.ttf"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });

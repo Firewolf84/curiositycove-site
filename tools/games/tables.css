@@ -1,6 +1,6 @@
-:root { --band: #1f8fd6; --band2: #4fc3ff; }
+:root { --band: #4A84A6; --band2: #A9D3E6; }
 body { background: #eef8ff; }
-.hero { background: linear-gradient(180deg, #1f8fd6 calc(100% - 34px), #f6d78b calc(100% - 34px)); padding-bottom: 46px; }
+.hero { background: linear-gradient(180deg, #4A84A6 calc(100% - 34px), #f6d78b calc(100% - 34px)); padding-bottom: 46px; }
 .hero::after { content: "🐚 🦀 🐚"; position: absolute; right: 14px; bottom: 6px; font-size: 20px; }
 .qcard { position: relative; overflow: hidden; text-align: center; min-height: 170px; display: flex; flex-direction: column; justify-content: center; padding: 18px 12px; transition: background .2s; }
 .qcard.good { background: #e6f8d8; }

@@ -1,6 +1,6 @@
-:root { --band: #13a39a; --band2: #7fe0d0; }
+:root { --band: #4A8E86; --band2: #B5DDD6; }
 body { background: #eafaf7; }
-.hero { background: linear-gradient(180deg, #13a39a, #0d7f8f); }
+.hero { background: linear-gradient(180deg, #5FA59C, #4A8E86); }
 .tank { margin-top: 10px; background: rgba(255,255,255,.18); border: 3px solid rgba(255,255,255,.6); border-radius: 18px; padding: 8px 10px; font-size: 30px; min-height: 52px; letter-spacing: 3px; }
 .stg { margin: 18px 4px 0; font-size: 22px; }
 .wordcard { padding: 12px; }

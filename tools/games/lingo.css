@@ -1,6 +1,6 @@
-:root { --band: #7a4fd8; --band2: #b89cff; }
+:root { --band: #7E6699; --band2: #C9B8DD; }
 body { background: #f3eeff; }
-.hero { background: linear-gradient(180deg, #8a5be8, #6a3fc8); }
+.hero { background: linear-gradient(180deg, #9580AE, #7E6699); }
 .topics { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
 .topic { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; min-height: 112px; }
 .topic .ic { font-size: 36px; line-height: 1.1; }

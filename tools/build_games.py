@@ -19,22 +19,22 @@ BASE = "https://firewolf84.github.io/curiositycove-site/games/"
 FONTS = ["Baloo2-700.ttf", "Baloo2-800.ttf", "Nunito-400.ttf", "Nunito-700.ttf", "Nunito-800.ttf"]
 
 GAMES = {
-    "tables": dict(title="Times Table Tide", short="Table Tide", emoji="🌊", theme="#1f8fd6", bg="#eef8ff", voice=True,
+    "tables": dict(title="Times Table Tide", short="Table Tide", emoji="🌊", theme="#4A84A6", bg="#FCF9F4", voice=True,
                    desc="Times Table Tide: free times-table and division practice for ages 7 to 12. Tricky facts come back until they stick, "
                         "with a trick for every mistake and a fact map for grown-ups. No ads, no sign-up."),
-    "shop": dict(title="Spaza Shop", short="Spaza Shop", emoji="🛒", theme="#e0583a", bg="#fff4e8", voice=True,
+    "shop": dict(title="Spaza Shop", short="Spaza Shop", emoji="🛒", theme="#C76B5C", bg="#FCF9F4", voice=True,
                  desc="Spaza Shop: a free money game for ages 6 to 11. Count coins, pay and give change in rand and cents "
                       "with pretend South African money. No ads, no sign-up."),
-    "lingo": dict(title="Lingo Lagoon", short="Lingo Lagoon", emoji="🗣️", theme="#7a4fd8", bg="#f3eeff", voice=True,
+    "lingo": dict(title="Lingo Lagoon", short="Lingo Lagoon", emoji="🗣️", theme="#7E6699", bg="#FCF9F4", voice=True,
                   desc="Lingo Lagoon: a free picture-word game for ages 5 to 12 in Afrikaans, Spanish, French, Portuguese and Mandarin, "
                        "with every word read by a free native voice. No ads, no sign-up."),
-    "clock": dict(title="Clock Cove", short="Clock Cove", emoji="🕰️", theme="#e8920c", bg="#fff7e6", voice=True,
+    "clock": dict(title="Clock Cove", short="Clock Cove", emoji="🕰️", theme="#B98330", bg="#FCF9F4", voice=True,
                   desc="Clock Cove: a free telling-the-time game for ages 6 to 10, from o'clock to 24-hour time and how long things take, "
                        "taught step by step by Miss Emma. No ads, no sign-up."),
-    "sort": dict(title="Science Sort", short="Science Sort", emoji="🔬", theme="#2f9e5b", bg="#ecf9f0", voice=True,
+    "sort": dict(title="Science Sort", short="Science Sort", emoji="🔬", theme="#4F8A66", bg="#FCF9F4", voice=True,
                  desc="Science Sort: a free science game for ages 6 to 12. Sort living things, animal groups, South African habitats, "
                       "materials and food chains, and hear why each answer is right. No ads, no sign-up."),
-    "spell": dict(title="Spelling Splash", short="Spelling", emoji="🔤", theme="#13a39a", bg="#eafaf7", voice=True,
+    "spell": dict(title="Spelling Splash", short="Spelling", emoji="🔤", theme="#4A8E86", bg="#FCF9F4", voice=True,
                   desc="Spelling Splash: a free spelling game for ages 5 to 10. Listen to a word, build it from letter tiles "
                        "and learn the spelling patterns, from cat to beautiful. No ads, no sign-up."),
 }
