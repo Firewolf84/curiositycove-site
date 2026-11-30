@@ -90,3 +90,4 @@ input[type=text] { font: inherit; font-size: 22px; width: 100%; padding: 10px 14
 
 /* brand footer */
 .foot .ccbrand { display: block; margin: 0 auto 6px; width: 150px; height: auto; border-radius: 14px; }
+img.fe { width: 1.15em; height: 1.15em; vertical-align: -.22em; display: inline-block; object-fit: contain; }
