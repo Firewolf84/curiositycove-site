@@ -1,6 +1,6 @@
 // BOLT's Little Lab offline support
-const CACHE = "littlelab-cabef6ea4f";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "../play/fonts/Baloo2-700.ttf", "../play/fonts/Baloo2-800.ttf", "../play/fonts/Nunito-400.ttf", "../play/fonts/Nunito-700.ttf", "../play/fonts/Nunito-800.ttf"];
+const CACHE = "littlelab-cc20261201";
+const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "../brand/fonts/fredoka-600.woff2", "../brand/fonts/fredoka-700.woff2", "../brand/fonts/nunito-400.woff2", "../brand/fonts/nunito-700.woff2", "../brand/fonts/nunito-800.woff2", "../brand/wordmark-clear.webp", "../fluent/fluent.js", "../fluent/index.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("littlelab-") && k !== CACHE && k !== "littlelab-voice").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
@@ -18,5 +18,5 @@ self.addEventListener("fetch", e => {
     e.respondWith(caches.open("littlelab-voice").then(c => c.match(e.request).then(h => h || fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }))));
     return;
   }
-  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(h => h || fetch(e.request)));
+  e.respondWith(caches.match(e.request, {ignoreSearch: true}).then(h => h || fetch(e.request).then(r => { if (r.ok && (url.pathname.includes("/fluent/") || url.pathname.includes("/brand/"))) { const copy = r.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); } return r; })));
 });
