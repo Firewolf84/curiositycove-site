@@ -36,24 +36,29 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Backlog (top first)
 
-1. Art Studio: a third paint-along per year (still life, animals, city at night), and watercolour/acrylic technique lessons. (Second paint-along per year done in v69.)
-2. Creative Arts Grade 8 (index 7): 7 lessons across visual arts, music, drama and dance.
-3. Creative Arts Grade 9 (index 8): 7 lessons.
-4. Economics Grade 11 (index 10): 8 lessons.
-5. Economics Grade 12 (index 11): 8 lessons, NSC-style written answers.
-5. Check Mathematics Grades 4, 5, 8, 9 lessons against the 2026 ATPs; add or reorder lessons.
-6. Check Natural Sciences / NS & Tech Grades 4 to 9 against the 2026 ATPs.
-7. Mathematical Literacy Grades 10 to 12 (after confirming Circular S13).
-8. Cambridge Digital Literacy Stages 1 to 9 (2026 update: AI, media literacy, online safety).
-9. Computer Applications Technology Grades 10 to 12 (updated CAPS, Circular S9 of 2025).
-10. Tourism Grades 10 to 12.
-11. Consumer Studies Grades 10 to 12.
-12. Agricultural Sciences Grades 10 to 12.
-13. Visual Arts and Dramatic Arts Grades 10 to 12.
-14. isiZulu First Additional Language Grades 1 to 6.
-15. Written answers (WA) for any lesson in Grade 4+ that has none.
-16. Cambridge Wellbeing and Humanities frameworks.
-17. Cambridge families see some shared lessons with South African content (rand finance examples, South African history in the optional History & Geography). Decide per lesson whether to add a Cambridge version; CAPS-only lessons go in `CAPS_ONLY_IDS`.
+1. **Art Studio is physical art (user, 1 Dec):** "Show them how to make art. Painting or clay or physical media." Every art lesson teaches the child to make a real piece with real materials; the screen only shows how.
+   - Lesson ends with "Show your grown-up" in place of the screen quiz: the parent ticks 3 or 4 simple checks about the actual artwork (from Grade 4, plus a short "talk about your work" question). Marks come from the artwork.
+   - Add art forms across the years: drawing and shading, clay and modelling, collage, printmaking (potato/leaf prints, then lino-style), weaving and beadwork, recycled sculpture, mixed media. Cheap household materials, a "you need" list and a printable weekly materials checklist.
+   - Optional photo of each finished piece, saved on the device, in a gallery in the Parents area and in the report (portfolio for older children).
+   - Convert the 24 existing paint-alongs (v68, v69) to this flow.
+2. Art Studio: a third paint-along per year (still life, animals, city at night), and watercolour/acrylic technique lessons. (Second paint-along per year done in v69.)
+3. Creative Arts Grade 8 (index 7): 7 lessons across visual arts, music, drama and dance.
+4. Creative Arts Grade 9 (index 8): 7 lessons.
+5. Economics Grade 11 (index 10): 8 lessons.
+6. Economics Grade 12 (index 11): 8 lessons, NSC-style written answers.
+7. Check Mathematics Grades 4, 5, 8, 9 lessons against the 2026 ATPs; add or reorder lessons.
+8. Check Natural Sciences / NS & Tech Grades 4 to 9 against the 2026 ATPs.
+9. Mathematical Literacy Grades 10 to 12 (after confirming Circular S13).
+10. Cambridge Digital Literacy Stages 1 to 9 (2026 update: AI, media literacy, online safety).
+11. Computer Applications Technology Grades 10 to 12 (updated CAPS, Circular S9 of 2025).
+12. Tourism Grades 10 to 12.
+13. Consumer Studies Grades 10 to 12.
+14. Agricultural Sciences Grades 10 to 12.
+15. Visual Arts and Dramatic Arts Grades 10 to 12.
+16. isiZulu First Additional Language Grades 1 to 6.
+17. Written answers (WA) for any lesson in Grade 4+ that has none.
+18. Cambridge Wellbeing and Humanities frameworks.
+19. Cambridge families see some shared lessons with South African content (rand finance examples, South African history in the optional History & Geography). Decide per lesson whether to add a Cambridge version; CAPS-only lessons go in `CAPS_ONLY_IDS`.
 
 ## Log
 
