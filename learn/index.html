@@ -87,6 +87,7 @@ canvas.pad{width:100%;aspect-ratio:1/1;background:#fff;border-radius:22px;box-sh
 .choice{display:flex;align-items:center;gap:12px;width:100%;background:var(--card);border-radius:18px;padding:14px;margin-top:10px;box-shadow:var(--shadow);text-align:left;border:3px solid transparent;min-height:64px}
 .choice.on{border-color:var(--sea)}.choice[disabled]{opacity:.5}
 .choice .ic{font-size:30px}
+.emma{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-left:6px solid var(--sea);border-radius:18px;padding:10px 12px;margin:10px 0}.emma .face{font-size:40px;line-height:1;flex:none}.emma .face img.fe{width:42px;height:42px}.emma .bub{flex:1;min-width:0;font-size:16px;line-height:1.4}
 input[type=text],input[type=number],input[type=password],select{font:inherit;font-size:18px;width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:50px}
 .avs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.avs button{font-size:38px;min-height:70px;border-radius:18px;background:var(--card);box-shadow:var(--shadow);border:3px solid transparent}.avs button.on{border-color:var(--sea)}
 .path{position:relative;margin-top:18px;padding-left:40px}
@@ -5542,7 +5543,8 @@ XVIEWS.teach = () => {
   const next = (label, extra = '') => `<button class="btn coral" data-act="tc-next" ${extra}>${label}</button>`;
   const taught = ((P() || {}).taught || {})[a.id], skip = taught ? '<button class="btn alt" data-act="learn-go">Skip to the questions (lesson done before)</button>' : '';
   const head = top('🏫 Lesson', back) + bar + `<div class="row" style="gap:10px;margin:4px 0 2px"><span style="font-size:36px">${a.ic}</span><h2 style="flex:1">${esc(a.t)}</h2></div>`;
-  if (st === 'Goal') return head + `<div class="card"><h3>🎯 Today's learning goal</h3><p class="story" style="margin:6px 0 0">${esc(goalOf(a))}</p></div>
+  if (st === 'Goal') { if (!ctx.emmaSaid) { ctx.emmaSaid = 1; setTimeout(() => { if (screen === 'teach') say(EMMA.lesson); }, 400); } }
+  if (st === 'Goal') return head + emmaBox(`Today we're learning <b>${esc(a.t)}</b>. Listen carefully, and remember: mistakes help us learn.`) + `<div class="card"><h3>🎯 Today's learning goal</h3><p class="story" style="margin:6px 0 0">${esc(goalOf(a))}</p></div>
     <div class="card"><h3>☀️ Warm-up: let's talk</h3><p class="story" style="margin:6px 0 0">${esc(N.hook)}</p><p class="small mut" style="margin:8px 0 0">Grown-ups: chat about this for a minute before starting.</p></div>
     <div class="card"><h3>🧰 Have ready (optional)</h3><p style="margin:6px 0 0">${esc(N.res)}</p></div>` + next('Start the lesson ▶') + vidBtn(a) + wBtn(a) + `<button class="btn alt" data-act="lnotes" data-id="${a.id}">📄 Full lesson notes</button>` + skip;
   if (st === 'Teach' && TEACH[a.id]) return teachPagesView(a, head, next, skip, N);
@@ -5876,6 +5878,65 @@ XVIEWS.parents = () => { const kids = S.profiles;
     <p class="small mut" style="text-align:center">Children can't see this area. It locks again when you log out, pick a child or close the app.</p></div>`; };
 const goParentsFromUrl = () => { if (/^#parents?$/.test(location.hash)) { go(pAuth ? 'parents' : 'plogin', {}); } };
 
+/* ---- v62: Miss Emma, the children's teacher (greeting with memory, lesson intro, warm feedback, reflection) ---- */
+const EMMA_FACE = '👩🏽‍🏫';
+const EMMA = {
+  first: 'Hello! I\'m Miss Emma, your teacher. Pick a subject and we\'ll learn together, one step at a time.',
+  tricky: 'Welcome back! Last time, one lesson was a little tricky. Shall we practise it together?',
+  mastered: 'Welcome back! You did brilliantly last time. Are you ready for something new?',
+  practised: 'Welcome back! You\'re getting better every day. Let\'s keep going.',
+  hello: 'Hello again! What shall we learn today?',
+  lesson: 'Today we\'re learning something new. Listen carefully, and remember: mistakes help us learn.',
+  streak3: ['Three in a row! You\'re on a roll.', 'Three right in a row. Super thinking!'],
+  streak5: ['Five in a row! That\'s brilliant.', 'Five right in a row. You really know this!'],
+  streak10: ['Ten in a row! You\'re a superstar.'],
+  wrong: ['Nearly! Try again.', 'Not quite. Have another look.', 'Good try! Look again carefully.', 'Almost! Think about it once more.'],
+  end3: 'Wonderful work! You really understand this now.',
+  end2: 'Well done! You got most of them right. A little more practice and you\'ll be a star.',
+  end1: 'That one was tricky, and that\'s okay. Tricky means your brain is growing. Let\'s go over it again together.',
+  feelQ: 'How did that feel?',
+  feelEasy: 'Brilliant! Next time, try the challenge round.',
+  feelOk: 'Good. Practice makes progress!',
+  feelTricky: 'Thank you for telling me. We\'ll practise this again next time.'
+};
+const emmaPick = v => Array.isArray(v) ? v[Math.floor(Math.random() * v.length)] : v;
+let emmaHomeSaid = '';
+const emmaBox = (html, btns = '', id = '') => `<div class="emma pop"${id ? ` id="${id}"` : ''}><span class="face" aria-hidden="true">${EMMA_FACE}</span><div class="bub"><b class="small" style="color:var(--sea)">Miss Emma</b><div>${html}</div>${btns}</div></div>`;
+const emmaBtn = (act, label, extra = '') => `<button class="btn alt" style="width:auto;margin:8px 8px 0 0;padding:8px 14px;min-height:0" data-act="${act}" ${extra}>${label}</button>`;
+const emmaNext = p => { const last = (p.history || []).find(h => h.s && h.s !== 'assess'), subs = SUBJ.filter(x => subjShown(x, p) && actsFor(x.id, p.grade).length).map(x => x.id);
+  const order = (last && subs.indexOf(last.s) >= 0 ? [last.s] : []).concat(subs.filter(x => !last || x !== last.s));
+  for (const sid of order) { const pl = planFor(p, sid).filter(x => !x.rev), x = pl.find(y => !isDone(p, y.a.id)); if (x) return x.a; } return null; };
+function emmaHome(p) {
+  const e = p.emma || {}, m = e.memo, ma = m && actBy(m.id), nx = emmaNext(p), name = esc(p.name);
+  let line, html, btns = '';
+  if (!e.met) { line = EMMA.first; html = `Hello, ${name}! I'm Miss Emma, your teacher. Pick a subject and we'll learn together, one step at a time.`; }
+  else if (m && ma && m.kind === 'tricky') { line = EMMA.tricky; html = `Welcome back, ${name}! Last time, <b>${esc(ma.t)}</b> was a little tricky. Shall we practise it together?`; btns = emmaBtn('start', '▶ Practise ' + esc(ma.t), `data-id="${ma.id}"`); }
+  else if (m && ma && m.kind === 'mastered') { line = EMMA.mastered; html = `Welcome back, ${name}! You did brilliantly at <b>${esc(ma.t)}</b>. Are you ready for something new?`; }
+  else if (m) { line = EMMA.practised; html = `Welcome back, ${name}! You're getting better every day. Let's keep going.`; }
+  else { line = EMMA.hello; html = `Hello again, ${name}! What shall we learn today?`; }
+  if (nx && !(m && ma && m.kind === 'tricky' && nx.id === ma.id)) btns += emmaBtn('start', `${nx.ic} Next lesson: ${esc(nx.t)}`, `data-id="${nx.id}"`);
+  if (emmaHomeSaid !== p.id) { emmaHomeSaid = p.id; setTimeout(() => { if (screen === 'home') say(line); }, 500); }
+  if (!e.met) { p.emma = Object.assign({}, e, { met: Date.now() }); save(); }
+  return emmaBox(html, btns ? `<div>${btns}</div>` : '');
+}
+function emmaMemo(p, a, st) { if (!a || !a.id || a.id === 'assess' || /^(mix|chal)_/.test(a.id)) return; p.emma = p.emma || {}; p.emma.memo = { id: a.id, kind: st >= 3 ? 'mastered' : st <= 1 ? 'tricky' : 'practised', at: Date.now() }; }
+function emmaResult(st) {
+  const a = run && run.act, p = P(); if (!a || !p || a.id === 'assess') return '';
+  const key = st >= 3 ? 'end3' : st === 2 ? 'end2' : 'end1', N = notesFor(a) || {}, name = esc(p.name);
+  const html = st >= 3 ? `Wonderful work, ${name}! You really understand <b>${esc(a.t)}</b> now.` : st === 2 ? `Well done, ${name}! You got most of them right. A little more practice and you'll be a star.` : `That one was tricky, ${name}, and that's okay. Tricky means your brain is growing. Let's go over it again together.`;
+  const tip = st < 3 && N.mistake ? `<p class="small" style="margin:6px 0 0">💡 <b>Remember:</b> ${esc(N.mistake)}</p>` : '';
+  const again = st <= 1 && !a.type ? emmaBtn('start', '📖 Go over the lesson again', `data-id="${a.id}"`) : '';
+  const feel = `<p class="small" style="margin:10px 0 0;font-weight:800">${EMMA.feelQ}</p><div id="emma-feel">${emmaBtn('emma-feel', '😀 Easy', 'data-v="easy"')}${emmaBtn('emma-feel', '🙂 OK', 'data-v="ok"')}${emmaBtn('emma-feel', '😕 Tricky', 'data-v="tricky"')}</div>`;
+  setTimeout(() => { if (screen === 'result') say(EMMA[key]); }, 1400);
+  return emmaBox(html + tip, (again ? `<div>${again}</div>` : '') + feel, 'emma-res');
+}
+EXT['emma-feel'] = b => { const p = P(), a = run && run.act, v = b.dataset.v; if (!p || !a) return;
+  p.emma = p.emma || {}; p.emma.feel = p.emma.feel || {}; p.emma.feel[a.id] = v;
+  if (v === 'tricky' && !/^(mix|chal)_/.test(a.id)) p.emma.memo = { id: a.id, kind: 'tricky', at: Date.now() };
+  save(); const line = v === 'easy' ? EMMA.feelEasy : v === 'ok' ? EMMA.feelOk : EMMA.feelTricky;
+  const box = document.getElementById('emma-feel'); if (box) box.innerHTML = `<p style="margin:6px 0 0">${esc(line)}</p>`; say(line); };
+const EMMA_LINES = [].concat(...Object.values(EMMA).map(v => Array.isArray(v) ? v : [v]));
+
 /* v58: buddies that grow up with the child (picked after the year) */
 const AV_SETS = {
   fp: ['🐬','🐢','🦀','🐙','🐳','🦭','🐠','🦩','🐧','🐰','🐶','🐱','🐼','🦁','🐸','🦄'],
@@ -5914,7 +5975,7 @@ function viewHome() {
   const p = P(), c = CUR[p.cur], goal = careerBy(p.goal);
   const banner = p.cur === 'cam' ? (p.grade >= 2 && p.grade <= 4 ? `<div class="banner" style="background:#E8F8F5">🌍 ${c.grades[p.grade]}: Mathematics, English, Science and Global Perspectives follow the Cambridge Primary curriculum frameworks, with a step-by-step lesson for every topic.</div>` : p.grade <= 1 ? `<div class="banner" style="background:#E8F8F5">🌍 ${c.grades[p.grade]}: Mathematics, English and Science follow the Cambridge Primary curriculum frameworks, with a step-by-step lesson for every topic.</div>` : `<div class="banner">🌍 Cambridge lessons for ${c.grades[p.grade]} are being written (Primary Stages 2–6 are ready). Until then you get matching topics at the same level from our main course, and every skill carries over.</div>`) : (c.live ? '' : `<div class="banner">${c.flag} ${c.name}-specific lessons are coming. For now activities follow the CAPS order at the same level, and every skill carries over.</div>`);
   return `<div class="top"><button class="back" data-go="start" aria-label="Switch child" style="font-size:26px">${p.av}</button><h2>Hi ${esc(p.name)}!</h2><span class="pill">⭐ ${p.stars || 0}</span><a class="back sitehome" href="../" aria-label="Curiosity Cove home page">🏠</a></div>
-  <div class="hero">${scene()}<div class="hi"><div class="small" style="font-weight:800">${c.flag} ${c.name} · ${c.grades[p.grade]}${p.grade === 0 ? ' · Term 1' : ''}</div></div></div>${banner}
+  <div class="hero">${scene()}<div class="hi"><div class="small" style="font-weight:800">${c.flag} ${c.name} · ${c.grades[p.grade]}${p.grade === 0 ? ' · Term 1' : ''}</div></div></div>${banner}${emmaHome(p)}
   <div class="tiles">${SUBJ.filter(s => subjShown(s, p)).map(s => { const pr = subjProgress(p, s.id), none = !actsFor(s.id, p.grade).length; if (none) return `<button class="tile" disabled style="opacity:.55"><span class="ic" style="background:${s.col}22">${s.icon}</span><b>${sName(s.id)}</b><span class="small mut">Coming soon</span></button>`; return `<button class="tile" data-go="subject" data-s="${s.id}"><span class="ic" style="background:${s.col}22">${s.icon}</span><b>${sName(s.id)}</b><span class="small mut">${s.bonus ? 'Bonus · ' : subjOpt(s, p, p.grade) ? 'Extra · ' : ''}${pr}% explored</span><span class="bar"><i style="width:${pr}%;background:${s.col}"></i></span></button>`; }).join('')}
   <button class="tile" data-go="compass" style="background:var(--sea);color:#fff"><span class="ic" style="background:#ffffff33">🧭</span><b>Career Compass</b><span class="small">${goal ? goal.ic + ' ' + goal.n : 'Pick a dream job'}</span></button></div>
   ${homePath(p)}
@@ -5970,13 +6031,15 @@ function answer(i, btn) {
   if (right) {
     btn.classList.add('ok'); ding();
     if (run.first) { run.correct++; if (!assess) p.stars = (p.stars || 0) + 1; }
+    run.streak = run.first ? (run.streak || 0) + 1 : 0;
+    if (!assess && [3, 5, 10].indexOf(run.streak) >= 0) { const l = emmaPick(EMMA['streak' + run.streak]); say(l); const qb = document.querySelector('.q'); if (qb) qb.insertAdjacentHTML('beforeend', emmaBox(esc(l))); }
     tally(run.first);
     document.querySelectorAll('.opt').forEach(b => b.disabled = true);
     save(); setTimeout(nextQ, 750);
   } else {
     btn.classList.add('no'); btn.disabled = true; buzz();
     if (assess) { tally(false); document.querySelectorAll('.opt').forEach(b => b.disabled = true); save(); setTimeout(nextQ, 700); }
-    else if (run.first) { run.first = false; say('Nearly! Try again.'); run.misses = (run.misses || 0) + 1; if (run.misses === 2 && !run.rt && run.mode !== 'challenge') { const ra = actBy(q.skill) || run.act; if (ra && G[ra.id]) { run.rt = 1; run.rtAct = ra; document.querySelectorAll('.opt').forEach(b => b.disabled = true); setTimeout(() => { if (screen === 'quiz') go('reteach'); }, 1100); return; } } const w = workingFor(q, actBy(q.skill) || run.act); if (w && w.length > 1) { const box = document.querySelector('.q'); if (box) box.insertAdjacentHTML('beforeend', `<div class="card pop" style="border-left:6px solid var(--sea);margin-top:10px"><h3 style="margin-top:0">🧮 Nearly! Here's how to work it out</h3><ol style="margin:0;padding-left:22px">${w.slice(0, -1).map(x => `<li style="margin:4px 0">${esc(x)}</li>`).join('')}</ol><p class="small mut" style="margin:6px 0 0">Now finish the last step and try again.</p></div>`); } }
+    else if (run.first) { run.first = false; run.streak = 0; say(emmaPick(EMMA.wrong)); run.misses = (run.misses || 0) + 1; if (run.misses === 2 && !run.rt && run.mode !== 'challenge') { const ra = actBy(q.skill) || run.act; if (ra && G[ra.id]) { run.rt = 1; run.rtAct = ra; document.querySelectorAll('.opt').forEach(b => b.disabled = true); setTimeout(() => { if (screen === 'quiz') go('reteach'); }, 1100); return; } } const w = workingFor(q, actBy(q.skill) || run.act); if (w && w.length > 1) { const box = document.querySelector('.q'); if (box) box.insertAdjacentHTML('beforeend', `<div class="card pop" style="border-left:6px solid var(--sea);margin-top:10px"><h3 style="margin-top:0">🧮 Nearly! Here's how to work it out</h3><ol style="margin:0;padding-left:22px">${w.slice(0, -1).map(x => `<li style="margin:4px 0">${esc(x)}</li>`).join('')}</ol><p class="small mut" style="margin:6px 0 0">Now finish the last step and try again.</p></div>`); } }
   }
 }
 function nextQ() { run.i++; run.first = true; if (run.i >= run.qs.length) return finish(); render(); setTimeout(speakQ, 250); }
@@ -5984,6 +6047,7 @@ function finishStars(st) {
   const p = P(); p.minutes = (p.minutes || 0) + (Date.now() - run.t0) / 60000; logDay(p, (Date.now() - run.t0) / 60000, 1); p.history = p.history || [];
   const k = skill(p, run.act.id); k.best = Math.max(k.best, st); k.plays++; k.a += 3; k.c += st; p.stars = (p.stars || 0) + st;
   p.history.unshift({ t: Date.now(), name: run.act.t, score: starStr(st), id: run.act.id, s: run.act.s }); p.history = p.history.slice(0, 200);
+  emmaMemo(p, run.act, st);
   save(); go('result', { st });
 }
 function finish(scoreOverride) {
@@ -6003,6 +6067,7 @@ function finish(scoreOverride) {
   const k = skill(p, run.act.id); k.best = Math.max(k.best, st); k.plays++;
   p.history.unshift({ t: Date.now(), name: run.act.t, score: `${correct}/${total}`, id: run.act.id, s: run.act.s }); p.history = p.history.slice(0, 200);
   if (scoreOverride !== undefined) p.stars = (p.stars || 0) + st;
+  emmaMemo(p, run.act, st);
   save(); go('result', { st, correct, total });
 }
 function viewResult() {
@@ -6010,6 +6075,7 @@ function viewResult() {
   setTimeout(() => { say(msg); if (st) tone([523, 659, 784, 1046], 0.12, 'triangle'); }, 200);
   return `<div class="res"><div class="big pop">${['🐚', '🐠', '🐬', '🏆'][st]}</div><h1>${msg}</h1><p class="stars" style="font-size:44px;color:var(--sun);margin:8px 0">${starStr(st)}</p>
   ${ctx.total ? `<p class="mut">${ctx.correct} out of ${ctx.total} right first time</p>` : ''}
+  <div style="text-align:left">${emmaResult(st)}</div>
   ${hasWritten(run.act) ? `<button class="btn coral" data-act="w-start" data-id="${run.act.id}">✍️ Now answer written questions</button>` : ''}<button class="btn${hasWritten(run.act) ? ' alt' : ''}" data-act="again">Play again</button><button class="btn alt" data-go="subject" data-s="${run.act.s}">More ${sName(run.act.s)}</button><button class="btn alt" data-go="home">Home</button></div>`;
 }
 
@@ -7242,7 +7308,7 @@ const voxSourcesFor = a => { const out = [], T = TEACH[a.id], add = p => { if (p
   return out; };
 const voxQSources = (a, n) => { const out = []; for (let i = 0; i < n; i++) { let q; try { q = G[a.id](i); } catch (e) { continue; }
   const p = qSay(q, a); if (p) out.push(typeof p === 'string' ? [[p, 'en']] : p); if (q && q.story && STORIES[q.story]) out.push([[STORIES[q.story].text, 'en']]); } return out; };
-const voxAllLines = filter => { const set = {}; const add = t => voxSplit(t).forEach(s => { if (/[0-9A-Za-zÀ-ɏ\u4e00-\u9fff]/.test(s)) set[vhash(s)] = s; });
+const voxAllLines = filter => { const set = {}; const add = t => voxSplit(t).forEach(s => { if (/[0-9A-Za-zÀ-ɏ\u4e00-\u9fff]/.test(s)) set[vhash(s)] = s; }); if (typeof EMMA_LINES !== 'undefined') EMMA_LINES.forEach(add);
   VOX_FIXED.forEach(add); for (const a of ACTS) if (filter(a)) { const L = SUBJ_LANG[a.s];
     if (!L) { voxLinesFor(a).forEach(add); continue; }
     voxSourcesFor(a).concat(voxQSources(a, 300)).forEach(p => voxTag(p, L).forEach(([t, l]) => { if (l === 'en') add(t); })); }
