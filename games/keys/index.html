@@ -192,6 +192,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#06294a;font-family:Nu
   function measure() { W = sea.clientWidth; H = sea.clientHeight; FW = Math.max(88, Math.min(140, W * 0.2)); if (handsOn) drawHands(handFocus); }
   measure();
   addEventListener('resize', measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(sea);
 
   // ---------- fingers ----------
   var FINGERS = [
@@ -245,7 +246,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#06294a;font-family:Nu
       var el = keyEls[k];
       el.classList.toggle('off', k !== ' ' && keys.indexOf(k) < 0);
       el.classList.toggle('new', !!S.newKeys && S.newKeys.indexOf(k) >= 0 && !hot[k]);
-      el.classList.toggle('hot', !!hot[k]);
+      el.classList.remove('hot');
     }
   }
   function blink(k, cls) {
@@ -521,10 +522,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#06294a;font-family:Nu
   // ---------- fish ----------
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   function spawn() {
+    measure(); if (W < 50 || H < 50) return false;
     var c = S.cfg, on = {};
     S.fish.forEach(function (f) { if (!f.done) on[f.key] = 1; });
     var pool = c.keys.split('').filter(function (k) { return !on[k]; });
-    if (!pool.length) return;
+    if (!pool.length) return false;
     var fresh = pool.filter(function (k) { return S.newKeys.indexOf(k) >= 0; });
     var key = fresh.length && Math.random() < 0.4 ? pick(fresh) : pick(pool);
     var dir = c.both && Math.random() < 0.5 ? -1 : 1;
@@ -544,8 +546,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#06294a;font-family:Nu
     el.innerHTML = '<div class="inner" style="animation-delay:-' + (Math.random()).toFixed(2) + 's"><div class="flip">' + fishSVG(pick(COLORS)) + '</div><div class="cap" style="border-bottom:6px solid ' + FINGER_OF[key].dk + '">' + key.toUpperCase() + '</div></div>';
     layer.appendChild(el);
     var f = { key: key, el: el, dir: dir, w: w, h: h, lane: lane, x: dir > 0 ? -w : W, y: y, t: 0,
-      vx: dir * (W + w) / c.time * (0.9 + Math.random() * 0.2), amp: amp, wf: 1.6 + Math.random(), ph: Math.random() * 6 };
+      time: c.time / (0.9 + Math.random() * 0.2), amp: amp, wf: 1.6 + Math.random(), ph: Math.random() * 6 };
     S.fish.push(f); place(f); paintKeys();
+    return true;
   }
   function place(f) { f.cy = f.y + Math.sin(f.t * f.wf + f.ph) * f.amp; f.el.style.transform = 'translate(' + f.x.toFixed(1) + 'px,' + f.cy.toFixed(1) + 'px)'; }
   function retire(f, ms) { setTimeout(function () { if (f.el.parentNode) f.el.parentNode.removeChild(f.el); f.gone = true; }, ms); }
@@ -610,12 +613,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#06294a;font-family:Nu
       S.spawnT -= dt;
       if (active === 0 && S.spawnT > 0.5) S.spawnT = 0.5;
       if (S.spawnT <= 0 && active < S.cfg.max && S.caught + active < S.cfg.goal) {
-        spawn(); S.spawnT = S.cfg.gap * (0.8 + Math.random() * 0.4);
+        S.spawnT = spawn() ? S.cfg.gap * (0.8 + Math.random() * 0.4) : 0.3;
       }
     }
     for (var i = 0; i < S.fish.length; i++) {
       var f = S.fish[i]; if (f.done) continue;
-      f.x += f.vx * dt; f.t += dt; place(f);
+      f.x += f.dir * (W + f.w) / f.time * dt; f.t += dt; place(f);
       var prog = f.dir > 0 ? (f.x + f.w) / (W + f.w) : (W - f.x) / (W + f.w);
       if (prog > 0.75 && !f.warn) { f.warn = true; f.el.classList.add('warn'); }
       if ((f.dir > 0 && f.x > W) || (f.dir < 0 && f.x < -f.w)) { escaped(f); if (!S.run) return; }
