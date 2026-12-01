@@ -36,7 +36,7 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Backlog (top first)
 
-1. Art Studio: a second paint-along per year (still life, portraits of animals, seascape, city at night), and watercolour/acrylic technique lessons.
+1. Art Studio: a third paint-along per year (still life, animals, city at night), and watercolour/acrylic technique lessons. (Second paint-along per year done in v69.)
 2. Creative Arts Grade 8 (index 7): 7 lessons across visual arts, music, drama and dance.
 3. Creative Arts Grade 9 (index 8): 7 lessons.
 4. Economics Grade 11 (index 10): 8 lessons.
@@ -56,6 +56,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 17. Cambridge families see some shared lessons with South African content (rand finance examples, South African history in the optional History & Geography). Decide per lesson whether to add a Cambridge version; CAPS-only lessons go in `CAPS_ONLY_IDS`.
 
 ## Log
+
+- 2026-12-01 (v69): Second Art Studio paint-along for every year (starry night, snowy day, seaside, autumn trees, Karoo, misty morning, rainy street, sunset waves, Drakensberg in winter, moonlight values, expressive colour, abstraction), with quizzes and written answers. Paused here at the user's request.
 
 - 2026-12-01 (v68): Art Studio in every year: 12 paint-along landscapes (Grade 1 sponge trees to Grade 12 portfolio), each step shown on a painted canvas, with quizzes and written answers. The subject chooser now lists subjects a child could take at each level that are not in the app yet (CAPS NSC electives, Cambridge options). Scheduled task "Grow the learning app syllabus" runs Tuesdays and Fridays at 21:43 SA time.
 
