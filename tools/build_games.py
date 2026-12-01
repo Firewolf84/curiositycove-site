@@ -34,6 +34,9 @@ GAMES = {
     "sort": dict(title="Science Sort", short="Science Sort", emoji="🔬", theme="#4F8A66", bg="#FCF9F4", voice=True,
                  desc="Science Sort: a free science game for ages 6 to 12. Sort living things, animal groups, South African habitats, "
                       "materials and food chains, and hear why each answer is right. No ads, no sign-up."),
+    "fractions": dict(title="Fraction Feast", short="Fractions", emoji="🍕", theme="#C76B5C", bg="#FCF9F4", voice=True,
+                      desc="Fraction Feast: a free fractions game for ages 6 to 12. Share pizzas, chocolate and sweets fairly, from halves "
+                           "to adding fractions with different denominators, taught step by step by Miss Emma. No ads, no sign-up."),
     "spell": dict(title="Spelling Splash", short="Spelling", emoji="🔤", theme="#4A8E86", bg="#FCF9F4", voice=True,
                   desc="Spelling Splash: a free spelling game for ages 5 to 10. Listen to a word, build it from letter tiles "
                        "and learn the spelling patterns, from cat to beautiful. No ads, no sign-up."),

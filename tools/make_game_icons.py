@@ -50,6 +50,15 @@ ART = {
       <path d="M152 140 q30 50 0 100 q-30 -50 0 -100 z" fill="#2f9e5b" stroke="{INK}" stroke-width="6"/>
       <polygon points="360,128 420,236 300,236" fill="#ff8a8a" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>
       <path d="M152 262 v28 M360 250 v40" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>"""),
+    "fractions": dict(bg="#C76B5C", title="Fraction Feast", sub="Fractions with Miss Emma, ages 6 to 12", emo="🍕 🍫 🍬 ➕ ⭐", svg=f"""
+      <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
+      <circle cx="256" cy="256" r="168" fill="#E3B26B" stroke="{INK}" stroke-width="14"/>
+      <path d="M256 256 L256 100 A156 156 0 0 1 412 256 Z" fill="#F58E7C" stroke="{INK}" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M256 256 L412 256 A156 156 0 0 1 256 412 Z" fill="#F58E7C" stroke="{INK}" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M256 256 L256 412 A156 156 0 0 1 100 256 Z" fill="#F58E7C" stroke="{INK}" stroke-width="10" stroke-linejoin="round"/>
+      <path d="M256 256 L100 256 A156 156 0 0 1 256 100 Z" fill="#FFF8EC" stroke="{INK}" stroke-width="10" stroke-linejoin="round"/>
+      <circle cx="320" cy="190" r="14" fill="#C2453A"/><circle cx="330" cy="320" r="14" fill="#C2453A"/><circle cx="190" cy="330" r="14" fill="#C2453A"/>
+      <text x="178" y="212" text-anchor="middle" font-family="B" font-size="72" fill="{INK}">¾</text>"""),
     "keys": dict(bg="#2F7FA8", title="Fish Keys", sub="Touch typing for ages 6 to 12", emo="🐟 ⌨️ 🫧 🐠 🌊", svg=f"""
       <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
       <path d="M150 256 L52 168 Q80 256 52 344 Z" fill="#E67E22" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>

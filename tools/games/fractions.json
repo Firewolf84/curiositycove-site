@@ -1,0 +1,135 @@
+{
+ "voice": [
+  "Stage complete!",
+  "What fraction is coloured?",
+  "Colour the fraction shown. Tap the pieces.",
+  "How many sweets is that?",
+  "Which fraction is bigger?",
+  "Fill the gap to make the fractions equal.",
+  "Add the fractions.",
+  "Take away the fractions.",
+  "Write it as a mixed number.",
+  "Write it as an improper fraction."
+ ],
+ "ask": {
+  "name": "What fraction is coloured?",
+  "shade": "Colour the fraction shown. Tap the pieces.",
+  "of": "How many sweets is that?",
+  "compare": "Which fraction is bigger?",
+  "equiv": "Fill the gap to make the fractions equal.",
+  "add": "Add the fractions.",
+  "sub": "Take away the fractions.",
+  "toMixed": "Write it as a mixed number.",
+  "toImproper": "Write it as an improper fraction.",
+  "unlike": "Add the fractions."
+ },
+ "explain": {
+  "shade": "The bottom number tells you how many equal pieces there are. The top number tells you how many to colour.",
+  "name": "Count all the equal pieces for the bottom number, then count the coloured pieces for the top number.",
+  "of": "Share the sweets into equal groups, one group for each part, then count the groups you need.",
+  "compare": "Look at the size of the pieces and how many there are. Bigger pieces or more of them means a bigger fraction.",
+  "equiv": "Whatever you multiply the bottom number by, multiply the top number by the same.",
+  "add": "When the pieces are the same size, work with the top numbers and keep the bottom number the same.",
+  "mixed": "Every time the top number makes a whole one, take it out as a whole number.",
+  "unlike": "First make the bottom numbers the same, then add the top numbers."
+ },
+ "stages": [
+  {
+   "id": "halves",
+   "title": "Halves and quarters",
+   "icon": "🍕",
+   "age": "6+",
+   "lesson": [
+    "When we share something fairly, every piece must be the same size. Cut a pizza into 2 equal pieces, and each piece is one half.",
+    "Cut it into 4 equal pieces, and each piece is one quarter. We write one quarter as 1 over 4.",
+    "If 3 of the 4 pieces have topping, then three quarters of the pizza has topping.",
+    "Fractions work for chocolate bars too. Let's try some!"
+   ],
+   "memo": "halves and quarters"
+  },
+  {
+   "id": "name",
+   "title": "Naming fractions",
+   "icon": "🍫",
+   "age": "7+",
+   "lesson": [
+    "This chocolate bar has 5 equal pieces. 2 of them are dark.",
+    "We write that as 2 over 5: two fifths. The bottom number is how many equal pieces there are. The top number is how many we are talking about.",
+    "Here the pizza has 8 slices and 3 have topping, so three eighths has topping. Let's name some fractions!"
+   ],
+   "memo": "naming fractions"
+  },
+  {
+   "id": "of",
+   "title": "Fractions of amounts",
+   "icon": "🍬",
+   "age": "8+",
+   "lesson": [
+    "To find a third of 12 sweets, share them into 3 equal groups.",
+    "Each group has 4 sweets, so one third of 12 is 4.",
+    "Two thirds is two of those groups: 4 and 4 makes 8. Let's share some sweets!"
+   ],
+   "memo": "fractions of amounts"
+  },
+  {
+   "id": "compare",
+   "title": "Which is bigger?",
+   "icon": "⚖️",
+   "age": "8+",
+   "lesson": [
+    "When the pieces are the same size, more pieces is more. Four sixths is bigger than two sixths.",
+    "When the top numbers are the same, look at the size of the pieces. A third is bigger than a sixth, because there are fewer, bigger pieces.",
+    "Sometimes two fractions are the same amount, like one half and two quarters. Let's compare!"
+   ],
+   "memo": "comparing fractions"
+  },
+  {
+   "id": "equiv",
+   "title": "Equal fractions",
+   "icon": "🟰",
+   "age": "9+",
+   "lesson": [
+    "One half and two quarters cover the same amount of the bar. They are equivalent fractions.",
+    "One third is the same as two sixths. We doubled the number of pieces, so we double the top number too.",
+    "Whatever you multiply the bottom number by, multiply the top number by the same. Let's find equal fractions!"
+   ],
+   "memo": "equivalent fractions"
+  },
+  {
+   "id": "add",
+   "title": "Adding and taking away",
+   "icon": "➕",
+   "age": "9+",
+   "lesson": [
+    "Here are two sevenths of a chocolate bar.",
+    "Add three more sevenths, and now there are five sevenths. The pieces stay sevenths, so the bottom number stays the same.",
+    "Taking away works the same way: five sevenths take away two sevenths is three sevenths. Let's practise!"
+   ],
+   "memo": "adding and taking away fractions"
+  },
+  {
+   "id": "mixed",
+   "title": "Mixed numbers",
+   "icon": "🧁",
+   "age": "10+",
+   "lesson": [
+    "Seven quarters is more than one whole bar: four quarters make one whole, and three quarters are left.",
+    "So seven quarters is the same as one and three quarters. We call that a mixed number.",
+    "To go back, turn the wholes into quarters: two and one third is six thirds and one more third, which is seven thirds. Let's try some!"
+   ],
+   "memo": "mixed numbers and improper fractions"
+  },
+  {
+   "id": "unlike",
+   "title": "Different denominators",
+   "icon": "🧮",
+   "age": "11+",
+   "lesson": [
+    "We can't add a half and a quarter straight away, because the pieces are different sizes.",
+    "First make the pieces the same size: one half is the same as two quarters.",
+    "Now add: two quarters and one quarter make three quarters. Let's add some more!"
+   ],
+   "memo": "adding fractions with different denominators"
+  }
+ ]
+}
