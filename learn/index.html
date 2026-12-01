@@ -537,7 +537,7 @@ const MATHS = {
   ]
 };
 for (const [g, list] of Object.entries(MATHS)) for (const [id, t, ic, area, fn] of list) { const key = `m${g}_${id}`; G[key] = fn; ACTS.push({ id: key, s: 'maths', g: +g, area, t, ic }); }
-const actsFor = (sid, g) => { const p = P() || {}, base = ACTS.filter(a => a.s === sid && (a.g || 0) === g && (typeof CAM_ONLY === 'undefined' || !CAM_ONLY.has(a.id) || p.cur === 'cam')), pl = typeof CUR_PLAN !== 'undefined' && CUR_PLAN && ((CUR_PLAN[p.cur] || {})[sid] || {})[g];
+const actsFor = (sid, g) => { const p = P() || {}, base = ACTS.filter(a => a.s === sid && (a.g || 0) === g && (typeof CAM_ONLY === 'undefined' || !CAM_ONLY.has(a.id) || p.cur === 'cam') && !(p.cur === 'cam' && typeof CAPS_ONLY_IDS !== 'undefined' && CAPS_ONLY_IDS.has(a.id))), pl = typeof CUR_PLAN !== 'undefined' && CUR_PLAN && ((CUR_PLAN[p.cur] || {})[sid] || {})[g];
   if (!pl) return base; const rev = base.filter(a => /^(mix|chal)_/.test(a.id));
   if (Array.isArray(pl)) return pl.map(actBy).filter(Boolean).concat(rev);
   const drop = new Set(pl.drop || []), main = base.filter(a => !rev.includes(a) && !drop.has(a.id)); return main.concat((pl.add || []).map(actBy).filter(a => a && !main.includes(a)), rev); };
@@ -2603,7 +2603,7 @@ for (const [sid, L] of Object.entries(L2)) for (const [lv, grades] of [['b', [0,
 MORE.push(...L2_MORE);
 
 /* ---------- v19: Cambridge Primary (Stages 4–6) new lessons ---------- */
-var CAM_ONLY = new Set(), CAMTEACH = {};
+var CAM_ONLY = new Set(), CAMTEACH = {}, CAPS_ONLY_IDS = new Set(['s9_lo_subjects']);
 const LS = (id, s, g, area, title, icon, pages, bank, alt, mistake, x, xo, xt) => {
   const learn = pages.map(p => p[1].replace(/\*\*/g, '').replace(/\n•\s*/g, ' ').replace(/\n/g, ' ')).join(' ');
   MORE.push([id, s, g, area, title, icon, learn, pages.filter(p => p[2]).map(p => p[2]).concat(bank)]);
