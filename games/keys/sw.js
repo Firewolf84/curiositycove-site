@@ -1,5 +1,5 @@
 // Fish Keys offline support
-const CACHE = "cc-keys-02b36d52c0";
+const CACHE = "cc-keys-f0b4746b40";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "../../brand/fonts/fredoka-600.woff2", "../../brand/fonts/fredoka-700.woff2", "../../brand/fonts/nunito-400.woff2", "../../brand/fonts/nunito-700.woff2", "../../brand/fonts/nunito-800.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("cc-keys-") && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
