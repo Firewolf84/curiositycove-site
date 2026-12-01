@@ -11,6 +11,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
   - Quiz bank lines: `'question|right answer|wrong|wrong'` (the right answer always comes first; the app shuffles).
   - Written answers for papers: `WA(lessonId, [[question, model answer, 'keyword/alternative;must-also~mark description', ...]])`, placed after `const wqFor`.
   - New subjects: add to `SUBJ` (with `minG`, `maxG`, `cur`), `SUBJ_NAMES`, `SUBJ_FET_CHOICE` (FET electives), the mixed-practice list (`for (let g = 0; g <= 11; g++) for (const s of [...])`), a `NOTES` entry, and a cover colour in the `.tile.book[data-s=...]` CSS.
+  - Art Studio paint-alongs: `PAINT(id, gradeIndex, title, emoji, intro, [[heading, text, check, layers, caption]], bank, tip, mistake)`, with layers from `PL` (sky, sun, moon, clouds, mtn, hills, lake, reflect, mirror, tree/trees, sponge, bushes, flowers, grass, birds, cabin, acacia, aloe). `arts` is Creative Arts (core) in CAPS Grades 7 to 9 and the optional Art Studio in every other year and curriculum.
+  - The subject chooser lists subjects not in the app yet (`ELECTIVES_SOON`); remove a name there when you add that subject.
   - Grade index: CAPS Grade N = index N-1. Cambridge index 0 = Primary Stage 2, so Stage N = index N-2.
 - Must run on iPad Safari 15 (iOS 16.6): no regex lookbehind, emoji only up to Unicode 14. Check with esbuild `--target=safari15`.
 - Never mention CAPS, "Grade", rand or South Africa in Cambridge-only lessons.
@@ -34,10 +36,11 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Backlog (top first)
 
-1. Creative Arts Grade 8 (index 7): 7 lessons across visual arts, music, drama and dance.
-2. Creative Arts Grade 9 (index 8): 7 lessons.
-3. Economics Grade 11 (index 10): 8 lessons.
-4. Economics Grade 12 (index 11): 8 lessons, NSC-style written answers.
+1. Art Studio: a second paint-along per year (still life, portraits of animals, seascape, city at night), and watercolour/acrylic technique lessons.
+2. Creative Arts Grade 8 (index 7): 7 lessons across visual arts, music, drama and dance.
+3. Creative Arts Grade 9 (index 8): 7 lessons.
+4. Economics Grade 11 (index 10): 8 lessons.
+5. Economics Grade 12 (index 11): 8 lessons, NSC-style written answers.
 5. Check Mathematics Grades 4, 5, 8, 9 lessons against the 2026 ATPs; add or reorder lessons.
 6. Check Natural Sciences / NS & Tech Grades 4 to 9 against the 2026 ATPs.
 7. Mathematical Literacy Grades 10 to 12 (after confirming Circular S13).
@@ -53,5 +56,7 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 17. Cambridge families see some shared lessons with South African content (rand finance examples, South African history in the optional History & Geography). Decide per lesson whether to add a Cambridge version; CAPS-only lessons go in `CAPS_ONLY_IDS`.
 
 ## Log
+
+- 2026-12-01 (v68): Art Studio in every year: 12 paint-along landscapes (Grade 1 sponge trees to Grade 12 portfolio), each step shown on a painted canvas, with quizzes and written answers. The subject chooser now lists subjects a child could take at each level that are not in the app yet (CAPS NSC electives, Cambridge options). Scheduled task "Grow the learning app syllabus" runs Tuesdays and Fridays at 21:43 SA time.
 
 - 2026-12-01 (v67): Added Creative Arts Grade 7 (7 lessons) and Economics Grade 10 (8 lessons) with quizzes, written answers and teaching notes. Practice papers now work towards the next real exam in each year (Grade 3/6 year-end, GEC, NSC; Cambridge Checkpoint, IGCSE, AS/A Level). Senior Phase and FET papers rebalanced towards working and explaining, with a suggested time. Added `tools/test_app.py` and hid the CAPS subject-choice lesson from Cambridge families.
