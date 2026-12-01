@@ -5,63 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BOLT's Little Lab</title>
 <meta name="description" content="BOLT's Little Lab: free coding puzzles for children aged 5 to 8. Tap-to-play, read-aloud instructions, 50 levels, stickers. No ads, no sign-up.">
-<meta name="theme-color" content="#ff7a1a">
+<meta name="theme-color" content="#F58E7C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Little Lab">
 <meta property="og:title" content="BOLT's Little Lab"><meta property="og:description" content="BOLT's Little Lab: free coding puzzles for children aged 5 to 8. Tap-to-play, read-aloud instructions, 50 levels, stickers. No ads, no sign-up."><meta property="og:image" content="https://firewolf84.github.io/curiositycove-site/junior/icons/og.png"><meta property="og:url" content="https://firewolf84.github.io/curiositycove-site/junior/">
-<script>window.onerror=function(m,s,l){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#1d1a2e;border:3px solid #1d1a2e;border-radius:12px;padding:10px;font:14px/1.4 sans-serif';(document.body||document.documentElement).appendChild(d)}d.textContent='Oops, the game hit a problem on this device. Please send a screenshot of this message to Curiosity Cove: '+m+' (line '+l+')'}catch(x){}};</script>
+<script>window.onerror=function(m,s,l){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#3A2942;border:3px solid #3A2942;border-radius:12px;padding:10px;font:14px/1.4 sans-serif';(document.body||document.documentElement).appendChild(d)}d.textContent='Oops, the game hit a problem on this device. Please send a screenshot of this message to Curiosity Cove: '+m+' (line '+l+')'}catch(x){}};</script>
 
 <style>@font-face {
   font-family: "Baloo 2";
   font-weight: 600 700;
   font-style: normal;
   font-display: swap;
-  src: url(../play/fonts/Baloo2-700.ttf) format("truetype");
+  src: url(../brand/fonts/fredoka-600.woff2) format("woff2");
 }
 @font-face {
   font-family: "Baloo 2";
   font-weight: 800;
   font-style: normal;
   font-display: swap;
-  src: url(../play/fonts/Baloo2-800.ttf) format("truetype");
+  src: url(../brand/fonts/fredoka-700.woff2) format("woff2");
 }
 @font-face {
   font-family: "Nunito";
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url(../play/fonts/Nunito-400.ttf) format("truetype");
+  src: url(../brand/fonts/nunito-400.woff2) format("woff2");
 }
 @font-face {
   font-family: "Nunito";
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url(../play/fonts/Nunito-700.ttf) format("truetype");
+  src: url(../brand/fonts/nunito-700.woff2) format("woff2");
 }
 @font-face {
   font-family: "Nunito";
   font-weight: 800;
   font-style: normal;
   font-display: swap;
-  src: url(../play/fonts/Nunito-800.ttf) format("truetype");
+  src: url(../brand/fonts/nunito-800.woff2) format("woff2");
 }
 :root {
-  --ink:#1d1a2e;
-  --bg:#fff8ee;
+  --ink:#3A2942;
+  --bg:#FCF9F4;
   --card:#ffffff;
-  --soft:#6a6480;
-  --orange:#ff7a1a;
-  --yellow:#ffd23f;
-  --blue:#2f5bea;
-  --sky:#4fc3ff;
-  --lime:#7ccf3f;
-  --pink:#ff5ca8;
+  --soft:#76687A;
+  --orange:#F58E7C;
+  --yellow:#FCD89E;
+  --blue:#4A84A6;
+  --sky:#A9D3E6;
+  --lime:#8EB599;
+  --pink:#C28D91;
   --purple:#9b5cff;
-  --band:#ff7a1a;
+  --band:#F58E7C;
 }
 * {
   box-sizing: border-box;
@@ -1820,11 +1820,11 @@ let zzfxV = 0.3, zzfxX = null, zzfx = (
       return false;
     }
   };
-  var COLS = ["#ffd23f", "#7ccf3f", "#4fc3ff", "#ff7a1a", "#ff5ca8", "#b48cff"];
+  var COLS = ["#FCD89E", "#8EB599", "#A9D3E6", "#F58E7C", "#C28D91", "#b48cff"];
   var ISLANDS = [
     { name: "Toy Box Island", e: "\u{1F9F8}", c: "#ff9f43", items: [["\u{1F9F8}", "teddy"], ["\u{1F697}", "car"], ["\u26BD", "ball"], ["\u{1F388}", "balloon"], ["\u{1FA81}", "kite"], ["\u{1F9E9}", "puzzle piece"], ["\u{1F3B2}", "dice"], ["\u{1FA80}", "yo-yo"]] },
-    { name: "Farm Island", e: "\u{1F42E}", c: "#7ccf3f", items: [["\u{1F42E}", "cow"], ["\u{1F437}", "pig"], ["\u{1F414}", "hen"], ["\u{1F411}", "sheep"], ["\u{1F434}", "horse"], ["\u{1F33D}", "corn"], ["\u{1F955}", "carrot"], ["\u{1F34E}", "apple"]] },
-    { name: "Ocean Island", e: "\u{1F420}", c: "#4fc3ff", items: [["\u{1F420}", "fish"], ["\u{1F419}", "octopus"], ["\u{1F980}", "crab"], ["\u{1F433}", "whale"], ["\u{1F42C}", "dolphin"], ["\u{1F422}", "turtle"], ["\u{1F41A}", "shell"], ["\u{1F988}", "shark"]] },
+    { name: "Farm Island", e: "\u{1F42E}", c: "#8EB599", items: [["\u{1F42E}", "cow"], ["\u{1F437}", "pig"], ["\u{1F414}", "hen"], ["\u{1F411}", "sheep"], ["\u{1F434}", "horse"], ["\u{1F33D}", "corn"], ["\u{1F955}", "carrot"], ["\u{1F34E}", "apple"]] },
+    { name: "Ocean Island", e: "\u{1F420}", c: "#A9D3E6", items: [["\u{1F420}", "fish"], ["\u{1F419}", "octopus"], ["\u{1F980}", "crab"], ["\u{1F433}", "whale"], ["\u{1F42C}", "dolphin"], ["\u{1F422}", "turtle"], ["\u{1F41A}", "shell"], ["\u{1F988}", "shark"]] },
     { name: "Space Island", e: "\u{1F680}", c: "#9b8cff", items: [["\u{1F680}", "rocket"], ["\u{1F319}", "moon"], ["\u2B50", "star"], ["\u{1FA90}", "planet"], ["\u{1F47D}", "alien"], ["\u2604\uFE0F", "comet"], ["\u{1F6F8}", "flying saucer"], ["\u{1F30D}", "Earth"]] },
     { name: "Dino Island", e: "\u{1F996}", c: "#ff6b6b", items: [["\u{1F996}", "T. rex"], ["\u{1F995}", "dinosaur"], ["\u{1F95A}", "egg"], ["\u{1F30B}", "volcano"], ["\u{1F334}", "palm tree"], ["\u{1F9B4}", "bone"], ["\u{1F40A}", "crocodile"], ["\u{1F33F}", "leaf"]] }
   ];
@@ -2092,7 +2092,7 @@ let zzfxV = 0.3, zzfxX = null, zzfx = (
     void el.offsetWidth;
     el.classList.add("shake");
   }
-  var BOLT = '<svg class="bolt" viewBox="0 0 200 220" aria-hidden="true"><line x1="100" y1="30" x2="100" y2="10" stroke="#1d1a2e" stroke-width="5"/><circle cx="100" cy="9" r="8" fill="#7ccf3f" stroke="#1d1a2e" stroke-width="3"/><rect x="40" y="28" width="120" height="84" rx="22" fill="#dfe5f3" stroke="#1d1a2e" stroke-width="5"/><rect x="26" y="54" width="16" height="30" rx="6" fill="#2f5bea" stroke="#1d1a2e" stroke-width="4"/><rect x="158" y="54" width="16" height="30" rx="6" fill="#2f5bea" stroke="#1d1a2e" stroke-width="4"/><rect x="54" y="42" width="92" height="56" rx="12" fill="#1f2a5c" stroke="#1d1a2e" stroke-width="4"/><circle cx="80" cy="64" r="8" fill="#9be36a"/><circle cx="120" cy="64" r="8" fill="#9be36a"/><path d="M80 80 Q100 94 120 80" stroke="#9be36a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="58" y="118" width="84" height="80" rx="18" fill="#dfe5f3" stroke="#1d1a2e" stroke-width="5"/><circle cx="84" cy="150" r="10" fill="#ffd23f" stroke="#1d1a2e" stroke-width="3"/><circle cx="116" cy="150" r="10" fill="#ff5ca8" stroke="#1d1a2e" stroke-width="3"/><rect x="88" y="172" width="24" height="10" rx="4" fill="#4fc3ff" stroke="#1d1a2e" stroke-width="3"/></svg>';
+  var BOLT = '<svg class="bolt" viewBox="0 0 200 220" aria-hidden="true"><line x1="100" y1="30" x2="100" y2="10" stroke="#3A2942" stroke-width="5"/><circle cx="100" cy="9" r="8" fill="#8EB599" stroke="#3A2942" stroke-width="3"/><rect x="40" y="28" width="120" height="84" rx="22" fill="#dfe5f3" stroke="#3A2942" stroke-width="5"/><rect x="26" y="54" width="16" height="30" rx="6" fill="#4A84A6" stroke="#3A2942" stroke-width="4"/><rect x="158" y="54" width="16" height="30" rx="6" fill="#4A84A6" stroke="#3A2942" stroke-width="4"/><rect x="54" y="42" width="92" height="56" rx="12" fill="#1f2a5c" stroke="#3A2942" stroke-width="4"/><circle cx="80" cy="64" r="8" fill="#9be36a"/><circle cx="120" cy="64" r="8" fill="#9be36a"/><path d="M80 80 Q100 94 120 80" stroke="#9be36a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="58" y="118" width="84" height="80" rx="18" fill="#dfe5f3" stroke="#3A2942" stroke-width="5"/><circle cx="84" cy="150" r="10" fill="#FCD89E" stroke="#3A2942" stroke-width="3"/><circle cx="116" cy="150" r="10" fill="#C28D91" stroke="#3A2942" stroke-width="3"/><rect x="88" y="172" width="24" height="10" rx="4" fill="#A9D3E6" stroke="#3A2942" stroke-width="3"/></svg>';
   var STARTER = J.age === "s";
   function lvKey(age, n) {
     return age + "-" + n;
@@ -2598,7 +2598,7 @@ let zzfxV = 0.3, zzfxX = null, zzfx = (
       var isl = ISLANDS[Math.floor(n / 10)], pz = buildLevel(age, n);
       var page = document.createElement("section");
       page.className = "ppage pp" + age;
-      page.innerHTML = `<div class="ph"><div><small>BOLT's Little Lab \xB7 ` + esc(isl.name) + " \xB7 Level " + (n % 10 + 1) + " \xB7 " + (age === "s" ? "Ages 5\u20136" : "Ages 7\u20138") + "</small><h1>" + isl.e + " Level " + (n + 1) + '</h1></div><div class="pname">Name: <span></span></div></div>';
+      page.innerHTML = `<div class="ph"><div><small>BOLT's Little Lab \xB7 ` + esc(isl.name) + " \xB7 Level " + (n % 10 + 1) + " \xB7 " + (age === "s" ? "Ages 5\u20136" : "Ages 7\u20138") + "</small><h1>" + isl.e + " Level " + (n + 1) + '</h1></div><img class="ccwm" src="../brand/wordmark-clear.webp" alt="Curiosity Cove" style="height:22px;width:auto;flex:none;align-self:flex-start"><div class="pname">Name: <span></span></div></div>';
       pz.forEach(function(p, i) {
         var t = PTXT[p.type] || [p.say, 0], box = document.createElement("div");
         box.className = "pq pq-" + p.type;
@@ -2655,7 +2655,7 @@ let zzfxV = 0.3, zzfxX = null, zzfx = (
     window.scrollTo(0, 0);
   }
   function agePick() {
-    setBand("#ff7a1a");
+    setBand("#F58E7C");
     view.innerHTML = '<div class="hero">' + BOLT + `<div><h1>BOLT's Little Lab</h1><p>Fun coding puzzles for ages 5 to 8</p></div></div><h2 style="margin-bottom:14px">Who's playing?</h2><div class="ages"><button type="button" class="age" data-age="s"><span class="e">\u{1F423}</span><b>Ages 5\u20136</b><small>Starter: big pictures, simple puzzles</small></button><button type="button" class="age" data-age="e"><span class="e">\u{1F680}</span><b>Ages 7\u20138</b><small>Explorer: trickier puzzles and bug hunts</small></button></div>` + foot();
     view.onclick = function(ev) {
       var b = ev.target.closest("[data-age]");
@@ -2669,7 +2669,7 @@ let zzfxV = 0.3, zzfxX = null, zzfx = (
   }
   function map() {
     if (!J.age) return agePick();
-    setBand("#ff7a1a");
+    setBand("#F58E7C");
     stars();
     var nextN = -1;
     for (var i = 0; i < 50; i++) {
@@ -2918,5 +2918,8 @@ let zzfxV = 0.3, zzfxX = null, zzfx = (
 })();
 </script>
 <script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){var hadSW=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadSW&&!window.__swr){window.__swr=1;location.reload()}});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(r){r.update()}).catch(function(){})})}</script>
+<footer class="ccfoot" style="text-align:center;padding:18px 0 calc(18px + env(safe-area-inset-bottom))"><a href="../" aria-label="Curiosity Cove home page"><img src="../brand/wordmark-clear.webp" alt="Curiosity Cove" style="height:40px;width:auto"></a></footer>
+<script src="../fluent/fluent.js"></script>
+<script>try{ccFluent("../fluent/",document.body)}catch(e){}</script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>window.onerror=function(m,s,l){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#1d1a2e;border:3px solid #1d1a2e;border-radius:12px;padding:10px;font:14px/1.4 sans-serif';(document.body||document.documentElement).appendChild(d)}d.textContent='Oops, the game hit a problem on this device. Please send a screenshot of this message to Curiosity Cove: '+m+' (line '+l+')'}catch(x){}};</script>
+<script>window.onerror=function(m,s,l){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#3A2942;border:3px solid #3A2942;border-radius:12px;padding:10px;font:14px/1.4 sans-serif';(document.body||document.documentElement).appendChild(d)}d.textContent='Oops, the game hit a problem on this device. Please send a screenshot of this message to Curiosity Cove: '+m+' (line '+l+')'}catch(x){}};</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Robot Lab Breakout</title>
 <meta name="description" content="Robot Lab Breakout: a free code-breaking escape game for kids aged 9 to 12. 104 levels, 37 kinds of coding puzzle and a new daily challenge. No ads, no sign-up.">
-<meta name="theme-color" content="#ff7a1a">
+<meta name="theme-color" content="#F58E7C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -25,51 +25,51 @@
   font-weight: 600 700;
   font-style: normal;
   font-display: swap;
-  src: url(fonts/Baloo2-700.ttf) format("truetype");
+  src: url(../brand/fonts/fredoka-600.woff2) format("woff2");
 }
 @font-face {
   font-family: "Baloo 2";
   font-weight: 800;
   font-style: normal;
   font-display: swap;
-  src: url(fonts/Baloo2-800.ttf) format("truetype");
+  src: url(../brand/fonts/fredoka-700.woff2) format("woff2");
 }
 @font-face {
   font-family: "Nunito";
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-  src: url(fonts/Nunito-400.ttf) format("truetype");
+  src: url(../brand/fonts/nunito-400.woff2) format("woff2");
 }
 @font-face {
   font-family: "Nunito";
   font-weight: 700;
   font-style: normal;
   font-display: swap;
-  src: url(fonts/Nunito-700.ttf) format("truetype");
+  src: url(../brand/fonts/nunito-700.woff2) format("woff2");
 }
 @font-face {
   font-family: "Nunito";
   font-weight: 800;
   font-style: normal;
   font-display: swap;
-  src: url(fonts/Nunito-800.ttf) format("truetype");
+  src: url(../brand/fonts/nunito-800.woff2) format("woff2");
 }
 .top {
   padding-top: max(16px, env(safe-area-inset-top));
 }
 :root {
   color-scheme: light dark;
-  --bg:#ffffff;
-  --ink:#1d1a2e;
-  --soft:#5b5672;
-  --band:#ff7a1a;
-  --bandink:#1d1a2e;
+  --bg:#FCF9F4;
+  --ink:#3A2942;
+  --soft:#76687A;
+  --band:#F58E7C;
+  --bandink:#3A2942;
   --panel:#f2f5ff;
-  --edge:#2f5bea;
-  --cobalt:#2f5bea;
-  --lime:#7ccf3f;
-  --limebg:#eefbe4;
+  --edge:#4A84A6;
+  --cobalt:#4A84A6;
+  --lime:#8EB599;
+  --limebg:#EAF3EC;
   --red:#e5383b;
   --card:#ffffff;
   --good:#2c7a12;
@@ -175,14 +175,14 @@ h3,
 }
 .past .chip.cur {
   background: #fff;
-  box-shadow: 0 2px 0 #1d1a2e;
+  box-shadow: 0 2px 0 #3A2942;
 }
 .lv.daily {
   background: #ffe9f4;
 }
 .lv.daily .n {
-  background: #ff5ca8;
-  color: #1d1a2e;
+  background: #C28D91;
+  color: #3A2942;
 }
 .lv {
   display: flex;
@@ -194,7 +194,7 @@ h3,
   border-radius: 14px;
   background: rgba(255, 255, 255, .55);
   box-shadow: none;
-  border: 2px solid #1d1a2e;
+  border: 2px solid #3A2942;
 }
 .lv .n {
   flex: none;
@@ -203,7 +203,7 @@ h3,
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: #1d1a2e;
+  background: #3A2942;
   color: #fff;
   font: 800 17px/1 "Baloo 2", sans-serif;
 }
@@ -219,11 +219,11 @@ h3,
 }
 .lv.cur {
   background: #fff;
-  box-shadow: 0 3px 0 #1d1a2e;
+  box-shadow: 0 3px 0 #3A2942;
 }
 .lv.won .n {
   background: var(--lime);
-  color: #1d1a2e;
+  color: #3A2942;
 }
 .lv[disabled] {
   opacity: .55;
@@ -280,9 +280,9 @@ h1 {
   background: #fff;
   border-radius: 18px;
   padding: 12px 14px;
-  box-shadow: 0 4px 0 #1d1a2e;
+  box-shadow: 0 4px 0 #3A2942;
   max-width: 520px;
-  color: #1d1a2e;
+  color: #3A2942;
 }
 .time {
   font: 800 clamp(34px, 5vw, 44px)/1 "Baloo 2", sans-serif;
@@ -295,7 +295,7 @@ h1 {
 }
 .clock small {
   display: block;
-  color: #5b5672;
+  color: #76687A;
   font-size: 13px;
 }
 button {
@@ -303,15 +303,15 @@ button {
   min-height: 44px;
   padding: 0 18px;
   border-radius: 12px;
-  border: 2px solid #1d1a2e;
+  border: 2px solid #3A2942;
   background: #fff;
-  color: #1d1a2e;
+  color: #3A2942;
   cursor: pointer;
-  box-shadow: 0 3px 0 #1d1a2e;
+  box-shadow: 0 3px 0 #3A2942;
 }
 button:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #1d1a2e;
+  box-shadow: 0 1px 0 #3A2942;
 }
 button:focus-visible,
 input:focus-visible,
@@ -352,7 +352,7 @@ button.quiet {
   width: 44px;
   height: 52px;
   border-radius: 10px;
-  border: 2px dashed #1d1a2e;
+  border: 2px dashed #3A2942;
   display: grid;
   place-items: center;
   font: 800 26px/1 "Baloo 2", sans-serif;
@@ -408,7 +408,7 @@ h2 {
 }
 .done .num {
   background: var(--lime);
-  color: #1d1a2e;
+  color: #3A2942;
 }
 .lock h3 {
   font-size: 21px;
@@ -500,8 +500,8 @@ details.puz summary {
   margin: auto;
 }
 .dot.on {
-  background: #ffd23f;
-  box-shadow: 0 0 10px #ffd23f;
+  background: #FCD89E;
+  box-shadow: 0 0 10px #FCD89E;
 }
 .grid5 {
   display: grid;
@@ -519,8 +519,8 @@ details.puz summary {
   background: var(--card);
 }
 .grid5 span.st {
-  background: #ffd23f;
-  color: #1d1a2e;
+  background: #FCD89E;
+  color: #3A2942;
   font-size: 22px;
 }
 .prog {
@@ -540,8 +540,8 @@ details.puz summary {
   white-space: nowrap;
 }
 .prog li.turn {
-  background: #ff7a1a;
-  color: #1d1a2e;
+  background: #F58E7C;
+  color: #3A2942;
 }
 .cipher {
   font: 800 22px/1.4 "Baloo 2", sans-serif;
@@ -800,10 +800,10 @@ footer {
   padding: 0 14px;
   font-size: 15px;
   font-weight: 800;
-  border: 3px solid #1d1a2e;
+  border: 3px solid #3A2942;
   border-radius: 14px;
   background: #fff;
-  color: #1d1a2e;
+  color: #3A2942;
   text-decoration: none;
 }
 .homebtn:hover {
@@ -811,14 +811,14 @@ footer {
 }
 .topnav button[aria-current=true] {
   background: #fff;
-  box-shadow: 0 3px 0 #1d1a2e;
+  box-shadow: 0 3px 0 #3A2942;
 }
 .starcount {
   margin-left: auto;
   font: 800 18px/1 "Baloo 2", sans-serif;
   background: #fff;
-  color: #1d1a2e;
-  border: 2px solid #1d1a2e;
+  color: #3A2942;
+  border: 2px solid #3A2942;
   border-radius: 12px;
   padding: 8px 12px;
   white-space: nowrap;
@@ -858,11 +858,11 @@ footer {
   min-height: 12px;
 }
 .tl.won {
-  background: #eefbe4;
+  background: #EAF3EC;
 }
 .tl.cur {
   background: #fff;
-  box-shadow: 0 3px 0 #1d1a2e;
+  box-shadow: 0 3px 0 #3A2942;
 }
 .tl[disabled] {
   opacity: .5;
@@ -920,7 +920,7 @@ footer {
 }
 .wcard .tl {
   border-color: var(--ink);
-  color: #1d1a2e;
+  color: #3A2942;
 }
 .wcard.locked .whead {
   filter: grayscale(.7);
@@ -1120,8 +1120,8 @@ select {
   font: 800 18px "Baloo 2", sans-serif;
 }
 .mz.lit {
-  background: #ffd23f;
-  color: #1d1a2e;
+  background: #FCD89E;
+  color: #3A2942;
 }
 .mm {
   display: grid;
@@ -1314,14 +1314,14 @@ select {
   display: grid;
   place-items: center;
   background: #ffe2c4;
-  color: #1d1a2e;
+  color: #3A2942;
   font: 800 18px "Baloo 2", sans-serif;
 }
 .pyr span:empty {
   background: var(--card);
 }
 .pyr span.star {
-  background: #ffd23f;
+  background: #FCD89E;
 }
 .flow {
   width: 100%;
@@ -1330,7 +1330,7 @@ select {
 }
 .flow text {
   font: 800 13px Nunito, sans-serif;
-  fill: #1d1a2e;
+  fill: #3A2942;
 }
 .flow text.fl {
   fill: var(--ink);
@@ -1396,8 +1396,8 @@ select {
   font: 800 19px "Baloo 2", sans-serif;
 }
 .ws.lit {
-  background: #ffd23f;
-  color: #1d1a2e;
+  background: #FCD89E;
+  color: #3A2942;
 }
 .clkrow {
   display: flex;
@@ -1492,7 +1492,7 @@ select {
 .top .chip,
 .top .tile,
 .top .lv span {
-  color: #1d1a2e;
+  color: #3A2942;
 }
 .top .quiet {
   color: inherit;
@@ -1609,13 +1609,13 @@ select {
   transform: translate(-50%, -100%) scale(.6);
   opacity: 0;
   background: #fff;
-  color: #1d1a2e;
-  border: 3px solid #1d1a2e;
+  color: #3A2942;
+  border: 3px solid #3A2942;
   border-radius: 18px;
   padding: 8px 14px;
   font: 800 17px/1.2 "Baloo 2", sans-serif;
   white-space: nowrap;
-  box-shadow: 0 4px 0 #1d1a2e;
+  box-shadow: 0 4px 0 #3A2942;
   transition: opacity .2s, transform .25s cubic-bezier(.3, 1.6, .5, 1);
   z-index: 3;
   pointer-events: none;
@@ -1629,8 +1629,8 @@ select {
   width: 18px;
   height: 18px;
   background: #fff;
-  border-right: 3px solid #1d1a2e;
-  border-bottom: 3px solid #1d1a2e;
+  border-right: 3px solid #3A2942;
+  border-bottom: 3px solid #3A2942;
   transform: translateX(-50%) rotate(45deg);
 }
 .say.show {
@@ -1660,8 +1660,8 @@ select {
 }
 .count span {
   font: 800 min(40vw, 220px)/1 "Baloo 2", sans-serif;
-  color: #ffd23f;
-  -webkit-text-stroke: 6px #1d1a2e;
+  color: #FCD89E;
+  -webkit-text-stroke: 6px #3A2942;
   paint-order: stroke;
   animation: countpop .6s cubic-bezier(.3, 1.6, .5, 1);
 }
@@ -1681,21 +1681,21 @@ select {
   width: 48px;
   height: 56px;
   border-radius: 12px;
-  background: #ffd23f;
-  border: 3px solid #1d1a2e;
+  background: #FCD89E;
+  border: 3px solid #3A2942;
   display: grid;
   place-items: center;
   font: 800 30px/1 "Baloo 2", sans-serif;
-  color: #1d1a2e;
+  color: #3A2942;
   pointer-events: none;
-  box-shadow: 0 4px 0 #1d1a2e;
+  box-shadow: 0 4px 0 #3A2942;
 }
 .tile {
   transition: transform .2s;
 }
 .tile.on {
   background: #fff;
-  color: #1d1a2e;
+  color: #3A2942;
 }
 .tile.pop {
   animation: tilepop .4s cubic-bezier(.3, 1.6, .5, 1);
@@ -1710,8 +1710,8 @@ select {
   z-index: 7;
   transform: translateX(-50%);
   font: 800 28px/1 "Baloo 2", sans-serif;
-  color: #ff5ca8;
-  -webkit-text-stroke: 2px #1d1a2e;
+  color: #C28D91;
+  -webkit-text-stroke: 2px #3A2942;
   paint-order: stroke;
   pointer-events: none;
   animation: rise 1.2s ease-out forwards;
@@ -1808,8 +1808,8 @@ button.go:not([disabled]) {
   }
 }
 .tl.next {
-  background: #ffd23f !important;
-  box-shadow: 0 0 0 3px #fff, 0 0 0 6px #1d1a2e;
+  background: #FCD89E !important;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 6px #3A2942;
   animation: tilein .45s both, pulse 1.4s ease-in-out .6s infinite;
 }
 .tl.next b::after {
@@ -1894,7 +1894,7 @@ button.go:not([disabled]) {
 .combo {
   display: inline-block;
   margin-left: 8px;
-  background: #ff5ca8;
+  background: #C28D91;
   color: #fff;
   border-radius: 999px;
   padding: 2px 10px;
@@ -1930,14 +1930,14 @@ button.go:not([disabled]) {
   }
 }
 #printView {
-  color: #1d1a2e;
+  color: #3A2942;
   font-size: 13pt;
 }
 #printView .ph {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  border-bottom: 3px solid #1d1a2e;
+  border-bottom: 3px solid #3A2942;
   padding-bottom: 6px;
   margin-bottom: 10px;
 }
@@ -1959,11 +1959,11 @@ button.go:not([disabled]) {
 }
 #printView .name span {
   flex: 1;
-  border-bottom: 2px solid #1d1a2e;
+  border-bottom: 2px solid #3A2942;
   padding-bottom: 2px;
 }
 #printView .plock {
-  border: 3px solid #1d1a2e;
+  border: 3px solid #3A2942;
   border-radius: 14px;
   padding: 10px 14px;
   margin: 0 0 12px;
@@ -1997,7 +1997,7 @@ button.go:not([disabled]) {
   display: inline-block;
   width: 30px;
   height: 36px;
-  border: 2px solid #1d1a2e;
+  border: 2px solid #3A2942;
   border-radius: 6px;
 }
 #printView .boxes i.l {
@@ -2065,25 +2065,25 @@ button.go:not([disabled]) {
             <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#e9edf7"/><stop offset="1" stop-color="#b9c3dc"/></linearGradient>
             <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a5c"/><stop offset="1" stop-color="#121a3d"/></linearGradient>
           </defs>
-          <ellipse cx="200" cy="378" rx="130" ry="14" fill="#1d1a2e" opacity=".22"/>
+          <ellipse cx="200" cy="378" rx="130" ry="14" fill="#3A2942" opacity=".22"/>
           <g id="boltHead">
-          <line x1="200" y1="58" x2="200" y2="24" stroke="#1d1a2e" stroke-width="6"/>
-          <circle id="ant" cx="200" cy="20" r="12" fill="#e5383b" stroke="#1d1a2e" stroke-width="4"/>
-          <rect x="96" y="56" width="208" height="132" rx="30" fill="url(#metal)" stroke="#1d1a2e" stroke-width="6"/>
-          <rect x="70" y="100" width="28" height="48" rx="10" fill="#2f5bea" stroke="#1d1a2e" stroke-width="5"/>
-          <rect x="302" y="100" width="28" height="48" rx="10" fill="#2f5bea" stroke="#1d1a2e" stroke-width="5"/>
-          <rect x="120" y="78" width="160" height="88" rx="16" fill="url(#scr)" stroke="#1d1a2e" stroke-width="5"/>
+          <line x1="200" y1="58" x2="200" y2="24" stroke="#3A2942" stroke-width="6"/>
+          <circle id="ant" cx="200" cy="20" r="12" fill="#e5383b" stroke="#3A2942" stroke-width="4"/>
+          <rect x="96" y="56" width="208" height="132" rx="30" fill="url(#metal)" stroke="#3A2942" stroke-width="6"/>
+          <rect x="70" y="100" width="28" height="48" rx="10" fill="#4A84A6" stroke="#3A2942" stroke-width="5"/>
+          <rect x="302" y="100" width="28" height="48" rx="10" fill="#4A84A6" stroke="#3A2942" stroke-width="5"/>
+          <rect x="120" y="78" width="160" height="88" rx="16" fill="url(#scr)" stroke="#3A2942" stroke-width="5"/>
           <text id="scrText" x="200" y="134" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="34" fill="#ff5c5c">ERROR</text>
           </g>
-          <rect x="176" y="188" width="48" height="18" fill="#9aa6c4" stroke="#1d1a2e" stroke-width="5"/>
-          <rect x="108" y="204" width="184" height="150" rx="26" fill="url(#metal)" stroke="#1d1a2e" stroke-width="6"/>
+          <rect x="176" y="188" width="48" height="18" fill="#9aa6c4" stroke="#3A2942" stroke-width="5"/>
+          <rect x="108" y="204" width="184" height="150" rx="26" fill="url(#metal)" stroke="#3A2942" stroke-width="6"/>
           <path d="M118 340 h164" stroke="#8e99b8" stroke-width="6" stroke-linecap="round" opacity=".6"/>
-          <rect x="132" y="224" width="136" height="84" rx="14" fill="#2b2547" stroke="#1d1a2e" stroke-width="4"/>
+          <rect x="132" y="224" width="136" height="84" rx="14" fill="#2b2547" stroke="#3A2942" stroke-width="4"/>
           <g id="lights"></g>
-          <g id="armL"><rect x="56" y="214" width="46" height="110" rx="22" fill="#2f5bea" stroke="#1d1a2e" stroke-width="6" transform="rotate(10 79 214)"/></g>
-          <g id="armR"><rect x="298" y="214" width="46" height="110" rx="22" fill="#2f5bea" stroke="#1d1a2e" stroke-width="6" transform="rotate(-10 321 214)"/></g>
-          <circle cx="150" cy="324" r="9" fill="#ff7a1a" stroke="#1d1a2e" stroke-width="4"/>
-          <circle cx="250" cy="324" r="9" fill="#ff7a1a" stroke="#1d1a2e" stroke-width="4"/>
+          <g id="armL"><rect x="56" y="214" width="46" height="110" rx="22" fill="#4A84A6" stroke="#3A2942" stroke-width="6" transform="rotate(10 79 214)"/></g>
+          <g id="armR"><rect x="298" y="214" width="46" height="110" rx="22" fill="#4A84A6" stroke="#3A2942" stroke-width="6" transform="rotate(-10 321 214)"/></g>
+          <circle cx="150" cy="324" r="9" fill="#F58E7C" stroke="#3A2942" stroke-width="4"/>
+          <circle cx="250" cy="324" r="9" fill="#F58E7C" stroke="#3A2942" stroke-width="4"/>
           <g id="badge"></g>
         </svg>
       </div>
@@ -2959,7 +2959,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     const L = cur(), pv = $("printView"), A = levelAnswers2(), W = L.w != null ? WORLDS[L.w] : null, daily = S.cur[0] === "d";
     const bx = (n, cls) => Array.from({ length: n }, () => `<i class="${cls || ""}"></i>`).join("");
     const where = daily ? `Daily challenge \xB7 ${fmtDate(L.date)}` : W ? `${W.name} \xB7 ${L.tag}` : L.tag;
-    let h = `<div class="ph"><div><small>Robot Lab Breakout \xB7 ${esc(where)}</small><h1>${esc(L.name)}</h1></div><small>Curiosity Cove</small></div>
+    let h = `<div class="ph"><div><small>Robot Lab Breakout \xB7 ${esc(where)}</small><h1>${esc(L.name)}</h1></div><img class="ccwm" src="../brand/wordmark-clear.webp" alt="Curiosity Cove" style="height:30px;width:auto"></div>
   <p>${esc(L.story)}</p><div class="name"><span>Name:</span><span>Time taken:</span></div>`;
     h += L.locks.map((k, i) => `<section class="plock"><h3>Lock ${i + 1}: ${esc(k.t)}</h3><div class="sk">${esc(k.s)}</div><div class="pz">${R[k.type] ? R[k.type](k.d, i) : ""}</div>
     <div class="boxes">Code: ${bx(k.max || 4)} &nbsp; Letter: ${bx(1, "l")}</div></section>`).join("");
@@ -3261,8 +3261,8 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     }
     return `<svg class="${cls}" viewBox="0 0 40 40" aria-hidden="true"><path d="${p}" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${dot ? `<circle cx="${dx}" cy="${dy}" r="3.5" fill="currentColor"/>` : ""}</svg>`;
   }, flowSVG2 = function(d) {
-    const box = (x, y, w, h, t, f) => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="10" fill="${f}" stroke="#1d1a2e" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle">${esc(t)}</text>`;
-    const dia = (x, y, w, h, t) => `<polygon points="${x},${y - h / 2} ${x + w / 2},${y} ${x},${y + h / 2} ${x - w / 2},${y}" fill="#ffd23f" stroke="#1d1a2e" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle">${esc(t)}</text>`;
+    const box = (x, y, w, h, t, f) => `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="10" fill="${f}" stroke="#3A2942" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle">${esc(t)}</text>`;
+    const dia = (x, y, w, h, t) => `<polygon points="${x},${y - h / 2} ${x + w / 2},${y} ${x},${y + h / 2} ${x - w / 2},${y}" fill="#FCD89E" stroke="#3A2942" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle">${esc(t)}</text>`;
     const ar = (p) => `<polyline points="${p}" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#ah)"/>`;
     const lb = (x, y, t) => `<text class="fl" x="${x}" y="${y}">${t}</text>`;
     const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
@@ -3276,11 +3276,11 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     let s = `<svg class="graph" viewBox="0 0 380 ${H}" role="img" aria-label="Sorting network with ${n} wires">`;
     for (let i = 0; i < n; i++) {
       const y = 30 + i * 40;
-      s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#2f5bea" stroke-width="4"/><text x="${x0 - 14}" y="${y + 6}" text-anchor="end" class="big">${d.inputs[i]}</text><text x="${x1 + 12}" y="${y + 6}" class="big">?</text>`;
+      s += `<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#4A84A6" stroke-width="4"/><text x="${x0 - 14}" y="${y + 6}" text-anchor="end" class="big">${d.inputs[i]}</text><text x="${x1 + 12}" y="${y + 6}" class="big">?</text>`;
     }
     d.comps.forEach(([a, b], k) => {
       const x = x0 + 30 + k * ((x1 - x0 - 60) / Math.max(1, m - 1)), ya = 30 + Math.min(a, b) * 40, yb = 30 + Math.max(a, b) * 40;
-      s += `<line x1="${x}" y1="${ya}" x2="${x}" y2="${yb}" stroke="#1d1a2e" stroke-width="3"/><circle cx="${x}" cy="${ya}" r="6" fill="#ff7a1a" stroke="#1d1a2e" stroke-width="2"/><circle cx="${x}" cy="${yb}" r="6" fill="#ff7a1a" stroke="#1d1a2e" stroke-width="2"/>`;
+      s += `<line x1="${x}" y1="${ya}" x2="${x}" y2="${yb}" stroke="#3A2942" stroke-width="3"/><circle cx="${x}" cy="${ya}" r="6" fill="#F58E7C" stroke="#3A2942" stroke-width="2"/><circle cx="${x}" cy="${yb}" r="6" fill="#F58E7C" stroke="#3A2942" stroke-width="2"/>`;
     });
     return s + "</svg>";
   }, clockSVG2 = function(h) {
@@ -3290,7 +3290,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       s += `<text x="${(90 + 66 * Math.sin(a2)).toFixed(1)}" y="${(90 - 66 * Math.cos(a2) + 6).toFixed(1)}" text-anchor="middle">${i}</text>`;
     }
     const a = h * Math.PI / 6;
-    return s + `<line x1="90" y1="90" x2="${(90 + 46 * Math.sin(a)).toFixed(1)}" y2="${(90 - 46 * Math.cos(a)).toFixed(1)}" stroke="#ff7a1a" stroke-width="7" stroke-linecap="round"/><circle cx="90" cy="90" r="7" fill="currentColor"/></svg>`;
+    return s + `<line x1="90" y1="90" x2="${(90 + 46 * Math.sin(a)).toFixed(1)}" y2="${(90 - 46 * Math.cos(a)).toFixed(1)}" stroke="#F58E7C" stroke-width="7" stroke-linecap="round"/><circle cx="90" cy="90" r="7" fill="currentColor"/></svg>`;
   }, hintsUsed2 = function(s) {
     return s.hints.reduce((a, b) => a + b, 0) + s.fhint;
   }, starsFor2 = function(L, s) {
@@ -3451,7 +3451,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
         return `<button type="button" class="chip${S.cur === k ? " cur" : ""}" data-k="${k}">${p ? "\u2713 " : ""}${esc(fmtDate(d.date))}</button>`;
       }).join("") : "";
     }
-    setBand2(daily ? "#ff5ca8" : W ? W.colour : "#ff7a1a", daily ? DECO.daily : W ? Array(6).fill(W.icon) : DECO.lab);
+    setBand2(daily ? "#C28D91" : W ? W.colour : "#F58E7C", daily ? DECO.daily : W ? Array(6).fill(W.icon) : DECO.lab);
     $("tag").textContent = daily ? `Daily challenge \xB7 ${fmtDate(L.date)}` : W ? `${L.tag} \xB7 ${W.name}` : `${L.tag} of ${LV.length}`;
     $("title").textContent = L.name;
     if (typeNext) {
@@ -3479,11 +3479,11 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     $("tray").innerHTML = letters.map((l) => `<span class="tile${l ? " on" : ""}">${esc(l || "?")}</span>`).join("");
     $("lights").innerHTML = L.locks.map((k, i) => {
       const on = s.solved.includes(i), x = 158 + i % 3 * 42, y = 250 + Math.floor(i / 3) * 34;
-      return `<circle cx="${x}" cy="${y}" r="13" fill="${on ? COLS[i % COLS.length] : "#4a4270"}" stroke="#1d1a2e" stroke-width="3"/>`;
+      return `<circle cx="${x}" cy="${y}" r="13" fill="${on ? COLS[i % COLS.length] : "#4a4270"}" stroke="#3A2942" stroke-width="3"/>`;
     }).join("");
-    $("ant").setAttribute("fill", daily ? "#ff5ca8" : W ? W.colour : ANT[mi % ANT.length]);
+    $("ant").setAttribute("fill", daily ? "#C28D91" : W ? W.colour : ANT[mi % ANT.length]);
     const won = Object.keys(S.best).length;
-    $("badge").innerHTML = won ? `<circle cx="268" cy="214" r="22" fill="#ffd23f" stroke="#1d1a2e" stroke-width="4"/><text x="268" y="222" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${won > 99 ? 14 : won > 9 ? 18 : 22}" fill="#1d1a2e">${won}</text>` : "";
+    $("badge").innerHTML = won ? `<circle cx="268" cy="214" r="22" fill="#FCD89E" stroke="#3A2942" stroke-width="4"/><text x="268" y="222" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${won > 99 ? 14 : won > 9 ? 18 : 22}" fill="#3A2942">${won}</text>` : "";
     const scr = $("scrText");
     if (s.won) {
       scr.textContent = mi === LV.length - 1 || ai === 99 ? "GENIUS!" : "HELLO!";
@@ -3491,11 +3491,11 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       scr.setAttribute("font-size", "34");
     } else if (s.solved.length) {
       scr.textContent = letters.map((l) => l || "_").join("");
-      scr.setAttribute("fill", "#ffd23f");
+      scr.setAttribute("fill", "#FCD89E");
       scr.setAttribute("font-size", n > 5 ? "30" : "34");
     } else {
       scr.textContent = daily ? "NEW DAY" : W ? W.screen : ["ERROR", "MEMORY?", "SIGNAL?", "UPGRADE"][mi] || "READY";
-      scr.setAttribute("fill", mi === 0 ? "#ff5c5c" : "#4fc3ff");
+      scr.setAttribute("fill", mi === 0 ? "#ff5c5c" : "#A9D3E6");
       scr.setAttribute("font-size", mi === 0 ? "34" : "28");
     }
     const open = s.solved.length === n;
@@ -3591,7 +3591,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       $("viewTitle").textContent = T[v][0];
       $("viewSub").textContent = T[v][1];
     }
-    if (v !== "play") setBand2("#ff7a1a", v === "map" ? ["\u{1F5FA}\uFE0F", "\u2B50", "\u{1F33F}", "\u{1F680}", "\u{1F30A}", "\u{1F996}"] : v === "ach" ? ["\u{1F3C6}", "\u2B50", "\u{1F3C5}", "\u{1F3AF}", "\u26A1", "\u{1F4A1}"] : ["\u{1F947}", "\u2B50", "\u{1F948}", "\u23F1\uFE0F", "\u{1F949}", "\u2728"]);
+    if (v !== "play") setBand2("#F58E7C", v === "map" ? ["\u{1F5FA}\uFE0F", "\u2B50", "\u{1F33F}", "\u{1F680}", "\u{1F30A}", "\u{1F996}"] : v === "ach" ? ["\u{1F3C6}", "\u2B50", "\u{1F3C5}", "\u{1F3AF}", "\u26A1", "\u{1F4A1}"] : ["\u{1F947}", "\u2B50", "\u{1F948}", "\u23F1\uFE0F", "\u{1F949}", "\u2728"]);
     if (v === "play") render2();
     if (v === "map") renderMap2();
     if (v === "ach") renderAch2();
@@ -3803,8 +3803,8 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   const D = { "app": true, "dailyUrl": "../daily.json", "levels": [{ "name": "Robot Lab Breakout", "tag": "Level 1", "story": "BOLT the helper robot has glitched and locked the lab! Crack all six locks to collect the letters of his secret reboot word, then type it in before the clock runs out.", "limit": 45, "locks": [{ "t": "BOLT's Name Badge", "s": "Binary numbers", "type": "binary", "h": "6f352635", "r": "E", "hints": ["Only add the numbers above the lights that are ON (filled in).", "The first row has the 4-light and the 1-light ON. 4 + 1 = 5. Now do the other three rows."], "max": 4, "kit": 4, "d": { "rows": ["0101", "0011", "1001", "0111"] } }, { "t": "The Arrow Program", "s": "Algorithms and sequencing", "type": "grid", "h": "b0ce3d07", "r": "R", "hints": ["Only write down the letter where each instruction STOPS, not every square you pass.", "The first instruction is 2 squares right from the star. You land on G."], "max": 5, "kit": 5, "d": { "grid": [["*", "K", "G", "P", "Z"], ["R", "M", "T", "D", "S"], ["H", "W", "L", "Y", "C"], ["A", "N", "E", "F", "J"], ["U", "X", "Q", "V", "I"]], "program": [["right", 2], ["down", 3], ["left", 2], ["up", 2], ["right", 4]] } }, { "t": "BOLT's Secret Diary", "s": "Codes and encryption", "type": "cipher", "h": "abc6567f", "r": "B", "hints": ["Find each scrambled letter on the code strip, then count 3 letters to the LEFT.", "W K H becomes T H E. The password is the last word."], "max": 6, "kit": 6, "d": { "enc": "WKH SDVVZRUG LV PDJQHW", "shift": 3 } }, { "t": "The Light Show Loop", "s": "Loops", "type": "loops", "h": "72fcfb64", "r": "O", "hints": ["The inside REPEAT runs fully every time the outside REPEAT runs once.", "Each time through the big loop: 1 red and 3 blues. The big loop runs twice."], "max": 4, "kit": 7, "d": { "program_lines": ["REPEAT 2 TIMES:", "    flash RED", "    REPEAT 3 TIMES:", "        flash BLUE", "flash GREEN", "REPEAT 4 TIMES:", "    flash YELLOW"] } }, { "t": "Robot Line-Up", "s": "Logical thinking", "type": "robots", "h": "d26456e1", "r": "T", "hints": ["BOLT has battery 3, so BOLT can't have the blue antenna (blue has battery 8).", "NUT is green and BOLT isn't blue, so ZIP must be blue, which means ZIP has battery 8."], "max": 3, "kit": 8, "d": { "intro": "BOLT, ZIP and NUT each have a different antenna (red, green, blue) and battery number (3, 5, 8). The code is BOLT's, ZIP's, then NUT's battery number.", "clues": ["NUT's antenna is green.", "BOLT's battery number is 3.", "The robot with the blue antenna has battery number 8.", "ZIP's antenna is not red."] } }, { "t": "The Broken Screen", "s": "Pixels and screens", "type": "pixels", "h": "87e38583", "r": "O", "hints": ["Work one row at a time. Colour a square only where the chip says 1.", "The picture shows two digits side by side, with a blank column between them."], "max": 2, "kit": 9, "d": { "pixel_rows": ["1010111", "1010001", "1110111", "0010100", "0010111"] } }], "final": { "title": "The Reboot Lock", "button": "Reboot BOLT", "done": "BOLT rebooted! The lab doors are open.", "winTitle": "BOLT is back!", "teaser": "", "clue": "Unscramble them to find the magic word that fixes a glitched computer.", "hints": ["It's what grown-ups say when a computer freezes: 'Have you tried turning it off and on...'", "It starts with R and has two O's next to each other."], "h": "2a320c78" }, "teaser": "" }, { "name": "Memory Maze", "tag": "Level 2", "story": "BOLT is awake, but his memory is scrambled! Five memory chips are jumbled up. Fix them all to collect the letters of the word BOLT uses to think things through.", "limit": 35, "locks": [{ "t": "The Name Chip", "s": "Binary and letter codes", "type": "binary5", "h": "7a52fdbb", "r": "G", "hints": ["Row 1 has the 16, 2 and 1 lights ON: 16+2+1 = 19. The 19th letter is S.", "The six numbers are 19, 5, 14, 19, 15, 18."], "max": 6, "d": { "rows": ["10011", "00101", "01110", "10011", "01111", "10010"], "intro": "This chip uses 5 lights worth 16, 8, 4, 2 and 1. Add up each row, then turn the number into a letter: A=1, B=2, C=3 and so on." } }, { "t": "The Sorting Machine", "s": "If / else decisions", "type": "sorter", "h": "9c2b75a3", "r": "I", "hints": ["Check the rules in order. As soon as one rule is true, stop and drop the number.", "Bin A gets 7, 9, 6 and 8. Now sort the rest."], "max": 3, "d": { "items": [7, 2, 9, 4, 3, 6, 1, 8], "code": ["FOR each number:", "    IF number > 5:", "        drop it in bin A", "    ELSE IF number is even:", "        drop it in bin B", "    ELSE:", "        drop it in bin C"], "intro": "BOLT's sorting machine drops each number into bin A, B or C. Follow the rules for every number. The code is how many numbers land in bin A, then B, then C." } }, { "t": "The Number Message", "s": "Number codes", "type": "a1z26", "h": "1eea33e3", "r": "L", "hints": ["Use the alphabet strip: count along to each number.", "20 is T and 15 is O."], "max": 6, "d": { "nums": [20, 15, 18, 17, 21, 5], "intro": "BOLT hid a word as numbers. Each number is a letter's place in the alphabet (A=1, Z=26). Decode it to find the part that makes his wheels turn." } }, { "t": "The Charging Pattern", "s": "Patterns and sequences", "type": "sequence", "h": "234fef64", "r": "C", "hints": ["Look at the gaps between the numbers: +1, +2, +3...", "16 + 6 = 22. What comes after 22?"], "max": 4, "d": { "seq": [1, 2, 4, 7, 11, 16], "intro": "BOLT's battery charges in a pattern. Work out the rule and find the next TWO numbers. Type them one after the other as the code." } }, { "t": "The Map Chip", "s": "Coordinates", "type": "coords", "h": "320ca3f6", "r": "O", "hints": ["The first number goes ACROSS, the second goes UP. (1,5) is top left.", "Five points make a line along the top. The others drop down the middle."], "max": 1, "d": { "points": [[1, 5], [2, 5], [3, 5], [4, 5], [5, 5], [4, 4], [3, 3], [3, 2], [3, 1]], "intro": "The map chip stores a picture as coordinates (across, up). Light up every point on the grid to reveal a number." } }], "final": { "title": "The Memory Lock", "button": "Restore memory", "done": "Memory restored! BOLT remembers everything.", "winTitle": "Memory fixed!", "teaser": "BOLT's memory got scrambled in the reboot. Can you fix it?", "clue": "Unscramble the letters to find what BOLT uses to think things through.", "hints": ["It's a type of thinking puzzle you solved in Level 1, the Robot Line-Up.", "It starts with L and ends with C."], "h": "b1d21631" }, "teaser": "BOLT's memory got scrambled in the reboot. Can you fix it?" }, { "name": "Space Signal", "tag": "Level 3", "story": "BOLT's antenna has picked up a mystery signal from space! Decode five transmissions to find out what's circling the Earth and sending him messages.", "limit": 40, "locks": [{ "t": "Binary Adding Machine", "s": "Binary addition", "type": "binadd", "h": "2297cac4", "r": "T", "hints": ["Work from the RIGHT, just like normal adding. 1 + 1 = 10: write 0, carry 1.", "Check it in normal numbers: 0101 is 5 and 0011 is 3. 5 + 3 = 8. What is 8 in binary?"], "max": 4, "d": { "a": "0101", "b": "0011", "intro": "Computers add in binary. Work out 0101 + 0011 and write the answer as 4 binary digits. Tip: in binary, 1 + 1 = 10, so you write 0 and carry 1." } }, { "t": "The Spiral Route", "s": "Algorithms with turns", "type": "spiral", "h": "28068eb7", "r": "B", "hints": ["Forward 1 from the star, facing up, lands on P. Then turn right to face right.", "After the second turn the rover faces DOWN. After the third, it faces LEFT."], "max": 5, "d": { "grid": [["M", "L", "Q", "W", "K"], ["T", "A", "P", "I", "F"], ["Y", "H", "*", "N", "D"], ["B", "E", "R", "X", "G"], ["J", "U", "C", "S", "V"]], "program": ["Forward 1", "Turn right", "Forward 1", "Turn right", "Forward 2", "Turn right", "Forward 2", "Turn right", "Forward 3"], "intro": "The rover starts on the star, facing UP. Follow the program. 'Turn right' spins it on the spot. Write down the letter after every Forward move." } }, { "t": "Mirror Code", "s": "Codes and encryption", "type": "atbash", "h": "29cb654a", "r": "O", "hints": ["Find each letter on the bottom row of the strip and read the letter above it.", "H becomes S and Z becomes A."], "max": 9, "d": { "intro": "The signal uses a mirror code: the alphabet is flipped, so A swaps with Z, B with Y, C with X and so on. Use the mirror strip to decode the word.", "enc": "HZGVOORGV" } }, { "t": "Launch Line-Up", "s": "Logical thinking", "type": "lineup", "h": "c5d32e95", "r": "I", "hints": ["VOLT takes space 1. NUT and ZIP must stand side by side, in that order.", "If NUT and ZIP took spaces 2 and 3, BOLT would be last, and that breaks a clue."], "max": 4, "d": { "robots": ["BOLT", "ZIP", "NUT", "VOLT"], "clues": ["VOLT is first in line.", "ZIP stands directly to the right of NUT.", "BOLT is not last."], "intro": "Four robots line up in spaces 1 to 4 for the rocket launch. Use the clues to find the order. The code is the first letter of each robot's name, from space 1 to space 4." } }, { "t": "The Signal Booster", "s": "Variables", "type": "variables", "h": "3c0cb3b4", "r": "R", "hints": ["First time round: 2 x 2 = 4, then 4 - 1 = 3. Now x is 3.", "Second time: 3 x 2 = 6, then 6 - 1 = 5. One more time to go."], "max": 1, "d": { "code": ["x = 2", "REPEAT 3 TIMES:", "    x = x * 2", "    x = x - 1", "SHOW x"], "intro": "A variable is a box that holds a number that can change. Follow the program line by line and keep track of x. The code is the number it shows at the end." } }], "final": { "title": "The Signal Lock", "button": "Decode signal", "done": "Signal decoded: a friendly space probe is waving hello!", "winTitle": "Signal decoded!", "teaser": "A mystery signal is beaming down from space...", "clue": "Unscramble the letters to find the path something travels as it circles around a planet.", "hints": ["The Moon does this around the Earth, too.", "It starts with O and ends with T."], "h": "93a640af" }, "teaser": "A mystery signal is beaming down from space..." }, { "name": "The Big Upgrade", "tag": "Level 4", "story": "Final level! BOLT has earned an upgrade, and the robot factory needs your help to install it. Pass five tough engineering tests to give BOLT his brand-new part.", "limit": 45, "locks": [{ "t": "Bubble Sort Test", "s": "Sorting algorithms", "type": "bubble", "h": "300ca0d0", "r": "N", "hints": ["First pass: 4 and 2 swap, then 4 and 3 swap, then 4 and 1 swap. That's 3 swaps, and the row is 2, 3, 1, 4.", "Second pass: 3 and 1 swap. Third pass: 2 and 1 swap. Count them all."], "max": 1, "d": { "list": [4, 2, 3, 1], "intro": "Bubble sort puts numbers in order by looking at neighbours. If the left one is bigger, they SWAP. Keep going along the row, again and again, until nothing needs swapping. How many swaps does it take to sort 4, 2, 3, 1 smallest to biggest?" } }, { "t": "Logic Gate Panel", "s": "Logic gates", "type": "gates", "h": "60c82ad1", "r": "A", "hints": ["A AND B: A is 1 but B is 0, so not both are ON. Light 1 is 0.", "NOT B flips 0 into 1. B OR C: is at least one of them ON?"], "max": 3, "d": { "inputs": { "A": 1, "B": 0, "C": 1 }, "gates": ["Light 1 = A AND B", "Light 2 = NOT B", "Light 3 = B OR C"], "intro": "Robots make decisions with logic gates. 1 means ON and 0 means OFF. AND is ON only if both inputs are ON. OR is ON if at least one is ON. NOT flips the input. Work out lights 1, 2 and 3." } }, { "t": "The Factory Lock", "s": "Codes and keys", "type": "caesar5", "h": "adbeb0b4", "r": "B", "hints": ["The Bubble Sort Test answer is the shift. It's 5.", "H shifted back 5 is C, and N shifted back 5 is I."], "max": 7, "d": { "shift": 5, "intro": "This code shifts every letter forward. The secret shift number is the answer to the Bubble Sort Test! Shift each letter BACK by that number to find the part BOLT needs.", "enc": "HNWHZNY" } }, { "t": "Quality Score", "s": "Loops with if", "type": "score", "h": "13eb1dac", "r": "R", "hints": ["3 is odd, so score = 0 - 1 = -1. Then 8 is even: -1 + 8 = 7.", "Keep going: 5 is odd, 10 is even, 2 is even."], "max": 2, "d": { "code": ["score = 0", "FOR each number in [3, 8, 5, 10, 2]:", "    IF number is even:", "        score = score + number", "    ELSE:", "        score = score - 1", "SHOW score"], "intro": "The factory checks each part with this program. Follow it number by number and keep track of the score. The code is the score at the end." } }, { "t": "Shortest Route", "s": "Networks and paths", "type": "graph", "h": "1ceb2bd7", "r": "I", "hints": ["Going straight from the Lab to the Store costs 4. Is there a cheaper way to reach the Store?", "Lab to Hall to Store costs 2 + 1 = 3. Now find the best way from the Store to the Charger."], "max": 2, "d": { "nodes": { "Lab": [0, 1], "Store": [1, 0], "Hall": [1, 2], "Workshop": [2, 1], "Charger": [3, 1] }, "edges": [["Lab", "Store", 4], ["Lab", "Hall", 2], ["Hall", "Store", 1], ["Store", "Workshop", 5], ["Hall", "Workshop", 8], ["Workshop", "Charger", 3], ["Store", "Charger", 9]], "intro": "BOLT needs the shortest route from the Lab to the Charger. Each corridor shows how many metres long it is. Find the route with the smallest total. The code is that total distance." } }], "final": { "title": "The Upgrade Lock", "button": "Install upgrade", "done": "Upgrade installed. BOLT 2.0 is online!", "winTitle": "BOLT 2.0!", "teaser": "The final test: give BOLT his big upgrade.", "clue": "Unscramble the letters to find BOLT's shiny new upgrade: the part he thinks with.", "hints": ["You have one, too. It lives in your head.", "It starts with B and ends with N."], "h": "527677d3" }, "teaser": "The final test: give BOLT his big upgrade." }], "grown": "b850f046", "secret": "XV0iTklBUkIiICwiMTEiICwiODEiICwiVElVQ1JJQyIgLCIxMTAiICwiNSJbICxdIlRJQlJPIiAsIjkiICwiWk5CViIgLCJFVElMTEVUQVMiICwiTEVYSVAiICwiMDAwMSJbICxdIkNJR09MIiAsIjciICwiOTIyMiIgLCJFVVFST1QiICwiMjI0IiAsIlJPU05FUyJbICxdIlRPT0JFUiIgLCIyNCIgLCI1ODMiICwiNDE2MiIgLCJURU5HQU0iICwiU1JBRUciICwiNzkzNSJbWw==" };
   const APP = !!D.app;
   const LV = D.levels;
-  const COLS = ["#ffd23f", "#7ccf3f", "#4fc3ff", "#ff7a1a", "#ff5ca8", "#b48cff"];
-  const ANT = ["#e5383b", "#7ccf3f", "#4fc3ff", "#ffd23f"];
+  const COLS = ["#FCD89E", "#8EB599", "#A9D3E6", "#F58E7C", "#C28D91", "#b48cff"];
+  const ANT = ["#e5383b", "#8EB599", "#A9D3E6", "#FCD89E"];
   const AB = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   const MORSE = { A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.", G: "--.", H: "....", I: "..", J: ".---", K: "-.-", L: ".-..", M: "--", N: "-.", O: "---", P: ".--.", Q: "--.-", R: ".-.", S: "...", T: "-", U: "..-", V: "...-", W: ".--", X: "-..-", Y: "-.--", Z: "--.." };
   const hash = (s) => {
@@ -3859,7 +3859,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   };
   const inkOn = (h) => {
     const n = parseInt(h.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255, f = (v) => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) > 0.25 ? "#1d1a2e" : "#fff";
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b) > 0.25 ? "#3A2942" : "#fff";
   };
   const starStr = (n) => "\u2605".repeat(n) + "\u2606".repeat(3 - n);
   /*! ZzFXMicro v1.4.0 | MIT License | Copyright (c) 2019 Frank Force | https://github.com/KilledByAPixel/ZzFX */
@@ -3930,7 +3930,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   const codeBlock = (lines) => `<pre class="code">${lines.map(esc).join("\n")}</pre>`;
   const stripAB = () => `<div class="strip" aria-label="Alphabet strip">${[...AB].map((c, i) => `<span title="${i + 1}">${c}<br><small>${i + 1}</small></span>`).join("")}</div>`;
   const SHN = { tri: "triangle", sq: "square", cir: "circle", star: "star" };
-  const SH = { tri: '<polygon points="12,3 22,21 2,21" fill="#ff7a1a" stroke="#1d1a2e" stroke-width="2"/>', sq: '<rect x="3" y="3" width="18" height="18" rx="2" fill="#2f5bea" stroke="#1d1a2e" stroke-width="2"/>', cir: '<circle cx="12" cy="12" r="9.5" fill="#7ccf3f" stroke="#1d1a2e" stroke-width="2"/>', star: '<polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" fill="#ff5ca8" stroke="#1d1a2e" stroke-width="1.6"/>' };
+  const SH = { tri: '<polygon points="12,3 22,21 2,21" fill="#F58E7C" stroke="#3A2942" stroke-width="2"/>', sq: '<rect x="3" y="3" width="18" height="18" rx="2" fill="#4A84A6" stroke="#3A2942" stroke-width="2"/>', cir: '<circle cx="12" cy="12" r="9.5" fill="#8EB599" stroke="#3A2942" stroke-width="2"/>', star: '<polygon points="12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6" fill="#C28D91" stroke="#3A2942" stroke-width="1.6"/>' };
   const shape = (n) => `<svg class="shp" viewBox="0 0 24 24" role="img" aria-label="${SHN[n]}">${SH[n]}</svg>`;
   const pigOf = (k) => k < 18 ? [0, k % 9, k >= 9 ? 1 : 0] : [1, (k - 18) % 4, k >= 22 ? 1 : 0];
   const mo = (s) => s.replace(/\./g, "\u2022").replace(/-/g, "\u2014");
@@ -3962,10 +3962,10 @@ ${"-".repeat(d.a.length + 2)}
       const P = (n) => [46 + d.nodes[n][0] * 96, 40 + d.nodes[n][1] * 84];
       return `<p>${esc(d.intro)}</p><svg class="graph" viewBox="0 0 380 240" role="img" aria-label="Map of paths">${d.edges.map(([a, b, w]) => {
         const [x1, y1] = P(a), [x2, y2] = P(b);
-        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2f5bea" stroke-width="4"/><text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 + 5}" text-anchor="middle">${w}</text>`;
+        return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4A84A6" stroke-width="4"/><text x="${(x1 + x2) / 2}" y="${(y1 + y2) / 2 + 5}" text-anchor="middle">${w}</text>`;
       }).join("")}${Object.keys(d.nodes).map((n) => {
         const [x, y] = P(n);
-        return `<circle cx="${x}" cy="${y}" r="9" fill="#ff7a1a" stroke="#1d1a2e" stroke-width="3"/><text x="${x}" y="${d.nodes[n][1] === 2 ? y + 26 : y - 15}" text-anchor="middle">${esc(n)}</text>`;
+        return `<circle cx="${x}" cy="${y}" r="9" fill="#F58E7C" stroke="#3A2942" stroke-width="3"/><text x="${x}" y="${d.nodes[n][1] === 2 ? y + 26 : y - 15}" text-anchor="middle">${esc(n)}</text>`;
       }).join("")}</svg>`;
     },
     maze: (d, k) => {
@@ -4367,5 +4367,8 @@ ${"-".repeat(d.a.length + 2)}
   });
 }
 </script>
+<footer class="ccfoot" style="text-align:center;padding:18px 0 calc(18px + env(safe-area-inset-bottom))"><a href="../" aria-label="Curiosity Cove home page"><img src="../brand/wordmark-clear.webp" alt="Curiosity Cove" style="height:40px;width:auto"></a></footer>
+<script src="../fluent/fluent.js"></script>
+<script>try{ccFluent("../fluent/",document.body)}catch(e){}</script>
 </body>
 </html>
