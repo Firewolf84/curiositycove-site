@@ -36,7 +36,7 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Current focus (user, 3 Dec)
 
-The next update focuses on **Grade 4 CAPS and its equivalents in the other curricula** (grade index 3). Apply the backlog items to Grade 4 first: the assessment overhaul (benchmark standard, Grade 4 papers), detailed Grade 4 lessons in every subject (the hold on detailed Grade 4 lessons is lifted), physical-art Art Studio, the trial-account ideas and voice-overs. Other grades follow afterwards.
+**CAPS and Cambridge only, for every grade, before any other curriculum.** Start with CAPS Grade 4 and its age equivalent, Cambridge Primary Stage 5 (grade index 3; children aged 9 turning 10), then work through the other grades of both. Follow each curriculum's own year plan; do not copy CAPS lessons into Cambridge. Apply the backlog items to each grade: the assessment overhaul (benchmark standard), detailed lessons in every subject (the hold on detailed Grade 4 lessons is lifted), the physical-art Art Studio, the trial-account ideas and voice-overs. The other curricula (US, UK, IB, Australia, New Zealand, Canada, India, Singapore) wait until CAPS and Cambridge are complete for all grades.
 
 ## Backlog (top first)
 
