@@ -34,6 +34,10 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
   - Digital Literacy curricula updated February 2026 (AI and media literacy).
   - Checkpoint March and May series; Primary Checkpoint Maths 2 x 45 min, Science 2 x 35 min, English 2 x 1 hour; Lower Secondary Maths 2 x 1 hour (March 2027 timetable).
 
+## Current focus (user, 3 Dec)
+
+The next update focuses on **Grade 4 CAPS and its equivalents in the other curricula** (grade index 3). Apply the backlog items to Grade 4 first: the assessment overhaul (benchmark standard, Grade 4 papers), detailed Grade 4 lessons in every subject (the hold on detailed Grade 4 lessons is lifted), physical-art Art Studio, the trial-account ideas and voice-overs. Other grades follow afterwards.
+
 ## Backlog (top first)
 
 1. **Assessment overhaul to real CAPS standard (user, 3 Dec).** Benchmark: the user's Grade 3 assessment tasks (Maths, English HL, Afrikaans FAL, Life Skills, a Life Skills study guide). Do not copy them; match the standard. Start with Grade 3, then roll out grade by grade.
