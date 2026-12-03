@@ -61,24 +61,35 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
    - School-term calendar in the planner with term dates.
    - isiZulu Second Language and Cambridge Humanities (already in the backlog below).
 4. **Human voice-overs (user offered, 3 Dec):** the family can record real voices where they help most: phonics and Foundation Phase reading, Afrikaans (and later isiZulu) pronunciation with a South African accent, listening-test texts, and model answers for orals. Build a script pack per lesson plus a simple in-browser recorder page; recordings go in `learn/voice/human/` and are played in preference to Kokoro and Mimic 3 lines. Ask the user which subjects to start with.
-5. Art Studio: a third paint-along per year (still life, animals, city at night), and watercolour/acrylic technique lessons. (Second paint-along per year done in v69.)
-6. Creative Arts Grade 8 (index 7): 7 lessons across visual arts, music, drama and dance.
-7. Creative Arts Grade 9 (index 8): 7 lessons.
-8. Economics Grade 11 (index 10): 8 lessons.
-9. Economics Grade 12 (index 11): 8 lessons, NSC-style written answers.
-10. Check Mathematics Grades 4, 5, 8, 9 lessons against the 2026 ATPs; add or reorder lessons.
-11. Check Natural Sciences / NS & Tech Grades 4 to 9 against the 2026 ATPs.
-12. Mathematical Literacy Grades 10 to 12 (after confirming Circular S13).
-13. Cambridge Digital Literacy Stages 1 to 9 (2026 update: AI, media literacy, online safety).
-14. Computer Applications Technology Grades 10 to 12 (updated CAPS, Circular S9 of 2025).
-15. Tourism Grades 10 to 12.
-16. Consumer Studies Grades 10 to 12.
-17. Agricultural Sciences Grades 10 to 12.
-18. Visual Arts and Dramatic Arts Grades 10 to 12.
-19. isiZulu First Additional Language Grades 1 to 6.
-20. Written answers (WA) for any lesson in Grade 4+ that has none.
-21. Cambridge Wellbeing and Humanities frameworks.
-22. Cambridge families see some shared lessons with South African content (rand finance examples, South African history in the optional History & Geography). Decide per lesson whether to add a Cambridge version; CAPS-only lessons go in `CAPS_ONLY_IDS`.
+5. **Games for older children (user, 3 Dec):** expand the games section to ages 13 to 18 (CAPS Senior Phase and FET, Cambridge Lower Secondary to A Level), tied to the syllabus and in the grown-up FET look. Ideas, to be confirmed with the user:
+   - Equation Escape (algebra: solve to unlock doors; balance model to full algebra)
+   - Graph Match (match equations to graphs; sliders for gradient and intercept; parabolas and hyperbolas later)
+   - Element Lab (build atoms and molecules; periodic table race)
+   - Projectile Range (physics: launch angle and speed)
+   - Market Day (economics: set prices and watch supply and demand move)
+   - Start-up Tycoon (EMS, Accounting and Business Studies: run a small business, keep the books, read an income statement)
+   - Timeline Duel (history: order events from the CAPS and Cambridge topics)
+   - Map Quest (geography: latitude and longitude, map scale, contours)
+   - Code Breakers+ (Python-style logic puzzles and harder ciphers, continuing Robot Lab Breakout)
+   - Speed Typing for teens and a mental-maths ladder
+6. Art Studio: a third paint-along per year (still life, animals, city at night), and watercolour/acrylic technique lessons. (Second paint-along per year done in v69.)
+7. Creative Arts Grade 8 (index 7): 7 lessons across visual arts, music, drama and dance.
+8. Creative Arts Grade 9 (index 8): 7 lessons.
+9. Economics Grade 11 (index 10): 8 lessons.
+10. Economics Grade 12 (index 11): 8 lessons, NSC-style written answers.
+11. Check Mathematics Grades 4, 5, 8, 9 lessons against the 2026 ATPs; add or reorder lessons.
+12. Check Natural Sciences / NS & Tech Grades 4 to 9 against the 2026 ATPs.
+13. Mathematical Literacy Grades 10 to 12 (after confirming Circular S13).
+14. Cambridge Digital Literacy Stages 1 to 9 (2026 update: AI, media literacy, online safety).
+15. Computer Applications Technology Grades 10 to 12 (updated CAPS, Circular S9 of 2025).
+16. Tourism Grades 10 to 12.
+17. Consumer Studies Grades 10 to 12.
+18. Agricultural Sciences Grades 10 to 12.
+19. Visual Arts and Dramatic Arts Grades 10 to 12.
+20. isiZulu First Additional Language Grades 1 to 6.
+21. Written answers (WA) for any lesson in Grade 4+ that has none.
+22. Cambridge Wellbeing and Humanities frameworks.
+23. Cambridge families see some shared lessons with South African content (rand finance examples, South African history in the optional History & Geography). Decide per lesson whether to add a Cambridge version; CAPS-only lessons go in `CAPS_ONLY_IDS`.
 
 ## Log
 
