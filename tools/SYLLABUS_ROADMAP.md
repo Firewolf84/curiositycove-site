@@ -72,6 +72,7 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
    - Map Quest (geography: latitude and longitude, map scale, contours)
    - Code Breakers+ (Python-style logic puzzles and harder ciphers, continuing Robot Lab Breakout)
    - Speed Typing for teens and a mental-maths ladder
+   - **Games hub age picker (user, 3 Dec):** the games page (and the home page Games panel) asks for an age group first (for example 5 to 7, 8 to 10, 11 to 13, 14 to 18), remembers the choice on the device, and shows only games whose age range fits. Each game card carries its age range; a "show all games" link stays for grown-ups.
 6. Art Studio: a third paint-along per year (still life, animals, city at night), and watercolour/acrylic technique lessons. (Second paint-along per year done in v69.)
 7. Creative Arts Grade 8 (index 7): 7 lessons across visual arts, music, drama and dance.
 8. Creative Arts Grade 9 (index 8): 7 lessons.
