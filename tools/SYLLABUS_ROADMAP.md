@@ -13,6 +13,7 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
   - New subjects: add to `SUBJ` (with `minG`, `maxG`, `cur`), `SUBJ_NAMES`, `SUBJ_FET_CHOICE` (FET electives), the mixed-practice list (`for (let g = 0; g <= 11; g++) for (const s of [...])`), a `NOTES` entry, and a cover colour in the `.tile.book[data-s=...]` CSS.
   - Art Studio paint-alongs: `PAINT(id, gradeIndex, title, emoji, intro, [[heading, text, check, layers, caption]], bank, tip, mistake)`, with layers from `PL` (sky, sun, moon, clouds, mtn, hills, lake, reflect, mirror, tree/trees, sponge, bushes, flowers, grass, birds, cabin, acacia, aloe). `arts` is Creative Arts (core) in CAPS Grades 7 to 9 and the optional Art Studio in every other year and curriculum.
   - The subject chooser lists subjects not in the app yet (`ELECTIVES_SOON`); remove a name there when you add that subject.
+  - Full exam papers: add `EXAM['caps:3:maths']`-style objects (see v70 in learn/index.html, search `EXAM[`). Keep marks per content area to the CAPS weighting and the Cambridge assessment structure; every question needs a memo line where marking is not obvious.
   - Grade index: CAPS Grade N = index N-1. Cambridge index 0 = Primary Stage 2, so Stage N = index N-2.
 - Must run on iPad Safari 15 (iOS 16.6): no regex lookbehind, emoji only up to Unicode 14. Check with esbuild `--target=safari15`.
 - Never mention CAPS, "Grade", rand or South Africa in Cambridge-only lessons.
@@ -93,6 +94,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 23. Cambridge families see some shared lessons with South African content (rand finance examples, South African history in the optional History & Geography). Decide per lesson whether to add a Cambridge version; CAPS-only lessons go in `CAPS_ONLY_IDS`.
 
 ## Log
+
+- 2026-12-04 (v70): Full exam papers engine (`EXAM['cur:gradeIndex:subject']`: sections by content area, kinds num/txt/list/mc/multi/tick, working marks, grown-up marking with the memo, results by content area with CAPS level, printable paper and memo). First paper: CAPS Grade 4 Mathematics year-end, 100 marks, 120 minutes, CAPS weighting 50/10/15/15/10, harbour story in 7 stops. Shown on the Practice papers screen.
 
 - 2026-12-01 (v69): Second Art Studio paint-along for every year (starry night, snowy day, seaside, autumn trees, Karoo, misty morning, rainy street, sunset waves, Drakensberg in winter, moonlight values, expressive colour, abstraction), with quizzes and written answers. Paused here at the user's request.
 
