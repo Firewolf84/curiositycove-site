@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-04 (games): Games hub age picker (5 to 7, 8 to 10, 11 to 13, 14 to 18, all; reads "ages X to Y" from each card, remembers the choice, hides empty sections). New games for older learners: Equation Escape (games/algebra, 8 levels, ages 12 to 16), Money Masters (games/money, 7 levels, ages 13 to 18), Word Power (games/words, 6 levels, ages 12 to 18). Darker, more grown-up styling; 8/10 unlocks the next level; every wrong answer shows working or a rule.
+
 - 2026-12-04 (v81): Trial-account ideas, part 2. Scribble pad: floating ✏️ on lessons, quizzes and papers opens a lined drawing sheet (pens, eraser, clear; kept while on the same lesson). Calm Corner wellbeing strand on the home screen (feelings check-in with advice, breathing circle, movement breaks, kind thoughts; nothing stored). Reading Library on the home screen (LIB: 7 original stories in 3 levels, 1 Afrikaans for CAPS; read to me, 3 shuffled questions, stars, reading shelf p.read, counts towards minutes).
 
 - 2026-12-04 (v80): Trial-account ideas, part 1. Voice speed (Slower / Normal / Faster, S.vrate) in grown-up settings, applied to device voices and recorded voices. Weekly summary in the progress report (minutes vs last week, lessons by subject, papers written, subjects not touched). Term calendar (termCal; official 2027 public-school dates for CAPS, a three-term default for Cambridge, editable in S.terms; current week, weeks left, lessons-per-week pace, exam weeks), linked from Practice papers. Finished full papers now count towards minutes, the day log and history.

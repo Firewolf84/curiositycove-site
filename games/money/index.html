@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Money Masters · Curiosity Cove</title><meta name="theme-color" content="#1F4D3A"><link rel="icon" href="../../brand/favicon.ico" sizes="any"><link rel="stylesheet" href="../../brand/brand.css">
+<style>
+body{margin:0;font:17px/1.55 Nunito,system-ui,sans-serif;background:#F3F5F8;color:#1C2433}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:16px max(4vw,16px) 40px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:14px}.bar a{color:#3D7A5E;font-weight:700;text-decoration:none;font-size:15px}
+.hero{background:#1F4D3A;color:#fff;border-radius:18px;padding:20px}.hero p{margin:6px 0 0;color:#C9D3E6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:14px}
+.lv{background:#fff;border:1px solid #DCE2EC;border-radius:14px;padding:14px;text-align:left;font:inherit;cursor:pointer;color:inherit}.lv:hover{border-color:#3D7A5E}.lv b{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;display:block}.lv small{color:#5B6578}.lv .st{color:#D89B2B;letter-spacing:2px}
+.lv[disabled]{opacity:.5;cursor:default}
+.card{background:#fff;border:1px solid #DCE2EC;border-radius:16px;padding:18px;margin-top:12px}
+.eq{font:600 clamp(28px,7vw,44px)/1.2 Fredoka,sans-serif;text-align:center;margin:10px 0 6px;color:#1F4D3A;letter-spacing:.5px}
+.ans{display:flex;gap:8px;justify-content:center;align-items:center;font:600 28px Fredoka,sans-serif}.ans output{min-width:120px;border-bottom:3px solid #1F4D3A;text-align:center;padding:2px 8px}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.pad button{font:600 24px Fredoka,sans-serif;padding:12px 0;border-radius:12px;border:1px solid #CBD3E1;background:#F7F9FC;color:#1F4D3A;cursor:pointer}.pad .go{background:#2F7A5B;color:#fff;border-color:#2F7A5B}.pad .del{background:#fff}
+.prog{height:8px;background:#E3E8F0;border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:#3D7A5E;transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:#5B6578;margin:8px 0}
+.fb{border-radius:12px;padding:12px 14px;margin-top:12px}.ok{background:#E5F3EC;color:#1F5C43}.no{background:#FBEAE6;color:#8A3B2B}
+.steps{font:16px/1.7 ui-monospace,Menlo,Consolas,monospace;background:#F7F9FC;border-radius:10px;padding:10px 12px;margin-top:8px;white-space:pre-line;color:#1C2433}
+.btn{display:block;width:100%;font:600 19px Fredoka,sans-serif;padding:12px;border-radius:12px;border:0;background:#1F4D3A;color:#fff;margin-top:12px;cursor:pointer}.btn.alt{background:#fff;color:#1F4D3A;border:1px solid #CBD3E1}
+.tip{font-size:15px;color:#5B6578;margin-top:10px}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+(function(){
+const KEY='cc_money_v1', $=s=>document.querySelector(s), app=$('#app');
+let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[R(0,a.length-1)], m=n=>'R'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,''), r2=n=>Math.round(n*100)/100;
+const mc=(q,opts,ai,steps)=>{const o=opts.map((t,i)=>[t,i===ai]).sort(()=>Math.random()-.5);return{q,opts:o.map(x=>x[0]),ai:o.findIndex(x=>x[1]),steps}};
+const L=[
+ {t:'Percentages',d:'Find a percentage of an amount',g:()=>{const p=pick([5,10,15,20,25,30,40,50,75]),a=R(2,40)*20;return{q:`What is ${p}% of R${a}?`,a:a*p/100,u:'R',steps:`${p}% of ${a} = ${p}/100 × ${a}\n= ${r2(a*p/100)}`}}},
+ {t:'Discounts and VAT',d:'Sale prices and 15% VAT',g:()=>{if(Math.random()<.5){const p=pick([10,15,20,25,30,40,50]),a=R(4,60)*25;return{q:`A jacket costs R${a}. It is on sale for ${p}% off. What is the sale price?`,a:a*(100-p)/100,u:'R',steps:`Discount = ${p}% × ${a} = ${r2(a*p/100)}\nSale price = ${a} − ${r2(a*p/100)} = ${r2(a*(100-p)/100)}\n(Shortcut: ${100-p}% × ${a})`}}const a=R(4,80)*10;return{q:`A phone case costs R${a} before VAT. VAT is 15%. What is the price including VAT?`,a:a*1.15,u:'R',steps:`VAT = 15% × ${a} = ${r2(a*.15)}\nTotal = ${a} + ${r2(a*.15)} = ${r2(a*1.15)}\n(Shortcut: ${a} × 1.15)`}}},
+ {t:'Best buy',d:'Compare unit prices',g:()=>{const u=pick([['g','100 g',100],['ml','100 ml',100]]),s1=pick([250,400,500,750]),s2=pick([1000,1500,2000]),p1=R(15,45),pu=p1/s1*(Math.random()<.5?R(80,95)/100:R(105,125)/100),p2=Math.round(pu*s2);const c1=p1/s1,c2=p2/s2;return mc(`Which is better value? A: ${s1} ${u[0]} for R${p1}   B: ${s2} ${u[0]} for R${p2}`,[`A (${m(c1*u[2])} per ${u[1]})`,`B (${m(c2*u[2])} per ${u[1]})`],c1<c2?0:1,`Price per ${u[1]}:\nA: ${p1} ÷ ${s1} × ${u[2]} = ${m(c1*u[2])}\nB: ${p2} ÷ ${s2} × ${u[2]} = ${m(c2*u[2])}\nThe lower price per ${u[1]} is better value.`)}},
+ {t:'Simple interest',d:'Interest on the starting amount only',g:()=>{const P=R(2,40)*500,i=pick([4,5,6,7.5,8,10,12]),n=R(2,6);return{q:`You invest R${P} at ${i}% simple interest per year for ${n} years. How much interest do you earn?`,a:P*i/100*n,u:'R',steps:`Interest = P × i × n\n= ${P} × ${i/100} × ${n}\n= ${r2(P*i/100*n)}`}}},
+ {t:'Compound interest',d:'Interest on interest',g:()=>{const P=R(2,20)*1000,i=pick([5,6,8,10,12]),n=R(2,5),A=P*Math.pow(1+i/100,n);return{q:`R${P} is saved at ${i}% interest compounded yearly. What is it worth after ${n} years? (Round to the nearest rand.)`,a:Math.round(A),u:'R',tol:1,steps:`A = P(1 + i)ⁿ\n= ${P} × ${(1+i/100).toFixed(2)}^${n}\n= ${r2(A)} ≈ R${Math.round(A)}`}}},
+ {t:'Budgeting',d:'Needs, wants and the 50/30/20 rule',g:()=>{if(Math.random()<.5){const inc=R(8,40)*500,k=pick([['needs',50],['wants',30],['savings',20]]);return{q:`Using the 50/30/20 rule, how much of a R${inc} monthly income goes to ${k[0]}?`,a:inc*k[1]/100,u:'R',steps:`50% needs, 30% wants, 20% savings\n${k[1]}% × ${inc} = ${r2(inc*k[1]/100)}`}}const it=pick([['rent','need'],['electricity','need'],['school transport','need'],['groceries','need'],['streaming subscription','want'],['new sneakers when yours still fit','want'],['takeaways','want'],['concert tickets','want']]);return mc(`Is ${it[0]} a need or a want?`,['a need','a want'],it[1]==='need'?0:1,`A need is something you must have to live, work or learn safely. A want is nice to have but you could live without it.\n${it[0]} is ${it[1]==='need'?'a need':'a want'}.`)}},
+ {t:'Credit and loans',d:'The real cost of buying on credit',g:()=>{const c=R(10,60)*100,dep=R(1,3)*100,mo=pick([6,12,18,24]),pay=Math.round((c-dep)*(1+pick([0.15,0.2,0.25,0.3]))/mo/10)*10,tot=dep+pay*mo;return Math.random()<.5?{q:`A TV costs R${c} cash. On credit you pay R${dep} deposit and R${pay} a month for ${mo} months. What is the total credit price?`,a:tot,u:'R',steps:`Total = deposit + (monthly × months)\n= ${dep} + ${pay} × ${mo}\n= ${tot}`}:{q:`A TV costs R${c} cash, or R${dep} deposit plus R${pay} a month for ${mo} months. How much extra do you pay by using credit?`,a:tot-c,u:'R',steps:`Credit total = ${dep} + ${pay} × ${mo} = ${tot}\nExtra = ${tot} − ${c} = ${tot-c}`}}}
+];
+const N=10; let g=null;
+const stars=i=>st['l'+i]||0, unlocked=i=>i===0||stars(i-1)>0;
+function home(){g=null;app.innerHTML=`<div class="bar"><a href="../">◀ Games</a></div><div class="hero"><h1>Money Masters</h1><p>Percentages, VAT, best buys, interest, budgets and credit, with real-life prices in rand. Ages 13 to 18.</p></div>
+<div class="grid">${L.map((l,i)=>`<button class="lv" data-l="${i}" ${unlocked(i)?'':'disabled'}><b>${i+1}. ${l.t}</b><small>${l.d}</small><div class="st">${'★'.repeat(stars(i))}${'☆'.repeat(3-stars(i))}</div></button>`).join('')}</div>
+<p class="tip">8 correct out of 10 unlocks the next level. Use a calculator if you like: real money decisions do!</p>`;}
+function start(i){g={i,n:0,ok:0,streak:0,best:0,cur:L[i].g(),val:'',fb:null};play();}
+function play(){const l=L[g.i],q=g.cur,isMc=!!q.opts;app.innerHTML=`<div class="bar"><a href="#" data-x="home">◀ Levels</a><span style="flex:1"></span><b>${l.t}</b></div>
+<div class="prog"><i style="width:${g.n/N*100}%"></i></div><div class="meta"><span>Question ${Math.min(g.n+1,N)} of ${N}</span><span>Streak ${g.streak} 🔥</span></div>
+<div class="card"><div class="eq" style="font-size:21px;text-align:left;line-height:1.45">${q.q}</div>
+${isMc?q.opts.map((o,i)=>`<button class="btn ${g.fb?(i===q.ai?'':'alt'):'alt'}" data-o="${i}" ${g.fb?'disabled':''} style="text-align:left${g.fb&&i===g.fb.pick&&!g.fb.ok?';background:#FBEAE6;color:#8A3B2B':''}">${o}</button>`).join(''):`<div class="ans">R <output>${g.val||'&nbsp;'}</output></div>`}
+${g.fb?`<div class="fb ${g.fb.ok?'ok':'no'}">${g.fb.ok?'Correct!':'Not quite.'}${isMc?'':' The answer is '+m(q.a)+'.'}<div class="steps">${q.steps}</div></div><button class="btn" data-x="next">${g.n+1>=N?'See results':'Next'}</button>`:isMc?'':`<div class="pad">${['7','8','9','del','4','5','6','','1','2','3','.','0','','','go'].map(k=>k==='go'?`<button class="go" data-k="go">Check</button>`:k==='del'?`<button class="del" data-k="del">⌫</button>`:k===''?'<span></span>':`<button data-k="${k}">${k}</button>`).join('')}</div>`}</div>`;}
+function check(){if(!g.val)return;const v=parseFloat(g.val),ok=Math.abs(v-g.cur.a)<=(g.cur.tol||0.011);g.fb={ok};score(ok);}
+function score(ok){if(ok){g.ok++;g.streak++;g.best=Math.max(g.best,g.streak)}else g.streak=0;play();}
+function next(){g.n++;if(g.n>=N)return done();g.cur=L[g.i].g();g.val='';g.fb=null;play();}
+function done(){const s=g.ok>=10?3:g.ok>=9?2:g.ok>=8?1:0;st['l'+g.i]=Math.max(stars(g.i),s);save();
+app.innerHTML=`<div class="bar"><a href="#" data-x="home">◀ Levels</a></div><div class="card" style="text-align:center"><h2>${s?'Level cleared!':'Nearly there'}</h2><div style="font-size:40px;color:#D89B2B;margin:8px 0">${'★'.repeat(s)}${'☆'.repeat(3-s)}</div><p>${g.ok} out of ${N} correct · best streak ${g.best}</p><p class="tip">${s?(g.i+1<L.length?'The next level is unlocked.':'You mastered every level!'):'You need 8 out of 10 to unlock the next level. Read the working on the ones you missed, then try again.'}</p>
+<button class="btn" data-x="again">Play this level again</button>${s&&g.i+1<L.length?`<button class="btn alt" data-x="nextlv">Next level</button>`:''}</div>`;}
+app.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;if(b.tagName==='A'&&b.dataset.x)e.preventDefault();
+ if(b.dataset.l)return start(+b.dataset.l);if(b.dataset.o!=null&&g&&!g.fb){const p=+b.dataset.o;g.fb={ok:p===g.cur.ai,pick:p};return score(g.fb.ok);}
+ const x=b.dataset.x,k=b.dataset.k;if(x==='home')return home();if(x==='next')return next();if(x==='again')return start(g.i);if(x==='nextlv')return start(g.i+1);
+ if(k){if(k==='go')return check();if(k==='del')g.val=g.val.slice(0,-1);else if(g.val.length<9)g.val+=k;play();}});
+document.addEventListener('keydown',e=>{if(!g||g.n>=N||g.cur.opts)return;if(g.fb){if(e.key==='Enter')next();return}if(/^[0-9.]$/.test(e.key)&&g.val.length<9)g.val+=e.key;else if(e.key==='Backspace')g.val=g.val.slice(0,-1);else if(e.key==='Enter')return check();else return;play();});
+home();
+})();
+</script></body></html>
