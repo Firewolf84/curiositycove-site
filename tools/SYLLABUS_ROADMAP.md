@@ -95,6 +95,9 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-04 (v83): Grade 4 English HL (also shown to Cambridge Stage 5): 12 new lessons: pronouns, tenses, adverbs, conjunctions, sentence types and punctuation, comparing adjectives, synonyms/antonyms/prefixes/suffixes, similes/metaphors/idioms, poetry, friendly letters, paragraphs, dictionary skills.
+- 2026-12-04 (v82): Grade 4 Maths filled to the CAPS ATP: 12 new lessons (4-digit addition and subtraction, odd/even, multiples and factors, comparing and adding fractions, 2-D shapes, position on a grid, transformations, length, capacity, area, temperature, collecting data, calendars and elapsed time). 20 CAPS lessons that mention South Africa or rand were added to CAPS_ONLY_IDS so Cambridge families no longer see them.
+
 - 2026-12-04 (games): Games hub age picker (5 to 7, 8 to 10, 11 to 13, 14 to 18, all; reads "ages X to Y" from each card, remembers the choice, hides empty sections). New games for older learners: Equation Escape (games/algebra, 8 levels, ages 12 to 16), Money Masters (games/money, 7 levels, ages 13 to 18), Word Power (games/words, 6 levels, ages 12 to 18). Darker, more grown-up styling; 8/10 unlocks the next level; every wrong answer shows working or a rule.
 
 - 2026-12-04 (v81): Trial-account ideas, part 2. Scribble pad: floating ✏️ on lessons, quizzes and papers opens a lined drawing sheet (pens, eraser, clear; kept while on the same lesson). Calm Corner wellbeing strand on the home screen (feelings check-in with advice, breathing circle, movement breaks, kind thoughts; nothing stored). Reading Library on the home screen (LIB: 7 original stories in 3 levels, 1 Afrikaans for CAPS; read to me, 3 shuffled questions, stars, reading shelf p.read, counts towards minutes).
