@@ -13352,7 +13352,7 @@ EXAM['caps:3:maths'] = { title: 'Mathematics: Grade 4 year-end assessment', them
   ] };
 
 /* marking */
-const exNorm = s => String(s == null ? '' : s).toLowerCase().replace(/['’]/g, ' ').replace(/[−–]/g, '-').replace(/ℓ/g, 'l').replace(/\band\b/g, ' ').replace(/[-–]/g, ' ').replace(/\s+/g, ' ').trim();
+const exNorm = s => String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, ' ').replace(/[−–]/g, '-').replace(/ℓ/g, 'l').replace(/\band\b/g, ' ').replace(/[-–]/g, ' ').replace(/\s+/g, ' ').trim();
 const exNums = s => String(s || '').replace(/[−–]/g, '-').replace(/(\d)[\s ](?=\d{3}\b)/g, '$1').replace(/,(?=\d{1,2}\b)/g, '.').match(/-?\d+(?:\.\d+)?/g) || [];
 const exSame = (got, want, alt) => { const g = exNorm(got); if (!g) return false; const all = [want].concat(alt || []);
   for (const w of all) { const wn = exNorm(w); if (g === wn || g.replace(/[\s.,;:]/g, '') === wn.replace(/[\s.,;:]/g, '')) return true;
@@ -13408,7 +13408,7 @@ XVIEWS.exPrint = () => { const E = EXAM[ctx.ek], memo = ctx.v === 'memo', areas 
   </div><button class="btn" data-act="ln-print">🖨️ Print</button>`; };
 EXT['ex-open'] = b => go('exIntro', { ek: b.dataset.k });
 EXT['ex-start'] = () => go('exSec', { ek: ctx.ek, si: 0, ans: {}, gm: {}, gr: {}, plays: {}, t0: Date.now() });
-EXT['ex-listen'] = () => { exGrab(); const s = EXAM[ctx.ek].sections[ctx.si]; ctx.plays[s.id] = (ctx.plays[s.id] || 0) + 1; render(); if (!voxOn()) toast('Read-aloud is off: turn it on with the speaker button, or ask a grown-up to read it'); else voxSay([[s.listen, 'en']]); };
+EXT['ex-listen'] = () => { exGrab(); const s = EXAM[ctx.ek].sections[ctx.si]; ctx.plays[s.id] = (ctx.plays[s.id] || 0) + 1; render(); if (!voxOn()) toast('Read-aloud is off: turn it on with the speaker button, or ask a grown-up to read it'); else voxSay([[s.listen, s.lang || 'en']]); };
 EXT['ex-print'] = b => go('exPrint', { ek: ctx.ek, v: b.dataset.v, from: screen, keep: Object.assign({}, ctx) });
 EXT['ex-back'] = () => { const k = ctx.keep; go(k && ctx.from ? ctx.from : 'exIntro', k || { ek: ctx.ek }); };
 EXT['ex-quit'] = () => go('exIntro', { ek: ctx.ek });
@@ -13605,6 +13605,142 @@ EXAM['cam:3:eng2'] = { title: 'English Stage 5: Paper 2 (Fiction)', theme: 'The 
       { n: '16', q: 'Predict what happens next. Use details from the story.', m: 2, k: 'tick', memo: 'A sensible prediction (1) linked to the story, e.g. Kai learns to fly it / they become friends (1).' }] },
     { id: 'B', title: 'Section B: Writing', area: 'Writing', qs: [
       { n: '17', q: 'Write a story about a character who learns to be patient. Plan your story first: a clear opening that sets the scene, a problem, how the character changes, and a satisfying ending. Use descriptive language and some dialogue.', m: 25, k: 'essay', rub: CAM_WRITE_RUB }] }
+  ] };
+/* v74: Grade 4 Afrikaans First Additional Language year-end paper (listening, reading aloud, comprehension, language, writing) */
+EXAM['caps:3:afr'] = { title: 'Afrikaans Eerste Addisionele Taal: Graad 4 eindjaar-assessering', theme: 'Die skoolkonsert', mins: 120,
+  intro: 'Hierdie vraestel het vyf dele. Doen Deel B (hardop lees en praat) op \'n ander dag saam met \'n grootmens. Lees elke vraag mooi. (This paper has five parts. Do Part B with a grown-up on another day. Questions are in Afrikaans; ask a grown-up if you get stuck on an instruction.)',
+  sections: [
+    { id: 'A', title: 'Deel A: Luister', area: 'Luister', lang: 'af', listen: 'Goeiemôre, kinders! Hier is \'n aankondiging van juffrou Botha. Ons skoolkonsert is op Vrydag, die twaalfde November. Dit begin om sesuur in die aand in die skoolsaal. Kaartjies kos tien rand vir kinders en twintig rand vir grootmense. Julle kan kaartjies by die kantoor koop. Graad vier gaan \'n liedjie oor die see sing. Julle moet wit hemde en blou broeke of rompe dra. Ons oefen elke dag na pouse. Moenie laat wees nie! Dankie.',
+      note: 'Luister mooi. Juffrou Emma lees die aankondiging twee keer. (Miss Emma reads it twice. Answer after the second reading.)', qs: [
+      { n: '1.1', q: 'Wie gee die aankondiging?', m: 1, k: 'mc', opts: ['juffrou Botha', 'die skoolhoof', 'meneer Smit'], a: 0 },
+      { n: '1.2', q: 'Op watter dag is die konsert?', m: 1, k: 'txt', a: 'vrydag', alt: ['op vrydag', 'vrydag 12 november', 'vrydag die twaalfde november'], memo: 'Vrydag (12 November)' },
+      { n: '1.3', q: 'Hoe laat begin die konsert?', m: 1, k: 'txt', a: '6', alt: ['sesuur', 'ses uur', '6 uur', '18:00', '6:00', 'sesuur in die aand', 'om sesuur', '18h00'], memo: 'Sesuur in die aand (18:00)' },
+      { n: '1.4', q: 'Waar is die konsert?', m: 1, k: 'txt', a: 'skoolsaal', alt: ['in die skoolsaal', 'die skoolsaal', 'saal', 'in die saal'], memo: 'In die skoolsaal' },
+      { n: '1.5', q: 'Hoeveel kos \'n kaartjie vir \'n kind? (Skryf net die getal.)', m: 1, k: 'num', a: '10' },
+      { n: '1.6', q: 'Waar kan jy kaartjies koop?', m: 1, k: 'txt', a: 'kantoor', alt: ['by die kantoor', 'die kantoor', 'in die kantoor'], memo: 'By die kantoor' },
+      { n: '1.7', q: 'Waaroor gaan Graad 4 sing?', m: 1, k: 'txt', a: 'see', alt: ['die see', 'oor die see', "'n liedjie oor die see"], memo: 'Oor die see' },
+      { n: '1.8', q: 'Watter kleur hemde moet die kinders dra?', m: 1, k: 'txt', a: 'wit', alt: ['wit hemde'], memo: 'Wit' },
+      { n: '1.9', q: 'Wanneer oefen hulle?', m: 1, k: 'tick', memo: 'Elke dag na pouse.' },
+      { n: '1.10', q: 'Wat moet die kinders nie wees nie?', m: 1, k: 'txt', a: 'laat', memo: 'Laat' }] },
+    { id: 'B', title: 'Deel B: Hardop lees en praat (saam met \'n grootmens)', area: 'Lees hardop en praat', note: '\'n Grootmens luister en gee punte met die rubriek. (A grown-up listens and marks with the rubric.)',
+      text: 'Lees hardop: Dit is Saterdag. Lerato en haar broer Pieter gaan na die park. Die son skyn en die voëls sing. Pieter het \'n rooi bal. "Gooi die bal vir my!" roep Lerato. Pieter gooi die bal hoog in die lug. Lerato hardloop en vang dit. "Mooi so!" sê Pieter. Hulle speel tot hulle moeg is. Dan sit hulle onder \'n groot boom en eet appels. "Dit was \'n lekker dag," sê Lerato.',
+      qs: [
+      { n: '2.1', q: 'Lees die teks hardop vir jou grootmens.', m: 10, k: 'rubric', rub: [['Uitspraak: sê die woorde reg', 4], ['Vlotheid: lees glad en nie te stadig nie', 3], ['Uitdrukking en leestekens: stem wys gevoel, stop by punte', 3]] },
+      { n: '2.2', q: 'Praat vir 1 minuut oor "My gunsteling dier". Sê wat die dier is, hoe dit lyk, wat dit eet en hoekom jy daarvan hou.', m: 10, k: 'rubric', rub: [['Inhoud: vier punte oor die dier', 4], ['Taal: volsinne en goeie woorde', 3], ['Stem en selfvertroue: duidelik en hard genoeg', 3]] }] },
+    { id: 'C', title: 'Deel C: Leesbegrip', area: 'Leesbegrip',
+      text: 'Sam se hond\n\nSam is nege jaar oud. Hy woon saam met sy ma en sy ouma in \'n klein huis naby die see. Sam het \'n hond. Sy naam is Wollie. Wollie is bruin en wit en hy het lang ore.\n\nElke oggend voor skool stap Sam en Wollie langs die strand. Wollie hou daarvan om in die water te hardloop. Hy blaf vir die meeue en hulle vlieg weg.\n\nEen Sondag kan Sam vir Wollie nêrens kry nie. Hy soek in die tuin, onder die bed en in die garage. Sam is baie bekommerd. Hy begin huil.\n\nOuma sit haar hand op sy skouer. "Kom ons gaan kyk by die strand," sê sy.\n\nHulle stap na die strand. Daar is Wollie! Hy sit by \'n klein seuntjie wat sy ma verloor het. Die seuntjie huil, maar Wollie lek sy hand. Toe kom die seuntjie se ma aangehardloop. "Dankie!" sê sy. "Jou hond het my seun opgepas."\n\nSam druk vir Wollie styf vas. "Jy is die beste hond in die hele wêreld," sê hy.',
+      qs: [
+      { n: '3.1', q: 'Hoe oud is Sam?', m: 1, k: 'num', a: '9' },
+      { n: '3.2', q: 'Saam met wie woon Sam? Noem twee mense.', m: 2, k: 'multi', a: [['1', 'ma|sy ma|ouma|sy ouma'], ['2', 'ouma|sy ouma|ma|sy ma']], memo: 'Sy ma en sy ouma' },
+      { n: '3.3', q: 'Waar is hulle huis?', m: 1, k: 'txt', a: 'naby die see', alt: ['by die see', 'langs die see', 'naby die strand', 'see'], memo: 'Naby die see' },
+      { n: '3.4', q: 'Wat is die hond se naam?', m: 1, k: 'txt', a: 'wollie' },
+      { n: '3.5', q: 'Beskryf hoe Wollie lyk. Gee twee feite.', m: 2, k: 'tick', memo: 'Enige twee: bruin en wit; lang ore.' },
+      { n: '3.6', q: 'Wanneer stap Sam en Wollie op die strand?', m: 1, k: 'mc', opts: ['elke aand na ete', 'elke oggend voor skool', 'net op Saterdag'], a: 1 },
+      { n: '3.7', q: 'Wat doen die meeue as Wollie blaf?', m: 1, k: 'txt', a: 'hulle vlieg weg', alt: ['vlieg weg', 'hulle vlieg'], memo: 'Hulle vlieg weg.' },
+      { n: '3.8', q: 'Noem drie plekke waar Sam vir Wollie soek.', m: 3, k: 'tick', memo: 'In die tuin, onder die bed, in die garage (1 elk).' },
+      { n: '3.9', q: 'Hoe voel Sam toe hy Wollie nie kan kry nie? Hoe weet jy?', m: 2, k: 'tick', memo: 'Bekommerd / hartseer (1); hy begin huil (1).' },
+      { n: '3.10', q: 'Waar kry hulle vir Wollie?', m: 1, k: 'txt', a: 'by die strand', alt: ['strand', 'op die strand', 'die strand'], memo: 'By die strand' },
+      { n: '3.11', q: 'Waarom huil die klein seuntjie?', m: 1, k: 'tick', memo: 'Hy het sy ma verloor.' },
+      { n: '3.12', q: 'Skryf Waar of Onwaar: (a) Wollie is swart. (b) Ouma help Sam soek.', m: 2, k: 'multi', a: [['(a)', 'onwaar|o'], ['(b)', 'waar|w']] },
+      { n: '3.13', q: 'Soek \'n woord in die teks wat beteken "baie stewig".', m: 1, k: 'txt', a: 'styf', alt: ['styf vas'], memo: 'Styf' },
+      { n: '3.14', q: 'Waarom sê die ma "Dankie"?', m: 2, k: 'tick', memo: 'Wollie het by haar seun gebly / hom opgepas (1) toe hy verlore was (1).' },
+      { n: '3.15', q: 'Watter woord beskryf Wollie die beste? Kies een en sê hoekom: lui, vriendelik, kwaai.', m: 2, k: 'tick', memo: 'Vriendelik (1) met rede, bv. hy lek die seuntjie se hand / pas hom op (1).' },
+      { n: '3.16', q: 'Sou jy graag \'n hond soos Wollie wou hê? Gee \'n rede.', m: 2, k: 'tick', memo: 'Ja/Nee (1) met \'n sinvolle rede (1).' }] },
+    { id: 'D', title: 'Deel D: Taal', area: 'Taal', qs: [
+      { n: '4.1', q: 'Skryf die meervoud: (a) een boom, twee … (b) een hond, twee … (c) een kind, twee …', m: 3, k: 'multi', a: [['(a)', 'bome'], ['(b)', 'honde'], ['(c)', 'kinders']] },
+      { n: '4.2', q: 'Skryf die verkleinwoord: (a) huis (b) boek', m: 2, k: 'multi', a: [['(a)', 'huisie'], ['(b)', 'boekie']] },
+      { n: '4.3', q: 'Gee die teenoorgestelde: (a) groot (b) warm (c) oud', m: 3, k: 'multi', a: [['(a)', 'klein'], ['(b)', 'koud'], ['(c)', 'jonk|nuut']] },
+      { n: '4.4', q: 'Kies die regte lidwoord: "… hond blaf." (die / \'n) Albei kan reg wees. Skryf die sin met "\'n".', m: 1, k: 'txt', a: "'n hond blaf", alt: ['n hond blaf', "'n hond blaf."], memo: "'n Hond blaf." },
+      { n: '4.5', q: 'Skryf in die verlede tyd: "Ek eet \'n appel."', m: 2, k: 'txt', a: "ek het 'n appel geeet", alt: ["ek het 'n appel geëet", 'ek het n appel geeet', 'ek het n appel geëet'], memo: "Ek het 'n appel geëet. (1 vir het, 1 vir geëet)" },
+      { n: '4.6', q: 'Maak die sin negatief: "Pieter speel sokker."', m: 2, k: 'txt', a: 'pieter speel nie sokker nie', alt: ['pieter speel nie sokker nie.'], memo: 'Pieter speel nie sokker nie. (dubbele nie)' },
+      { n: '4.7', q: 'Skryf die sin oor met die regte leestekens en hoofletters: "waar is my tas vra sipho"', m: 3, k: 'tick', memo: '"Waar is my tas?" vra Sipho. (hoofletters 1, vraagteken 1, aanhalingstekens 1)' },
+      { n: '4.8', q: 'Rangskik die woorde in \'n sin: skool / ek / na / stap / elke dag', m: 2, k: 'txt', a: 'ek stap elke dag na skool', alt: ['ek stap elke dag skool toe', 'elke dag stap ek na skool'], memo: 'Ek stap elke dag na skool.' },
+      { n: '4.9', q: 'Watter woord is \'n werkwoord? "Die kat slaap op die mat."', m: 1, k: 'mc', opts: ['kat', 'slaap', 'mat'], a: 1 },
+      { n: '4.10', q: 'Voltooi met \'n vraagwoord (wie / waar / wanneer): "… woon jy?"', m: 1, k: 'txt', a: 'waar' }] },
+    { id: 'E', title: 'Deel E: Skryf', area: 'Skryf', qs: [
+      { n: '5.1', q: 'Skryf \'n kort storie (8 tot 10 sinne): "My lekkerste dag". Sê waar jy was, met wie, wat gebeur het en hoe jy gevoel het. Gee jou storie \'n titel.', m: 15, k: 'essay', rub: [['Inhoud: interessante idees wat by die onderwerp pas', 5], ['Volgorde: begin, middel en einde', 3], ['Taal en sinsbou: volsinne, regte werkwoorde', 4], ['Spelling en leestekens', 3]] },
+      { n: '5.2', q: 'Skryf \'n uitnodiging na jou verjaardagpartytjie. Sluit in: vir wie, die datum, die tyd, die plek en wat hulle moet bring.', m: 10, k: 'essay', rub: [['Al vyf besonderhede is daar', 5], ['Formaat: opskrif, aan wie, van wie', 2], ['Taal, spelling en leestekens', 3]] }] }
+  ] };
+/* v75: Grade 4 Life Skills year-end: Personal and Social Wellbeing written test plus Creative Arts and Physical Education practicals marked with rubrics */
+EXAM['caps:3:life'] = { title: 'Life Skills: Grade 4 year-end assessment', theme: 'Healthy, safe and creative', mins: 60,
+  intro: 'Part A is a written test (about 60 minutes). Parts B, C and D are practical tasks: do them with a grown-up on other days, then mark them with the rubrics. Have paper, crayons or paint, and some space to move ready.',
+  sections: [
+    { id: 'A', title: 'Part A: Personal and Social Wellbeing (written)', area: 'Personal and Social Wellbeing', qs: [
+      { n: '1.1', q: 'Which food group gives us the most energy?', m: 1, k: 'mc', opts: ['starches like bread, rice and pap', 'sweets and fizzy drinks', 'water'], a: 0 },
+      { n: '1.2', q: 'Name two foods that help to build strong muscles (proteins).', m: 2, k: 'tick', memo: 'Any two: meat, chicken, fish, eggs, beans, lentils, milk, peanuts.' },
+      { n: '1.3', q: 'How many hours of sleep does a 9-year-old need each night? Choose the best answer.', m: 1, k: 'mc', opts: ['4 to 5 hours', '9 to 11 hours', '15 to 16 hours'], a: 1 },
+      { n: '1.4', q: 'Give two ways to stop germs from spreading.', m: 2, k: 'tick', memo: 'Any two: wash hands with soap; cough or sneeze into your elbow; don\'t share cups; keep cuts covered; clean surfaces.' },
+      { n: '1.5', q: 'Write True or False: (a) It is safe to tell a stranger online where you live. (b) If someone touches you in a way that feels wrong, you should tell a trusted adult.', m: 2, k: 'multi', a: [['(a)', 'false|f'], ['(b)', 'true|t']] },
+      { n: '1.6', q: 'Name one trusted adult you could talk to if you felt unsafe.', m: 1, k: 'tick', memo: 'Any trusted adult, e.g. parent, grandparent, teacher, nurse, police officer.' },
+      { n: '1.7', q: 'Which number would you phone in an emergency for police help?', m: 1, k: 'txt', a: '10111', alt: ['112'], memo: '10111 (or 112 from a cellphone)' },
+      { n: '1.8', q: 'Read the scenario: Thabo laughs at Mia because she wears glasses. Other children join in. (a) What is this behaviour called? (b) Give two things Mia could do.', m: 3, k: 'tick', memo: '(a) Bullying / teasing (1). (b) Any two: tell a teacher or parent; walk away calmly; stay with friends; say firmly "Stop, I don\'t like that" (2).' },
+      { n: '1.9', q: 'What could you do if you saw someone being bullied?', m: 2, k: 'tick', memo: 'Any two sensible actions: tell an adult; be kind to the person; don\'t join in; invite them to play.' },
+      { n: '1.10', q: 'Name two feelings and say what you could do when you feel each one.', m: 4, k: 'tick', memo: 'Feeling (1) + healthy action (1), twice. E.g. angry: breathe slowly, count to ten; sad: talk to someone.' },
+      { n: '1.11', q: 'Give two ways people in a family can show respect for each other.', m: 2, k: 'tick', memo: 'Any two: listening; helping with chores; using kind words; saying please and thank you; respecting privacy.' },
+      { n: '1.12', q: 'Match each road sign to its meaning: (a) a red octagon (b) a red and white triangle pointing down (c) a green walking person at a crossing. Meanings: stop / give way / you may cross.', m: 3, k: 'multi', a: [['(a)', 'stop'], ['(b)', 'give way|yield'], ['(c)', 'you may cross|cross|walk']] },
+      { n: '1.13', q: 'Give two rules for crossing a road safely.', m: 2, k: 'tick', memo: 'Any two: stop at the kerb; look right, left and right again; cross at a robot or zebra crossing; walk, don\'t run; hold an adult\'s hand.' },
+      { n: '1.14', q: 'Explain one way you can save water at home.', m: 1, k: 'tick', memo: 'E.g. close the tap while brushing teeth; shorter showers; fix leaking taps.' },
+      { n: '1.15', q: 'Everyone is different. Write two sentences about something that makes you special and one way you respect someone who is different from you.', m: 3, k: 'tick', memo: 'Something special about themselves (1), complete sentences (1), a respectful action (1).' }] },
+    { id: 'B', title: 'Part B: Creative Arts: visual art (practical)', area: 'Visual Arts', note: 'Make this artwork with real materials on paper. Take a photo of it if you like. A grown-up marks it with the rubric.', qs: [
+      { n: '2.1', q: 'Create a picture called "My community". Use crayons, paint or coloured pencils. Show at least three buildings or places, some people, and use warm colours (red, orange, yellow) for the sky and cool colours (blue, green, purple) for the ground. Fill the whole page and add patterns or texture to at least one area.', m: 20, k: 'rubric', rub: [['Topic: shows a community with buildings and people', 4], ['Colour: warm and cool colours used as asked', 4], ['Composition: fills the page, objects in front and behind', 4], ['Pattern and texture: at least one area with pattern or texture', 4], ['Effort and neatness: careful work, finished', 4]] }] },
+    { id: 'C', title: 'Part C: Creative Arts: performing art (practical)', area: 'Performing Arts', note: 'Perform for a grown-up. You may practise first. A grown-up marks it with the rubric.', qs: [
+      { n: '3.1', q: 'Make up a short dance or movement sequence (about 1 minute) to a song you like. Include a starting pose, at least three different movements at different levels (high, middle, low), a change of speed, and a clear ending pose.', m: 10, k: 'rubric', rub: [['Structure: clear start and end pose', 2], ['Levels: high, middle and low movements', 3], ['Speed and rhythm: moves with the beat and changes speed', 3], ['Confidence and expression', 2]] },
+      { n: '3.2', q: 'Clap or tap this rhythm back after your grown-up claps it: long, long, short-short, long. Then make up your own four-beat rhythm and perform it twice exactly the same.', m: 10, k: 'rubric', rub: [['Copies the given rhythm accurately', 4], ['Creates an own four-beat rhythm', 3], ['Repeats it the same way twice', 3]] }] },
+    { id: 'D', title: 'Part D: Physical Education (practical)', area: 'Physical Education', note: 'Do these outside or in a safe open space. Warm up first and drink water. A grown-up watches and marks with the rubric.', qs: [
+      { n: '4.1', q: 'Warm-up: lead your grown-up through a 3-minute warm-up with jogging on the spot, arm circles and stretches. Explain why we warm up.', m: 5, k: 'rubric', rub: [['Does three different warm-up activities', 3], ['Explains why: prepares muscles, prevents injury', 2]] },
+      { n: '4.2', q: 'Ball skills: throw and catch a ball with a partner ten times from about 3 metres, then bounce it with one hand while walking for 10 metres.', m: 10, k: 'rubric', rub: [['Throwing: aims at the partner, uses a step forward', 3], ['Catching: eyes on the ball, hands ready', 3], ['Bouncing: controls the ball while walking', 4]] },
+      { n: '4.3', q: 'Balance and movement: stand on one leg for 10 seconds (each leg), walk heel-to-toe along a straight line, then do 5 star jumps and 5 frog jumps.', m: 10, k: 'rubric', rub: [['Balance on each leg', 4], ['Walks the line with control', 3], ['Jumps with good form and landing', 3]] },
+      { n: '4.4', q: 'Cool-down and safety: do a slow cool-down stretch, then tell your grown-up two safety rules for playing sport.', m: 5, k: 'rubric', rub: [['Cools down slowly with stretches', 2], ['Two safety rules (e.g. drink water, wear the right shoes, play fair)', 3]] }] }
+  ] };
+/* v76: Cambridge Primary Stage 5 Science: Paper 1 and Paper 2, 35 minutes and 30 marks each, mixing Biology, Chemistry, Physics, Earth and Space with Thinking and Working Scientifically */
+EXAM['cam:3:sci1'] = { title: 'Science Stage 5: Paper 1', theme: 'The school garden lab', mins: 35,
+  intro: 'Answer all the questions. Show your thinking where you are asked to explain. You may not use a calculator.',
+  sections: [
+    { id: '1', title: 'Living things and materials', area: 'Biology and Chemistry', qs: [
+      { n: '1(a)', q: 'Name the parts of a flower: (a) the coloured part that attracts insects (b) the part that makes pollen (c) the sticky part that catches pollen (d) the small green leaf-like part that protected the bud.', m: 2, k: 'multi', a: [['(a)', 'petal|petals'], ['(b)', 'anther|anthers|stamen'], ['(c)', 'stigma'], ['(d)', 'sepal|sepals']], memo: 'All four correct = 2 marks; two or three = 1 mark.' },
+      { n: '1(b)', q: 'What is pollination?', m: 1, k: 'tick', memo: 'Moving pollen from the anther (male part) to the stigma (female part).' },
+      { n: '1(c)', q: 'Give two ways pollen can be carried from flower to flower.', m: 2, k: 'tick', memo: 'Any two: insects (bees, butterflies); wind; birds; other animals.' },
+      { n: '1(d)', q: 'Why do many flowers have bright petals and a sweet smell?', m: 1, k: 'tick', memo: 'To attract insects (pollinators).' },
+      { n: '2', q: 'Put the life cycle of a flowering plant in order: A flowering, B germination, C seed dispersal, D pollination, E fertilisation. Start with B.', m: 2, k: 'txt', a: 'B A D E C', alt: ['badec', 'b, a, d, e, c'], memo: 'B A D E C (2 marks; 1 mark if one swap)' },
+      { n: '3(a)', q: 'Which of these does a seed need to germinate? Choose the best answer.', m: 1, k: 'mc', opts: ['water, warmth and air', 'light and soil only', 'fertiliser and light'], a: 0 },
+      { n: '3(b)', q: 'Name two ways seeds are dispersed, and give an example of a plant for one of them.', m: 2, k: 'tick', memo: 'Two ways (1): wind, animals (eaten or hooked onto fur), water, explosion. Example (1), e.g. dandelion (wind), burdock (animal fur), coconut (water).' },
+      { n: '4(a)', q: 'Describe how the particles move in a solid.', m: 1, k: 'tick', memo: 'They vibrate in fixed positions (they do not move around).' },
+      { n: '4(b)', q: 'Write solid, liquid or gas: (a) keeps its shape (b) takes the shape of its container but keeps the same volume (c) spreads out to fill any space.', m: 2, k: 'multi', a: [['(a)', 'solid'], ['(b)', 'liquid'], ['(c)', 'gas']], memo: 'All three = 2 marks; two = 1 mark.' },
+      { n: '4(c)', q: 'A puddle disappears on a sunny day. What is the name of this process?', m: 1, k: 'txt', a: 'evaporation', alt: ['evaporating', 'evaporates'] },
+      { n: '4(d)', q: 'Drops of water form on the outside of a cold glass of juice. Explain why.', m: 2, k: 'tick', memo: 'Water vapour in the air touches the cold glass (1) and cools / condenses into liquid water (1).' },
+      { n: '4(e)', q: 'What is the difference between melting and dissolving?', m: 2, k: 'tick', memo: 'Melting: a solid turns into a liquid when heated (1). Dissolving: a solid mixes into a liquid to make a solution (1).' }] },
+    { id: '2', title: 'Thinking and working scientifically', area: 'Thinking and Working Scientifically', qs: [
+      { n: '5', q: 'Ana wants to find out if the temperature of water changes how fast sugar dissolves. She uses water at 20 °C, 40 °C and 60 °C. (a) What should she change? (b) What should she measure? (c) Give two things she must keep the same to make it a fair test.', m: 4, k: 'tick', memo: '(a) temperature of the water (1); (b) time for the sugar to dissolve (1); (c) any two: amount of water, amount/type of sugar, stirring, size of container (2).' },
+      { n: '6', q: 'Ana\'s results: 20 °C took 90 seconds, 40 °C took 50 seconds, 60 °C took 25 seconds. (a) Describe the pattern. (b) Predict the time at 80 °C: more than 25 seconds or less than 25 seconds?', m: 3, k: 'tick', memo: '(a) The hotter the water, the faster the sugar dissolves / the shorter the time (2; 1 for a partial pattern). (b) less than 25 seconds (1).' },
+      { n: '7', q: 'Why should Ana repeat each test three times?', m: 1, k: 'tick', memo: 'To check her results are reliable / spot mistakes / find an average.' },
+      { n: '8', q: 'Which piece of equipment should she use to measure 100 ml of water?', m: 1, k: 'mc', opts: ['a ruler', 'a measuring cylinder', 'a thermometer'], a: 1 },
+      { n: '9', q: 'Ana says, "Hot water makes every solid dissolve faster." How could she check whether this is true?', m: 2, k: 'tick', memo: 'Test other solids (e.g. salt, coffee) (1) at different temperatures in a fair test and compare (1).' }] }
+  ] };
+EXAM['cam:3:sci2'] = { title: 'Science Stage 5: Paper 2', theme: 'Light, sound and space', mins: 35,
+  intro: 'Answer all the questions. Show your thinking where you are asked to explain. You may not use a calculator.',
+  sections: [
+    { id: '1', title: 'Physics and Earth and Space', area: 'Physics and Earth and Space', qs: [
+      { n: '1(a)', q: 'A shadow forms when an object blocks light. Is the object transparent, translucent or opaque?', m: 1, k: 'txt', a: 'opaque' },
+      { n: '1(b)', q: 'Sam shines a torch at a toy. He moves the torch closer to the toy. What happens to the size of the shadow?', m: 1, k: 'mc', opts: ['it gets bigger', 'it gets smaller', 'it stays the same'], a: 0 },
+      { n: '1(c)', q: 'Shadows outside are long in the morning and short at midday. Explain why.', m: 2, k: 'tick', memo: 'In the morning the Sun is low in the sky (1); at midday it is high overhead, so the shadow is shorter (1).' },
+      { n: '2(a)', q: 'Light travels in … lines. Fill in the missing word.', m: 1, k: 'txt', a: 'straight' },
+      { n: '2(b)', q: 'Name a surface that reflects light very well.', m: 1, k: 'tick', memo: 'E.g. mirror, shiny metal, foil, still water.' },
+      { n: '2(c)', q: 'The Moon does not make its own light. Why can we see it at night?', m: 1, k: 'tick', memo: 'It reflects light from the Sun.' },
+      { n: '3(a)', q: 'How are sounds made?', m: 1, k: 'tick', memo: 'By something vibrating.' },
+      { n: '3(b)', q: 'Mia plucks a short tight string and a long loose string. Which makes the higher pitch?', m: 1, k: 'mc', opts: ['the short tight string', 'the long loose string', 'both are the same'], a: 0 },
+      { n: '3(c)', q: 'Give one material that would muffle sound well, and explain why.', m: 2, k: 'tick', memo: 'A soft material, e.g. foam, cotton wool, carpet, fabric (1); it absorbs the vibrations / does not let sound pass easily (1).' },
+      { n: '3(d)', q: 'Explain how the sound of a drum reaches your ear.', m: 2, k: 'tick', memo: 'The drum skin vibrates (1); the vibrations travel through the air to your ear (1).' },
+      { n: '4(a)', q: 'How long does it take the Earth to spin once on its axis?', m: 1, k: 'mc', opts: ['24 hours', '7 days', '365 days'], a: 0 },
+      { n: '4(b)', q: 'Explain why we have day and night.', m: 2, k: 'tick', memo: 'The Earth spins on its axis (1); the side facing the Sun has day and the side facing away has night (1).' },
+      { n: '4(c)', q: 'The Sun seems to move across the sky. Is the Sun really moving around the Earth? Explain.', m: 2, k: 'tick', memo: 'No (1); it is the Earth spinning that makes the Sun appear to move (1).' },
+      { n: '4(d)', q: 'In which direction does the Sun rise?', m: 1, k: 'txt', a: 'east', alt: ['the east', 'in the east'] }] },
+    { id: '2', title: 'Thinking and working scientifically', area: 'Thinking and Working Scientifically', qs: [
+      { n: '5', q: 'Leo measured a stick\'s shadow during the day: 9 am 80 cm, 11 am 40 cm, 1 pm 30 cm, 3 pm 55 cm. (a) At what time was the shadow shortest? (b) Estimate the shadow length at 5 pm: longer or shorter than 55 cm?', m: 2, k: 'multi', a: [['(a)', '1 pm|1pm|13:00|1'], ['(b)', 'longer']] },
+      { n: '6', q: 'Draw a table for Leo\'s results on paper. What two column headings would you use?', m: 2, k: 'tick', memo: 'Time (1) and Shadow length in cm (1); units must be in the heading.' },
+      { n: '7', q: 'Which kind of graph would best show how the shadow length changes through the day?', m: 1, k: 'mc', opts: ['a line graph', 'a pie chart', 'a pictogram'], a: 0 },
+      { n: '8', q: 'Leo says, "The shadow is shortest at midday because the Sun is highest." Is this a prediction, a conclusion or an observation?', m: 1, k: 'mc', opts: ['a prediction', 'a conclusion', 'an observation'], a: 1 },
+      { n: '9', q: 'Plan an investigation to find which material makes the best curtain to block light. Say what you will change, what you will keep the same, and how you will measure.', m: 4, k: 'tick', memo: 'Change: the material (1). Keep the same: torch, distance, size/thickness of material (1). Measure: with a light sensor / how much light is seen on the other side (1). A sensible way to record or compare results (1).' },
+      { n: '10', q: 'Give one safety rule when investigating light from the Sun.', m: 1, k: 'tick', memo: 'Never look directly at the Sun.' }] }
   ] };
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
