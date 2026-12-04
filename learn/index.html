@@ -13353,10 +13353,10 @@ EXAM['caps:3:maths'] = { title: 'Mathematics: Grade 4 year-end assessment', them
 
 /* marking */
 const exNorm = s => String(s == null ? '' : s).toLowerCase().replace(/[−–]/g, '-').replace(/ℓ/g, 'l').replace(/\band\b/g, ' ').replace(/[-–]/g, ' ').replace(/\s+/g, ' ').trim();
-const exNums = s => String(s || '').replace(/(\d)[\s ](?=\d{3}\b)/g, '$1').replace(/,(?=\d{1,2}\b)/g, '.').match(/\d+(?:\.\d+)?/g) || [];
+const exNums = s => String(s || '').replace(/[−–]/g, '-').replace(/(\d)[\s ](?=\d{3}\b)/g, '$1').replace(/,(?=\d{1,2}\b)/g, '.').match(/-?\d+(?:\.\d+)?/g) || [];
 const exSame = (got, want, alt) => { const g = exNorm(got); if (!g) return false; const all = [want].concat(alt || []);
   for (const w of all) { const wn = exNorm(w); if (g === wn || g.replace(/[\s.,;:]/g, '') === wn.replace(/[\s.,;:]/g, '')) return true;
-    const a = exNums(g), b = exNums(wn); if (b.length && a.length === b.length && a.every((v, i) => Math.abs(parseFloat(v) - parseFloat(b[i])) < 1e-9) && g.replace(/[\d\s.,r]/g, '') === wn.replace(/[\d\s.,r]/g, '').replace(/^r/, '')) return true;
+    const a = exNums(g), b = exNums(wn); if (b.length && a.length === b.length && a.every((v, i) => Math.abs(parseFloat(v) - parseFloat(b[i])) < 1e-9) && g.replace(/[\d\s.,r()$%-]/g, '') === wn.replace(/[\d\s.,r()$%-]/g, '')) return true;
     if (/^[a-z ]+$/.test(wn) && (g === wn + 's' || g + 's' === wn || g.replace(/^an? /, '') === wn)) return true; }
   return false; };
 const exAuto = (q, ans) => { if (q.k === 'tick') return 0; const w = q.work || 0;
@@ -13374,12 +13374,13 @@ const exAreas = E => { const o = {}; E.sections.forEach(s => s.qs.forEach(q => {
 XVIEWS.exIntro = () => { const E = EXAM[ctx.ek], areas = exAreas(E), tot = exTotal(E), last = ((P().exams || {})[ctx.ek] || [])[0];
   return top('📝 ' + E.title, 'assess') + `<div class="card"><h2 style="margin-top:0">${esc(E.theme)}</h2><p>${esc(E.intro)}</p>
   <table style="width:100%;border-collapse:collapse;margin:8px 0">${Object.keys(areas).map(a => `<tr><td style="padding:4px 0;border-bottom:1px solid var(--line)">${esc(a)}</td><td style="text-align:right;border-bottom:1px solid var(--line)"><b>${areas[a]}</b></td></tr>`).join('')}<tr><td style="padding:6px 0"><b>Total</b></td><td style="text-align:right"><b>${tot}</b></td></tr></table>
-  <p class="small mut">Time: ${E.mins} minutes. Answer every question. Questions marked ✍️ need working or drawing: do those on paper, and a grown-up marks them with the memo at the end.${last ? ` Last attempt: ${last.got}/${last.max} (${last.pct}%).` : ''}</p></div>
+  <p class="small mut">Time: ${E.mins} minutes.${E.calc === false ? ' No calculator.' : E.calc ? ' Calculator allowed.' : ''} Answer every question. Questions marked ✍️ need working or drawing: do those on paper, and a grown-up marks them with the memo at the end.${last ? ` Last attempt: ${last.got}/${last.max} (${last.pct}%).` : ''}</p></div>
   <button class="btn" data-act="ex-start">Start on screen</button><button class="btn alt" data-act="ex-print" data-v="paper">Print the paper</button><button class="btn alt" data-act="ex-print" data-v="memo">Print the memo (grown-ups)</button>`; };
 const exInput = (q, si, qi) => { const id = `ex-${si}-${qi}`, v = (ctx.ans[q.n] || ''), inp = (k, val, ph) => `<input class="exin" data-q="${esc(q.n)}" data-i="${k}" value="${esc(val || '')}" placeholder="${esc(ph || 'Answer')}" autocomplete="off" autocapitalize="off" style="width:100%;font-size:18px;padding:10px;border-radius:10px;border:2px solid var(--line);margin:4px 0">`;
   let h = '';
   if (q.k === 'multi') h = q.a.map(([l], i) => `<label class="small" style="display:block;margin-top:6px">${esc(l)}</label>${inp(i, (ctx.ans[q.n] || [])[i])}`).join('');
-  else if (q.k !== 'tick') h = `${q.unit === 'R' ? '<span class="small mut">R</span>' : ''}${inp(-1, typeof v === 'string' ? v : '')}${q.unit && q.unit !== 'R' ? `<span class="small mut"> ${esc(q.unit)}</span>` : ''}`;
+  else if (q.k === 'mc') h = `<div class="row" style="gap:8px;flex-wrap:wrap">${q.opts.map((o, i) => `<button class="pill" data-act="ex-mc" data-q="${esc(q.n)}" data-v="${i}" style="min-width:64px;font-size:18px;${ctx.ans[q.n] === i ? 'background:var(--sea);color:#fff' : ''}">${esc(o)}</button>`).join('')}</div>`;
+  else if (q.k !== 'tick') h = `${q.unit === 'R' || q.unit === '$' ? `<span class="small mut">${q.unit}</span>` : ''}${inp(-1, typeof v === 'string' ? v : '')}${q.unit && q.unit !== 'R' && q.unit !== '$' ? `<span class="small mut"> ${esc(q.unit)}</span>` : ''}`;
   if (q.k === 'tick' || q.work) h += `<p class="small" style="margin:6px 0 0;color:var(--mut)">✍️ ${q.k === 'tick' ? 'Do this on paper.' : 'Show your working on paper.'} A grown-up marks it at the end.</p>`;
   return h; };
 XVIEWS.exSec = () => { const E = EXAM[ctx.ek], s = E.sections[ctx.si], left = Math.max(0, Math.round(E.mins - (Date.now() - ctx.t0) / 60000)), secM = s.qs.reduce((t, q) => t + q.m, 0);
@@ -13399,7 +13400,7 @@ XVIEWS.exResult = () => { const E = EXAM[ctx.ek], r = ctx.result;
 XVIEWS.exPrint = () => { const E = EXAM[ctx.ek], memo = ctx.v === 'memo', areas = exAreas(E), tot = exTotal(E), lines = n => '<div style="border-bottom:1px solid #999;height:26px"></div>'.repeat(n);
   return top(memo ? 'Memo' : 'Printable paper', 'act:ex-back') + `<div class="ws printdoc"><div class="printbrand"><img src="${CC_WORD}" alt="Curiosity Cove"></div><h2 style="margin:0">${esc(E.title)}${memo ? ': memo' : ''}</h2><p><b>${esc(E.theme)}</b> · ${E.mins} minutes · ${tot} marks</p>
   ${memo ? '' : `<p>Name: ____________________ Date: ____________</p><p>${esc(E.intro)}</p>`}<table style="width:100%;border-collapse:collapse;margin:6px 0 14px">${Object.keys(areas).map(a => `<tr><td style="border:1px solid #bbb;padding:4px">${esc(a)}</td><td style="border:1px solid #bbb;padding:4px;width:70px;text-align:center">/ ${areas[a]}</td></tr>`).join('')}<tr><td style="border:1px solid #bbb;padding:4px"><b>Total</b></td><td style="border:1px solid #bbb;padding:4px;text-align:center"><b>/ ${tot}</b></td></tr></table>
-  ${E.sections.map(s => `<h3 style="margin:14px 0 4px;break-after:avoid">${esc(s.title)} <span style="font-weight:600;font-size:13px">(${esc(s.area)})</span></h3>` + s.qs.map(q => `<div style="break-inside:avoid;margin:8px 0"><p style="margin:2px 0"><b>${esc(q.n)}</b> ${esc(q.q)} <span style="float:right">(${q.m})</span></p>${memo ? '' : (q.svg ? q.svg() : '')}${memo ? `<p style="margin:2px 0 0;color:#2E5A3A"><b>Answer:</b> ${esc(q.memo || (q.k === 'multi' ? q.a.map(([l, a]) => l + ': ' + a).join('; ') : String(q.a)))}</p>` : (q.k === 'multi' ? q.a.map(([l]) => `<p style="margin:4px 0">${esc(l)} ________________</p>`).join('') : lines(q.work || q.k === 'tick' ? 4 : 1))}</div>`).join('')).join('')}
+  ${E.sections.map(s => `<h3 style="margin:14px 0 4px;break-after:avoid">${esc(s.title)} <span style="font-weight:600;font-size:13px">(${esc(s.area)})</span></h3>` + s.qs.map(q => `<div style="break-inside:avoid;margin:8px 0"><p style="margin:2px 0"><b>${esc(q.n)}</b> ${esc(q.q)} <span style="float:right">(${q.m})</span></p>${memo ? '' : (q.svg ? q.svg() : '')}${memo ? `<p style="margin:2px 0 0;color:#2E5A3A"><b>Answer:</b> ${esc(q.memo || (q.k === 'multi' ? q.a.map(([l, a]) => l + ': ' + a.split('|')[0]).join('; ') : q.k === 'mc' ? q.opts[q.a] : String(q.a)))}</p>` : (q.k === 'multi' ? q.a.map(([l]) => `<p style="margin:4px 0">${esc(l)} ________________</p>`).join('') : q.k === 'mc' ? `<p style="margin:4px 0">${q.opts.map(o => '☐ ' + esc(o)).join('&nbsp;&nbsp;&nbsp; ')}</p>` : lines(q.work || q.k === 'tick' ? 4 : 1))}</div>`).join('')).join('')}
   </div><button class="btn" data-act="ln-print">🖨️ Print</button>`; };
 EXT['ex-open'] = b => go('exIntro', { ek: b.dataset.k });
 EXT['ex-start'] = () => go('exSec', { ek: ctx.ek, si: 0, ans: {}, gm: {}, t0: Date.now() });
@@ -13409,6 +13410,7 @@ EXT['ex-quit'] = () => go('exIntro', { ek: ctx.ek });
 const exGrab = () => document.querySelectorAll('.exin').forEach(el => { const q = el.dataset.q, i = +el.dataset.i; if (i < 0) ctx.ans[q] = el.value; else { const a = Array.isArray(ctx.ans[q]) ? ctx.ans[q] : []; a[i] = el.value; ctx.ans[q] = a; } });
 EXT['ex-next'] = () => { exGrab(); const E = EXAM[ctx.ek]; if (ctx.si < E.sections.length - 1) { ctx.si++; render(); window.scrollTo(0, 0); return; } go('exMark', ctx); window.scrollTo(0, 0); };
 EXT['ex-prev'] = () => { exGrab(); ctx.si--; render(); window.scrollTo(0, 0); };
+EXT['ex-mc'] = b => { exGrab(); ctx.ans[b.dataset.q] = +b.dataset.v; render(); };
 EXT['ex-g'] = b => { ctx.gm[b.dataset.q] = +b.dataset.v; render(); };
 EXT['ex-done'] = () => { const E = EXAM[ctx.ek], areas = {}; let got = 0, max = 0;
   E.sections.forEach(s => s.qs.forEach(q => { const g = exAuto(q, ctx.ans[q.n]) + (ctx.gm[q.n] || 0); got += g; max += q.m; const a = areas[s.area] || (areas[s.area] = [0, 0]); a[0] += g; a[1] += q.m; }));
@@ -13416,6 +13418,79 @@ EXT['ex-done'] = () => { const E = EXAM[ctx.ek], areas = {}; let got = 0, max = 
   const p = P(), pct = Math.round(got / max * 100), rec = { d: Date.now(), got, max, pct, areas };
   p.exams = p.exams || {}; (p.exams[ctx.ek] = p.exams[ctx.ek] || []).unshift(rec); p.exams[ctx.ek] = p.exams[ctx.ek].slice(0, 10); save();
   go('exResult', { ek: ctx.ek, result: rec }); window.scrollTo(0, 0); };
+/* v71: Cambridge Primary Stage 5 Mathematics, Paper 1 (no calculator) and Paper 2 (calculator), 40 marks and 45 minutes each */
+Object.assign(EXD, {
+  angles: () => exSvg(330, 100, [[0, 50], [1, 130], [2, 90]].map(([i, d]) => { const x = 20 + i * 108, y = 80, r = d * Math.PI / 180; return `<line x1="${x}" y1="${y}" x2="${x + 80}" y2="${y}" stroke="#3A2942" stroke-width="3"/><line x1="${x}" y1="${y}" x2="${(x + 70 * Math.cos(r)).toFixed(1)}" y2="${(y - 70 * Math.sin(r)).toFixed(1)}" stroke="#3A2942" stroke-width="3"/>${d === 90 ? `<rect x="${x}" y="${y - 12}" width="12" height="12" fill="none" stroke="#3A2942"/>` : `<path d="M${x + 18} ${y} A18 18 0 0 0 ${(x + 18 * Math.cos(r)).toFixed(1)} ${(y - 18 * Math.sin(r)).toFixed(1)}" fill="none" stroke="#F58E7C" stroke-width="2"/>`}${exT(x + 40, 98, 'ABC'[i], { b: 1 })}`; }).join(''), 'Three angles labelled A, B and C'),
+  coords: () => { const c = 30, ox = 30, oy = 10; let b = ''; for (let i = 0; i <= 6; i++) b += `<line x1="${ox + i * c}" y1="${oy}" x2="${ox + i * c}" y2="${oy + 6 * c}" stroke="#C9D6DC"/><line x1="${ox}" y1="${oy + i * c}" x2="${ox + 6 * c}" y2="${oy + i * c}" stroke="#C9D6DC"/>` + exT(ox + i * c, oy + 6 * c + 16, i, { s: 11 }) + exT(ox - 10, oy + (6 - i) * c + 4, i, { s: 11 });
+    b += `<line x1="${ox}" y1="${oy + 6 * c}" x2="${ox + 6 * c}" y2="${oy + 6 * c}" stroke="#3A2942" stroke-width="2"/><line x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy + 6 * c}" stroke="#3A2942" stroke-width="2"/>`;
+    return exSvg(230, 220, b + exT(ox + 2 * c, oy + 3 * c + 6, '●', { s: 16, c: '#4A84A6' }) + exT(ox + 2 * c + 12, oy + 3 * c - 6, 'A', { b: 1, a: 'start' }) + exT(ox + 4 * c, oy + 5 * c + 6, '★', { s: 20, c: '#F58E7C' }), 'A coordinate grid with point A at (2, 3) and a star'); },
+  carroll: () => exSvg(300, 120, `<rect x="90" y="10" width="200" height="100" fill="#fff" stroke="#3A2942" stroke-width="2"/><line x1="190" y1="10" x2="190" y2="110" stroke="#3A2942" stroke-width="2"/><line x1="90" y1="60" x2="290" y2="60" stroke="#3A2942" stroke-width="2"/>${exT(140, 8, 'even', { s: 11, b: 1 })}${exT(240, 8, 'not even', { s: 11, b: 1 })}${exT(46, 40, 'more than 10', { s: 11, b: 1 })}${exT(46, 90, 'not more than 10', { s: 11, b: 1 })}`, 'An empty Carroll diagram: even or not even, more than 10 or not'),
+  lshape: () => exSvg(270, 150, `<g transform="translate(28 0)"><polygon points="20,20 180,20 180,80 120,80 120,120 20,120" fill="#CFE6D6" stroke="#3A2942" stroke-width="2"/>${exT(100, 14, '8 cm', { s: 12 })}${exT(196, 54, '3 cm', { s: 12, a: 'start' })}${exT(150, 74, '3 cm', { s: 12 })}${exT(132, 104, '2 cm', { s: 12, a: 'start' })}${exT(70, 138, '5 cm', { s: 12 })}${exT(14, 74, '5 cm', { s: 12, a: 'end' })}</g>`, 'An L-shaped garden 8 cm by 5 cm with a 2 cm by 3 cm corner cut away'),
+  mirror: () => { const c = 24; let b = ''; for (let x = 0; x <= 10; x++) b += `<line x1="${10 + x * c}" y1="10" x2="${10 + x * c}" y2="${10 + 6 * c}" stroke="#C9D6DC"/>`; for (let y = 0; y <= 6; y++) b += `<line x1="10" y1="${10 + y * c}" x2="${10 + 10 * c}" y2="${10 + y * c}" stroke="#C9D6DC"/>`;
+    return exSvg(260, 170, b + `<line x1="${10 + 5 * c}" y1="4" x2="${10 + 5 * c}" y2="${16 + 6 * c}" stroke="#F58E7C" stroke-width="3" stroke-dasharray="6 4"/><polygon points="${10 + 2 * c},${10 + c} ${10 + 4 * c},${10 + c} ${10 + 4 * c},${10 + 4 * c}" fill="#C9DDEE" stroke="#3A2942" stroke-width="2"/>`, 'A triangle on a grid next to a dashed mirror line'); },
+  temps: () => exSvg(300, 92, `<rect x="2" y="2" width="296" height="88" fill="#fff" stroke="#9FB3B8"/>${[['Time', 'Temperature'], ['09:00', '14 °C'], ['10:00', '17 °C'], ['11:00', '21 °C'], ['12:00', '24 °C']].map(([a, b2], i) => exT(i ? 70 + i * 52 : 50, 30, a, { s: 12, b: i === 0 }) + exT(i ? 70 + i * 52 : 50, 62, b2, { s: 12, b: i === 0 })).join('')}`, 'A table of temperatures: 14 °C at 09:00, 17 °C at 10:00, 21 °C at 11:00 and 24 °C at 12:00')
+});
+const CAM5_INTRO = 'You are spending a week at the Curiosity Cove explorer camp. Each section is a camp activity. Answer every question in the space provided and show your working where there is a working box.';
+EXAM['cam:3:maths1'] = { title: 'Mathematics Stage 5: Paper 1 (no calculator)', theme: 'Explorer camp, part 1', mins: 45, calc: false, intro: CAM5_INTRO + ' You may not use a calculator in this paper.',
+  sections: [
+    { id: 1, title: 'Arriving at camp', area: 'Number', qs: [
+      { n: '1', q: 'There are 45 306 visitors to the national park this year. Write 45 306 in words.', m: 1, k: 'txt', a: 'forty five thousand three hundred six', alt: ['forty five thousand three hundred and six'], memo: 'forty-five thousand, three hundred and six' },
+      { n: '2', q: 'What is the value of the digit 7 in 72 418?', m: 1, k: 'num', a: '70000', memo: '70 000 (seventy thousand)' },
+      { n: '3', q: 'Round 6 482:', m: 2, k: 'multi', a: [['to the nearest 100', '6500'], ['to the nearest 1000', '6000']] },
+      { n: '4', q: 'At night the temperature is −3 °C. By midday it has risen by 8 degrees.', m: 2, k: 'multi', a: [['What is the midday temperature in °C?', '5'], ['Write −4, 2, −1, 0 in order, smallest first.', '-4 -1 0 2']], memo: '5 °C; −4, −1, 0, 2' },
+      { n: '5', q: 'Calculate 3.47 + 2.6. Show your working.', m: 2, k: 'num', a: '6.07', work: 1, memo: '6.07 (line up the decimal points)' },
+      { n: '6', q: 'Calculate 63 × 24. Show your working.', m: 2, k: 'num', a: '1512', work: 1, memo: '1512 (63 × 20 = 1260; 63 × 4 = 252)' },
+      { n: '7', q: 'Calculate 738 ÷ 6. Show your working.', m: 2, k: 'num', a: '123', work: 1, memo: '123' }] },
+    { id: 2, title: 'Puzzle tent', area: 'Number', qs: [
+      { n: '8', q: 'Write down all the prime numbers in this list: 12, 15, 17, 21, 23', m: 2, k: 'list', a: '17 23', memo: '17 and 23 (1 mark each; deduct 1 for each non-prime included)' },
+      { n: '9', q: 'Which of these is a square number?', m: 1, k: 'mc', opts: ['24', '36', '48'], a: 1, memo: '36' },
+      { n: '10', q: 'Fractions.', m: 2, k: 'multi', a: [['3/4 = ?/12', '9'], ['Write 7/5 as a mixed number.', '1 2/5']] },
+      { n: '11', q: 'Calculate.', m: 2, k: 'multi', a: [['3/8 + 4/8', '7/8'], ['1/5 of 40', '8']] },
+      { n: '12', q: 'Percentages.', m: 2, k: 'multi', a: [['50% of 60', '30'], ['Write 0.25 as a percentage.', '25%|25']] },
+      { n: '13', q: 'Work these out in your head.', m: 2, k: 'multi', a: [['4000 − 1250', '2750'], ['0.6 × 10', '6']] },
+      { n: '14', q: 'I am a multiple of 4 and a multiple of 6. I am between 20 and 30. What number am I?', m: 1, k: 'num', a: '24' }] },
+    { id: 3, title: 'The map and compass course', area: 'Geometry and Measure', qs: [
+      { n: '15', q: 'Name the triangle.', m: 2, k: 'multi', a: [['A triangle with three equal sides', 'equilateral|equilateral triangle'], ['A triangle with exactly two equal sides', 'isosceles|isosceles triangle']] },
+      { n: '16', q: 'Is each angle acute, right or obtuse?', svg: () => EXD.angles(), m: 3, k: 'multi', a: [['Angle A', 'acute'], ['Angle B', 'obtuse'], ['Angle C', 'right|right angle']] },
+      { n: '17', q: 'Point A is at (2, 3). Write the coordinates of the star.', svg: () => EXD.coords(), m: 2, k: 'txt', a: '(4, 1)', alt: ['4,1', '4 1'], memo: '(4, 1): 1 mark for each correct coordinate in the right order' },
+      { n: '18', q: 'Convert.', m: 2, k: 'multi', a: [['2.5 kg = ___ g', '2500'], ['3:45 pm in 24-hour time', '15:45']] },
+      { n: '19', q: 'A square tent mat has sides of 7 m. What is its perimeter?', m: 1, k: 'num', a: '28', unit: 'm' }] },
+    { id: 4, title: 'Survey at the camp fire', area: 'Statistics and Probability', qs: [
+      { n: '20', q: 'Copy the Carroll diagram and write 12, 15, 20 and 7 in the correct places.', svg: () => EXD.carroll(), m: 2, k: 'tick', memo: 'Even and more than 10: 12, 20. Not even and more than 10: 15. Not even and not more than 10: 7. (2 marks all correct; 1 mark for 3 correct)' },
+      { n: '21', q: 'Describe how likely each event is, using impossible, unlikely, even chance, likely or certain.', m: 2, k: 'multi', a: [['Rolling a 7 on a normal 1 to 6 dice', 'impossible'], ['Getting heads when you flip a coin', 'even chance|evens|50/50|equal chance|fifty fifty|50 50']] },
+      { n: '22', q: 'Favourite camp fruit: apple 8 children, banana 5 children, mango 11 children.', m: 2, k: 'multi', a: [['Which fruit is the most popular?', 'mango'], ['How many children voted altogether?', '24']] }] }
+  ] };
+EXAM['cam:3:maths2'] = { title: 'Mathematics Stage 5: Paper 2 (calculator allowed)', theme: 'Explorer camp, part 2', mins: 45, calc: true, intro: CAM5_INTRO + ' You may use a calculator in this paper.',
+  sections: [
+    { id: 1, title: 'Setting up camp', area: 'Number', qs: [
+      { n: '1', q: 'There are 3 tents with 48 children each and 2 tents with 36 children each. How many children are there altogether? Show your working.', m: 2, k: 'num', a: '216', work: 1, memo: '3 × 48 + 2 × 36 = 144 + 72 = 216' },
+      { n: '2', q: 'Canoe tickets cost $12.75 each. How much do 8 tickets cost? Show your working.', m: 2, k: 'num', a: '102', unit: '$', work: 1, memo: '8 × $12.75 = $102' },
+      { n: '3', q: '1000 beads are shared equally among 8 groups. How many beads does each group get?', m: 1, k: 'num', a: '125' },
+      { n: '4', q: 'The trail markers are numbered 7, 13, 19, 25, …', m: 2, k: 'multi', a: [['What is the next number?', '31'], ['What is the rule?', 'add 6|+6|plus 6|+ 6|count on 6|adding 6']] },
+      { n: '5', q: 'Round $47.68 to the nearest dollar.', m: 1, k: 'num', a: '48', unit: '$' },
+      { n: '6', q: 'Write these in order, smallest first: 0.5, 0.45, 0.4, 0.54', m: 2, k: 'list', a: '0.4 0.45 0.5 0.54', memo: '0.4, 0.45, 0.5, 0.54' },
+      { n: '7', q: 'Find the missing numbers.', m: 2, k: 'multi', a: [['245 + ? = 1000', '755'], ['? × 15 = 225', '15']] },
+      { n: '8', q: 'A water bottle holds 1.5 litres. How many 250 ml cups can be filled from it? Show your working.', m: 2, k: 'num', a: '6', work: 1, memo: '1.5 l = 1500 ml; 1500 ÷ 250 = 6' }] },
+    { id: 2, title: 'The trading post', area: 'Number', qs: [
+      { n: '9', q: 'Calculate.', m: 2, k: 'multi', a: [['35% of 200', '70'], ['3/4 of 96', '72']] },
+      { n: '10', q: 'Maya says 456 ÷ 12 = 38. Write the multiplication that checks her answer, and its result.', m: 1, k: 'txt', a: '38 x 12 = 456', alt: ['38×12=456', '12 x 38 = 456', '12×38=456', '38*12=456', '456'], memo: '38 × 12 = 456' },
+      { n: '11', q: 'Write all the factors of 18.', m: 2, k: 'list', a: '1 2 3 6 9 18', memo: '1, 2, 3, 6, 9, 18 (1 mark if one is missing)' },
+      { n: '12', q: 'Estimate 298 + 403 by rounding each number to the nearest hundred.', m: 1, k: 'num', a: '700' },
+      { n: '13', q: 'The hike starts at 08:45 and lasts 2 hours 35 minutes. At what time does it end? Show your working.', m: 2, k: 'txt', a: '11:20', alt: ['11.20', '11h20', '1120', '11:20 am'], work: 1, memo: '11:20' },
+      { n: '14', q: 'Use the digits 3, 8, 5 and 2 once each to make the largest even number.', m: 1, k: 'num', a: '8532' },
+      { n: '15', q: 'Calculate −6 + 10.', m: 1, k: 'num', a: '4' }] },
+    { id: 3, title: 'Building the camp garden', area: 'Geometry and Measure', qs: [
+      { n: '16', q: 'A rectangular vegetable bed is 12 m long and 7 m wide.', m: 2, k: 'multi', a: [['Area in m²', '84'], ['Perimeter in m', '38']] },
+      { n: '17', q: 'Find the area of this L-shaped herb garden. Show your working.', svg: () => EXD.lshape(), m: 2, k: 'num', a: '34', unit: 'cm²', work: 1, memo: '8 × 5 = 40; 2 × 3 = 6 cut away; 40 − 6 = 34 cm² (or split into rectangles)' },
+      { n: '18', q: 'Copy the grid and draw the reflection of the triangle in the mirror line.', svg: () => EXD.mirror(), m: 2, k: 'tick', memo: 'Each vertex the same distance from the mirror line on the other side (2 marks; 1 mark for two correct vertices).' },
+      { n: '19', q: 'The camp bus leaves at 09:15, 10:40 and 12:05. How long is it between buses?', m: 1, k: 'txt', a: '1 h 25 min', alt: ['1h25min', '1 hour 25 minutes', '1 hour and 25 minutes', '85 minutes', '85 min', '1:25'] },
+      { n: '20', q: 'A square-based pyramid has how many…', m: 2, k: 'multi', a: [['faces?', '5'], ['edges?', '8']] },
+      { n: '21', q: 'Convert 4.2 m to centimetres.', m: 1, k: 'num', a: '420' }] },
+    { id: 4, title: 'Weather watch', area: 'Statistics and Probability', qs: [
+      { n: '22', q: 'Use the temperature table.', svg: () => EXD.temps(), m: 2, k: 'multi', a: [['By how many degrees did it warm up from 09:00 to 12:00?', '10'], ['In which hour did it warm up the most: 09:00–10:00, 10:00–11:00 or 11:00–12:00?', '10:00–11:00|10:00-11:00|10 to 11|10-11|10:00 to 11:00|1000-1100']] },
+      { n: '23', q: 'Draw a Venn diagram with the sets "multiples of 2" and "multiples of 3". Write the numbers 1 to 12 in the correct places.', m: 2, k: 'tick', memo: 'Multiples of 2 only: 2, 4, 8, 10. Both: 6, 12. Multiples of 3 only: 3, 9. Outside: 1, 5, 7, 11. (2 marks all correct; 1 mark for at most two errors)' },
+      { n: '24', q: 'A bag has 3 red counters and 5 blue counters. One counter is taken without looking.', m: 2, k: 'multi', a: [['Which colour is more likely?', 'blue'], ['Is taking a red counter likely or unlikely?', 'unlikely']] }] }
+  ] };
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();

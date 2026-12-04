@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-04 (v71): Cambridge Primary Stage 5 Mathematics Paper 1 (no calculator) and Paper 2 (calculator), 40 marks and 45 minutes each like the Cambridge Progression Tests; strands Number 24, Geometry and Measure 10, Statistics and Probability 6 per paper. Engine: multiple-choice buttons, negative numbers, coordinates, calculator note.
+
 - 2026-12-04 (v70): Full exam papers engine (`EXAM['cur:gradeIndex:subject']`: sections by content area, kinds num/txt/list/mc/multi/tick, working marks, grown-up marking with the memo, results by content area with CAPS level, printable paper and memo). First paper: CAPS Grade 4 Mathematics year-end, 100 marks, 120 minutes, CAPS weighting 50/10/15/15/10, harbour story in 7 stops. Shown on the Practice papers screen.
 
 - 2026-12-01 (v69): Second Art Studio paint-along for every year (starry night, snowy day, seaside, autumn trees, Karoo, misty morning, rainy street, sunset waves, Drakensberg in winter, moonlight values, expressive colour, abstraction), with quizzes and written answers. Paused here at the user's request.
