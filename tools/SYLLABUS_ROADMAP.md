@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-04 (v77–v78): Grade 4 Natural Sciences and Technology (50 marks, incl. rocket design task) and Social Sciences (History 40 + Geography 40) year-end papers. Every paper now has a printable "What's in the test" study guide (EXGUIDE: marks per area, question types, topics to revise as tick boxes, test-day tips). Grade 4 / Stage 5 now has 12 full papers.
+
 - 2026-12-04 (v74–v76): Grade 4 Afrikaans FAL year-end paper (listening read in Afrikaans, reading aloud and talk rubrics, comprehension, language, writing; 100 marks). Grade 4 Life Skills year-end (PSW written 30 + visual art, performing art and PE practicals with rubrics; 100 marks). Cambridge Stage 5 Science Papers 1 and 2 (35 minutes, 30 marks each, incl. Thinking and Working Scientifically). Engine: listening texts can set a language; marking ignores accents (ê, ë).
 
 - 2026-12-04 (v73): Cambridge Primary Stage 5 English Paper 1 (Non-fiction: sea turtles report + persuasive leaflet) and Paper 2 (Fiction: original story "The Cloud Kite" + story writing), 50 marks and 1 hour each like the Progression Tests (reading 25, writing 25 marked with a four-part rubric).
