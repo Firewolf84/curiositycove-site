@@ -13704,7 +13704,7 @@ EXT['ex-done'] = () => { const E = EXAM[ctx.ek], areas = {}; let got = 0, max = 
   Object.values(areas).forEach(a => { a[0] = Math.round(a[0] * 10) / 10; }); got = Math.round(got * 10) / 10;
   const p = P(), pct = Math.round(got / max * 100), rec = { d: Date.now(), got, max, pct, areas };
   p.exams = p.exams || {}; (p.exams[ctx.ek] = p.exams[ctx.ek] || []).unshift(rec); p.exams[ctx.ek] = p.exams[ctx.ek].slice(0, 10);
-  { const mins = Math.min(240, (Date.now() - (ctx.t0 || Date.now())) / 60000); p.minutes = (p.minutes || 0) + mins; logDay(p, mins, 1); p.history = p.history || []; p.history.unshift({ t: Date.now(), name: '🧭 ' + E.title, score: pct + '%', s: (x => ({ nst: 'sci' })[x] || x)(ctx.ek.split(':')[2].replace(/\d+$/, '')) }); p.history = p.history.slice(0, 200); } save();
+  { const mins = Math.min(240, (Date.now() - (ctx.t0 || Date.now())) / 60000); p.minutes = (p.minutes || 0) + mins; logDay(p, mins, 1); p.history = p.history || []; p.history.unshift({ t: Date.now(), name: '🧭 ' + E.title, score: pct + '%', s: (x => ({ nst: 'ns' })[x] || x)(ctx.ek.split(':')[2].replace(/\d+$/, '')) }); p.history = p.history.slice(0, 200); } save();
   go('exResult', { ek: ctx.ek, result: rec }); window.scrollTo(0, 0); };
 /* v71: Cambridge Primary Stage 5 Mathematics, Paper 1 (no calculator) and Paper 2 (calculator), 40 marks and 45 minutes each */
 Object.assign(EXD, {
@@ -14479,6 +14479,251 @@ Object.assign(EXGUIDE, {
   'caps:4:eng': { 'Listening': ['Note key facts: numbers, names, dates, places', 'Answer after the second reading'], 'Speaking and reading aloud': ['Read a new passage fluently with expression', 'Prepare a 2 to 3 minute news-style talk with the 5 Ws and how'], 'Reading and viewing': ['Story elements: character, setting, plot, theme', 'Fact and opinion; ordering events', 'Character traits with evidence; how characters change', 'Word meanings in context; title and message'], 'Language structures and conventions': ['Parts of speech', 'Tenses, plurals, reported speech, passive voice', 'Conjunctions, antonyms and prefixes', 'Punctuating direct speech; figures of speech'], 'Writing and presenting': ['Narrative essay: plan, paragraphs, dialogue, climax', 'Newspaper report: headline, 5 Ws, quote, formal tone'] },
   'cam:4:eng1': { 'Reading': ['Non-fiction features and the writer\'s purpose', 'Explaining technical words in your own words', 'Summarising within a word limit', 'Persuasive language and how it works', 'Punctuation for effect: colons, dashes, brackets'], 'Writing': ['Formal letters and balanced or one-sided arguments', 'Persuasive techniques: facts, rhetorical questions, emotive language', 'Paragraphing and cohesive devices (however, furthermore)'] },
   'cam:4:eng2': { 'Reading': ['Imagery: simile, metaphor, personification and their effect', 'Inference from actions and dialogue', 'How writers build tension (short sentences, pacing, detail)', 'Structure: why a paragraph or sentence stands alone', 'Theme and significance of key words'], 'Writing': ['Narrative with tension and a clear resolution', 'Showing feelings through actions', 'Dialogue punctuation and varied sentence openings'] }
+});
+/* v88: Cambridge Primary Stage 6 Science papers 1 and 2 (Primary Checkpoint style: 35 minutes, 40 marks each) */
+EXAM['cam:4:sci1'] = { title: 'Science Stage 6: Paper 1', theme: 'The body and the kitchen lab', mins: 35,
+  intro: 'Answer all the questions. Write your answers clearly. You may not use a calculator.',
+  sections: [
+    { id: '1', title: 'Biology', area: 'Biology', qs: [
+      { n: '1(a)', q: 'Name the organ that pumps blood around the body.', m: 1, k: 'txt', a: 'heart', alt: ['the heart'] },
+      { n: '1(b)', q: 'Name the organs where oxygen enters the blood.', m: 1, k: 'txt', a: 'lungs', alt: ['the lungs'] },
+      { n: '1(c)', q: 'Describe the job of the blood vessels.', m: 1, k: 'tick', memo: 'They carry blood around the body (to and from the heart).' },
+      { n: '1(d)', q: 'Explain why your heart rate increases when you exercise.', m: 2, k: 'tick', memo: 'Muscles need more oxygen / energy (1), so the heart pumps faster to deliver more blood (1).' },
+      { n: '2', q: 'Put the parts of the digestive system in the order food passes through them: stomach, mouth, large intestine, oesophagus, small intestine.', m: 2, k: 'list', a: 'mouth oesophagus stomach small intestine large intestine', memo: 'mouth, oesophagus, stomach, small intestine, large intestine (2; 1 if one swap)' },
+      { n: '3(a)', q: 'Microorganisms are very small living things. Give one example of a helpful microorganism and one harmful one.', m: 2, k: 'tick', memo: 'Helpful: yeast (bread), bacteria in yoghurt / decomposers (1). Harmful: bacteria or viruses that cause disease, mould on food (1).' },
+      { n: '3(b)', q: 'Give two ways to stop harmful microorganisms spreading.', m: 2, k: 'tick', memo: 'Any two: wash hands; cover coughs; cook food properly; keep food cold; clean surfaces.' },
+      { n: '4', q: 'Food web: grass is eaten by rabbits and grasshoppers; grasshoppers are eaten by frogs; rabbits and frogs are eaten by snakes; snakes are eaten by eagles. (a) Name a producer. (b) Name a herbivore. (c) Name a top predator.', m: 3, k: 'multi', a: [['(a)', 'grass'], ['(b)', 'rabbit|rabbits|grasshopper|grasshoppers'], ['(c)', 'eagle|eagles']] },
+      { n: '5', q: 'In the food web, explain what might happen to the frogs if the snakes disappeared.', m: 2, k: 'tick', memo: 'Frogs would increase (1) because fewer are eaten by snakes (1). (Accept a later decrease if grasshoppers run out, with reason.)' },
+      { n: '6', q: 'Why are decomposers important in an ecosystem?', m: 1, k: 'tick', memo: 'They break down dead material and return nutrients to the soil.' },
+      { n: '7', q: 'Describe one way human activity can harm a habitat, and one way to protect it.', m: 2, k: 'tick', memo: 'Harm, e.g. pollution, deforestation, building (1). Protection, e.g. reserves, recycling, replanting (1).' }] },
+    { id: '2', title: 'Chemistry', area: 'Chemistry', qs: [
+      { n: '8', q: 'Write R for a reversible change or I for an irreversible change: (a) melting chocolate (b) baking a cake (c) dissolving salt in water (d) burning wood', m: 2, k: 'multi', a: [['(a)', 'r|reversible'], ['(b)', 'i|irreversible'], ['(c)', 'r|reversible'], ['(d)', 'i|irreversible']], memo: 'All four = 2; two or three = 1' },
+      { n: '9', q: 'How could you get the salt back from salty water?', m: 1, k: 'tick', memo: 'Evaporate the water (heat it / leave it in the sun).' },
+      { n: '10', q: 'Which method separates sand from water?', m: 1, k: 'mc', opts: ['filtering', 'evaporating', 'using a magnet'], a: 0 },
+      { n: '11', q: 'Which method separates iron filings from sand?', m: 1, k: 'mc', opts: ['using a magnet', 'filtering', 'dissolving'], a: 0 },
+      { n: '12', q: 'Explain the difference between a mixture and a new substance made by a chemical reaction.', m: 2, k: 'tick', memo: 'A mixture can be separated / no new substance forms (1); a reaction makes a new substance and is usually irreversible (1).' },
+      { n: '13', q: 'Give two signs that a chemical reaction has happened.', m: 2, k: 'tick', memo: 'Any two: gas/bubbles; colour change; heat or light given out; new smell; a solid forms.' },
+      { n: '13b', q: 'Which material would make the best lining for a cool box: foam, aluminium or glass? Explain your choice.', m: 2, k: 'tick', memo: 'Foam (1); it is a thermal insulator / traps air, so heat moves in slowly (1).' } ] },
+    { id: '3', title: 'Thinking and working scientifically', area: 'Thinking and Working Scientifically', qs: [
+      { n: '14', q: 'Sara tests how temperature affects how quickly sugar dissolves. (a) independent variable (b) dependent variable (c) one control variable', m: 3, k: 'tick', memo: '(a) water temperature (1); (b) time to dissolve (1); (c) e.g. amount of sugar / water / stirring (1).' },
+      { n: '15', q: 'Sara\'s results: 20 °C: 95 s; 40 °C: 60 s; 60 °C: 30 s; 80 °C: 50 s. Which result looks anomalous? What should she do?', m: 2, k: 'tick', memo: '80 °C (50 s) (1); repeat the test (1).' },
+      { n: '16', q: 'Write a conclusion for Sara\'s investigation (ignore the anomalous result).', m: 2, k: 'tick', memo: 'The higher the temperature, the faster the sugar dissolves (2; 1 for partial).' },
+      { n: '17', q: 'Suggest one way to make her results more reliable.', m: 1, k: 'tick', memo: 'Repeat each test and take an average.' },
+      { n: '18', q: 'Which equipment would she use to measure the time?', m: 1, k: 'mc', opts: ['a stopwatch', 'a thermometer', 'a balance'], a: 0 },
+      { n: '19', q: 'Why should Sara wear eye protection when using hot water?', m: 1, k: 'tick', memo: 'To protect her eyes from splashes / burns.' }] }
+  ] };
+EXAM['cam:4:sci2'] = { title: 'Science Stage 6: Paper 2', theme: 'Circuits, forces and space', mins: 35,
+  intro: 'Answer all the questions. Write your answers clearly. You may not use a calculator.',
+  sections: [
+    { id: '1', title: 'Physics', area: 'Physics', qs: [
+      { n: '1(a)', q: 'A circuit has a cell, a switch and a bulb. Why does the bulb go out when the switch is opened?', m: 1, k: 'tick', memo: 'The circuit is broken / incomplete, so current cannot flow.' },
+      { n: '1(b)', q: 'What happens to the brightness of the bulb if you add another cell?', m: 1, k: 'mc', opts: ['it gets brighter', 'it gets dimmer', 'it stays the same'], a: 0 },
+      { n: '1(c)', q: 'What happens to the brightness of each bulb if you add a second bulb in series?', m: 1, k: 'mc', opts: ['they get dimmer', 'they get brighter', 'they go out'], a: 0 },
+      { n: '2', q: 'Sort into conductors and insulators: copper wire, plastic ruler, steel spoon, rubber band, aluminium foil, wooden peg.', m: 2, k: 'tick', memo: 'Conductors: copper wire, steel spoon, aluminium foil. Insulators: plastic ruler, rubber band, wooden peg. (All correct = 2; 4–5 correct = 1)' },
+      { n: '3', q: 'Why are electrical wires covered in plastic?', m: 1, k: 'tick', memo: 'Plastic is an insulator; it stops electric shocks / short circuits.' },
+      { n: '4(a)', q: 'What is the difference between mass and weight?', m: 2, k: 'tick', memo: 'Mass is the amount of matter, in kg (1); weight is the force of gravity on it, in newtons (1).' },
+      { n: '4(b)', q: 'An astronaut travels to the Moon. Does her mass change? Does her weight change?', m: 2, k: 'multi', a: [['mass', 'no|stays the same|same'], ['weight', 'yes|decreases|less|it gets less']] },
+      { n: '5', q: 'Name the force that slows down a bicycle when you brake.', m: 1, k: 'txt', a: 'friction' },
+      { n: '6', q: 'Give one way friction is useful and one way it is a problem.', m: 2, k: 'tick', memo: 'Useful: grip for shoes/tyres, brakes (1). Problem: wears parts, makes machines hot, slows movement (1).' },
+      { n: '7', q: 'In which unit do we measure force?', m: 1, k: 'txt', a: 'newtons', alt: ['newton', 'n'] },
+      { n: '8', q: 'A parachute falls slowly. Name the force acting upwards on it and explain why a bigger parachute falls more slowly.', m: 2, k: 'tick', memo: 'Air resistance (1); a bigger surface area pushes against more air (1).' },
+      { n: '8b', q: 'Two bar magnets are brought together. What happens when (a) two north poles face each other (b) a north pole faces a south pole?', m: 2, k: 'multi', a: [['(a)', 'repel|they repel|push apart'], ['(b)', 'attract|they attract|pull together']] } ] },
+    { id: '2', title: 'Earth and space', area: 'Earth and Space', qs: [
+      { n: '9', q: 'Name the planet nearest to the Sun.', m: 1, k: 'txt', a: 'mercury' },
+      { n: '10', q: 'Put in order of size, smallest first: the Sun, the Moon, the Earth.', m: 1, k: 'list', a: 'moon earth sun', memo: 'Moon, Earth, Sun' },
+      { n: '11', q: 'How long does the Earth take to orbit the Sun?', m: 1, k: 'mc', opts: ['about 365 days', '24 hours', '28 days'], a: 0 },
+      { n: '12', q: 'Explain why we have seasons.', m: 2, k: 'tick', memo: 'The Earth\'s axis is tilted (1); as it orbits, one hemisphere leans towards the Sun (summer) and then away (winter) (1).' },
+      { n: '13', q: 'Name the three main types of rock and say how one of them forms.', m: 3, k: 'tick', memo: 'Igneous, sedimentary, metamorphic (2; 1 for two). One formation correctly described, e.g. sedimentary: layers of sediment pressed together (1).' },
+      { n: '14', q: 'Fossils are usually found in which type of rock?', m: 1, k: 'txt', a: 'sedimentary' },
+      { n: '14b', q: 'Explain why the Moon seems to change shape during a month.', m: 2, k: 'tick', memo: 'The Moon orbits the Earth (1); we see different amounts of its sunlit half (1).' } ] },
+    { id: '3', title: 'Thinking and working scientifically', area: 'Thinking and Working Scientifically', qs: [
+      { n: '15', q: 'Leo drops paper parachutes of different areas from 2 m and times the fall. Draw a results table on paper with suitable headings and units.', m: 2, k: 'tick', memo: 'Columns for parachute area (cm²) and time (s) (1 each; units in headings).' },
+      { n: '16', q: 'Results: 100 cm²: 1.2 s; 200 cm²: 1.9 s; 300 cm²: 2.5 s; 400 cm²: 3.2 s. Describe the pattern.', m: 2, k: 'tick', memo: 'As the area increases, the fall time increases (2; 1 for partial).' },
+      { n: '17', q: 'Predict the time for a 500 cm² parachute.', m: 1, k: 'tick', memo: 'About 3.8–4.0 s (any value continuing the pattern).' },
+      { n: '18', q: 'Which kind of graph should Leo draw, and why?', m: 2, k: 'tick', memo: 'A line graph (1) because both variables are continuous numbers (1).' },
+      { n: '19', q: 'Give one variable Leo must keep the same.', m: 1, k: 'tick', memo: 'E.g. drop height, mass of the load, type of paper, string length.' },
+      { n: '20', q: 'Suggest one improvement to make Leo\'s timing more accurate.', m: 1, k: 'tick', memo: 'Repeat and average / use a video / drop from higher.' },
+      { n: '21', q: 'State one hazard and how to reduce it in this investigation.', m: 1, k: 'tick', memo: 'E.g. standing on a chair: have an adult hold it / use a safe platform.' },
+      { n: '22', q: 'Leo repeats a drop three times and gets 1.9 s, 2.0 s and 1.9 s. What does this tell him about his results?', m: 1, k: 'tick', memo: 'They are reliable / repeatable (close together).' } ] }
+  ] };
+Object.assign(EXGUIDE, {
+  'cam:4:sci1': { 'Biology': ['Heart, lungs and blood vessels; effect of exercise', 'Order of the digestive system', 'Helpful and harmful microorganisms; hygiene', 'Food webs: producers, consumers, predators; what happens when one changes', 'Decomposers and human impact on habitats'], 'Chemistry': ['Reversible and irreversible changes', 'Separating mixtures: filtering, evaporating, magnets', 'Signs of a chemical reaction'], 'Thinking and Working Scientifically': ['Independent, dependent and control variables', 'Anomalous results and repeating tests', 'Writing conclusions; choosing equipment; safety'] },
+  'cam:4:sci2': { 'Physics': ['Circuits: complete circuits, more cells, bulbs in series', 'Conductors and insulators', 'Mass and weight; gravity on the Moon', 'Friction and air resistance; forces in newtons'], 'Earth and Space': ['The Solar System: planets, sizes, orbits', 'Seasons and the tilted axis', 'Igneous, sedimentary and metamorphic rocks; fossils'], 'Thinking and Working Scientifically': ['Results tables with units in headings', 'Patterns and predictions', 'Line graphs for continuous data', 'Control variables, accuracy and hazards'] }
+});
+/* v89: Grade 5 CAPS Afrikaans FAL, Life Skills, Natural Sciences and Technology and Social Sciences year-end papers */
+EXAM['caps:4:afr'] = { title: 'Afrikaans Eerste Addisionele Taal: Graad 5 eindjaar-assessering', theme: 'Die skoolkamp', mins: 120,
+  intro: 'Hierdie vraestel het vyf dele. Doen Deel B (hardop lees en praat) op \'n ander dag saam met \'n grootmens. (Do Part B with a grown-up on another day. Questions are in Afrikaans.)',
+  sections: [
+    { id: 'A', title: 'Deel A: Luister', area: 'Luister', lang: 'af', listen: 'Hallo, Graad Vyf! Hier is meneer Pretorius met nuus oor ons skoolkamp. Ons gaan van Maandag die sestiende tot Woensdag die agtiende Oktober na Bergvallei kamp. Die bus vertrek om sewe-uur in die oggend van die skoolhek. Julle moet \'n slaapsak, \'n flits, warm klere en stewige skoene saambring. Selfone is nie toegelaat nie. Ons gaan stap, swem in die rivier en snags na die sterre kyk. Die kamp kos vyfhonderd rand. Betaal asseblief voor die einde van September by die kantoor. Sien julle daar!',
+      note: 'Luister mooi. Juffrou Emma lees die aankondiging twee keer.', qs: [
+      { n: '1.1', q: 'Wie gee die nuus?', m: 1, k: 'txt', a: 'meneer pretorius', alt: ['mnr pretorius', 'pretorius'] },
+      { n: '1.2', q: 'Hoeveel dae duur die kamp?', m: 1, k: 'num', a: '3' },
+      { n: '1.3', q: 'Hoe laat vertrek die bus?', m: 1, k: 'txt', a: '7', alt: ['sewe-uur', 'sewe uur', '07:00', '7 uur', 'sewe'] },
+      { n: '1.4', q: 'Noem twee dinge wat julle moet saambring.', m: 2, k: 'tick', memo: 'Enige twee: slaapsak, flits, warm klere, stewige skoene.' },
+      { n: '1.5', q: 'Wat mag julle nie saambring nie?', m: 1, k: 'txt', a: 'selfone', alt: ['selfoon', "\'n selfoon"] },
+      { n: '1.6', q: 'Noem twee aktiwiteite by die kamp.', m: 2, k: 'tick', memo: 'Enige twee: stap, swem in die rivier, na die sterre kyk.' },
+      { n: '1.7', q: 'Hoeveel kos die kamp? (Skryf die getal.)', m: 1, k: 'num', a: '500' },
+      { n: '1.8', q: 'Waar moet julle betaal?', m: 1, k: 'txt', a: 'by die kantoor', alt: ['kantoor', 'die kantoor'] }] },
+    { id: 'B', title: 'Deel B: Hardop lees en praat (saam met \'n grootmens)', area: 'Lees hardop en praat',
+      text: 'Lees hardop: Die son het stadig agter die berge verdwyn. Lindiwe en haar vriende het om die kampvuur gesit. "Kyk!" het Thabo skielik geroep. "\'n Verskietende ster!" Almal het opgekyk. Die ster het oor die donker hemel gevlieg en verdwyn. "Maak gou \'n wens," het Lindiwe gefluister. Sy het haar oë toegemaak en geglimlag. Sy sou haar wens vir niemand vertel nie.',
+      qs: [
+      { n: '2.1', q: 'Lees die teks hardop vir jou grootmens.', m: 10, k: 'rubric', rub: [['Uitspraak en akkuraatheid', 4], ['Vlotheid', 3], ['Uitdrukking, veral by die direkte rede', 3]] },
+      { n: '2.2', q: 'Praat vir 1 tot 2 minute oor "My lekkerste vakansie". Sê waar, wanneer, met wie, wat julle gedoen het en hoe jy gevoel het.', m: 10, k: 'rubric', rub: [['Inhoud: al die vrae beantwoord', 4], ['Taal: volsinne, verlede tyd', 3], ['Stem en selfvertroue', 3]] }] },
+    { id: 'C', title: 'Deel C: Leesbegrip', area: 'Leesbegrip',
+      text: 'Die verlore hond\n\nOp Saterdagoggend het Pieter \'n plakkaat aan die lamppaal gesien: VERLORE HOND. KLEIN, WIT EN BRUIN. NAAM: KOKKIE. BELONING: R200. Daar was \'n foto van \'n klein hondjie met een swart oor.\n\nDie middag het Pieter met sy fiets na die park gery. Langs die dam het hy iets hoor tjank. Onder \'n bos het \'n klein wit en bruin hondjie gesit. Sy een oor was swart! Die hondjie was koud en bang, en sy poot het gebloei.\n\nPieter het sy baadjie uitgetrek en die hondjie versigtig toegedraai. Hy het die nommer op die plakkaat gebel. \'n Ou tannie het geantwoord. "Kokkie! Jy het my Kokkie gekry!" het sy gehuil van blydskap.\n\nToe die tannie die beloning wou gee, het Pieter nee gesê. "Ek wil net hê Kokkie moet veilig wees," het hy gesê. Die tannie het geglimlag en hom \'n groot stuk sjokoladekoek gegee. Elke Saterdag gaan Pieter nou vir Kokkie stap.',
+      qs: [
+      { n: '3.1', q: 'Waar het Pieter die plakkaat gesien?', m: 1, k: 'txt', a: 'aan die lamppaal', alt: ['lamppaal', 'op die lamppaal', 'by die lamppaal'] },
+      { n: '3.2', q: 'Beskryf die hond. Gee twee feite.', m: 2, k: 'tick', memo: 'Enige twee: klein; wit en bruin; een swart oor.' },
+      { n: '3.3', q: 'Hoeveel is die beloning? (Getal)', m: 1, k: 'num', a: '200' },
+      { n: '3.4', q: 'Waar het Pieter die hond gekry?', m: 1, k: 'tick', memo: 'In die park, onder \'n bos langs die dam.' },
+      { n: '3.5', q: 'Hoe het Pieter geweet dit is Kokkie?', m: 1, k: 'tick', memo: 'Die hondjie het een swart oor gehad (soos op die foto).' },
+      { n: '3.6', q: 'Wat was fout met die hond se poot?', m: 1, k: 'tick', memo: 'Dit het gebloei.' },
+      { n: '3.7', q: 'Wat het Pieter met sy baadjie gedoen? Hoekom?', m: 2, k: 'tick', memo: 'Hy het die hondjie daarin toegedraai (1) omdat dit koud en bang was (1).' },
+      { n: '3.8', q: 'Hoe het die tannie gevoel toe Pieter bel? Hoe weet jy?', m: 2, k: 'tick', memo: 'Baie bly (1); sy het gehuil van blydskap (1).' },
+      { n: '3.9', q: 'Hoekom wou Pieter nie die beloning hê nie?', m: 1, k: 'tick', memo: 'Hy wou net hê Kokkie moet veilig wees.' },
+      { n: '3.10', q: 'Waar of Onwaar: (a) Pieter het te voet na die park gegaan. (b) Die tannie het hom koek gegee.', m: 2, k: 'multi', a: [['(a)', 'onwaar|o'], ['(b)', 'waar|w']] },
+      { n: '3.11', q: 'Gee \'n woord uit die teks wat beteken "baie bly".', m: 1, k: 'txt', a: 'blydskap', alt: ['van blydskap'] },
+      { n: '3.12', q: 'Watter woord beskryf Pieter die beste: vriendelik, lui of selfsugtig? Gee \'n rede.', m: 2, k: 'tick', memo: 'Vriendelik (1) met \'n rede, bv. hy het die hond gehelp / nie geld gevat nie (1).' },
+      { n: '3.13', q: 'Wat doen Pieter nou elke Saterdag?', m: 1, k: 'tick', memo: 'Hy gaan vir Kokkie stap.' },
+      { n: '3.14', q: 'Wat sou jy gedoen het as jy \'n verlore hond kry? Gee twee idees.', m: 2, k: 'tick', memo: 'Twee sinvolle idees, bv. die eienaar bel, na \'n veearts neem, \'n grootmens vertel.' },
+      { n: '3.15', q: 'Gee die teks \'n ander titel en sê hoekom jy dit gekies het.', m: 2, k: 'tick', memo: 'Sinvolle titel (1) met \'n rede (1).' },
+      { n: '3.16', q: 'Wat is die les van die storie?', m: 1, k: 'tick', memo: 'Bv. help ander sonder om iets terug te verwag.' },
+      { n: '3.17', q: 'In watter tyd is die storie meestal geskryf?', m: 1, k: 'mc', opts: ['verlede tyd', 'teenwoordige tyd', 'toekomende tyd'], a: 0 },
+      { n: '3.18', q: 'Wie het die plakkaat waarskynlik opgesit?', m: 1, k: 'txt', a: 'die tannie', alt: ['tannie', "\'n ou tannie", 'die ou tannie'] }] },
+    { id: 'D', title: 'Deel D: Taal', area: 'Taal', qs: [
+      { n: '4.1', q: 'Skryf in die verlede tyd: "Pieter ry na die park."', m: 2, k: 'txt', a: 'pieter het na die park gery', memo: 'Pieter het na die park gery.' },
+      { n: '4.2', q: 'Skryf in die toekomende tyd: "Ons speel sokker."', m: 2, k: 'txt', a: 'ons sal sokker speel', memo: 'Ons sal sokker speel.' },
+      { n: '4.3', q: 'Maak negatief: "Die hond blaf vir die kat."', m: 2, k: 'txt', a: 'die hond blaf nie vir die kat nie', memo: 'Die hond blaf nie vir die kat nie.' },
+      { n: '4.4', q: 'Gee die meervoud: (a) hond (b) oog (c) stad', m: 3, k: 'multi', a: [['(a)', 'honde'], ['(b)', 'oë|oe'], ['(c)', 'stede']] },
+      { n: '4.5', q: 'Gee die verkleinwoord: (a) boom (b) kat', m: 2, k: 'multi', a: [['(a)', 'boompie'], ['(b)', 'katjie']] },
+      { n: '4.6', q: 'Gee die teenoorgestelde: (a) koud (b) klein', m: 2, k: 'multi', a: [['(a)', 'warm'], ['(b)', 'groot']] },
+      { n: '4.7', q: 'Skryf die sin oor in die indirekte rede: Pieter sê: "Ek is bly."', m: 2, k: 'tick', memo: 'Pieter sê dat hy bly is. (dat 1, woordorde 1)' },
+      { n: '4.8', q: 'Kies die regte voorsetsel: Die kat slaap ___ die bed. (onder / by / van)', m: 1, k: 'txt', a: 'onder' },
+      { n: '4.9', q: 'Verbind met "omdat": "Pieter is bly. Hy het die hond gekry."', m: 2, k: 'txt', a: 'pieter is bly omdat hy die hond gekry het', memo: 'Pieter is bly omdat hy die hond gekry het. (werkwoord aan die einde)' },
+      { n: '4.10', q: 'Watter woord is \'n byvoeglike naamwoord? "Die klein hond hardloop vinnig."', m: 2, k: 'mc', opts: ['klein', 'hond', 'hardloop'], a: 0 }] },
+    { id: 'E', title: 'Deel E: Skryf', area: 'Skryf', qs: [
+      { n: '5.1', q: 'Skryf \'n verhaal (10 tot 12 sinne): "Die dag toe ek verdwaal het". Gee jou verhaal \'n titel, \'n begin, \'n middel en \'n einde.', m: 15, k: 'essay', rub: [['Inhoud en idees', 5], ['Volgorde en paragrawe', 3], ['Taal: tye, woordorde, ontkenning', 4], ['Spelling en leestekens', 3]] },
+      { n: '5.2', q: 'Skryf \'n kort dagboekinskrywing oor jou eerste dag by die skoolkamp. Begin met die datum en "Liewe Dagboek".', m: 10, k: 'essay', rub: [['Formaat: datum, aanhef', 2], ['Inhoud: gebeure en gevoelens', 4], ['Taal en spelling', 4]] }] }
+  ] };
+EXAM['caps:4:life'] = { title: 'Life Skills: Grade 5 year-end assessment', theme: 'Making good choices', mins: 60,
+  intro: 'Part A is a written test (about 60 minutes). Parts B, C and D are practical tasks: do them with a grown-up on other days and mark them with the rubrics.',
+  sections: [
+    { id: 'A', title: 'Part A: Personal and Social Wellbeing (written)', area: 'Personal and Social Wellbeing', qs: [
+      { n: '1.1', q: 'What is peer pressure?', m: 1, k: 'tick', memo: 'When friends or people your age try to make you do something.' },
+      { n: '1.2', q: 'A friend dares you to take sweets from a shop without paying. Give two ways to say no.', m: 2, k: 'tick', memo: 'Any two: say no firmly; give a reason; suggest something else; walk away; tell an adult.' },
+      { n: '1.3', q: 'Name two of your rights and one responsibility that goes with them.', m: 3, k: 'tick', memo: 'Two rights, e.g. education, safety, to be heard (2); a matching responsibility, e.g. attend school and do homework (1).' },
+      { n: '1.4', q: 'Write True or False: (a) Germs can spread through sharing cups. (b) It is fine to share your password with a new online friend.', m: 2, k: 'multi', a: [['(a)', 'true|t'], ['(b)', 'false|f']] },
+      { n: '1.5', q: 'Give two signs that someone might be being bullied online (cyberbullying).', m: 2, k: 'tick', memo: 'Any two: upset after using a device; hiding the screen; avoiding school/friends; mean messages or posts.' },
+      { n: '1.6', q: 'What should you do if you receive a mean message online?', m: 2, k: 'tick', memo: 'Don\'t reply (1); save/screenshot it and tell a trusted adult / block and report (1).' },
+      { n: '1.7', q: 'List three things that are part of a balanced meal.', m: 3, k: 'tick', memo: 'Starch, protein, vegetables/fruit (also dairy, water).' },
+      { n: '1.8', q: 'Why is it important to read food labels?', m: 1, k: 'tick', memo: 'To know what is in the food (sugar, salt, fat, allergens) and make healthy choices.' },
+      { n: '1.9', q: 'Name two ways to keep safe near water.', m: 2, k: 'tick', memo: 'Any two: swim only with an adult/lifeguard; don\'t swim alone; know the depth; wear a life jacket.' },
+      { n: '1.10', q: 'Explain the difference between a want and a need, with an example of each.', m: 3, k: 'tick', memo: 'Need: necessary to live (food) (1+); want: nice to have (toy) (1+); explanation (1).' },
+      { n: '1.11', q: 'Name one religious or cultural festival and describe how it is celebrated.', m: 2, k: 'tick', memo: 'A festival (1) with a correct description (1).' },
+      { n: '1.12', q: 'How can you show respect to someone with a different belief from yours?', m: 2, k: 'tick', memo: 'Any two: listen; don\'t mock; ask politely; respect their customs.' },
+      { n: '1.13', q: 'Write one personal goal for next year and two steps to reach it.', m: 3, k: 'tick', memo: 'A clear goal (1) and two practical steps (2).' },
+      { n: '1.14', q: 'Which number would you call for an ambulance?', m: 1, k: 'txt', a: '10177', alt: ['112'] },
+      { n: '1.15', q: 'Name one way to reduce litter in your community.', m: 1, k: 'tick', memo: 'E.g. use bins, recycle, take your rubbish home, join a clean-up.' },
+      { n: '1.16', q: 'Your friend has been quiet and sad for a week and says nobody likes her. Write what you would say and do to help (at least three actions).', m: 5, k: 'tick', memo: 'Listen kindly (1); include her / invite her to play (1); encourage her to talk to a trusted adult (1); kind words (1); check on her again (1).' },
+      { n: '1.17', q: 'Plan healthy lunches for three school days on paper. Each lunch must include a starch, a protein, a fruit or vegetable, and a drink.', m: 5, k: 'rubric', rub: [['Three lunches planned', 1], ['Each has a starch and a protein', 2], ['Each has fruit or vegetables', 1], ['Healthy drink (water or milk)', 1]] } ] },
+    { id: 'B', title: 'Part B: Creative Arts: visual art (practical)', area: 'Visual Arts', qs: [
+      { n: '2.1', q: 'Make a still-life drawing of three objects from home (e.g. a cup, fruit and a shoe). Use pencil shading to show light and shadow, and overlap the objects to show depth.', m: 20, k: 'rubric', rub: [['Observation: shapes and proportions look like the objects', 5], ['Shading: light, mid and dark tones', 5], ['Overlapping and placement show depth', 4], ['Use of the whole page', 3], ['Effort and neatness', 3]] }] },
+    { id: 'C', title: 'Part C: Creative Arts: performing art (practical)', area: 'Performing Arts', qs: [
+      { n: '3.1', q: 'Create and perform a short drama scene (1 to 2 minutes) with a family member about saying no to peer pressure. Include a clear problem, dialogue and a solution.', m: 20, k: 'rubric', rub: [['Clear beginning, problem and solution', 6], ['Voice: clear, expressive', 5], ['Body language and facial expression', 5], ['Working together and staying in role', 4]] }] },
+    { id: 'D', title: 'Part D: Physical Education (practical)', area: 'Physical Education', qs: [
+      { n: '4.1', q: 'Fitness circuit: do each station for 30 seconds: star jumps, step-ups, wall push-ups, running on the spot, sit-ups. Count your repetitions and record them.', m: 15, k: 'rubric', rub: [['Completes all five stations', 5], ['Correct technique', 5], ['Records results neatly', 5]] },
+      { n: '4.2', q: 'Explain to your grown-up how exercise helps your heart, lungs and mood.', m: 5, k: 'rubric', rub: [['Heart gets stronger / pumps better', 2], ['Lungs take in more oxygen', 2], ['Mood improves', 1]] }] }
+  ] };
+EXAM['caps:4:ns'] = { title: 'Natural Sciences and Technology: Grade 5 year-end assessment', theme: 'Energy, movement and our planet', mins: 60,
+  intro: 'This paper covers Energy and Change and Planet Earth and Beyond. Answer all the questions.',
+  sections: [
+    { id: 'A', title: 'Section A: Multiple choice', area: 'Recall', qs: [
+      { n: '1.1', q: 'Which of these is a fossil fuel?', m: 1, k: 'mc', opts: ['coal', 'wind', 'sunlight'], a: 0 },
+      { n: '1.2', q: 'A cell (battery) stores energy as…', m: 1, k: 'mc', opts: ['chemical energy', 'sound energy', 'light energy'], a: 0 },
+      { n: '1.3', q: 'Which material is a good conductor of electricity?', m: 1, k: 'mc', opts: ['copper', 'plastic', 'wood'], a: 0 },
+      { n: '1.4', q: 'The outer layer of the Earth is the…', m: 1, k: 'mc', opts: ['crust', 'core', 'mantle'], a: 0 },
+      { n: '1.5', q: 'Fossils are mostly found in…', m: 1, k: 'mc', opts: ['sedimentary rock', 'lava', 'glass'], a: 0 },
+      { n: '1.6', q: 'A wheel and axle is an example of…', m: 1, k: 'mc', opts: ['a simple machine', 'a fuel', 'a fossil'], a: 0 },
+      { n: '1.7', q: 'Soil is made from broken-down rock and…', m: 1, k: 'mc', opts: ['humus (dead plants and animals)', 'plastic', 'salt only'], a: 0 },
+      { n: '1.8', q: 'Which energy source is renewable?', m: 1, k: 'mc', opts: ['solar power', 'oil', 'coal'], a: 0 }] },
+    { id: 'B', title: 'Section B: Energy and Change', area: 'Energy and Change', qs: [
+      { n: '2.1', q: 'Explain how the energy in coal came from the Sun.', m: 2, k: 'tick', memo: 'Coal formed from ancient plants (1) that got their energy from the Sun (1).' },
+      { n: '2.2', q: 'Give two problems with burning fossil fuels.', m: 2, k: 'tick', memo: 'Any two: air pollution; climate change; they will run out; mining damages land.' },
+      { n: '2.3', q: 'Name the parts needed for a simple circuit that lights a bulb.', m: 3, k: 'tick', memo: 'Cell/battery, wires, bulb (1 each); a switch is a bonus.' },
+      { n: '2.4', q: 'Why does the bulb not light if a wire is loose?', m: 1, k: 'tick', memo: 'The circuit is incomplete / broken.' },
+      { n: '2.5', q: 'Give two ways to save electricity at home.', m: 2, k: 'tick', memo: 'Any two: switch off lights; unplug devices; use LED bulbs; solar geyser.' },
+      { n: '2.6', q: 'A toy car rolls down a ramp. What kind of energy does it have at the top, and what does this change into?', m: 2, k: 'tick', memo: 'Stored (potential) energy (1) changes into movement energy (1).' },
+      { n: '2.7', q: 'Explain how a wheelbarrow makes it easier to move heavy things.', m: 2, k: 'tick', memo: 'It is a lever with a wheel (1); less force is needed / the wheel reduces friction (1).' },
+      { n: '2.8', q: 'Name one safety rule when using electricity.', m: 1, k: 'tick', memo: 'E.g. never touch plugs with wet hands; don\'t overload sockets.' },
+      { n: '2.9', q: 'Draw a simple circuit diagram on paper with a cell, a switch and a bulb.', m: 3, k: 'rubric', rub: [['Correct symbols', 1], ['Complete loop', 1], ['Labels', 1]] }] },
+    { id: 'C', title: 'Section C: Planet Earth and Beyond', area: 'Planet Earth and Beyond', qs: [
+      { n: '3.1', q: 'Name the three layers of the Earth.', m: 3, k: 'multi', a: [['inside', 'core'], ['middle', 'mantle'], ['outside', 'crust']] },
+      { n: '3.2', q: 'Explain how sedimentary rock forms.', m: 3, k: 'tick', memo: 'Small pieces of rock/sand are carried by water or wind (1); they settle in layers (1); layers are pressed and cemented over a long time (1).' },
+      { n: '3.3', q: 'How does a fossil form?', m: 2, k: 'tick', memo: 'A dead plant/animal is covered quickly by sediment (1); over time it is replaced by minerals and turns to rock (1).' },
+      { n: '3.4', q: 'Why are fossils important to scientists?', m: 1, k: 'tick', memo: 'They tell us about life long ago / how living things changed.' },
+      { n: '3.5', q: 'Name two kinds of soil and say which holds the most water.', m: 3, k: 'tick', memo: 'Two of: sand, clay, loam (2); clay holds the most water (1).' },
+      { n: '3.6', q: 'What is weathering?', m: 1, k: 'tick', memo: 'The breaking down of rocks by weather, water, plants or temperature changes.' },
+      { n: '3.7', q: 'Give one reason why soil is important.', m: 1, k: 'tick', memo: 'Plants grow in it / it provides food / homes for animals.' }] },
+    { id: 'D', title: 'Section D: Technology', area: 'Technology', qs: [
+      { n: '4.1', q: 'Design a simple vehicle that moves using an elastic band. (a) Name three materials. (b) Explain how the energy changes. (c) Suggest one improvement after testing.', m: 5, k: 'tick', memo: '(a) Any three suitable materials (2). (b) Stored energy in the twisted band → movement energy (2). (c) Sensible improvement (1).' },
+      { n: '4.2', q: 'Draw and label your vehicle on paper, showing the wheels, axles and elastic band.', m: 5, k: 'rubric', rub: [['Neat drawing', 1], ['Wheels and axles shown', 2], ['Elastic band and labels', 2]] }] }
+  ] };
+EXAM['caps:4:ss'] = { title: 'Social Sciences: Grade 5 year-end assessment', theme: 'People and places through time', mins: 90,
+  intro: 'This paper has two parts. Part A is History. Part B is Geography. Answer all the questions.',
+  sections: [
+    { id: 'A', title: 'Part A: History', area: 'History',
+      text: 'Source A: Ancient Egypt\n\nAbout 5 000 years ago, a great civilisation grew along the banks of the Nile River in Egypt. Every year the Nile flooded, leaving rich black soil on its banks. Farmers grew wheat, barley and flax. Egyptians wrote using hieroglyphs, picture symbols carved on stone or written on papyrus, a paper made from reeds. Their kings, called pharaohs, were buried in huge pyramids with treasures for the afterlife. The Great Pyramid at Giza took about 20 years to build.',
+      qs: [
+      { n: '1.1', q: 'Along which river did Ancient Egypt develop?', m: 1, k: 'txt', a: 'nile', alt: ['the nile', 'nile river', 'the nile river'] },
+      { n: '1.2', q: 'Why was the yearly flood important to farmers?', m: 2, k: 'tick', memo: 'It left rich (black) soil (1) good for growing crops (1).' },
+      { n: '1.3', q: 'Name two crops Egyptian farmers grew.', m: 2, k: 'tick', memo: 'Any two: wheat, barley, flax.' },
+      { n: '1.4', q: 'What were hieroglyphs?', m: 1, k: 'tick', memo: 'Picture symbols used for writing.' },
+      { n: '1.5', q: 'What was papyrus made from?', m: 1, k: 'txt', a: 'reeds', alt: ['reed', 'papyrus reeds'] },
+      { n: '1.6', q: 'What were Egyptian kings called?', m: 1, k: 'txt', a: 'pharaohs', alt: ['pharaoh'] },
+      { n: '1.7', q: 'Why were treasures buried with the pharaohs?', m: 1, k: 'tick', memo: 'For the afterlife (they believed they would need them).' },
+      { n: '1.8', q: 'How long did the Great Pyramid take to build?', m: 1, k: 'txt', a: 'about 20 years', alt: ['20 years', 'twenty years', '20'] },
+      { n: '1.9', q: 'Is Source A a primary or secondary source? Explain.', m: 2, k: 'tick', memo: 'Secondary (1): it was written much later by someone who was not there (1).' },
+      { n: '1.10', q: 'Give two ways the Ancient Egyptians\' ideas still affect us today.', m: 2, k: 'tick', memo: 'Any two: writing/paper; calendar (365 days); farming/irrigation; mathematics/building; medicine.' },
+      { n: '2.1', q: 'How did hunter-gatherers get their food?', m: 2, k: 'tick', memo: 'Men hunted animals (1) and women gathered plants, roots and fruit (1).' },
+      { n: '2.2', q: 'Why did hunter-gatherers move from place to place?', m: 1, k: 'tick', memo: 'To follow animals and find food and water as seasons changed.' },
+      { n: '2.3', q: 'What can rock art tell us about the San people?', m: 2, k: 'tick', memo: 'How they hunted, animals they knew, their beliefs / ceremonies (any two).' },
+      { n: '2.4', q: 'How did life change when people became farmers?', m: 3, k: 'tick', memo: 'They settled in one place (1); grew crops and kept animals (1); built villages / had more food / traded (1).' },
+      { n: '2.5', q: 'Name one tool or item first farmers made from iron.', m: 1, k: 'tick', memo: 'E.g. hoes, spears, axes, knives.' },
+      { n: '2.6', q: 'Draw a timeline on paper with these in order: San hunter-gatherers; first farmers arrive; Ancient Egypt builds the Great Pyramid (about 4 500 years ago); today.', m: 4, k: 'rubric', rub: [['All four events shown', 2], ['Correct order', 2]] },
+      { n: '2.7', q: 'Why is it important to respect and protect heritage sites?', m: 2, k: 'tick', memo: 'They teach us about the past (1) and belong to everyone / can\'t be replaced (1).' },
+      { n: '2.8', q: 'Name one heritage site you know or would like to visit and say why.', m: 2, k: 'tick', memo: 'A heritage site (1) with a reason (1).' },
+      { n: '2.9', q: 'What does "heritage" mean?', m: 1, k: 'tick', memo: 'What we inherit from the past: traditions, places, objects, stories.' },
+      { n: '2.10', q: 'Who would be the best person to ask about traditions in your family long ago?', m: 1, k: 'tick', memo: 'An older family member, e.g. a grandparent (oral source).' },
+      { n: '2.11', q: 'Write True or False: The pyramids were built as homes for ordinary people.', m: 1, k: 'txt', a: 'false', alt: ['f'] },
+      { n: '2.12', q: 'Give one difference between how people wrote long ago and how we write today.', m: 2, k: 'tick', memo: 'E.g. hieroglyphs on stone/papyrus vs letters on paper or devices (1 each side).' },
+      { n: '2.13', q: 'Why do historians use more than one source?', m: 1, k: 'tick', memo: 'To check facts / get different points of view.' },
+      { n: '2.14', q: 'What is an archaeologist?', m: 2, k: 'tick', memo: 'Someone who studies the past (1) by digging up and examining objects / remains (1).' },
+      { n: '2.15', q: 'Which came first: the first farmers in southern Africa, or today\'s cities?', m: 1, k: 'txt', a: 'the first farmers', alt: ['first farmers', 'farmers'] } ] },
+    { id: 'B', title: 'Part B: Geography', area: 'Geography', qs: [
+      { n: '3.1', q: 'What is the difference between weather and climate?', m: 2, k: 'tick', memo: 'Weather: conditions on one day (1); climate: usual weather over many years (1).' },
+      { n: '3.2', q: 'Name the instrument that measures (a) temperature (b) rainfall.', m: 2, k: 'multi', a: [['(a)', 'thermometer'], ['(b)', 'rain gauge|raingauge']] },
+      { n: '3.3', q: 'The Western Cape gets most of its rain in winter. What do we call this kind of rainfall?', m: 1, k: 'tick', memo: 'Winter rainfall.' },
+      { n: '3.4', q: 'Name two ways climate affects how people live.', m: 2, k: 'tick', memo: 'Any two: clothes; houses; crops farmed; activities.' },
+      { n: '3.5', q: 'Name three physical features of a landscape.', m: 3, k: 'tick', memo: 'Any three: mountains, rivers, valleys, plateaus, plains, coastlines, deserts.' },
+      { n: '3.6', q: 'What is a mineral? Name two minerals mined in our country.', m: 3, k: 'tick', memo: 'A natural resource dug from the earth (1); two of gold, coal, platinum, diamonds, iron ore (2).' },
+      { n: '3.7', q: 'Give one benefit and one problem of mining.', m: 2, k: 'tick', memo: 'Benefit: jobs, money, export income (1). Problem: pollution, damage to land, dangerous work (1).' },
+      { n: '3.8', q: 'On a map, what does a scale tell you?', m: 1, k: 'tick', memo: 'How distances on the map compare with real distances.' },
+      { n: '3.9', q: 'A map scale says 1 cm = 10 km. Two towns are 6 cm apart on the map. How far apart are they really?', m: 2, k: 'txt', a: '60 km', alt: ['60', '60km'] },
+      { n: '3.10', q: 'Name the eight compass points.', m: 2, k: 'tick', memo: 'N, NE, E, SE, S, SW, W, NW (all 8 = 2; 4–7 = 1).' },
+      { n: '3.11', q: 'What is a key (legend) on a map used for?', m: 1, k: 'tick', memo: 'It explains the symbols used on the map.' },
+      { n: '3.12', q: 'Which line divides the Earth into the Northern and Southern Hemispheres?', m: 1, k: 'txt', a: 'equator', alt: ['the equator'] },
+      { n: '3.13', q: 'Name the province you live in and its capital city.', m: 2, k: 'tick', memo: 'Correct province and capital (1 each).' },
+      { n: '3.14', q: 'Design a weather chart on paper for one week: draw symbols for sun, cloud, rain and wind, and record the weather each day.', m: 10, k: 'rubric', rub: [['Clear table with days', 3], ['Suitable symbols with a key', 3], ['Records filled in for each day', 2], ['Neat and labelled', 2]] },
+      { n: '3.15', q: 'Explain why the coast is usually milder (less hot and cold) than inland.', m: 2, k: 'tick', memo: 'The sea warms and cools slowly (1), so it keeps coastal temperatures more even (1).' },
+      { n: '3.16', q: 'Name one natural disaster linked to weather and one way to stay safe.', m: 2, k: 'tick', memo: 'E.g. flood/drought/storm (1); a correct safety action (1).' },
+      { n: '3.17', q: 'What does "rural" mean?', m: 1, k: 'tick', memo: 'An area in the countryside, with farms and few people.' },
+      { n: '3.18', q: 'What does "urban" mean?', m: 1, k: 'tick', memo: 'A town or city area with many people and buildings.' } ] }
+  ] };
+Object.assign(EXGUIDE, {
+  'caps:4:afr': { 'Luister': ['Luister vir feite: wie, wat, waar, wanneer, hoeveel'], 'Lees hardop en praat': ['Lees met uitdrukking, veral direkte rede', 'Praat 1 tot 2 minute in die verlede tyd'], 'Leesbegrip': ['Feite uit die teks', 'Gevoelens en eienskappe van karakters', 'Waar of onwaar; woordbetekenis; titel en les'], 'Taal': ['Verlede en toekomende tyd', 'Ontkenning met dubbele nie', 'Meervoude en verkleinwoorde', 'Indirekte rede; voegwoord "omdat" (werkwoord aan die einde)', 'Voorsetsels en byvoeglike naamwoorde'], 'Skryf': ['Verhaal met titel, begin, middel, einde', 'Dagboekinskrywing: datum, Liewe Dagboek, gevoelens'] },
+  'caps:4:life': { 'Personal and Social Wellbeing': ['Peer pressure and saying no', 'Rights and responsibilities', 'Online safety and cyberbullying', 'Balanced meals and food labels', 'Water safety and emergency numbers', 'Needs and wants; festivals and respect; goal setting'], 'Visual Arts': ['Still-life drawing: observation, shading, overlapping'], 'Performing Arts': ['Drama: problem, dialogue, solution; voice and body'], 'Physical Education': ['Fitness circuit technique', 'How exercise helps your body and mood'] },
+  'caps:4:ns': { 'Recall': ['Key words from Terms 3 and 4'], 'Energy and Change': ['Fossil fuels and renewable energy', 'Circuits, conductors and insulators; circuit diagrams', 'Saving electricity and safety', 'Stored energy and movement; simple machines'], 'Planet Earth and Beyond': ['Layers of the Earth', 'Sedimentary rock and fossils', 'Soil types and weathering'], 'Technology': ['Designing an elastic-band vehicle; energy changes; improving designs'] },
+  'caps:4:ss': { 'History': ['Ancient Egypt: the Nile, farming, hieroglyphs, pharaohs, pyramids', 'Hunter-gatherers and rock art', 'First farmers and iron tools', 'Heritage and heritage sites', 'Sources: primary, secondary, oral; timelines; archaeologists'], 'Geography': ['Weather and climate; instruments; rainfall seasons', 'Landforms and minerals; benefits and problems of mining', 'Map skills: scale, compass points, key, equator, provinces'] }
 });
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
