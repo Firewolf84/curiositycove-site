@@ -14231,6 +14231,255 @@ EXT['lib-say'] = () => { const b = LIB.find(x => x.id === ctx.bid); if (!voxOn()
 EXT['lib-a'] = b => { ctx.la[+b.dataset.i] = +b.dataset.j; render(); };
 EXT['lib-done'] = () => { const b = LIB.find(x => x.id === ctx.bid), p = P(), st = Math.max(1, ctx.qs.filter((q, i) => ctx.la[i] === q[2]).length), mins = Math.min(60, (Date.now() - ctx.t0) / 60000);
   p.read = p.read || {}; p.read[b.id] = Math.max(p.read[b.id] || 0, st); p.stars = (p.stars || 0) + st; p.minutes = (p.minutes || 0) + mins; logDay(p, mins, 1); p.history = p.history || []; p.history.unshift({ t: Date.now(), name: '📚 ' + b.t, score: starStr(st), s: b.lang === 'af' ? 'afr' : 'eng' }); p.history = p.history.slice(0, 200); save(); toast('Added to your reading shelf: ' + starStr(st)); go('library'); };
+/* v86: Grade 5 CAPS Mathematics year-end paper (100 marks, 2 hours) and Cambridge Primary Checkpoint-style Stage 6 Maths papers 1 and 2 (45 min, 40 marks each) */
+EXAM['caps:4:maths'] = { title: 'Mathematics: Grade 5 year-end assessment', theme: 'The school market day', mins: 120,
+  intro: 'Answer all the questions. Show your working where you see ✍️: a grown-up gives marks for working. You may not use a calculator.',
+  sections: [
+    { id: '1', title: 'Question 1: Numbers and calculations', area: 'Numbers, Operations and Relationships', qs: [
+      { n: '1.1', q: 'Write 304 520 in words.', m: 2, k: 'tick', memo: 'Three hundred and four thousand, five hundred and twenty (1 for thousands part, 1 for the rest).' },
+      { n: '1.2', q: 'What is the value of the underlined digit 7 in 472 096 (the 7 is in the ten-thousands place)?', m: 1, k: 'num', a: '70000', memo: '70 000' },
+      { n: '1.3', q: 'Round 68 452 to the nearest 1 000.', m: 1, k: 'num', a: '68000' },
+      { n: '1.4', q: 'Arrange from smallest to biggest: 45 099; 45 909; 44 990; 45 090', m: 2, k: 'list', a: '44990 45090 45099 45909', memo: '44 990; 45 090; 45 099; 45 909' },
+      { n: '1.5', q: 'The market sold 24 386 tickets in the morning and 18 957 in the afternoon. How many tickets altogether? ✍️', m: 3, k: 'num', a: '43343', work: 1, memo: '24 386 + 18 957 = 43 343 (method 2, answer 1)' },
+      { n: '1.6', q: '50 000 − 27 648 = ✍️', m: 3, k: 'num', a: '22352', work: 1, memo: '22 352' },
+      { n: '1.7', q: '346 × 27 = ✍️', m: 4, k: 'num', a: '9342', work: 1, memo: '346 × 7 = 2 422; 346 × 20 = 6 920; total 9 342' },
+      { n: '1.8', q: '864 ÷ 24 = ✍️', m: 3, k: 'num', a: '36', work: 1 },
+      { n: '1.9', q: '625 cupcakes are packed in boxes of 12. How many full boxes, and how many cupcakes are left over? ✍️', m: 3, k: 'multi', a: [['full boxes', '52'], ['left over', '1']], work: 1, memo: '625 ÷ 12 = 52 remainder 1' },
+      { n: '1.10', q: 'Write 17/5 as a mixed number.', m: 1, k: 'txt', a: '3 2/5', alt: ['3and2/5', '3 and 2/5'], memo: '3 2/5' },
+      { n: '1.11', q: '3/8 + 4/8 =', m: 1, k: 'txt', a: '7/8' },
+      { n: '1.12', q: '1/2 + 1/4 = (give your answer in quarters)', m: 2, k: 'txt', a: '3/4', memo: '1/2 = 2/4; 2/4 + 1/4 = 3/4' },
+      { n: '1.13', q: '2 5/6 − 1 1/6 =', m: 2, k: 'txt', a: '1 4/6', alt: ['1 2/3', '10/6', '5/3'], memo: '1 4/6 = 1 2/3' },
+      { n: '1.14', q: 'What is 3/4 of 96?', m: 2, k: 'num', a: '72', memo: '96 ÷ 4 = 24; 24 × 3 = 72' },
+      { n: '1.15', q: 'Which fraction is bigger: 2/3 or 5/9? Explain.', m: 2, k: 'tick', memo: '2/3 (1) because 2/3 = 6/9, which is more than 5/9 (1).' },
+      { n: '1.16', q: 'List all the factors of 36.', m: 2, k: 'list', a: '1 2 3 4 6 9 12 18 36', memo: '1, 2, 3, 4, 6, 9, 12, 18, 36' },
+      { n: '1.17', q: 'Write the first three common multiples of 4 and 6.', m: 2, k: 'list', a: '12 24 36' },
+      { n: '1.18', q: 'Mpho buys 3 juices at R14,50 each and pays with R50. How much change? ✍️', m: 3, k: 'txt', a: 'R6,50', alt: ['6,50', '6.50', 'r6.50', 'R6.50', '6,5', '6.5'], work: 1, memo: '3 × R14,50 = R43,50; R50 − R43,50 = R6,50' },
+      { n: '1.19', q: 'Estimate 398 × 51 by rounding each number first.', m: 2, k: 'tick', memo: '400 × 50 = 20 000 (rounding 1, answer 1)' },
+      { n: '1.20', q: 'Use the inverse to check: is 1 248 ÷ 8 = 156 correct? Show how.', m: 2, k: 'tick', memo: 'Yes (1): 156 × 8 = 1 248 (1).' },
+      { n: '1.21', q: 'Complete: 6 × (40 + 3) = 6 × 40 + 6 × 3 = …', m: 1, k: 'num', a: '258', memo: '240 + 18 = 258 (distributive property)' },
+      { n: '1.22', q: 'A stall earns R1 260 in 5 hours. How much is that per hour on average?', m: 1, k: 'num', a: '252', memo: 'R252' },
+      { n: '1.23', q: 'Is 1 005 odd or even? Is it a multiple of 5?', m: 2, k: 'multi', a: [['odd or even', 'odd'], ['multiple of 5?', 'yes|y']] },
+      { n: '1.24', q: 'A school has 1 450 learners. 2/5 of them came to the market. How many learners came?', m: 3, k: 'num', a: '580', work: 1, memo: '1 450 ÷ 5 = 290; 290 × 2 = 580' }] },
+    { id: '2', title: 'Question 2: Patterns, functions and algebra', area: 'Patterns, Functions and Algebra', qs: [
+      { n: '2.1', q: 'Complete the pattern: 7; 15; 23; 31; …; …', m: 2, k: 'list', a: '39 47', memo: '39; 47 (add 8)' },
+      { n: '2.2', q: 'Describe the rule for: 3; 6; 12; 24; 48', m: 1, k: 'tick', memo: 'Multiply by 2 (double).' },
+      { n: '2.3', q: 'Flow diagram: input × 6 − 4. What is the output for input 9?', m: 1, k: 'num', a: '50' },
+      { n: '2.4', q: 'Same flow diagram (× 6 − 4). What input gives an output of 32?', m: 2, k: 'num', a: '6', memo: '32 + 4 = 36; 36 ÷ 6 = 6' },
+      { n: '2.5', q: 'Find the missing number: 125 + □ = 300', m: 1, k: 'num', a: '175' },
+      { n: '2.6', q: 'Find the missing number: □ ÷ 7 = 15', m: 1, k: 'num', a: '105' },
+      { n: '2.7', q: 'Matchstick squares in a row: 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. How many sticks for 10 squares?', m: 2, k: 'num', a: '31', memo: '4 + 3 × 9 = 31 (rule: 3 × squares + 1)' }] },
+    { id: '3', title: 'Question 3: Space and shape', area: 'Space and Shape (Geometry)', qs: [
+      { n: '3.1', q: 'Name the 3-D object with 6 square faces.', m: 1, k: 'txt', a: 'cube' },
+      { n: '3.2', q: 'How many faces, edges and vertices does a triangular prism have?', m: 3, k: 'multi', a: [['faces', '5'], ['edges', '9'], ['vertices', '6']] },
+      { n: '3.3', q: 'Classify each angle as acute, right, obtuse or straight: (a) 35° (b) 90° (c) 150° (d) 180°', m: 2, k: 'multi', a: [['(a)', 'acute'], ['(b)', 'right'], ['(c)', 'obtuse'], ['(d)', 'straight']], memo: '4 correct = 2; 2–3 correct = 1' },
+      { n: '3.4', q: 'How many lines of symmetry does a regular hexagon have?', m: 1, k: 'num', a: '6' },
+      { n: '3.5', q: 'A shape is moved 3 squares to the right without turning. What is this transformation called?', m: 1, k: 'mc', opts: ['translation (slide)', 'reflection (flip)', 'rotation (turn)'], a: 0 },
+      { n: '3.6', q: 'Which 2-D shape has exactly one pair of parallel sides?', m: 1, k: 'mc', opts: ['trapezium', 'rectangle', 'triangle'], a: 0 },
+      { n: '3.7', q: 'Draw a net of a cube on paper. ✍️', m: 3, k: 'tick', work: 1, memo: 'Any correct net of six squares that folds into a cube (3); 5 or 7 squares = 0.' },
+      { n: '3.8', q: 'On a grid map the shop is at C2 and the school at F5. Describe a route from the shop to the school using squares and directions (N, E, S, W).', m: 2, k: 'tick', memo: '3 squares East and 3 squares North (in either order).' },
+      { n: '3.9', q: 'Facing North, you make a three-quarter turn clockwise. Which way do you face now?', m: 1, k: 'txt', a: 'west', alt: ['w'] }] },
+    { id: '4', title: 'Question 4: Measurement', area: 'Measurement', qs: [
+      { n: '4.1', q: 'Convert: (a) 3,5 km = … m (b) 2 400 g = … kg (c) 4 l 250 ml = … ml', m: 3, k: 'multi', a: [['(a) m', '3500'], ['(b) kg', '2,4|2.4'], ['(c) ml', '4250']] },
+      { n: '4.2', q: 'The market opens at 08:45 and closes at 13:20. How long is it open?', m: 2, k: 'txt', a: '4 h 35 min', alt: ['4h35min', '4 hours 35 minutes', '4h 35min', '4:35', '275 minutes', '275'], memo: '4 hours 35 minutes' },
+      { n: '4.3', q: 'A rectangular stall table is 180 cm long and 75 cm wide. What is its perimeter?', m: 2, k: 'txt', a: '510 cm', alt: ['510', '510cm', '5,1 m', '5.1 m'], memo: '2 × (180 + 75) = 510 cm' },
+      { n: '4.4', q: 'A rectangle on squared paper is 8 squares long and 6 squares wide. What is its area?', m: 1, k: 'txt', a: '48 squares', alt: ['48', '48 square units', '48 squares'] },
+      { n: '4.5', q: 'A box is filled with 1 cm cubes: 5 cubes long, 4 cubes wide and 3 layers high. How many cubes fill the box?', m: 2, k: 'num', a: '60', memo: '5 × 4 × 3 = 60 (volume)' },
+      { n: '4.6', q: 'The temperature was 9 °C at 06:00 and 27 °C at 14:00. By how much did it rise?', m: 1, k: 'txt', a: '18 °C', alt: ['18', '18°c', '18 degrees', '18 c'] },
+      { n: '4.7', q: 'Lemonade: one jug holds 1,5 l. How many 250 ml cups can be filled from 3 jugs? ✍️', m: 3, k: 'num', a: '18', work: 1, memo: '3 × 1 500 ml = 4 500 ml; 4 500 ÷ 250 = 18' },
+      { n: '4.8', q: 'Which unit would you use to measure the mass of a bag of potatoes?', m: 1, k: 'mc', opts: ['kg', 'ml', 'km'], a: 0 }] },
+    { id: '5', title: 'Question 5: Data handling', area: 'Data Handling', qs: [
+      { n: '5.1', q: 'Stall sales (number of items): cakes 42, juice 35, crafts 18, plants 25. Which stall sold the most?', m: 1, k: 'txt', a: 'cakes' },
+      { n: '5.2', q: 'How many items were sold altogether?', m: 1, k: 'num', a: '120' },
+      { n: '5.3', q: 'How many more cakes than crafts were sold?', m: 1, k: 'num', a: '24' },
+      { n: '5.4', q: 'Draw a bar graph of the stall sales on paper. Include a heading, labelled axes and a sensible scale. ✍️', m: 5, k: 'rubric', rub: [['Heading', 1], ['Both axes labelled', 1], ['Sensible, even scale', 1], ['Bars correct height and equal width', 2]] },
+      { n: '5.5', q: 'Juice was 35 out of 120 items. Is this more or less than a quarter of all items? Explain.', m: 2, k: 'tick', memo: 'More (1): a quarter of 120 is 30, and 35 > 30 (1).' }] }
+  ] };
+EXAM['cam:4:maths1'] = { title: 'Mathematics Stage 6: Paper 1', theme: 'The science museum trip', mins: 45, calc: false,
+  intro: 'Answer all the questions. You may not use a calculator. Show your working where asked.',
+  sections: [{ id: '1', title: 'Paper 1 (no calculator)', area: 'Number', qs: [
+    { n: '1', q: 'Write the number 2 050 307 in words.', m: 1, k: 'tick', memo: 'Two million, fifty thousand, three hundred and seven.' },
+    { n: '2', q: 'Round 7.468 to one decimal place.', m: 1, k: 'num', a: '7.5' },
+    { n: '3', q: 'Calculate −8 + 15.', m: 1, k: 'num', a: '7' },
+    { n: '4', q: 'Calculate 6 + 4 × (9 − 5).', m: 1, k: 'num', a: '22' },
+    { n: '5', q: 'Write 0.35 as a fraction in its simplest form.', m: 1, k: 'txt', a: '7/20' },
+    { n: '6', q: 'What is 15% of 240?', m: 1, k: 'num', a: '36' },
+    { n: '7', q: 'Calculate 3/4 + 2/3. Give your answer as a mixed number.', m: 2, k: 'txt', a: '1 5/12', alt: ['17/12'], memo: '9/12 + 8/12 = 17/12 = 1 5/12' },
+    { n: '8', q: 'Calculate 2/5 × 30.', m: 1, k: 'num', a: '12' },
+    { n: '9', q: 'Calculate 47 × 36. Show your working.', m: 2, k: 'num', a: '1692', work: 1 },
+    { n: '10', q: 'Calculate 1 176 ÷ 8.', m: 1, k: 'num', a: '147' },
+    { n: '11', q: 'Write all the prime numbers between 20 and 40.', m: 2, k: 'list', a: '23 29 31 37' },
+    { n: '12', q: 'Which of these is a square number and a multiple of 4? 36, 49, 64, 81 (two answers).', m: 1, k: 'list', a: '36 64' },
+    { n: '13', q: 'The ratio of adults to children on the trip is 1 : 6. There are 42 children. How many adults?', m: 1, k: 'num', a: '7' },
+    { n: '14', q: 'Order from smallest: 0.6, 0.06, 0.66, 0.606', m: 1, k: 'list', a: '0.06 0.6 0.606 0.66' },
+    { n: '15', q: 'Simplify 18/24.', m: 1, k: 'txt', a: '3/4' },
+    { n: '15b', q: 'Calculate 4.6 + 2.75.', m: 1, k: 'num', a: '7.35' },
+    { n: '15c', q: 'Calculate 9 − 3.48.', m: 1, k: 'num', a: '5.52' },
+    { n: '15d', q: 'Find 1/3 of 1.5.', m: 1, k: 'num', a: '0.5' } ] },
+  { id: '2', title: 'Geometry, measure and statistics', area: 'Geometry and Measure', qs: [
+    { n: '16', q: 'Two angles in a triangle are 48° and 67°. What is the third angle?', m: 1, k: 'num', a: '65' },
+    { n: '17', q: 'Angles on a straight line: one angle is 125°. What is the other?', m: 1, k: 'num', a: '55' },
+    { n: '18', q: 'Point A (3, 2) is translated 4 right and 1 up. What are its new coordinates?', m: 1, k: 'txt', a: '(7, 3)', alt: ['7,3', '(7,3)', '7 3'] },
+    { n: '19', q: 'Find the area of a triangle with base 10 cm and height 7 cm.', m: 1, k: 'txt', a: '35 cm²', alt: ['35', '35 cm2', '35cm2', '35 square cm'] },
+    { n: '20', q: 'Convert 2.75 km to metres.', m: 1, k: 'num', a: '2750' },
+    { n: '21', q: 'A film starts at 14:35 and lasts 1 hour 50 minutes. When does it end?', m: 1, k: 'txt', a: '16:25', alt: ['4:25 pm', '4.25 pm', '1625'] },
+    { n: '22', q: 'Name a quadrilateral with exactly one pair of parallel sides.', m: 1, k: 'txt', a: 'trapezium', alt: ['trapezoid'] },
+    { n: '23', q: 'How many lines of symmetry does a rhombus have?', m: 1, k: 'num', a: '2' },
+    { n: '23b', q: 'Find the perimeter of a square with sides of 7.5 cm.', m: 1, k: 'num', a: '30' },
+    { n: '23c', q: 'An angle between 90° and 180° is called…', m: 1, k: 'mc', opts: ['obtuse', 'acute', 'reflex'], a: 0 } ] },
+  { id: '3', title: 'Statistics and probability', area: 'Statistics and Probability', qs: [
+    { n: '24', q: 'Ages of 7 visitors: 9, 11, 10, 9, 12, 9, 13. Find the mode, median and range.', m: 3, k: 'multi', a: [['mode', '9'], ['median', '10'], ['range', '4']] },
+    { n: '25', q: 'Find the mean of 4, 7, 9 and 12.', m: 1, k: 'num', a: '8' },
+    { n: '26', q: 'A bag has 3 red, 5 blue and 2 green counters. What is the probability of picking blue? Give a fraction.', m: 1, k: 'txt', a: '5/10', alt: ['1/2', '0.5', '50%'] },
+    { n: '27', q: 'Which word best describes rolling a 7 on a normal 1–6 dice?', m: 1, k: 'mc', opts: ['impossible', 'unlikely', 'certain'], a: 0 },
+    { n: '28', q: 'Explain why a line graph is good for showing temperature over a day.', m: 1, k: 'tick', memo: 'It shows change over time continuously.' },
+    { n: '29', q: 'In a pie chart of 60 learners, the "walk" sector is a quarter. How many walk?', m: 1, k: 'num', a: '15' },
+    { n: '29b', q: 'Write the probability of picking a green counter from Question 26 as a decimal.', m: 1, k: 'num', a: '0.2' } ] }
+  ] };
+EXAM['cam:4:maths2'] = { title: 'Mathematics Stage 6: Paper 2', theme: 'Planning a camping weekend', mins: 45, calc: true,
+  intro: 'Answer all the questions. You may use a calculator. Show your working where asked.',
+  sections: [{ id: '1', title: 'Number problems', area: 'Number', qs: [
+    { n: '1', q: 'A tent costs $189.95 and a sleeping bag costs $64.50. What is the total cost?', m: 1, k: 'num', a: '254.45' },
+    { n: '2', q: 'Fuel costs $1.68 per litre. How much do 45 litres cost?', m: 1, k: 'num', a: '75.6' },
+    { n: '3', q: 'The camp site charges $23.50 per person per night. A family of 4 stays 3 nights. Find the total. Show your working.', m: 2, k: 'num', a: '282', work: 1 },
+    { n: '4', q: 'A $240 cool box is reduced by 35%. What is the sale price?', m: 2, k: 'num', a: '156', work: 1 },
+    { n: '5', q: 'Share $96 between Ana and Ben in the ratio 5 : 3. How much does Ana get?', m: 1, k: 'num', a: '60' },
+    { n: '6', q: 'Round 3 856 249 to the nearest ten thousand.', m: 1, k: 'num', a: '3860000' },
+    { n: '7', q: 'Calculate 0.45 × 3.2.', m: 1, k: 'num', a: '1.44' },
+    { n: '8', q: 'What percentage is 18 out of 24?', m: 1, k: 'num', a: '75' },
+    { n: '9', q: 'The temperature at night is −6 °C and at noon 14 °C. What is the difference?', m: 1, k: 'num', a: '20' },
+    { n: '10', q: 'Find the missing number: □ × 0.25 = 9', m: 1, k: 'num', a: '36' },
+    { n: '11', q: 'Which is better value: 6 rolls for $4.20 or 10 rolls for $6.80? Show your working.', m: 2, k: 'tick', memo: '$0.70 per roll vs $0.68 per roll (1); 10 rolls for $6.80 is better value (1).' },
+    { n: '12', q: 'Write 7/8 as a decimal and as a percentage.', m: 2, k: 'multi', a: [['decimal', '0.875'], ['percentage', '87.5|87.5%']] },
+    { n: '12b', q: 'Increase $80 by 12.5%.', m: 1, k: 'num', a: '90' },
+    { n: '12c', q: 'Write 1.2 million in figures.', m: 1, k: 'num', a: '1200000' } ] },
+  { id: '2', title: 'Geometry and measure', area: 'Geometry and Measure', qs: [
+    { n: '13', q: 'A rectangular groundsheet is 2.4 m by 1.8 m. Find its area.', m: 1, k: 'txt', a: '4.32 m²', alt: ['4.32', '4.32 m2', '4.32m2'] },
+    { n: '14', q: 'The groundsheet\'s perimeter?', m: 1, k: 'txt', a: '8.4 m', alt: ['8.4', '8.4m'] },
+    { n: '15', q: 'A cuboid water container measures 40 cm × 25 cm × 30 cm. Find its volume in cm³.', m: 1, k: 'num', a: '30000' },
+    { n: '16', q: 'How many litres is that? (1 litre = 1 000 cm³)', m: 1, k: 'num', a: '30' },
+    { n: '17', q: 'They walk 3.6 km in 45 minutes. At the same speed, how far in 2 hours? Show your working.', m: 2, k: 'txt', a: '9.6 km', alt: ['9.6', '9.6km'], work: 1, memo: '3.6 km per 45 min = 4.8 km per hour; × 2 = 9.6 km' },
+    { n: '18', q: 'Reflect the point (2, 5) in the y-axis. What are its new coordinates?', m: 1, k: 'txt', a: '(-2, 5)', alt: ['-2,5', '(-2,5)', '−2,5', '(−2, 5)', '(−2,5)'] },
+    { n: '19', q: 'An angle measures 235°. Is it acute, obtuse or reflex?', m: 1, k: 'txt', a: 'reflex' },
+    { n: '20', q: 'Convert 2 hours 15 minutes to minutes.', m: 1, k: 'num', a: '135' },
+    { n: '20b', q: 'An L-shaped campsite is a 10 m × 6 m rectangle with a 4 m × 3 m rectangle cut out of one corner. Find its area. Show your working.', m: 2, k: 'txt', a: '48 m²', alt: ['48', '48 m2', '48m2'], work: 1, memo: '60 − 12 = 48 m²' } ] },
+  { id: '3', title: 'Statistics and probability', area: 'Statistics and Probability', qs: [
+    { n: '21', q: 'Daily rainfall (mm) over 5 days: 4.5, 0, 12.3, 7.2, 1.0. Find the mean.', m: 2, k: 'num', a: '5', work: 1 },
+    { n: '22', q: 'What is the range of the rainfall data?', m: 1, k: 'num', a: '12.3' },
+    { n: '23', q: 'A spinner has 8 equal sections: 3 red, 4 yellow, 1 blue. What is the probability of yellow as a percentage?', m: 1, k: 'num', a: '50' },
+    { n: '24', q: 'You spin it 80 times. About how many times would you expect red?', m: 1, k: 'num', a: '30' },
+    { n: '25', q: 'Plan a survey: write one question you would ask campers to find their favourite activity, and say how you would record the answers.', m: 2, k: 'tick', memo: 'A clear question with answer options (1); a tally/frequency table (1).' },
+    { n: '26', q: 'A Venn diagram shows 12 campers like swimming, 9 like hiking and 4 like both. How many like swimming only?', m: 1, k: 'num', a: '8' },
+    { n: '27', q: 'How many campers are in the diagram altogether (if each likes at least one)?', m: 1, k: 'num', a: '17' },
+    { n: '27b', q: 'The mean of three numbers is 12. Two of them are 9 and 15. What is the third? Show your working.', m: 2, k: 'num', a: '12', work: 1, memo: '3 × 12 = 36; 36 − 24 = 12' } ] }
+  ] };
+Object.assign(EXGUIDE, {
+  'caps:4:maths': { 'Numbers, Operations and Relationships': ['Whole numbers to 6 digits: place value, ordering, rounding to 10, 100 and 1 000', 'Adding and subtracting 5-digit numbers in columns', 'Multiplying 3-digit by 2-digit numbers; dividing 3-digit by 2-digit numbers', 'Mixed numbers and improper fractions; adding and subtracting fractions', 'Fractions of whole numbers; comparing fractions', 'Factors, multiples, estimating and checking with inverse operations', 'Money problems in rand and cents'], 'Patterns, Functions and Algebra': ['Number patterns and their rules', 'Flow diagrams: finding outputs and inputs', 'Number sentences; geometric patterns'], 'Space and Shape (Geometry)': ['3-D objects: faces, edges, vertices and nets', 'Angles: acute, right, obtuse, straight', 'Symmetry and transformations', 'Grid maps, directions and turns'], 'Measurement': ['Converting length, mass and capacity units', 'Time intervals', 'Perimeter, area and volume (cubes)', 'Temperature differences'], 'Data Handling': ['Reading data; totals and differences', 'Drawing a bar graph with heading, labels and scale', 'Comparing data with fractions'] },
+  'cam:4:maths1': { 'Number': ['Place value to millions; decimals to three places; rounding', 'Negative numbers and order of operations', 'Fractions, decimals and percentages; simplifying', 'Mental and written multiplication and division', 'Primes, squares, multiples; ratio'], 'Geometry and Measure': ['Angles in a triangle and on a straight line', 'Coordinates and translations', 'Area of triangles; units of length and time', 'Properties of quadrilaterals and symmetry'], 'Statistics and Probability': ['Mode, median, mean and range', 'Probability as a fraction, decimal and in words', 'Choosing and reading graphs and pie charts'] },
+  'cam:4:maths2': { 'Number': ['Calculator problems with money and measures, checking with estimates', 'Percentage increase and decrease; ratio sharing', 'Best-buy comparisons; fractions as decimals and percentages'], 'Geometry and Measure': ['Area and perimeter, including compound shapes', 'Volume of cuboids; litres and cm³', 'Speed, distance and time; reflections in an axis; reflex angles'], 'Statistics and Probability': ['Mean and range of decimal data', 'Expected outcomes from probability', 'Planning surveys; Venn diagrams'] }
+});
+/* v87: Grade 5 CAPS English HL year-end paper (100 marks) and Cambridge Stage 6 (Primary Checkpoint style) English papers 1 and 2 (1 hour, 50 marks each) */
+EXAM['caps:4:eng'] = { title: 'English Home Language: Grade 5 year-end assessment', theme: 'The class newspaper', mins: 120,
+  intro: 'This paper has five parts. Do Part B (reading aloud and a prepared talk) with a grown-up on a separate day. The other parts take about two hours. Answer in full sentences where you are asked to.',
+  sections: [
+    { id: 'A', title: 'Part A: Listening', area: 'Listening', listen: 'Good afternoon, listeners, and welcome to the school radio news. First, some exciting news: our school has won second place in the national recycling competition! Over the past six months, learners collected more than two thousand kilograms of paper, plastic and glass. The prize is fifteen thousand rand, which will be used to build a vegetable garden behind the hall. Mrs Naidoo, who led the project, thanked every learner and especially the Grade Five class, who collected the most plastic bottles. Building starts on the first of February, and volunteers are needed on Saturday mornings from eight until eleven. If you would like to help, please put your name on the list outside the library before the end of term. Remember to bring a hat and water. That is all for today. Keep recycling!',
+      note: 'Listen carefully. Miss Emma reads the news report twice. Answer after the second reading.', qs: [
+      { n: '1.1', q: 'What place did the school win in the competition?', m: 1, k: 'txt', a: 'second', alt: ['second place', '2nd', '2nd place'] },
+      { n: '1.2', q: 'For how long did learners collect recycling?', m: 1, k: 'txt', a: 'six months', alt: ['6 months', 'over six months'] },
+      { n: '1.3', q: 'Name two kinds of materials that were collected.', m: 2, k: 'tick', memo: 'Any two: paper, plastic, glass.' },
+      { n: '1.4', q: 'What will the prize money be used for?', m: 1, k: 'tick', memo: 'To build a vegetable garden behind the hall.' },
+      { n: '1.5', q: 'Who led the project?', m: 1, k: 'txt', a: 'mrs naidoo', alt: ['naidoo'] },
+      { n: '1.6', q: 'Which class collected the most plastic bottles?', m: 1, k: 'txt', a: 'grade five', alt: ['grade 5', 'the grade five class', 'grade 5 class'] },
+      { n: '1.7', q: 'When does building start?', m: 1, k: 'txt', a: '1 february', alt: ['the first of february', '1st february', 'first of february', 'first february'] },
+      { n: '1.8', q: 'What must volunteers bring?', m: 2, k: 'tick', memo: 'A hat and water (1 each).' }] },
+    { id: 'B', title: 'Part B: Reading aloud and speaking (with a grown-up)', area: 'Speaking and reading aloud', note: 'A grown-up listens and marks with the rubric.',
+      text: 'Reading-aloud passage (not seen before): Nobody believed Zinhle when she said she had seen a leopard. "In the middle of town?" laughed her cousin. But the next morning, the newspaper\'s headline read: LEOPARD SPOTTED NEAR SCHOOL. A ranger explained that the leopard had probably followed a dry riverbed down from the mountains, searching for water. "It is more frightened of you than you are of it," he told the reporter. By lunchtime, Zinhle was the most popular girl in her class, and her cousin owed her an apology.',
+      qs: [
+      { n: '2.1', q: 'Read the passage aloud to your grown-up.', m: 10, k: 'rubric', rub: [['Accuracy: reads words correctly, including names and longer words', 4], ['Fluency and pace', 2], ['Expression, especially in speech and the headline', 2], ['Pauses correctly at punctuation', 2]] },
+      { n: '2.2', q: 'Prepared talk (2 to 3 minutes): "A news report about something that happened in my community". Include who, what, where, when, why and how.', m: 10, k: 'rubric', rub: [['Content: all six questions answered with detail', 3], ['Organisation: clear introduction, body and conclusion', 2], ['Voice: audible, clear, good pace', 2], ['Language: varied vocabulary, full sentences', 2], ['Confidence and eye contact', 1]] }] },
+    { id: 'C', title: 'Part C: Reading comprehension', area: 'Reading and viewing',
+      text: 'The Boy Who Planted Shade\n\nWhen Kagiso\'s family moved to the dusty edge of town, there was not a single tree on their street. In summer the tar shimmered and the children played indoors, bored and sweaty.\n\nKagiso\'s grandmother gave him a small packet of seeds. "Acacia," she said. "Tough trees for tough places. But they need someone patient."\n\nKagiso planted ten seeds in old yoghurt tubs on the windowsill. He watered them every morning before school. After two weeks, only three had sprouted. He was disappointed, but he kept going.\n\nWhen the seedlings were as tall as his hand, he planted them along the pavement and built little fences from sticks and wire to protect them from goats. Some neighbours laughed. "Those twigs will never survive," said Mr Dube from number twelve.\n\nThe first winter was hard. One seedling was trampled, and Kagiso cried. But two survived, and by spring they had grown taller than the fences.\n\nYears passed. Today, Kagiso is fourteen, and the two acacias spread their branches wide over the street. Children play beneath them after school, and even Mr Dube brings his chair outside to read in the shade. Last week, Mr Dube knocked on Kagiso\'s door holding a packet of seeds. "Will you show me how?" he asked.',
+      qs: [
+      { n: '3.1', q: 'Describe the street when Kagiso\'s family arrived. Give two details.', m: 2, k: 'tick', memo: 'Any two: dusty; no trees; tar shimmered (very hot); children played indoors.' },
+      { n: '3.2', q: 'Why did Grandmother choose acacia seeds?', m: 1, k: 'tick', memo: 'They are tough trees for tough (dry, hot) places.' },
+      { n: '3.3', q: 'How many seeds sprouted?', m: 1, k: 'num', a: '3' },
+      { n: '3.4', q: 'Find a word in paragraph 1 that means "shone with a wavy light".', m: 1, k: 'txt', a: 'shimmered' },
+      { n: '3.5', q: 'Why did Kagiso build fences around the seedlings?', m: 1, k: 'tick', memo: 'To protect them from goats.' },
+      { n: '3.6', q: '"Those twigs will never survive." Is this a fact or an opinion? Explain.', m: 2, k: 'tick', memo: 'Opinion (1): it is what Mr Dube believes, and it turned out to be wrong (1).' },
+      { n: '3.7', q: 'Put these events in order: A Kagiso cries. B Mr Dube asks for help. C Three seeds sprout. D Children play under the trees.', m: 2, k: 'txt', a: 'C A D B', alt: ['cadb', 'c, a, d, b'], memo: 'C A D B (2; 1 if one swap)' },
+      { n: '3.8', q: 'What does Grandmother mean by "they need someone patient"?', m: 2, k: 'tick', memo: 'The trees grow slowly (1), so the person must keep caring for them without giving up (1).' },
+      { n: '3.9', q: 'Give two words that describe Kagiso\'s character, with evidence for each.', m: 4, k: 'tick', memo: 'E.g. patient (kept watering though only three sprouted); determined (kept going after the winter); caring/responsible (built fences). Trait 1 + evidence 1, twice.' },
+      { n: '3.10', q: 'How has Mr Dube changed by the end of the story?', m: 2, k: 'tick', memo: 'At first he laughed / doubted Kagiso (1); at the end he respects him and wants to plant trees too (1).' },
+      { n: '3.11', q: 'Why is the title "The Boy Who Planted Shade" a good title?', m: 2, k: 'tick', memo: 'Kagiso planted trees that now give shade to the whole street (1); "planting shade" is an interesting way to describe it (1).' },
+      { n: '3.12', q: 'What is the main message of the story?', m: 2, k: 'tick', memo: 'E.g. small, patient actions can make a big difference / don\'t give up (1) with a link to the story (1).' },
+      { n: '3.13', q: 'Would you like to live on Kagiso\'s street today? Give a reason.', m: 2, k: 'tick', memo: 'Opinion (1) with a sensible reason linked to the text (1).' },
+      { n: '3.14', q: 'In the last line, why do you think Mr Dube asks "Will you show me how?"', m: 1, k: 'tick', memo: 'He now sees how much good the trees did and wants to plant his own / he respects Kagiso.' }] },
+    { id: 'D', title: 'Part D: Language structures and conventions', area: 'Language structures and conventions', qs: [
+      { n: '4.1', q: 'Identify the part of speech of each underlined word in: "The (a) old man (b) slowly opened (c) his door." (a) old (b) slowly (c) his', m: 3, k: 'multi', a: [['(a) old', 'adjective'], ['(b) slowly', 'adverb'], ['(c) his', 'pronoun|possessive pronoun|determiner|possessive adjective']] },
+      { n: '4.2', q: 'Change to the past tense: "Kagiso waters the trees and builds a fence."', m: 2, k: 'txt', a: 'kagiso watered the trees and built a fence', memo: 'Kagiso watered the trees and built a fence. (1 per verb)' },
+      { n: '4.3', q: 'Change to the plural: "The child picked a leaf from the bush."', m: 3, k: 'txt', a: 'the children picked leaves from the bushes', memo: 'The children picked leaves from the bushes. (1 each)' },
+      { n: '4.4', q: 'Change to reported (indirect) speech: Grandmother said, "They need someone patient."', m: 2, k: 'tick', memo: 'Grandmother said that they needed someone patient. ("that" 1, tense change 1)' },
+      { n: '4.5', q: 'Join with a suitable conjunction: "Only three seeds sprouted. Kagiso kept going."', m: 1, k: 'tick', memo: 'E.g. Only three seeds sprouted, but Kagiso kept going. / Although only three seeds sprouted, Kagiso kept going.' },
+      { n: '4.6', q: 'Give the antonym of: (a) patient (b) survive', m: 2, k: 'multi', a: [['(a)', 'impatient'], ['(b)', 'die|perish']] },
+      { n: '4.7', q: 'Punctuate correctly: "will you show me how asked mr dube"', m: 3, k: 'tick', memo: '"Will you show me how?" asked Mr Dube. (speech marks 1, question mark 1, capitals 1)' },
+      { n: '4.8', q: 'Rewrite in the passive voice: "The goats ate the seedling."', m: 2, k: 'tick', memo: 'The seedling was eaten by the goats.' },
+      { n: '4.9', q: 'What figure of speech is "the tar shimmered like water"?', m: 1, k: 'mc', opts: ['a simile', 'a metaphor', 'personification'], a: 0 },
+      { n: '4.10', q: 'Add a prefix to make the opposite: "Kagiso was ___happy when the seedling was trampled."', m: 1, k: 'txt', a: 'unhappy', alt: ['un'] }] },
+    { id: 'E', title: 'Part E: Writing', area: 'Writing and presenting', qs: [
+      { n: '5.1', q: 'Write a story (150 to 200 words) with the title "The day everything changed". Plan first: introduction, rising action, climax, resolution. Use paragraphs, dialogue and descriptive language.', m: 15, k: 'essay', rub: [['Content and creativity: interesting plot and characters', 5], ['Structure: clear beginning, climax and ending; paragraphs', 4], ['Language: varied sentences, descriptive words, dialogue', 3], ['Spelling and punctuation', 3]] },
+      { n: '5.2', q: 'Write a short newspaper report (80 to 100 words) about Kagiso\'s trees for the school newspaper. Include a headline, the 5 Ws (who, what, where, when, why) and a quote.', m: 10, k: 'essay', rub: [['Headline and report format', 2], ['Facts answer who, what, where, when, why', 4], ['Includes a correctly punctuated quote', 2], ['Spelling, punctuation and formal tone', 2]] }] }
+  ] };
+const CAM6_RUB = [['Content and purpose: ideas well developed for the task and reader', 8], ['Structure: logical organisation, paragraphs, cohesive devices', 6], ['Sentences and punctuation: varied, controlled, accurate', 6], ['Vocabulary and spelling: precise, ambitious, accurate', 5]];
+EXAM['cam:4:eng1'] = { title: 'English Stage 6: Paper 1 (Non-fiction)', theme: 'Exploring the deep ocean', mins: 60,
+  intro: 'Spend about 30 minutes on Section A (reading) and 30 minutes on Section B (writing). Pay attention to punctuation, spelling and handwriting.',
+  sections: [
+    { id: 'A', title: 'Section A: Reading', area: 'Reading',
+      text: 'Into the Midnight Zone\n\nBelow 1 000 metres, the ocean is utterly dark. Sunlight never reaches this "midnight zone", the temperature hovers just above freezing, and the pressure is crushing: more than 100 times the pressure at the surface. Yet, astonishingly, this hostile world is teeming with life.\n\nLiving lights\nAround three quarters of deep-sea animals can produce their own light, a process called bioluminescence. The anglerfish dangles a glowing lure in front of its enormous jaws; curious prey swim closer and are swallowed whole. Other animals use light to confuse predators or to find a mate.\n\nBuilt for the deep\nMany deep-sea creatures have soft, jelly-like bodies, which prevent them from being crushed. Food is scarce, so animals such as the gulper eel have huge mouths and stretchy stomachs, allowing them to eat almost anything that drifts past.\n\nExploring the unknown\nScientists explore the deep using remotely operated vehicles (ROVs): robots attached to ships by long cables. In 2020, researchers discovered a siphonophore, a string-like colony of tiny animals, measuring an estimated 45 metres, longer than a blue whale.\n\nWhy does it matter?\nIt is often said that we know more about the surface of the Moon than about our own ocean floor. Deep-sea discoveries have already led to new medicines, and the deep ocean stores vast amounts of carbon, helping to slow climate change. However, plans to mine the seabed for metals could damage habitats we have barely begun to understand. Surely, before we disturb the deep, we should learn to protect it.',
+      qs: [
+      { n: '1', q: 'Give two reasons why the midnight zone is a "hostile world".', m: 2, k: 'tick', memo: 'Any two: total darkness; near-freezing temperature; crushing pressure.' },
+      { n: '2', q: 'Find and copy one word from the first paragraph that shows the writer\'s surprise.', m: 1, k: 'txt', a: 'astonishingly' },
+      { n: '3', q: 'Explain what bioluminescence is, in your own words.', m: 1, k: 'tick', memo: 'When living things make their own light.' },
+      { n: '4', q: 'How does the anglerfish use light to catch food?', m: 2, k: 'tick', memo: 'It dangles a glowing lure (1); prey swim close and it swallows them (1).' },
+      { n: '5', q: 'Give two other uses of light by deep-sea animals.', m: 2, k: 'tick', memo: 'To confuse predators; to find a mate.' },
+      { n: '6', q: 'Why are huge mouths and stretchy stomachs useful in the deep sea?', m: 1, k: 'tick', memo: 'Food is scarce, so they can eat almost anything that drifts past.' },
+      { n: '7', q: 'What is an ROV?', m: 1, k: 'tick', memo: 'A remotely operated vehicle: a robot attached to a ship by a cable.' },
+      { n: '8', q: 'Why does the writer compare the siphonophore to a blue whale?', m: 1, k: 'tick', memo: 'To help the reader picture how incredibly long it is.' },
+      { n: '9', q: 'Which feature tells you the text is non-fiction? Give two.', m: 2, k: 'tick', memo: 'Any two: subheadings; facts and figures; technical vocabulary; explanations; real dates.' },
+      { n: '10', q: '"It is often said that we know more about the surface of the Moon than about our own ocean floor." What does this suggest about the deep ocean?', m: 1, k: 'tick', memo: 'It is largely unexplored / mostly unknown.' },
+      { n: '11', q: 'Give two reasons from the last paragraph why the deep ocean matters.', m: 2, k: 'tick', memo: 'New medicines; stores carbon / slows climate change.' },
+      { n: '12', q: 'The final paragraph is persuasive. Find one word or phrase that shows the writer\'s opinion and explain how it persuades.', m: 2, k: 'tick', memo: 'E.g. "Surely" / "we should" / "barely begun to understand" (1); it makes the reader feel the answer is obvious / involves the reader (1).' },
+      { n: '13', q: 'In the "Exploring the unknown" paragraph, why does the writer use a colon after "(ROVs)"?', m: 1, k: 'tick', memo: 'The colon introduces an explanation/definition of ROVs.' },
+      { n: '14', q: 'Summarise in no more than 40 words how deep-sea animals are adapted to their environment.', m: 3, k: 'tick', memo: 'Light production (1); soft jelly bodies against pressure (1); big mouths/stretchy stomachs for scarce food (1). Own words, within limit.' },
+      { n: '15', q: 'Do you agree that we should protect the deep before we disturb it? Give your view with one reason from the text.', m: 3, k: 'tick', memo: 'Clear view (1) supported by a reason from the text (1) and explained (1).' }] },
+    { id: 'B', title: 'Section B: Writing', area: 'Writing', qs: [
+      { n: '16', q: 'A company wants to start mining the seabed near your coast. Write a letter to the editor of a newspaper arguing for or against the plan. Use formal language, clear paragraphs, and persuasive techniques (facts, rhetorical questions, emotive language).', m: 25, k: 'essay', rub: CAM6_RUB }] }
+  ] };
+EXAM['cam:4:eng2'] = { title: 'English Stage 6: Paper 2 (Fiction)', theme: 'The lighthouse at Gull Point', mins: 60,
+  intro: 'Spend about 30 minutes on Section A (reading) and 30 minutes on Section B (writing). Pay attention to punctuation, spelling and handwriting.',
+  sections: [
+    { id: 'A', title: 'Section A: Reading', area: 'Reading',
+      text: 'The Keeper\'s Daughter\n\nThe storm arrived as the last ferry left the harbour. Within minutes, the sky over Gull Point had turned the colour of a bruise, and rain hammered against the lighthouse windows like a thousand impatient fingers.\n\nNell pressed her forehead to the cold glass. Her father had gone to the mainland that morning for a new lamp part. "Back by six," he had promised. It was now half past seven.\n\nBelow her, the great lamp flickered, coughed and went dark.\n\nFor a heartbeat, Nell could not breathe. Somewhere out in that black, churning water was the ferry, and without the light it would run straight onto the rocks. She had watched her father fix the lamp a hundred times, always from the doorway, always told, "Not yet, Nell. When you\'re older."\n\nShe was older now. Twelve and three-quarters.\n\nNell grabbed the torch, took the spiral stairs two at a time, and wrenched open the lamp-room door. The air smelled of oil and hot metal. Her hands were shaking so badly that she dropped the spanner, and it clattered across the floor like laughter. She picked it up, closed her eyes, and remembered: check the fuse, then the wick, then the shutter.\n\nThe fuse was blackened. She replaced it with the spare her father kept taped beneath the bench. Click. Nothing. She checked the wick, trimmed it as she had seen him do, and struck a match.\n\nLight exploded around her, golden and enormous, sweeping out across the sea. Far away, the ferry\'s horn sounded: one long, grateful note.\n\nAt midnight, a soaked figure stumbled through the door. Her father looked at the beam turning steadily above them, and then at Nell, and for a long moment said nothing at all.\n\n"Not bad," he said finally, his voice cracking. "Not bad at all, keeper."',
+      qs: [
+      { n: '1', q: 'Why was Nell alone in the lighthouse?', m: 1, k: 'tick', memo: 'Her father had gone to the mainland for a lamp part and had not returned (because of the storm).' },
+      { n: '2', q: '"the sky … had turned the colour of a bruise". What does this description suggest about the storm?', m: 2, k: 'tick', memo: 'Dark purple/black sky (1); the storm feels violent/threatening, like an injury (1).' },
+      { n: '3', q: 'Find a simile in paragraph 1 and explain its effect.', m: 2, k: 'tick', memo: '"like a thousand impatient fingers" (1); makes the rain sound loud, constant and urgent (1).' },
+      { n: '4', q: 'Why was the lamp going dark so serious?', m: 2, k: 'tick', memo: 'The ferry could not see the rocks (1) and could crash, putting people in danger (1).' },
+      { n: '5', q: '"She was older now. Twelve and three-quarters." Why does the writer put this in a separate, short paragraph?', m: 2, k: 'tick', memo: 'To emphasise Nell\'s decision / turning point (1); the short sentences build tension and show her determination (1).' },
+      { n: '6', q: 'Find two pieces of evidence that Nell was frightened.', m: 2, k: 'tick', memo: 'Any two: could not breathe; hands shaking; dropped the spanner; closed her eyes.' },
+      { n: '7', q: 'The spanner "clattered across the floor like laughter". Why might the writer compare the sound to laughter?', m: 2, k: 'tick', memo: 'It is as if the lighthouse is mocking her (1), increasing her doubt/fear (1).' },
+      { n: '8', q: 'List the three steps Nell remembered to fix the lamp.', m: 1, k: 'tick', memo: 'Check the fuse, then the wick, then the shutter.' },
+      { n: '9', q: 'What does the ferry\'s "one long, grateful note" tell you?', m: 1, k: 'tick', memo: 'The ferry was safe / the crew saw the light and were thankful.' },
+      { n: '10', q: 'Why does the father say nothing "for a long moment"?', m: 2, k: 'tick', memo: 'He is overwhelmed with emotion / pride / relief (1) and perhaps shocked she fixed it (1).' },
+      { n: '11', q: 'Explain the significance of the word "keeper" in the last line.', m: 2, k: 'tick', memo: 'He calls Nell a lighthouse keeper (1), showing he now sees her as grown-up and trusted / an equal (1).' },
+      { n: '12', q: 'How does the writer build tension in the middle of the story? Give two techniques with examples.', m: 4, k: 'tick', memo: 'Any two techniques with examples: short sentences ("Click. Nothing."); time references (half past seven); sensory detail; the lamp failing; her mistakes. Technique 1 + example 1, twice.' },
+      { n: '13', q: 'What do you think is the main theme of the story? Support your answer with evidence.', m: 2, k: 'tick', memo: 'A theme, e.g. courage / growing up / responsibility (1), with evidence from the story (1).' }] },
+    { id: 'B', title: 'Section B: Writing', area: 'Writing', qs: [
+      { n: '14', q: 'Write a story in which a character must act alone in an emergency. Build tension, show the character\'s feelings through their actions and use a satisfying ending. Include some dialogue.', m: 25, k: 'essay', rub: CAM6_RUB }] }
+  ] };
+Object.assign(EXGUIDE, {
+  'caps:4:eng': { 'Listening': ['Note key facts: numbers, names, dates, places', 'Answer after the second reading'], 'Speaking and reading aloud': ['Read a new passage fluently with expression', 'Prepare a 2 to 3 minute news-style talk with the 5 Ws and how'], 'Reading and viewing': ['Story elements: character, setting, plot, theme', 'Fact and opinion; ordering events', 'Character traits with evidence; how characters change', 'Word meanings in context; title and message'], 'Language structures and conventions': ['Parts of speech', 'Tenses, plurals, reported speech, passive voice', 'Conjunctions, antonyms and prefixes', 'Punctuating direct speech; figures of speech'], 'Writing and presenting': ['Narrative essay: plan, paragraphs, dialogue, climax', 'Newspaper report: headline, 5 Ws, quote, formal tone'] },
+  'cam:4:eng1': { 'Reading': ['Non-fiction features and the writer\'s purpose', 'Explaining technical words in your own words', 'Summarising within a word limit', 'Persuasive language and how it works', 'Punctuation for effect: colons, dashes, brackets'], 'Writing': ['Formal letters and balanced or one-sided arguments', 'Persuasive techniques: facts, rhetorical questions, emotive language', 'Paragraphing and cohesive devices (however, furthermore)'] },
+  'cam:4:eng2': { 'Reading': ['Imagery: simile, metaphor, personification and their effect', 'Inference from actions and dialogue', 'How writers build tension (short sentences, pacing, detail)', 'Structure: why a paragraph or sentence stands alone', 'Theme and significance of key words'], 'Writing': ['Narrative with tension and a clear resolution', 'Showing feelings through actions', 'Dialogue punctuation and varied sentence openings'] }
+});
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
