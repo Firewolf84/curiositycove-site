@@ -265,7 +265,7 @@ function sayOld(parts) {
       const u = new SpeechSynthesisUtterance(text);
       const v = voiceFor(lang);
       if (v) { u.voice = v; u.lang = v.lang; } else u.lang = lang === 'af' ? 'af-ZA' : 'en-ZA';
-      u.rate = lang === 'en' ? 0.92 : 0.8;
+      u.rate = (lang === 'en' ? 0.92 : 0.8) * ((typeof S !== 'undefined' && S && S.vrate) || 1);
       speechSynthesis.speak(u);
     }
   } catch (e) {}
@@ -6699,7 +6699,7 @@ const ASSESS = ['count','add','sub','pattern','shapes','numsym','neighbours','co
 function startAssess() { const g = P().grade || 0, seen = new Set(); const qs = assessIds(g).map(id => { let q, t = 0; do { q = G[id](0); } while (seen.has(sig(q)) && ++t < 20); seen.add(sig(q)); return { ...q, skill: id }; }); startQuiz({ id: 'assess', s: 'maths', t: assessName(g), ic: '📝' }, 'assess', qs); }
 function viewAssessIntro() {
   const p = P(), subs = paperSubjects(p), z = PAPER_SIZE[PH(p.grade)], last = s => (p.papers || []).filter(r => r.s === s && r.g === p.grade).pop();
-  return top('📝 ' + assessName(p.grade)) + `${examsFor(p).map(([k, E]) => { const l = ((p.exams || {})[k] || [])[0]; return `<button class="item card" data-act="ex-open" data-k="${k}" style="width:100%;text-align:left"><span class="ic">🧭</span><span class="t"><b>${esc(E.title)}</b><span>Full paper: ${exTotal(E)} marks, ${E.mins} minutes, with a memo${l ? `. Last: ${l.pct}%` : ''}</span></span></button>`; }).join('')}<div class="card">${(() => { const e = examFor(p, p.grade); return e ? `<h2>${e.real ? 'Your ' + esc(e.name) + ' year' : 'Practice for the ' + esc(e.name)}</h2><p style="margin-top:0">${e.real ? 'These papers follow the same kind of questions and timing, so the real exam feels familiar.' : `In ${esc(e.year)} you will write the ${esc(e.name)}. These practice papers build the same skills and question types at your level, so every year counts towards it.`}</p><p class="small mut">${esc(e.note)}</p>` : `<h2>${PHASE_END[p.grade] ? 'End of ' + phaseLabel(p.grade) + ' papers' : 'Term papers'}</h2>`; })()}<p class="mut" style="margin-bottom:0">One paper per subject for ${CUR[p.cur].grades[p.grade]}${PHASE_END[p.grade] ? ', covering ' + paperGrades(p.grade).map(i => CUR[p.cur].grades[i]).join(', ') : ''}. Each paper has multiple choice (A), short typed answers (B), sentence writing (C) and, from ${CUR[p.cur].grades[3]}, extended writing (D).${p.grade >= 6 ? ' Like real exams, the sections climb from recall (A) to routine working (B), explaining and applying (C) and extended answers (D).' : ''} ${(p.cur || 'caps') === 'caps' ? 'Results use CAPS levels 1–7.' : 'Results use Curiosity Cove practice levels.'}</p></div>
+  return top('📝 ' + assessName(p.grade)) + `<button class="btn alt" data-go="termCal">📅 Term calendar and pace</button>${examsFor(p).map(([k, E]) => { const l = ((p.exams || {})[k] || [])[0]; return `<button class="item card" data-act="ex-open" data-k="${k}" style="width:100%;text-align:left"><span class="ic">🧭</span><span class="t"><b>${esc(E.title)}</b><span>Full paper: ${exTotal(E)} marks, ${E.mins} minutes, with a memo${l ? `. Last: ${l.pct}%` : ''}</span></span></button>`; }).join('')}<div class="card">${(() => { const e = examFor(p, p.grade); return e ? `<h2>${e.real ? 'Your ' + esc(e.name) + ' year' : 'Practice for the ' + esc(e.name)}</h2><p style="margin-top:0">${e.real ? 'These papers follow the same kind of questions and timing, so the real exam feels familiar.' : `In ${esc(e.year)} you will write the ${esc(e.name)}. These practice papers build the same skills and question types at your level, so every year counts towards it.`}</p><p class="small mut">${esc(e.note)}</p>` : `<h2>${PHASE_END[p.grade] ? 'End of ' + phaseLabel(p.grade) + ' papers' : 'Term papers'}</h2>`; })()}<p class="mut" style="margin-bottom:0">One paper per subject for ${CUR[p.cur].grades[p.grade]}${PHASE_END[p.grade] ? ', covering ' + paperGrades(p.grade).map(i => CUR[p.cur].grades[i]).join(', ') : ''}. Each paper has multiple choice (A), short typed answers (B), sentence writing (C) and, from ${CUR[p.cur].grades[3]}, extended writing (D).${p.grade >= 6 ? ' Like real exams, the sections climb from recall (A) to routine working (B), explaining and applying (C) and extended answers (D).' : ''} ${(p.cur || 'caps') === 'caps' ? 'Results use CAPS levels 1–7.' : 'Results use Curiosity Cove practice levels.'}</p></div>
   ${subs.map(sj => { const r = last(sj.id); return `<button class="item card" data-act="paper" data-s="${sj.id}" style="display:flex;width:100%;text-align:left;gap:12px;align-items:center;min-height:68px"><span class="ic" style="font-size:28px">${sj.icon}</span><span class="t" style="flex:1"><b>${sName(sj.id)}${(() => { const e = examFor(p, p.grade); return e && e.core && e.core.includes(sj.id) ? ' <span class="stk" style="font-size:12px;font-weight:800;background:var(--sun);color:#3A2942;border-radius:6px;padding:1px 7px;margin-left:4px">Checkpoint subject</span>' : ''; })()}</b><span class="small mut">${z.A} multiple choice, ${sj.id === 'maths' ? 'calculations' : 'short answers'} and ${z.C} sentences</span></span><span class="small" style="font-weight:800">${r ? r.pct + '%, level ' + capsLevel(r.pct)[1] : 'Not taken'}</span><span>›</span></button>`; }).join('')}
   <p class="sec">Quick check</p><button class="item card" data-act="assess-go" style="display:flex;width:100%;text-align:left;gap:12px;align-items:center"><span class="ic" style="font-size:26px">⚡</span><span class="t"><b>Mixed quick check</b><span class="small mut">${assessDesc(p.grade)}, multiple choice only${(p.assess || []).length ? ' · last: ' + p.assess[p.assess.length - 1].pct + '%' : ''}</span></span><span>›</span></button>`;
 }
@@ -7476,7 +7476,7 @@ function viewParent() {
   <label class="choice" style="margin-top:6px;cursor:pointer"><input type="radio" name="s-mode" value="free" ${p.mode !== 'structured' ? 'checked' : ''} style="width:22px;height:22px"><span><b>🗺️ Unstructured (explore)</b><br><span class="small mut">The whole year's syllabus is open. Your child picks any lesson, in any order, in their own time.</span></span></label>
   <label class="choice" style="cursor:pointer"><input type="radio" name="s-mode" value="structured" ${p.mode === 'structured' ? 'checked' : ''} style="width:22px;height:22px"><span><b>🧭 Structured (guided path)</b><br><span class="small mut">Lessons follow the lesson plan, term by term. Each one unlocks when the one before it is completed.</span></span></label>
   <label class="row small" style="margin-top:14px"><input type="checkbox" id="s-sound" ${S.sound ? 'checked' : ''} style="width:24px;height:24px"> Sound effects</label>
-  <label class="row small" style="margin-top:8px"><input type="checkbox" id="s-voice" ${S.voice !== false ? 'checked' : ''} style="width:24px;height:24px"> Read aloud (voice for lessons and questions)</label><p class="small mut" style="margin:4px 0 0 32px">Every language is read by its own free, open-source voice, the same on iPads, Android, computers and Chromebooks: Kokoro (Apache 2.0) for English, Spanish, French, Portuguese and Mandarin, and Mimic 3 (CC BY-SA 4.0) for Afrikaans. A word is never read by another language's voice: if something has no recording yet, only a device voice for that same language may read it.</p>
+  <label class="row small" style="margin-top:8px"><input type="checkbox" id="s-voice" ${S.voice !== false ? 'checked' : ''} style="width:24px;height:24px"> Read aloud (voice for lessons and questions)</label><div class="row small" style="margin:8px 0 0 32px;gap:6px;flex-wrap:wrap;align-items:center">Voice speed: ${[[0.8, 'Slower'], [1, 'Normal'], [1.2, 'Faster']].map(([v, l]) => `<button class="chip${(S.vrate || 1) === v ? ' on' : ''}" data-act="vox-rate" data-v="${v}" style="${(S.vrate || 1) === v ? 'background:var(--sea);color:#fff' : ''}">${l}</button>`).join('')}</div><p class="small mut" style="margin:4px 0 0 32px">Every language is read by its own free, open-source voice, the same on iPads, Android, computers and Chromebooks: Kokoro (Apache 2.0) for English, Spanish, French, Portuguese and Mandarin, and Mimic 3 (CC BY-SA 4.0) for Afrikaans. A word is never read by another language's voice: if something has no recording yet, only a device voice for that same language may read it.</p>
   <button class="btn" data-act="s-save">Save settings</button>${afvBox()}</div>
   <button class="btn coral" data-act="planner">🗓️ Parent planner: week, term and year</button><button class="btn coral" data-act="subj-pick">✅ Choose subjects for each grade</button><button class="btn coral" data-act="plans">📚 Lesson plans for every subject</button><button class="btn coral" data-act="tn-list">🖨️ Printable teaching notes</button>
   <div class="card"><h3>Level finder</h3><p class="small mut" style="margin:4px 0 0">The same level (${ageOf(p.grade)}) in every curriculum:</p><table>${Object.values(CUR).map(x => `<tr><td>${x.flag} ${x.name}</td><td class="n">${x.grades[p.grade]}</td></tr>`).join('')}</table></div>
@@ -7928,7 +7928,7 @@ function voxTTS(text, lang, done) {
   if (!v && (lang !== 'en' || voices.length)) { if (VOX_MISS.length < 300) VOX_MISS.push(lang + ':' + text); return done(); }
   let fin = false; const end = () => { if (!fin) { fin = true; done(); } };
   try { const u = new SpeechSynthesisUtterance(text); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
-    u.rate = lang === 'en' ? 0.95 : 0.8; u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 1500 + text.length * 120); } catch (e) { end(); }
+    u.rate = (lang === 'en' ? 0.95 : 0.8) * (S.vrate || 1); u.onend = end; u.onerror = end; speechSynthesis.speak(u); setTimeout(end, 1500 + text.length * 120); } catch (e) { end(); }
 }
 function voxOne(text, lang, done) {
   if (lang !== 'en') { text = voxLT(text); if (!text) return done(); }
@@ -7937,7 +7937,7 @@ function voxOne(text, lang, done) {
   if (!VOX[h] || (lang === 'af' && typeof afvPrefer === 'function' && afvPrefer())) return alt();
   const my = voxSeq;
   voxLoad(h, buf => { if (my !== voxSeq) return; const c = voxCtxGet(); if (!buf || !c) return alt();
-    try { const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = () => { if (voxSrc === s) voxSrc = null; done(); }; s.start(0); voxSrc = s; } catch (e) { alt(); } });
+    try { const s = c.createBufferSource(); s.buffer = buf; try { s.playbackRate.value = S.vrate || 1; } catch (e) {} s.connect(c.destination); s.onended = () => { if (voxSrc === s) voxSrc = null; done(); }; s.start(0); voxSrc = s; } catch (e) { alt(); } });
 }
 /* voxSay('text') or voxSay([[text, lang], ...]); calls done() when finished (or straight away when voice is off) */
 function voxSay(parts, done) {
@@ -7952,6 +7952,7 @@ function voxSay(parts, done) {
 }
 const voxApplyClass = () => document.body.classList.toggle('novoice', !voxOn());
 voxApplyClass();
+EXT['vox-rate'] = b => { S.vrate = +b.dataset.v; save(); render(); if (voxOn()) voxSay('Read aloud is on.'); };
 EXT['vox-toggle'] = () => { S.voice = !voxOn(); save(); voxApplyClass(); if (!voxOn()) hush(); else voxSay('Read aloud is on.'); render(); };
 const voxBtn = () => `<button class="back" data-act="vox-toggle" aria-label="${voxOn() ? 'Turn read aloud off' : 'Turn read aloud on'}" title="Read aloud" style="margin-left:auto">${ico(voxOn() ? 'on' : 'off', 22)}</button>`;
 /* lines the app reads aloud for a lesson (used to build the recording list) */
@@ -11683,7 +11684,7 @@ XVIEWS.kidReport = () => { const k = S.profiles.find(x => x.id === ctx.pid) || s
   return withKid(k, () => { const st = kidStats(k), c = CUR[k.cur] || CUR.caps, sk = k.skills || {}, wr = k.written || {}, as = (k.assess || []).slice(-8).reverse(), pp = (k.papers || []).slice(-8).reverse();
     const topic = a => { const q = sk[a.id], w = wr[a.id], best = q ? q.best || 0 : 0; return `<tr><td>${a.ic} ${esc(a.t)}</td><td class="n" style="color:var(--sun)">${best ? starStr(best) : q && q.a ? '<span class="small mut">tried</span>' : '<span class="small mut">–</span>'}</td><td class="n small">${w ? '✍️ ' + w.best + '%' : ''}</td></tr>`; };
     return top('📄 Progress report', ctx.rb ? 'act:prof-rback' : 'family') + `<div class="printbrand"><img src="${CC_WORD}" alt="Curiosity Cove"></div><div class="card"><div class="row"><span style="font-size:44px">${k.av}</span><div style="flex:1"><h2>${esc(k.name)}</h2><span class="small mut">${c.full} · ${c.grades[k.grade]}</span><br><span class="small mut">Report date: ${zaDate(Date.now(), { day: 'numeric', month: 'long', year: 'numeric' })}</span></div></div>
-    <div class="bar" style="margin-top:14px;height:14px"><i style="width:${st.pct}%"></i></div><p class="small" style="margin:4px 0 0"><b>${st.done} of ${st.all}</b> of this year's lessons done (${st.pct}%)</p>
+    <div class="bar" style="margin-top:14px;height:14px"><i style="width:${st.pct}%"></i></div><p class="small" style="margin:4px 0 0"><b>${st.done} of ${st.all}</b> of this year's lessons done (${st.pct}%)</p>${weekHtml(k)}
     <div class="row" style="margin-top:12px;justify-content:space-around;text-align:center;align-items:flex-start;gap:6px">${kpi(Math.round(k.minutes || 0), 'minutes learning')}${kpi(k.stars || 0, 'stars')}${kpi(as.length ? as[0].pct + '%' : '–', 'last quick check')}${kpi(pp.length, 'papers written')}</div></div>
     <div class="card"><h3>Last 14 days</h3>${dayBars(st.days, 'Activities each day for the last 14 days')}<p class="small mut" style="margin:6px 0 0;text-align:center">${st.act14} of 14 days active · ${st.days.reduce((x, o) => x + o.n, 0)} activities${st.hasMin ? ' · ' + Math.round(st.m14) + ' minutes' : ''}</p></div>
     <div class="card"><h3>Subjects</h3><table><tr><th>Subject</th><th class="n">Done</th><th class="n">Right</th><th class="n">Written</th></tr>${st.rows.map(r => `<tr><td>${r.s.icon} ${esc(r.name)}</td><td class="n">${r.done}/${r.total}</td><td class="n">${r.tried ? r.m + '%' : '–'}</td><td class="n">${r.w !== null ? r.w + '%' : '–'}</td></tr>`).join('')}</table><p class="small mut" style="margin:8px 0 0">"Right" is the share of quiz answers right first time. "Written" is the average mark for written answers; the app marks key points, so read these with your child.</p></div>
@@ -12400,7 +12401,7 @@ function afvAlt(text, lang, h, done) {
   pr.then(buf => {
     if (my !== voxSeq) return;
     const c = voxCtxGet(); if (!buf || !c) return voxTTS(text, lang, done);
-    try { const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination); s.onended = () => { if (voxSrc === s) voxSrc = null; done(); }; s.start(0); voxSrc = s; } catch (e) { voxTTS(text, lang, done); }
+    try { const s = c.createBufferSource(); s.buffer = buf; try { s.playbackRate.value = S.vrate || 1; } catch (e) {} s.connect(c.destination); s.onended = () => { if (voxSrc === s) voxSrc = null; done(); }; s.start(0); voxSrc = s; } catch (e) { voxTTS(text, lang, done); }
   });
   return true;
 }
@@ -13473,7 +13474,8 @@ EXT['ex-done'] = () => { const E = EXAM[ctx.ek], areas = {}; let got = 0, max = 
   E.sections.forEach(s => s.qs.forEach(q => { const g = exAuto(q, ctx.ans[q.n]) + (ctx.gm[q.n] || 0); got += g; max += q.m; const a = areas[s.area] || (areas[s.area] = [0, 0]); a[0] += g; a[1] += q.m; }));
   Object.values(areas).forEach(a => { a[0] = Math.round(a[0] * 10) / 10; }); got = Math.round(got * 10) / 10;
   const p = P(), pct = Math.round(got / max * 100), rec = { d: Date.now(), got, max, pct, areas };
-  p.exams = p.exams || {}; (p.exams[ctx.ek] = p.exams[ctx.ek] || []).unshift(rec); p.exams[ctx.ek] = p.exams[ctx.ek].slice(0, 10); save();
+  p.exams = p.exams || {}; (p.exams[ctx.ek] = p.exams[ctx.ek] || []).unshift(rec); p.exams[ctx.ek] = p.exams[ctx.ek].slice(0, 10);
+  { const mins = Math.min(240, (Date.now() - (ctx.t0 || Date.now())) / 60000); p.minutes = (p.minutes || 0) + mins; logDay(p, mins, 1); p.history = p.history || []; p.history.unshift({ t: Date.now(), name: '🧭 ' + E.title, score: pct + '%', s: (x => ({ nst: 'sci' })[x] || x)(ctx.ek.split(':')[2].replace(/\d+$/, '')) }); p.history = p.history.slice(0, 200); } save();
   go('exResult', { ek: ctx.ek, result: rec }); window.scrollTo(0, 0); };
 /* v71: Cambridge Primary Stage 5 Mathematics, Paper 1 (no calculator) and Paper 2 (calculator), 40 marks and 45 minutes each */
 Object.assign(EXD, {
@@ -13905,6 +13907,35 @@ document.addEventListener('change', e => { const el = e.target; if (!el || !el.m
   rd.readAsDataURL(f); });
 EXT['art-del'] = b => { const l = artGet(); l.splice(+b.dataset.i, 1); artPut(l); render(); };
 XVIEWS.artGallery = () => top('🖼️ My art gallery', 'draw') + `<div class="card"><p style="margin-top:0">Photos of the real artworks you made in Art Studio. They stay on this device.</p>${artStrip(99, true) || '<p class="mut">No photos yet. Finish an Art Studio lesson and add a photo of your artwork.</p>'}</div>`;
+/* v80: weekly summary for grown-ups: minutes this week vs last week, lessons per subject, papers written, and the subject that needs attention */
+const weekHtml = k => { const now = Date.now(), sumM = (a, b) => { let m = 0, n = 0; for (let i = a; i < b; i++) { const d = (k.days || {})[dayKey(now - i * 864e5)]; if (d) { m += d.m || 0; n += d.n || 0; } } return [m, n]; };
+  const [tm, tn] = sumM(0, 7), [lm] = sumM(7, 14), since = now - 7 * 864e5, subj = {};
+  (k.history || []).filter(h => h.t >= since && h.s).forEach(h => { subj[h.s] = (subj[h.s] || 0) + 1; });
+  const shown = SUBJ.filter(s => subjShown(s, k) && !s.bonus && actsFor(s.id, k.grade).length).map(s => s.id), quiet = shown.filter(s => !subj[s]);
+  const ex = Object.keys(k.exams || {}).map(key => [key, (k.exams[key] || [])[0]]).filter(x => x[1] && x[1].d >= since);
+  return `<div style="margin:14px 0 4px"><b>This week</b> <span class="small mut">(last 7 days)</span></div>
+  <p class="small" style="margin:2px 0"><b>${Math.round(tm)} minutes</b> and ${tn} activities${lm || tm ? ` (${tm >= lm ? '▲' : '▼'} from ${Math.round(lm)} minutes the week before)` : ''}.${tm < 100 ? ' About 20 minutes a day, five days a week, is a good target.' : ''}</p>
+  ${Object.keys(subj).length ? `<p class="small" style="margin:2px 0">Lessons by subject: ${Object.keys(subj).sort((a, b) => subj[b] - subj[a]).map(s => `${esc(sName(s))} ${subj[s]}`).join(', ')}</p>` : ''}
+  ${ex.length ? `<p class="small" style="margin:2px 0">Papers written: ${ex.map(([key, r]) => `${esc((EXAM[key] || {}).title || key)} ${r.pct}%`).join('; ')}</p>` : ''}
+  ${quiet.length && quiet.length < shown.length ? `<p class="small" style="margin:2px 0">Not touched this week: ${quiet.map(s => esc(sName(s))).join(', ')}.</p>` : ''}`; };
+/* v80: term calendar: term dates (official 2027 public-school dates for CAPS, a three-term default for Cambridge, both editable), where you are now, weeks left, exam weeks and the weekly lesson pace needed */
+const TERM_DEF = { caps: [['2027-01-13', '2027-03-19'], ['2027-04-06', '2027-06-25'], ['2027-07-20', '2027-10-01'], ['2027-10-11', '2027-12-08']], cam: [['2027-01-13', '2027-04-01'], ['2027-04-19', '2027-07-09'], ['2027-08-30', '2027-12-03']] };
+const termsFor = cur => { const c = cur === 'cam' ? 'cam' : 'caps'; return (S.terms && S.terms[c]) || TERM_DEF[c]; };
+const tDate = s => new Date(s + 'T00:00:00');
+const tWeeks = (a, b) => Math.max(0, Math.ceil((tDate(b) - tDate(a)) / (7 * 864e5)));
+XVIEWS.termCal = () => { const p = P(), c = p.cur === 'cam' ? 'cam' : 'caps', T = termsFor(c), now = Date.now(), st = kidStats(p);
+  let cur = -1; T.forEach(([a, b], i) => { if (now >= tDate(a) && now <= +tDate(b) + 864e5) cur = i; });
+  const nextI = T.findIndex(([a]) => tDate(a) > now), left = T.reduce((w, [a, b]) => { const s = Math.max(now, +tDate(a)), e = +tDate(b); return w + (e > s ? Math.ceil((e - s) / (7 * 864e5)) : 0); }, 0), todo = Math.max(0, st.all - st.done), pace = left ? Math.ceil(todo / left) : todo;
+  const exam = i => c === 'caps' ? (i === 1 ? 'Mid-year exams in the last 2 weeks' : i === 3 ? 'Year-end exams in the last 3 weeks' : 'Term tests near the end') : (i === T.length - 1 ? 'End-of-year Progression Tests near the end' : 'Check-up test near the end');
+  return top('📅 Term calendar', 'assess') + `<div class="card"><h2 style="margin-top:0">${cur >= 0 ? `Term ${cur + 1}, week ${Math.floor((now - tDate(T[cur][0])) / (7 * 864e5)) + 1} of ${tWeeks(T[cur][0], T[cur][1])}` : nextI >= 0 ? `Holiday: Term ${nextI + 1} starts ${zaDate(+tDate(T[nextI][0]), { day: 'numeric', month: 'long' })}` : 'The school year is finished'}</h2>
+  <p style="margin:4px 0"><b>${todo}</b> lessons left this year and <b>${left}</b> school weeks left${left ? `: about <b>${pace} lesson${pace === 1 ? '' : 's'} a week</b> keeps you on track` : ''}.</p></div>
+  ${T.map(([a, b], i) => `<div class="card" style="${i === cur ? 'border:2px solid var(--sea)' : ''}"><div class="row" style="justify-content:space-between"><b>Term ${i + 1}</b><span class="small mut">${tWeeks(a, b)} weeks</span></div>
+    <div class="row small" style="gap:8px;margin:6px 0;flex-wrap:wrap"><label>Starts <input type="date" class="tc-in" data-i="${i}" data-e="0" value="${a}" style="font-size:15px;padding:4px"></label><label>Ends <input type="date" class="tc-in" data-i="${i}" data-e="1" value="${b}" style="font-size:15px;padding:4px"></label></div>
+    <p class="small mut" style="margin:0">${exam(i)}.</p></div>`).join('')}
+  <button class="btn" data-act="tc-save">Save dates</button><button class="btn alt" data-act="tc-reset">Use the default dates</button>
+  <p class="small mut">${c === 'caps' ? 'Default dates are the official 2027 public-school calendar. Homeschoolers can change them to suit your family.' : 'Default dates are a typical three-term year. Change them to match your own plan.'}</p>`; };
+EXT['tc-save'] = () => { const c = P().cur === 'cam' ? 'cam' : 'caps', T = termsFor(c).map(x => x.slice()); document.querySelectorAll('.tc-in').forEach(el => { if (el.value) T[+el.dataset.i][+el.dataset.e] = el.value; }); S.terms = S.terms || {}; S.terms[c] = T; save(); toast('Term dates saved'); render(); };
+EXT['tc-reset'] = () => { const c = P().cur === 'cam' ? 'cam' : 'caps'; if (S.terms) delete S.terms[c]; save(); render(); };
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();

@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-04 (v80): Trial-account ideas, part 1. Voice speed (Slower / Normal / Faster, S.vrate) in grown-up settings, applied to device voices and recorded voices. Weekly summary in the progress report (minutes vs last week, lessons by subject, papers written, subjects not touched). Term calendar (termCal; official 2027 public-school dates for CAPS, a three-term default for Cambridge, editable in S.terms; current week, weeks left, lessons-per-week pace, exam weeks), linked from Practice papers. Finished full papers now count towards minutes, the day log and history.
+
 - 2026-12-04 (v79): Hands-on Art Studio. Every paint-along and make-along ends with "Show your grown-up": a checklist, a reflection prompt and a photo of the real artwork saved to a private on-device art gallery (artGallery screen, linked from the drawing pad). New MAKE(id, g, title, icon, needs, steps[h,t,check,emoji], bank, alt, mistake, checks) helper; Grade 4 / Stage 5 gets clay (pinch-pot creature), collage (torn-paper landscape), printmaking (string and foam stamps) and observational drawing (shading). Insert MAKE lessons before the Grade 6 LC block (MORE is read at load). Removed a South Africa mention from the shared arts 'real life' note.
 
 - 2026-12-04 (v77–v78): Grade 4 Natural Sciences and Technology (50 marks, incl. rocket design task) and Social Sciences (History 40 + Geography 40) year-end papers. Every paper now has a printable "What's in the test" study guide (EXGUIDE: marks per area, question types, topics to revise as tick boxes, test-day tips). Grade 4 / Stage 5 now has 12 full papers.
