@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-04 (v73): Cambridge Primary Stage 5 English Paper 1 (Non-fiction: sea turtles report + persuasive leaflet) and Paper 2 (Fiction: original story "The Cloud Kite" + story writing), 50 marks and 1 hour each like the Progression Tests (reading 25, writing 25 marked with a four-part rubric).
+
 - 2026-12-04 (v72): CAPS Grade 4 English Home Language year-end paper (100 marks): listening test read twice by Miss Emma (10), reading aloud and prepared talk with grown-up rubrics (20), comprehension of an original story (25), language (20), story and friendly letter with rubrics (25). Engine: section passages, listening sections, rubric and essay kinds, rubric marking per criterion, passages and rubrics in the printed paper and memo.
 
 - 2026-12-04 (v71): Cambridge Primary Stage 5 Mathematics Paper 1 (no calculator) and Paper 2 (calculator), 40 marks and 45 minutes each like the Cambridge Progression Tests; strands Number 24, Geometry and Measure 10, Statistics and Probability 6 per paper. Engine: multiple-choice buttons, negative numbers, coordinates, calculator note.
