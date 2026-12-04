@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-04 (v84): Grade 4 NS&Tech: 6 new lessons to complete the CAPS ATP: plant parts, animal shelters, solids/liquids/gases, food chains, the Moon, rocket systems.
+
 - 2026-12-04 (v83): Grade 4 English HL (also shown to Cambridge Stage 5): 12 new lessons: pronouns, tenses, adverbs, conjunctions, sentence types and punctuation, comparing adjectives, synonyms/antonyms/prefixes/suffixes, similes/metaphors/idioms, poetry, friendly letters, paragraphs, dictionary skills.
 - 2026-12-04 (v82): Grade 4 Maths filled to the CAPS ATP: 12 new lessons (4-digit addition and subtraction, odd/even, multiples and factors, comparing and adding fractions, 2-D shapes, position on a grid, transformations, length, capacity, area, temperature, collecting data, calendars and elapsed time). 20 CAPS lessons that mention South Africa or rand were added to CAPS_ONLY_IDS so Cambridge families no longer see them.
 
