@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-04 (v85): Cambridge Stage 5 Science: light (shadows and reflection) and the particle model, both assessed in the Stage 5 papers.
+
 - 2026-12-04 (v84): Grade 4 NS&Tech: 6 new lessons to complete the CAPS ATP: plant parts, animal shelters, solids/liquids/gases, food chains, the Moon, rocket systems.
 
 - 2026-12-04 (v83): Grade 4 English HL (also shown to Cambridge Stage 5): 12 new lessons: pronouns, tenses, adverbs, conjunctions, sentence types and punctuation, comparing adjectives, synonyms/antonyms/prefixes/suffixes, similes/metaphors/idioms, poetry, friendly letters, paragraphs, dictionary skills.
