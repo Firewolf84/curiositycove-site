@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-04 (v86–v87): Grade 5 CAPS Maths (100) and English HL (100) year-end papers; Cambridge Stage 6 (Primary Checkpoint year) Maths papers 1 and 2 (45 min, 40 marks) and English papers 1 and 2 (1 hour, 50 marks), with study guides.
+
 - 2026-12-04 (v85): Cambridge Stage 5 Science: light (shadows and reflection) and the particle model, both assessed in the Stage 5 papers.
 
 - 2026-12-04 (v84): Grade 4 NS&Tech: 6 new lessons to complete the CAPS ATP: plant parts, animal shelters, solids/liquids/gases, food chains, the Moon, rocket systems.
