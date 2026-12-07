@@ -95,6 +95,9 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-07 (v92): Hemisphere from location: hemi() uses S.hemi if set, otherwise the device time zone (HEMI_S list), otherwise the curriculum. Content can carry ⟦southern text¦northern text⟧ tokens, resolved in esc(). Grown-up settings: Seasons and weather (Automatic / Southern / Northern). Cambridge Stage 5 seasons lesson now uses hemispheres (and tells the child which one they live in); Cambridge time-zones lesson no longer mentions South Africa (uses Nairobi).
+- 2026-12-07 (v90–v91): Grade 6 CAPS Maths and English HL year-end examinations (100 each); Cambridge Stage 7 Maths papers 1 and 2 (1 hour, 50 marks) and English papers 1 and 2 (1 hour 10 minutes, 50 marks), with study guides.
+
 - 2026-12-04 (v88–v89): Cambridge Stage 6 Science papers 1 and 2 (35 min, 40 marks, Checkpoint style). Grade 5 CAPS Afrikaans FAL (100), Life Skills (100), NS&Tech (50) and Social Sciences (80) year-end papers, all with study guides. Grade 5 / Stage 6 now has all 12 papers. Fixed the history subject for NS&Tech papers (nst → ns).
 
 - 2026-12-04 (v86–v87): Grade 5 CAPS Maths (100) and English HL (100) year-end papers; Cambridge Stage 6 (Primary Checkpoint year) Maths papers 1 and 2 (45 min, 40 marks) and English papers 1 and 2 (1 hour, 50 marks), with study guides.

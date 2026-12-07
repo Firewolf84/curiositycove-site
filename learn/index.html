@@ -225,7 +225,12 @@ const app = $('#app');
 const rint = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HEMI_S = /^(Australia|Antarctica)\/|^Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Apia|Noumea|Efate|Port_Moresby|Guadalcanal|Rarotonga|Tahiti)|^America\/(Argentina|Sao_Paulo|Santiago|Montevideo|Asuncion|La_Paz|Lima|Bahia|Recife|Fortaleza|Belem|Maceio|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Punta_Arenas|Noronha|Araguaina|Santarem)|^Africa\/(Johannesburg|Maputo|Harare|Lusaka|Gaborone|Windhoek|Maseru|Mbabane|Blantyre|Lubumbashi|Luanda|Dar_es_Salaam|Kinshasa|Kigali|Bujumbura)|^Indian\/(Mauritius|Reunion|Antananarivo|Mayotte|Comoro)|^Atlantic\/(St_Helena|South_Georgia|Stanley)|^Asia\/(Jakarta|Makassar|Jayapura|Dili)/;
+const hemiTz = () => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } };
+const hemiAuto = () => { const tz = hemiTz(); if (tz) return HEMI_S.test(tz) ? 'S' : 'N'; try { return ['caps', 'aus', 'nz'].indexOf(P().cur) >= 0 ? 'S' : 'N'; } catch (e) { return 'S'; } };
+const hemi = () => { try { if (S && (S.hemi === 'N' || S.hemi === 'S')) return S.hemi; } catch (e) {} return hemiAuto(); };
+const hemiT = s => s.indexOf('⟦') < 0 ? s : s.replace(/⟦([^¦⟧]*)¦([^⟧]*)⟧/g, (m, a, b) => hemi() === 'S' ? a : b);
+const esc = s => hemiT(String(s)).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- storage ---------- */
 const KEY = 'curiositycove_v1';
@@ -2657,10 +2662,10 @@ LS('cam5_mixed', 'maths', 3, 'Fractions, decimals and percentages', 'Mixed numbe
   ['9/4 as a mixed number is…|2 1/4|1 5/4|4 1/2', '3 1/2 as an improper fraction is…|7/2|5/2|6/2', '10/5 = …|2|5|1 5/5', '1 2/5 = …|7/5|3/5|12/5', 'Which is bigger?|5/2|2|1 1/2', '6/6 = …|1|6|0', '13/10 as a mixed number is…|1 3/10|13 1/10|3 1/10'],
   'Use pizzas cut into quarters. 7 quarter slices fill one whole pizza (4 slices) with 3 slices left over, so 7/4 = 1 3/4.', 'Forgetting to add the numerator when changing a mixed number to an improper fraction.', 'fracbar', { a: 3, b: 4 }, 'Make different fractions. Can you make one that is a whole?');
 LS('cam5_tzones', 'maths', 3, 'Time', 'Time zones', '🌐', [
-  ['Why are there time zones?', 'The Earth spins, so when it is day in South Africa it is night in other places. The world is divided into **time zones** so that midday happens when the Sun is high.', 'Time zones exist because…|the Earth spins and the Sun lights different places|clocks are different|countries choose any time'],
-  ['Ahead and behind', 'Places to the **east** are usually **ahead** (later). Places to the **west** are usually **behind** (earlier). London is 2 hours behind South Africa in the northern winter and 1 hour behind in the northern summer (late March to late October).', 'If it is 12:00 in Johannesburg and London is 2 hours behind, London\'s time is…|10:00|14:00|12:00', ['It is **15:00** in Johannesburg. Dubai is **2 hours ahead**. What time is it in Dubai?', ['Ahead means later, so add.', '15:00 + 2 hours.'], '17:00']],
-  ['Crossing midnight', 'If you add hours and pass 24:00, start again from 00:00 and the date moves to the next day.', 'It is 23:00 in South Africa. A city 3 hours ahead shows…|02:00 the next day|26:00|20:00']],
-  ['A place 3 hours ahead of 09:00 is at…|12:00|06:00|09:03', 'A place 5 hours behind 14:00 is at…|09:00|19:00|05:00', 'Places to the east are usually…|ahead|behind|the same', 'When it is morning in South Africa, it may be night in…|parts of America|Johannesburg|Pretoria', 'Tokyo is 7 hours ahead of South Africa. 10:00 in South Africa is ___ in Tokyo.|17:00|03:00|10:07', 'Time zones are mostly measured in…|whole hours|seconds|days', 'Going 2 hours behind 01:00 gives…|23:00 the day before|−1:00|03:00'],
+  ['Why are there time zones?', 'The Earth spins, so when it is day where you live, it is night on the other side of the world. The world is divided into **time zones** so that midday happens when the Sun is high.', 'Time zones exist because…|the Earth spins and the Sun lights different places|clocks are different|countries choose any time'],
+  ['Ahead and behind', 'Places to the **east** are usually **ahead** (later). Places to the **west** are usually **behind** (earlier). London is 3 hours behind Nairobi (Kenya) in the northern winter and 2 hours behind in the northern summer (late March to late October).', 'If it is 12:00 in Nairobi and London is 3 hours behind, London\'s time is…|09:00|15:00|12:00', ['It is **15:00** in Nairobi. Dubai is **1 hour ahead**. What time is it in Dubai?', ['Ahead means later, so add.', '15:00 + 1 hour.'], '16:00']],
+  ['Crossing midnight', 'If you add hours and pass 24:00, start again from 00:00 and the date moves to the next day.', 'It is 23:00 in Nairobi. A city 3 hours ahead shows…|02:00 the next day|26:00|20:00']],
+  ['A place 3 hours ahead of 09:00 is at…|12:00|06:00|09:03', 'A place 5 hours behind 14:00 is at…|09:00|19:00|05:00', 'Places to the east are usually…|ahead|behind|the same', 'When it is morning in Africa, it may be night in…|parts of America|Kenya|Egypt', 'Tokyo is 6 hours ahead of Nairobi. 10:00 in Nairobi is ___ in Tokyo.|16:00|04:00|10:06', 'Time zones are mostly measured in…|whole hours|seconds|days', 'Going 2 hours behind 01:00 gives…|23:00 the day before|−1:00|03:00'],
   'Imagine the Sun as a torch shining on a spinning ball. The side facing the torch has daytime. As the ball turns, places to the east get the light first, so their clocks are ahead.', 'Adding when you should subtract. Ahead means add hours; behind means subtract.');
 LS('cam5_tri', 'maths', 3, 'Geometry', 'Types of triangles', '🔺', [
   ['Three sides, three angles', 'Every triangle has **3 sides** and **3 angles**. We sort triangles by their sides.', 'A triangle always has…|3 sides|4 sides|5 sides'],
@@ -2935,7 +2940,7 @@ SC('c5s_magnet', 3, 'Physics', 'Magnets', '🧲', [
 SC('c5s_seasons', 3, 'Earth and Space', 'Earth\'s orbit, seasons and moons', '🌍', [
   ['Orbiting the Sun', 'The Earth **orbits** (travels around) the Sun once every **year** (about 365 days), following a path called an **orbit**.', 'How long does the Earth take to orbit the Sun?|about 365 days|24 hours|one month'],
   ['Why we have seasons', 'The Earth\'s axis is **tilted**. When our half of the Earth is **tilted towards the Sun**, we get **summer**: longer days and more direct sunlight. When tilted away, we get **winter**.', 'Seasons are caused by…|the tilt of the Earth\'s axis|the Earth getting closer to the Sun|the Moon'],
-  ['Opposite seasons', 'When it is **summer in South Africa** (December), it is **winter in Europe**, because the southern half is tilted towards the Sun.', 'In December it is summer in South Africa and ___ in the UK.|winter|summer|spring', ['What is a moon?', ['It is a natural object.', 'It orbits a planet, not the Sun directly.'], 'A natural satellite that orbits a planet']]],
+  ['Opposite seasons', 'In December it is **summer in the Southern Hemisphere** (for example Australia, Argentina and southern Africa) and **winter in the Northern Hemisphere** (Europe, North America and most of Asia), because the southern half is tilted towards the Sun. In June it is the other way round.\n⟦You live in the Southern Hemisphere, so your summer is around December and your winter around June.¦You live in the Northern Hemisphere, so your summer is around June to August and your winter around December.⟧', 'In December it is summer in Australia and ___ in the UK.|winter|summer|spring', ['What is a moon?', ['It is a natural object.', 'It orbits a planet, not the Sun directly.'], 'A natural satellite that orbits a planet']]],
   ['A satellite is an object that…|orbits a larger object|makes light|is a star', 'Our Moon orbits the…|Earth|Sun only|Mars', 'In summer, days are…|longer|shorter|the same as winter', 'The Earth\'s axis is…|tilted|straight up and down|bent', 'Which planet has many moons?|Jupiter|Mercury|Venus', 'One orbit of the Earth around the Sun is a…|year|day|month', 'Artificial satellites are used for…|TV, weather and GPS|growing food|making rain'],
   'Use a torch as the Sun and tilt a ball (Earth) slightly. Walk it around the torch, keeping the tilt pointing the same way. See how first the bottom half, then the top half, leans towards the light.', 'Thinking summer happens because the Earth is closer to the Sun. It is because of the tilt.');
 SC('c5s_enquiry', 3, 'Thinking and working scientifically', 'Fair tests and variables', '🔬', [
@@ -7704,7 +7709,7 @@ function viewParent() {
   <label class="choice" style="margin-top:6px;cursor:pointer"><input type="radio" name="s-mode" value="free" ${p.mode !== 'structured' ? 'checked' : ''} style="width:22px;height:22px"><span><b>🗺️ Unstructured (explore)</b><br><span class="small mut">The whole year's syllabus is open. Your child picks any lesson, in any order, in their own time.</span></span></label>
   <label class="choice" style="cursor:pointer"><input type="radio" name="s-mode" value="structured" ${p.mode === 'structured' ? 'checked' : ''} style="width:22px;height:22px"><span><b>🧭 Structured (guided path)</b><br><span class="small mut">Lessons follow the lesson plan, term by term. Each one unlocks when the one before it is completed.</span></span></label>
   <label class="row small" style="margin-top:14px"><input type="checkbox" id="s-sound" ${S.sound ? 'checked' : ''} style="width:24px;height:24px"> Sound effects</label>
-  <label class="row small" style="margin-top:8px"><input type="checkbox" id="s-voice" ${S.voice !== false ? 'checked' : ''} style="width:24px;height:24px"> Read aloud (voice for lessons and questions)</label><div class="row small" style="margin:8px 0 0 32px;gap:6px;flex-wrap:wrap;align-items:center">Voice speed: ${[[0.8, 'Slower'], [1, 'Normal'], [1.2, 'Faster']].map(([v, l]) => `<button class="chip${(S.vrate || 1) === v ? ' on' : ''}" data-act="vox-rate" data-v="${v}" style="${(S.vrate || 1) === v ? 'background:var(--sea);color:#fff' : ''}">${l}</button>`).join('')}</div><p class="small mut" style="margin:4px 0 0 32px">Every language is read by its own free, open-source voice, the same on iPads, Android, computers and Chromebooks: Kokoro (Apache 2.0) for English, Spanish, French, Portuguese and Mandarin, and Mimic 3 (CC BY-SA 4.0) for Afrikaans. A word is never read by another language's voice: if something has no recording yet, only a device voice for that same language may read it.</p>
+  <label class="row small" style="margin-top:8px"><input type="checkbox" id="s-voice" ${S.voice !== false ? 'checked' : ''} style="width:24px;height:24px"> Read aloud (voice for lessons and questions)</label><div class="row small" style="margin:10px 0 0 0;gap:6px;flex-wrap:wrap;align-items:center">Seasons and weather: ${[['', 'Automatic'], ['S', 'Southern Hemisphere'], ['N', 'Northern Hemisphere']].map(([v, l]) => `<button class="chip" data-act="hemi-set" data-v="${v}" style="${(S.hemi || '') === v ? 'background:var(--sea);color:#fff' : ''}">${l}</button>`).join('')}<span class="mut" style="flex-basis:100%">${S.hemi ? 'Set by you.' : `Automatic uses this device's time zone${hemiTz() ? ' (' + esc(hemiTz()) + ')' : ''}: ${hemiAuto() === 'S' ? 'Southern' : 'Northern'} Hemisphere.`} Lessons about seasons use this.</span></div><div class="row small" style="margin:8px 0 0 32px;gap:6px;flex-wrap:wrap;align-items:center">Voice speed: ${[[0.8, 'Slower'], [1, 'Normal'], [1.2, 'Faster']].map(([v, l]) => `<button class="chip${(S.vrate || 1) === v ? ' on' : ''}" data-act="vox-rate" data-v="${v}" style="${(S.vrate || 1) === v ? 'background:var(--sea);color:#fff' : ''}">${l}</button>`).join('')}</div><p class="small mut" style="margin:4px 0 0 32px">Every language is read by its own free, open-source voice, the same on iPads, Android, computers and Chromebooks: Kokoro (Apache 2.0) for English, Spanish, French, Portuguese and Mandarin, and Mimic 3 (CC BY-SA 4.0) for Afrikaans. A word is never read by another language's voice: if something has no recording yet, only a device voice for that same language may read it.</p>
   <button class="btn" data-act="s-save">Save settings</button>${afvBox()}</div>
   <button class="btn coral" data-act="planner">🗓️ Parent planner: week, term and year</button><button class="btn coral" data-act="subj-pick">✅ Choose subjects for each grade</button><button class="btn coral" data-act="plans">📚 Lesson plans for every subject</button><button class="btn coral" data-act="tn-list">🖨️ Printable teaching notes</button>
   <div class="card"><h3>Level finder</h3><p class="small mut" style="margin:4px 0 0">The same level (${ageOf(p.grade)}) in every curriculum:</p><table>${Object.values(CUR).map(x => `<tr><td>${x.flag} ${x.name}</td><td class="n">${x.grades[p.grade]}</td></tr>`).join('')}</table></div>
@@ -8181,6 +8186,7 @@ function voxSay(parts, done) {
 }
 const voxApplyClass = () => document.body.classList.toggle('novoice', !voxOn());
 voxApplyClass();
+EXT['hemi-set'] = b => { S.hemi = b.dataset.v || ''; save(); render(); };
 EXT['vox-rate'] = b => { S.vrate = +b.dataset.v; save(); render(); if (voxOn()) voxSay('Read aloud is on.'); };
 EXT['vox-toggle'] = () => { S.voice = !voxOn(); save(); voxApplyClass(); if (!voxOn()) hush(); else voxSay('Read aloud is on.'); render(); };
 const voxBtn = () => `<button class="back" data-act="vox-toggle" aria-label="${voxOn() ? 'Turn read aloud off' : 'Turn read aloud on'}" title="Read aloud" style="margin-left:auto">${ico(voxOn() ? 'on' : 'off', 22)}</button>`;
@@ -11439,7 +11445,7 @@ Object.assign(ILL, {
   c5s_forces: () => [ilForces('pushpull'), ilRow([['🍎', 'gravity'], ['🛷', 'friction'], ['🪂', 'air resistance'], ['🚤', 'water resistance'], ['🧲', 'magnetism']], 'Types of forces'), ilForces('book')],
   c5s_sound: () => [ilSound('vib'), ilSound('volume'), ilSound('pitch')],
   c5s_magnet: () => [ilRow([['📎', 'steel ✓'], ['🔩', 'iron ✓'], ['🥫', 'aluminium ✗'], ['🪙', 'copper ✗']], 'Magnetic and non-magnetic metals'), ilMagnets(), ilCap(ilBars([['A', 3], ['B', 7], ['C', 5]], 'Paper clips held by three magnets', 1), 'magnet B held the most clips')],
-  c5s_seasons: () => [ilSky('orbit'), ilSky('seasons'), ilTable([['month', 'South Africa', 'Europe'], ['June', 'winter', 'summer']], null, 'In June it is winter in South Africa and summer in Europe', [90, 110, 90])],
+  c5s_seasons: () => [ilSky('orbit'), ilSky('seasons'), ilTable([['month', 'Southern Hemisphere', 'Northern Hemisphere'], ['June', 'winter', 'summer'], ['December', 'summer', 'winter']], null, 'In June it is winter in the Southern Hemisphere and summer in the Northern Hemisphere', [90, 130, 130])],
   c5s_enquiry: () => [ilSteps(['question', 'prediction', 'fair test', 'results', 'conclusion'], 'Steps of an investigation'), ilTable([['change', 'measure', 'keep the same'], ['the surface', 'distance rolled', 'car, ramp, push']], null, 'Variables: change one thing, measure one thing, keep the rest the same', [104, 110, 116]), ilMini(['bar', 'line', 'scatter'])],
   c6s_heart: () => [ilBody('circ'), ilHeartLoop(), ilBody('lungs')],
   c6s_puberty: () => [ilRow([['🧒', 'child'], ['🧑', 'teenager'], ['🧑‍🦱', 'adult']], 'Growing from a child into an adult'), ilRow([['📏', 'grow taller'], ['💦', 'sweat more'], ['🗣️', 'voice changes'], ['💭', 'new feelings']], 'Changes during puberty'), ilRow([['🚿', 'wash daily'], ['🍎', 'eat well'], ['😴', 'sleep'], ['💬', 'talk to an adult']], 'Looking after yourself')],
@@ -14724,6 +14730,262 @@ Object.assign(EXGUIDE, {
   'caps:4:life': { 'Personal and Social Wellbeing': ['Peer pressure and saying no', 'Rights and responsibilities', 'Online safety and cyberbullying', 'Balanced meals and food labels', 'Water safety and emergency numbers', 'Needs and wants; festivals and respect; goal setting'], 'Visual Arts': ['Still-life drawing: observation, shading, overlapping'], 'Performing Arts': ['Drama: problem, dialogue, solution; voice and body'], 'Physical Education': ['Fitness circuit technique', 'How exercise helps your body and mood'] },
   'caps:4:ns': { 'Recall': ['Key words from Terms 3 and 4'], 'Energy and Change': ['Fossil fuels and renewable energy', 'Circuits, conductors and insulators; circuit diagrams', 'Saving electricity and safety', 'Stored energy and movement; simple machines'], 'Planet Earth and Beyond': ['Layers of the Earth', 'Sedimentary rock and fossils', 'Soil types and weathering'], 'Technology': ['Designing an elastic-band vehicle; energy changes; improving designs'] },
   'caps:4:ss': { 'History': ['Ancient Egypt: the Nile, farming, hieroglyphs, pharaohs, pyramids', 'Hunter-gatherers and rock art', 'First farmers and iron tools', 'Heritage and heritage sites', 'Sources: primary, secondary, oral; timelines; archaeologists'], 'Geography': ['Weather and climate; instruments; rainfall seasons', 'Landforms and minerals; benefits and problems of mining', 'Map skills: scale, compass points, key, equator, provinces'] }
+});
+/* v90: Grade 6 CAPS Mathematics year-end paper (end of Intermediate Phase, 100 marks, 2 hours) and Cambridge Lower Secondary Stage 7 Maths papers 1 and 2 (1 hour, 50 marks each) */
+EXAM['caps:5:maths'] = { title: 'Mathematics: Grade 6 year-end examination', theme: 'Planning the school sports day', mins: 120,
+  intro: 'This is the end of the Intermediate Phase examination. Answer all the questions. Show your working where you see ✍️. You may not use a calculator.',
+  sections: [
+    { id: '1', title: 'Question 1: Numbers, operations and relationships', area: 'Numbers, Operations and Relationships', qs: [
+      { n: '1.1', q: 'Write 9 040 607 in expanded notation.', m: 2, k: 'tick', memo: '9 000 000 + 40 000 + 600 + 7' },
+      { n: '1.2', q: 'Round 3 487 562 to the nearest 100 000.', m: 1, k: 'num', a: '3500000' },
+      { n: '1.3', q: 'Which is the biggest: 0.7; 0.077; 0.707; 0.77?', m: 1, k: 'num', a: '0.77' },
+      { n: '1.4', q: '45 678 + 129 456 = ✍️', m: 2, k: 'num', a: '175134', work: 1 },
+      { n: '1.5', q: '200 000 − 87 659 = ✍️', m: 2, k: 'num', a: '112341', work: 1 },
+      { n: '1.6', q: '458 × 36 = ✍️', m: 3, k: 'num', a: '16488', work: 1 },
+      { n: '1.7', q: '7 344 ÷ 24 = ✍️', m: 3, k: 'num', a: '306', work: 1 },
+      { n: '1.8', q: '12.6 + 3.85 =', m: 1, k: 'num', a: '16.45' },
+      { n: '1.9', q: '20 − 7.38 =', m: 1, k: 'num', a: '12.62' },
+      { n: '1.10', q: '4.25 × 6 =', m: 1, k: 'num', a: '25.5' },
+      { n: '1.11', q: '3/4 + 5/8 = (give your answer as a mixed number)', m: 2, k: 'txt', a: '1 3/8', alt: ['11/8'], memo: '6/8 + 5/8 = 11/8 = 1 3/8' },
+      { n: '1.12', q: '2 1/3 − 1 5/6 =', m: 2, k: 'txt', a: '1/2', alt: ['3/6'], memo: '14/6 − 11/6 = 3/6 = 1/2' },
+      { n: '1.13', q: 'Write 3/5 as a decimal and as a percentage.', m: 2, k: 'multi', a: [['decimal', '0.6|0,6'], ['percentage', '60%|60']] },
+      { n: '1.14', q: 'What is 25% of R480?', m: 1, k: 'num', a: '120' },
+      { n: '1.15', q: 'Find 2/3 of 1 500.', m: 1, k: 'num', a: '1000' },
+      { n: '1.16', q: 'Write the prime numbers between 30 and 50.', m: 2, k: 'list', a: '31 37 41 43 47' },
+      { n: '1.17', q: 'Find the highest common factor (HCF) of 24 and 36.', m: 1, k: 'num', a: '12' },
+      { n: '1.18', q: 'Find the lowest common multiple (LCM) of 6 and 8.', m: 1, k: 'num', a: '24' },
+      { n: '1.19', q: 'Calculate: 5 + 3 × (12 − 4) ÷ 2', m: 2, k: 'num', a: '17', memo: '12 − 4 = 8; 3 × 8 = 24; 24 ÷ 2 = 12; 5 + 12 = 17' },
+      { n: '1.20', q: '480 learners take part. The ratio of boys to girls is 5 : 7. How many girls? ✍️', m: 3, k: 'num', a: '280', work: 1, memo: '480 ÷ 12 = 40; 40 × 7 = 280' },
+      { n: '1.21', q: 'Water bottles cost R7.50 each. How much for 64 bottles? ✍️', m: 3, k: 'num', a: '480', work: 1, memo: 'R480' },
+      { n: '1.22', q: 'A runner covers 400 m in 80 seconds. What is her average speed in metres per second?', m: 2, k: 'num', a: '5' },
+      { n: '1.23', q: 'Round 6.483 to one decimal place.', m: 1, k: 'num', a: '6.5' },
+      { n: '1.24', q: 'Is 2 349 divisible by 3? Explain using the digits.', m: 2, k: 'tick', memo: 'Yes (1): digit sum 2 + 3 + 4 + 9 = 18, which is divisible by 3 (1).' },
+      { n: '1.25', q: 'The sports day budget is R12 000. 35% goes on medals. How much is left for other things? ✍️', m: 3, k: 'num', a: '7800', work: 1, memo: '35% of 12 000 = 4 200; 12 000 − 4 200 = 7 800' },
+      { n: '1.26', q: 'Write 0.045 as a fraction in its simplest form.', m: 2, k: 'txt', a: '9/200' },
+      { n: '1.27', q: 'Write in order from smallest: 5/6; 0.8; 85%; 3/4', m: 2, k: 'list', a: '3/4 0.8 5/6 85%', memo: '0.75; 0.8; 0.833; 0.85' },
+      { n: '1.28', q: 'What is 1 000 times 4.067?', m: 1, k: 'num', a: '4067' } ] },
+    { id: '2', title: 'Question 2: Patterns, functions and algebra', area: 'Patterns, Functions and Algebra', qs: [
+      { n: '2.1', q: 'Complete: 2.5; 3.25; 4; 4.75; …; …', m: 2, k: 'list', a: '5.5 6.25' },
+      { n: '2.2', q: 'Rule: y = 4 × x − 3. Find y when x = 12.', m: 1, k: 'num', a: '45' },
+      { n: '2.3', q: 'Same rule. Find x when y = 29.', m: 2, k: 'num', a: '8' },
+      { n: '2.4', q: 'Write a number sentence and solve: "I think of a number, multiply it by 6 and add 9. The answer is 57."', m: 2, k: 'tick', memo: '6 × □ + 9 = 57 (1); □ = 8 (1).' },
+      { n: '2.5', q: 'Triangles made of matchsticks in a row: 1 triangle uses 3 sticks, 2 use 5, 3 use 7. How many sticks for 20 triangles? Write the rule.', m: 3, k: 'tick', memo: 'Rule: 2 × n + 1 (2); 20 triangles: 41 sticks (1).' }] },
+    { id: '3', title: 'Question 3: Space and shape', area: 'Space and Shape (Geometry)', qs: [
+      { n: '3.1', q: 'Name a 3-D object with 5 faces, 8 edges and 5 vertices.', m: 1, k: 'txt', a: 'square-based pyramid', alt: ['square based pyramid', 'square pyramid', 'pyramid'] },
+      { n: '3.2', q: 'Classify these triangles by their sides: (a) all sides equal (b) two sides equal (c) no sides equal', m: 3, k: 'multi', a: [['(a)', 'equilateral'], ['(b)', 'isosceles'], ['(c)', 'scalene']] },
+      { n: '3.3', q: 'Estimate the size of a reflex angle: is it between 90° and 180°, 180° and 360°, or 0° and 90°?', m: 1, k: 'mc', opts: ['between 180° and 360°', 'between 90° and 180°', 'between 0° and 90°'], a: 0 },
+      { n: '3.4', q: 'What is the difference between a rotation and a reflection?', m: 2, k: 'tick', memo: 'A rotation turns a shape about a point (1); a reflection flips it over a line, making a mirror image (1).' },
+      { n: '3.5', q: 'A shape is enlarged by a factor of 3. A side that was 4 cm is now…', m: 1, k: 'txt', a: '12 cm', alt: ['12', '12cm'] },
+      { n: '3.6', q: 'Draw a net of a triangular prism on paper. ✍️', m: 3, k: 'tick', work: 1, memo: 'Two triangles and three rectangles arranged to fold correctly (3).' },
+      { n: '3.7', q: 'Which quadrilateral has opposite sides parallel and equal, and no right angles?', m: 1, k: 'mc', opts: ['parallelogram', 'rectangle', 'kite'], a: 0 },
+      { n: '3.8', q: 'Give the grid position of the sports field if it is 2 squares East and 3 squares North of B1.', m: 1, k: 'txt', a: 'd4', alt: ['D4'] },
+      { n: '3.9', q: 'Which of these shapes tessellates on its own: circle, regular hexagon, regular pentagon?', m: 1, k: 'mc', opts: ['regular hexagon', 'circle', 'regular pentagon'], a: 0 },
+      { n: '3.10', q: 'How many lines of symmetry does an equilateral triangle have?', m: 1, k: 'num', a: '3' } ] },
+    { id: '4', title: 'Question 4: Measurement', area: 'Measurement', qs: [
+      { n: '4.1', q: 'Convert: (a) 4.7 km = … m (b) 3 250 g = … kg (c) 0.75 l = … ml', m: 3, k: 'multi', a: [['(a) m', '4700'], ['(b) kg', '3.25|3,25'], ['(c) ml', '750']] },
+      { n: '4.2', q: 'The relay track is a rectangle 85 m long and 40 m wide. Find its perimeter and area.', m: 3, k: 'multi', a: [['perimeter (m)', '250'], ['area (m²)', '3400']], memo: 'P = 2(85 + 40) = 250 m (1); A = 85 × 40 = 3 400 m² (2)' },
+      { n: '4.3', q: 'Find the volume of a box 30 cm × 20 cm × 15 cm.', m: 2, k: 'txt', a: '9000 cm³', alt: ['9000', '9 000 cm3', '9000cm3', '9 000'] },
+      { n: '4.4', q: 'Events start at 08:30. Each of 9 events takes 25 minutes, with no breaks. When do they end?', m: 2, k: 'txt', a: '12:15', alt: ['12h15', '12.15', '12:15 pm'], memo: '9 × 25 = 225 min = 3 h 45 min; 08:30 + 3 h 45 = 12:15' },
+      { n: '4.5', q: 'The temperature rose from 14 °C at 07:00 to 31 °C at 13:00. Find the average rise per hour.', m: 2, k: 'tick', memo: '17 °C over 6 hours ≈ 2.8 °C per hour (accept 2 5/6 °C).' },
+      { n: '4.6', q: 'Which is longer: 1 500 mm or 1.2 m? By how much?', m: 2, k: 'tick', memo: '1 500 mm (1.5 m) is longer by 0.3 m / 300 mm (1 + 1).' },
+      { n: '4.7', q: 'How many 250 ml cups can be filled from a 4.5 litre cooler?', m: 1, k: 'num', a: '18' } ] },
+    { id: '5', title: 'Question 5: Data handling', area: 'Data Handling', qs: [
+      { n: '5.1', q: '100 m times (seconds) for 9 runners: 15, 14, 17, 15, 16, 15, 18, 14, 16. Find the mode.', m: 1, k: 'num', a: '15' },
+      { n: '5.2', q: 'Find the median.', m: 1, k: 'num', a: '15' },
+      { n: '5.3', q: 'Find the range.', m: 1, k: 'num', a: '4' },
+      { n: '5.4', q: 'Find the mean (average).', m: 2, k: 'num', a: '15.56', alt: ['15.6', '15,6', '15,56', '15 5/9'], memo: '140 ÷ 9 ≈ 15.56' },
+      { n: '5.5', q: 'A pie chart shows how 120 learners travel: half walk, a quarter come by taxi, the rest by car. How many come by car?', m: 2, k: 'num', a: '30' },
+      { n: '5.6', q: 'A bag has 4 red, 6 blue and 10 yellow beads. What is the probability of picking a red bead? Give a fraction in simplest form.', m: 2, k: 'txt', a: '1/5', alt: ['4/20', '0.2', '20%'] },
+      { n: '5.7', q: 'Explain why a bar graph is more suitable than a line graph for "favourite sport".', m: 1, k: 'tick', memo: 'The data is in separate categories, not continuous / not over time.' }] }
+  ] };
+EXAM['cam:5:maths1'] = { title: 'Mathematics Stage 7: Paper 1', theme: 'The festival weekend', mins: 60, calc: false,
+  intro: 'Answer all the questions. You may not use a calculator. Show your working.',
+  sections: [
+    { id: '1', title: 'Number', area: 'Number', qs: [
+      { n: '1', q: 'Calculate −7 − (−12).', m: 1, k: 'num', a: '5' },
+      { n: '2', q: 'Calculate −6 × 4.', m: 1, k: 'num', a: '-24' },
+      { n: '3', q: 'Work out √81 + 2³.', m: 1, k: 'num', a: '17' },
+      { n: '4', q: 'Calculate 3/5 × 10/9 and simplify.', m: 2, k: 'txt', a: '2/3', alt: ['30/45', '6/9'] },
+      { n: '5', q: 'Calculate 2 1/4 ÷ 3/8.', m: 2, k: 'num', a: '6' },
+      { n: '6', q: 'Calculate 0.3 × 0.04.', m: 1, k: 'num', a: '0.012' },
+      { n: '7', q: 'Calculate 4.8 ÷ 0.6.', m: 1, k: 'num', a: '8' },
+      { n: '8', q: 'Write 36 as a product of prime factors.', m: 2, k: 'txt', a: '2² × 3²', alt: ['2x2x3x3', '2 × 2 × 3 × 3', '2^2 × 3^2', '2²×3²', '2 x 2 x 3 x 3'] },
+      { n: '9', q: 'Order from smallest: 3/8, 0.4, 35%, 0.38', m: 2, k: 'list', a: '35% 3/8 0.38 0.4', memo: '35%, 3/8 (0.375), 0.38, 0.4' },
+      { n: '10', q: 'Increase 60 by 15%.', m: 1, k: 'num', a: '69' },
+      { n: '11', q: 'Share 84 in the ratio 3 : 4.', m: 2, k: 'list', a: '36 48' },
+      { n: '12', q: 'Round 0.06783 to 2 significant figures.', m: 1, k: 'num', a: '0.068' },
+      { n: '13', q: 'Use estimation to show that 49.6 × 2.07 is about 100.', m: 1, k: 'tick', memo: '50 × 2 = 100.' }] },
+    { id: '2', title: 'Algebra', area: 'Algebra', qs: [
+      { n: '14', q: 'Simplify 5a + 3b − 2a + b.', m: 2, k: 'txt', a: '3a + 4b', alt: ['3a+4b', '4b + 3a', '4b+3a'] },
+      { n: '15', q: 'Expand 4(2x − 3).', m: 1, k: 'txt', a: '8x − 12', alt: ['8x-12', '8x - 12'] },
+      { n: '16', q: 'Solve 3x + 7 = 31.', m: 2, k: 'num', a: '8' },
+      { n: '17', q: 'Solve 5(x − 2) = 2x + 11.', m: 3, k: 'num', a: '7', work: 1, memo: '5x − 10 = 2x + 11; 3x = 21; x = 7' },
+      { n: '18', q: 'Find the value of 2p² − q when p = 3 and q = 5.', m: 2, k: 'num', a: '13' },
+      { n: '19', q: 'The nth term of a sequence is 4n − 1. Write the first three terms.', m: 2, k: 'list', a: '3 7 11' },
+      { n: '20', q: 'Find the nth term of 5, 8, 11, 14, …', m: 2, k: 'txt', a: '3n + 2', alt: ['3n+2'] },
+      { n: '21', q: 'Tickets cost $t each. Write an expression for the cost of 6 tickets and a $4 booking fee.', m: 1, k: 'txt', a: '6t + 4', alt: ['6t+4', '4 + 6t'] }] },
+    { id: '3', title: 'Geometry and measure', area: 'Geometry and Measure', qs: [
+      { n: '22', q: 'Two angles in a triangle are 38° and 75°. Find the third angle.', m: 1, k: 'num', a: '67' },
+      { n: '23', q: 'Angles around a point are 120°, 95° and x. Find x.', m: 1, k: 'num', a: '145' },
+      { n: '24', q: 'Find the area of a parallelogram with base 12 cm and perpendicular height 7 cm.', m: 1, k: 'num', a: '84' },
+      { n: '25', q: 'Find the area of a triangle with base 9 cm and height 6 cm.', m: 1, k: 'num', a: '27' },
+      { n: '26', q: 'Convert 3.5 m² to cm².', m: 2, k: 'num', a: '35000' },
+      { n: '27', q: 'A cube has edges of 4 cm. Find its volume and surface area.', m: 2, k: 'multi', a: [['volume (cm³)', '64'], ['surface area (cm²)', '96']] },
+      { n: '28', q: 'Name the type of angle pair formed on opposite sides of two intersecting lines, and state the fact about them.', m: 2, k: 'tick', memo: 'Vertically opposite angles (1); they are equal (1).' }] },
+    { id: '4', title: 'Statistics and probability', area: 'Statistics and Probability', qs: [
+      { n: '29', q: 'Find the mean of 12, 15, 9, 18 and 11.', m: 1, k: 'num', a: '13' },
+      { n: '30', q: 'The probability of rain tomorrow is 0.35. What is the probability it does not rain?', m: 1, k: 'num', a: '0.65' },
+      { n: '31', q: 'A fair dice is rolled. Find P(a number greater than 4).', m: 1, k: 'txt', a: '1/3', alt: ['2/6'] },
+      { n: '32', q: 'List all the outcomes when flipping a coin and spinning a spinner numbered 1, 2, 3.', m: 2, k: 'tick', memo: 'H1, H2, H3, T1, T2, T3 (2; 1 for 4–5 correct).' },
+      { n: '33', q: 'Explain why the median might be a better average than the mean for the data 3, 4, 4, 5, 40.', m: 1, k: 'tick', memo: 'The 40 is an outlier that makes the mean unrepresentative.' },
+      { n: '34', q: 'Find the median of 7, 3, 9, 4, 6, 8.', m: 1, k: 'num', a: '6.5' } ] }
+  ] };
+EXAM['cam:5:maths2'] = { title: 'Mathematics Stage 7: Paper 2', theme: 'Running a school café', mins: 60, calc: true,
+  intro: 'Answer all the questions. You may use a calculator. Show your working.',
+  sections: [
+    { id: '1', title: 'Number', area: 'Number', qs: [
+      { n: '1', q: 'The café buys 48 muffins for $33.60. Find the cost of one muffin.', m: 1, k: 'num', a: '0.7' },
+      { n: '2', q: 'Each muffin sells for $1.25. Find the percentage profit on one muffin.', m: 2, k: 'tick', memo: 'Profit $0.55; 0.55 ÷ 0.70 × 100 ≈ 78.6%' },
+      { n: '3', q: 'Calculate 3.6² − √20.25.', m: 1, k: 'num', a: '8.46' },
+      { n: '4', q: 'A $45 lunch box is reduced by 12%. Find the new price.', m: 2, k: 'num', a: '39.6', work: 1 },
+      { n: '5', q: 'Smoothie recipe: 2 cups yoghurt for every 5 cups fruit. How much yoghurt for 17.5 cups of fruit?', m: 2, k: 'num', a: '7' },
+      { n: '6', q: 'Write 0.052 as a fraction in its simplest form.', m: 1, k: 'txt', a: '13/250', alt: ['52/1000'] },
+      { n: '7', q: 'The café made $1 845 last month and $2 214 this month. Find the percentage increase.', m: 2, k: 'num', a: '20' },
+      { n: '8', q: 'Which is better value: 750 ml of juice for $2.40 or 2 litres for $6.10? Show your working.', m: 2, k: 'tick', memo: '$0.32 per 100 ml vs $0.305 per 100 ml (1); 2 litres is better value (1).' },
+      { n: '9', q: 'Round 2 846.379 to (a) the nearest whole number (b) one decimal place.', m: 2, k: 'multi', a: [['(a)', '2846'], ['(b)', '2846.4']] },
+      { n: '9b', q: 'Calculate (4.2 + 1.8)² ÷ 0.5.', m: 1, k: 'num', a: '72' } ] },
+    { id: '2', title: 'Algebra', area: 'Algebra', qs: [
+      { n: '10', q: 'Cost C of n sandwiches: C = 3.5n + 2. Find C when n = 14.', m: 1, k: 'num', a: '51' },
+      { n: '11', q: 'Same formula: how many sandwiches cost $72?', m: 2, k: 'num', a: '20' },
+      { n: '12', q: 'Solve 2.5x − 4 = 11.', m: 2, k: 'num', a: '6' },
+      { n: '13', q: 'Factorise 6y + 15.', m: 1, k: 'txt', a: '3(2y + 5)', alt: ['3(2y+5)'] },
+      { n: '14', q: 'Complete the table for y = 2x − 3 for x = −1, 0, 1, 2, 3.', m: 2, k: 'list', a: '-5 -3 -1 1 3' },
+      { n: '15', q: 'Does the point (4, 5) lie on the line y = 2x − 3? Show why.', m: 1, k: 'tick', memo: 'Yes: 2 × 4 − 3 = 5.' },
+      { n: '16', q: 'A sequence starts at 100 and decreases by 7.5 each time. Find the 9th term.', m: 2, k: 'num', a: '40' },
+      { n: '16b', q: 'Rearrange C = 3.5n + 2 to make n the subject.', m: 2, k: 'txt', a: 'n = (C − 2) ÷ 3.5', alt: ['n=(c-2)/3.5', '(c-2)/3.5', 'n = (c - 2)/3.5', 'n=(c−2)/3.5'] } ] },
+    { id: '3', title: 'Geometry and measure', area: 'Geometry and Measure', qs: [
+      { n: '17', q: 'The café floor is a 12.5 m × 8.4 m rectangle. Find its area.', m: 1, k: 'num', a: '105' },
+      { n: '18', q: 'Floor tiles are 0.5 m × 0.5 m. How many tiles are needed?', m: 2, k: 'num', a: '420' },
+      { n: '19', q: 'A trapezium-shaped counter top has parallel sides 1.8 m and 1.2 m and height 0.6 m. Find its area.', m: 2, k: 'num', a: '0.9' },
+      { n: '20', q: 'A cuboid fridge is 0.6 m × 0.7 m × 1.8 m. Find its volume in m³.', m: 1, k: 'num', a: '0.756' },
+      { n: '21', q: 'Convert 0.756 m³ to litres (1 m³ = 1 000 litres).', m: 1, k: 'num', a: '756' },
+      { n: '22', q: 'The café opens at 07:15 and closes at 15:40. How many minutes is it open?', m: 1, k: 'num', a: '505' },
+      { n: '23', q: 'A scale drawing uses 1 : 50. A table is 3.2 cm long on the drawing. How long is it in real life, in metres?', m: 2, k: 'num', a: '1.6' },
+      { n: '24', q: 'An exterior angle of a regular polygon is 45°. How many sides does it have?', m: 1, k: 'num', a: '8' }] },
+    { id: '4', title: 'Statistics and probability', area: 'Statistics and Probability', qs: [
+      { n: '25', q: 'Daily sales ($): 312, 287, 405, 356, 290. Find the mean.', m: 1, k: 'num', a: '330' },
+      { n: '26', q: 'Find the range of the sales.', m: 1, k: 'num', a: '118' },
+      { n: '27', q: 'Of 250 customers, 85 bought a hot drink. Estimate the probability that the next customer buys a hot drink.', m: 1, k: 'num', a: '0.34', alt: ['34%', '17/50'] },
+      { n: '28', q: 'Expected number of hot drinks for the next 400 customers?', m: 1, k: 'num', a: '136' },
+      { n: '29', q: 'Suggest a suitable chart to compare sales of five drink types and explain why.', m: 2, k: 'tick', memo: 'Bar chart (or pie chart for proportions) (1) with reason: categorical data (1).' },
+      { n: '30', q: 'Write a question for a survey about café opening times that avoids bias, and give answer options.', m: 2, k: 'tick', memo: 'Neutral question (1) with non-overlapping options (1).' },
+      { n: '31', q: 'Two fair spinners numbered 1–4 are spun and the scores added. What is the probability of a total of 5?', m: 2, k: 'txt', a: '4/16', alt: ['1/4', '0.25', '25%'], memo: '(1,4),(2,3),(3,2),(4,1): 4/16 = 1/4' } ] }
+  ] };
+Object.assign(EXGUIDE, {
+  'caps:5:maths': { 'Numbers, Operations and Relationships': ['Whole numbers to 9 digits; rounding; expanded notation', 'Column methods; multiplying 3-digit by 2-digit; long division', 'Decimals to three places; operations with decimals', 'Fractions: adding, subtracting, mixed numbers; fractions, decimals and percentages', 'Primes, HCF and LCM; order of operations; divisibility rules', 'Ratio, rate and money problems'], 'Patterns, Functions and Algebra': ['Number and geometric patterns; finding rules', 'Input/output rules and number sentences'], 'Space and Shape (Geometry)': ['3-D objects and nets', 'Triangles by sides; angle types', 'Transformations, enlargement and tessellation', 'Grid positions'], 'Measurement': ['Converting units with decimals', 'Perimeter, area and volume', 'Time calculations; temperature change'], 'Data Handling': ['Mode, median, range and mean', 'Pie charts', 'Probability as a fraction', 'Choosing the right graph'] },
+  'cam:5:maths1': { 'Number': ['Integers, powers and roots', 'Fraction multiplication and division', 'Decimals; prime factors; ordering fractions, decimals and percentages', 'Percentage increase, ratio, significant figures, estimation'], 'Algebra': ['Simplifying, expanding, substituting', 'Solving linear equations, including brackets', 'Sequences and the nth term; writing expressions'], 'Geometry and Measure': ['Angles in triangles and around a point; vertically opposite angles', 'Area of triangles and parallelograms; converting area units', 'Volume and surface area of cubes'], 'Statistics and Probability': ['Mean and choosing averages', 'Probability of not happening; outcomes of two events'] },
+  'cam:5:maths2': { 'Number': ['Money and percentage problems with a calculator', 'Ratio and best buys; rounding'], 'Algebra': ['Formulae; solving equations; factorising', 'Tables of values and checking points on lines', 'Arithmetic sequences'], 'Geometry and Measure': ['Area of rectangles and trapeziums; tiling problems', 'Volume and capacity; time; scale drawings', 'Exterior angles of regular polygons'], 'Statistics and Probability': ['Mean and range', 'Relative frequency and expected outcomes', 'Choosing charts; unbiased survey questions'] }
+});
+/* v91: Grade 6 CAPS English HL year-end examination (100 marks) and Cambridge Lower Secondary Stage 7 English papers 1 and 2 (1 hour 10 minutes, 50 marks each) */
+EXAM['caps:5:eng'] = { title: 'English Home Language: Grade 6 year-end examination', theme: 'Inventors and inventions', mins: 150,
+  intro: 'This is the end of the Intermediate Phase examination. Part B (reading aloud and a prepared speech) is done with a grown-up on another day. Parts A and C–E take about two and a half hours.',
+  sections: [
+    { id: 'A', title: 'Part A: Listening', area: 'Listening', listen: 'Did you know that the humble paper clip was not invented by one person in a single moment? Many people designed wire clips in the late eighteen hundreds. The famous double-loop shape we use today, called the Gem clip, was made in Britain, but nobody knows exactly who invented it. During the Second World War, Norwegians wore paper clips on their clothes as a quiet sign that they stood together against the occupation. Today, about eleven billion paper clips are sold every year, yet surveys suggest that only one in ten is actually used to hold paper. The rest are bent while people think, used to reset gadgets or simply lost. So the next time you pick up a paper clip, remember: it is a small object with a big story.',
+      note: 'Listen carefully. Miss Emma reads the talk twice. Answer after the second reading.', qs: [
+      { n: '1.1', q: 'When were many wire clips designed?', m: 1, k: 'tick', memo: 'In the late 1800s (late eighteen hundreds).' },
+      { n: '1.2', q: 'What is the double-loop clip called?', m: 1, k: 'txt', a: 'the gem clip', alt: ['gem clip', 'gem'] },
+      { n: '1.3', q: 'Who invented it?', m: 1, k: 'tick', memo: 'Nobody knows exactly.' },
+      { n: '1.4', q: 'Why did Norwegians wear paper clips during the war?', m: 2, k: 'tick', memo: 'As a quiet sign (1) that they stood together against the occupation (1).' },
+      { n: '1.5', q: 'How many paper clips are sold each year?', m: 1, k: 'txt', a: 'about eleven billion', alt: ['11 billion', 'eleven billion', 'about 11 billion'] },
+      { n: '1.6', q: 'What fraction of paper clips are used to hold paper?', m: 1, k: 'txt', a: '1/10', alt: ['one in ten', 'one tenth', '1 in 10', '10%'] },
+      { n: '1.7', q: 'Name two other things people do with paper clips.', m: 2, k: 'tick', memo: 'Any two: bend them while thinking; reset gadgets; lose them.' },
+      { n: '1.8', q: 'What is the speaker\'s main message?', m: 1, k: 'tick', memo: 'A small, ordinary object can have a big / interesting story.' }] },
+    { id: 'B', title: 'Part B: Reading aloud and prepared speech (with a grown-up)', area: 'Speaking and reading aloud',
+      text: 'Reading-aloud passage (not seen before): In 1876, Alexander Graham Bell spoke the first words ever heard over a telephone: "Mr Watson, come here. I want to see you." His assistant, waiting in the next room, heard the crackling voice and rushed in, astonished. Within a few years, telephone wires stretched across cities, and people who had never met could suddenly talk across great distances. Today, the smartphone in your pocket is millions of times more powerful than the computers that sent astronauts to the Moon. Who knows what ordinary invention will astonish us next?',
+      qs: [
+      { n: '2.1', q: 'Read the passage aloud to your grown-up.', m: 10, k: 'rubric', rub: [['Accuracy, including names, dates and numbers', 3], ['Fluency and appropriate pace', 3], ['Expression: quotation, question and emphasis', 2], ['Pauses and phrasing', 2]] },
+      { n: '2.2', q: 'Prepared speech (3 minutes): "The invention I could not live without". Use an attention-grabbing opening, three supported reasons and a strong conclusion. You may use a cue card.', m: 10, k: 'rubric', rub: [['Content: three well-supported reasons', 3], ['Structure: hook, body, conclusion', 2], ['Language: persuasive and varied', 2], ['Delivery: voice, pace, eye contact', 2], ['Use of cue card, not reading word for word', 1]] }] },
+    { id: 'C', title: 'Part C: Reading comprehension', area: 'Reading and viewing',
+      text: 'Text A: The Windmill Boy (article)\n\nIn 2001, a famine struck Malawi. Fourteen-year-old William Kamkwamba had to leave school because his family could not pay the fees. Instead of giving up, he walked to the village library every day and taught himself from science books.\n\nOne book showed a picture of a windmill. William had never seen one, but he understood what it could do: turn wind into electricity. Using a broken bicycle, plastic pipes, blue-gum poles and scrap metal from a junkyard, he built a windmill five metres tall. Villagers laughed and called him "misala", which means crazy.\n\nWhen the blades began to spin and a small bulb flickered on in his family\'s home, the laughter stopped. Soon William\'s windmill was powering lights and a radio, and later he built a second windmill to pump water for crops. News of the "boy who harnessed the wind" spread around the world. William went on to finish school, study in the United States and write a book about his journey.\n\nToday he says: "Trust yourself and believe. Whatever happens, don\'t give up."\n\nText B: Poster\nTHINK. BUILD. TEST. REPEAT.\nYOUNG INVENTORS\' FAIR · Saturday 9:00–13:00 · School Hall\nBring your invention, a poster explaining how it works, and your curiosity!\nPrizes for: Most creative · Most useful · Best recycled materials',
+      qs: [
+      { n: '3.1', q: 'Why did William have to leave school?', m: 1, k: 'tick', memo: 'His family could not pay the fees (because of the famine).' },
+      { n: '3.2', q: 'How did William continue learning?', m: 1, k: 'tick', memo: 'He taught himself from science books at the village library.' },
+      { n: '3.3', q: 'List three materials William used to build the windmill.', m: 3, k: 'tick', memo: 'Any three: broken bicycle, plastic pipes, blue-gum poles, scrap metal.' },
+      { n: '3.4', q: 'Why did the villagers call him "misala"? How did their attitude change?', m: 2, k: 'tick', memo: 'They thought his idea was crazy (1); the laughter stopped when the bulb lit / they were impressed (1).' },
+      { n: '3.5', q: 'Explain what "harnessed the wind" means.', m: 2, k: 'tick', memo: 'Captured / controlled (1) the wind\'s energy to make electricity / do work (1).' },
+      { n: '3.6', q: 'Give two ways the windmills improved life for his family and village.', m: 2, k: 'tick', memo: 'Lights; radio; pumping water for crops (any two).' },
+      { n: '3.7', q: 'Find a word in paragraph 3 that means "shone unsteadily".', m: 1, k: 'txt', a: 'flickered' },
+      { n: '3.8', q: 'Is the article fact or fiction? Give two pieces of evidence.', m: 3, k: 'tick', memo: 'Fact / non-fiction (1); real dates, place names, a real person, a quotation (any two) (2).' },
+      { n: '3.9', q: 'Describe William\'s character using two adjectives, each supported by evidence.', m: 4, k: 'tick', memo: 'E.g. determined (kept learning after leaving school); resourceful (used scrap); brave (ignored laughter). 1 + 1, twice.' },
+      { n: '3.10', q: 'Text B: What is the purpose of the poster?', m: 1, k: 'tick', memo: 'To advertise / invite people to the Young Inventors\' Fair.' },
+      { n: '3.11', q: 'Why does the poster use short commands like "THINK. BUILD. TEST. REPEAT."?', m: 2, k: 'tick', memo: 'They are catchy and memorable (1) and show the steps of inventing / motivate the reader (1).' },
+      { n: '3.12', q: 'Which prize would William\'s windmill be best suited for? Explain.', m: 2, k: 'tick', memo: 'E.g. Best recycled materials (made from scrap) or Most useful (powered lights and pumped water): prize (1) + reason (1).' },
+      { n: '3.13', q: 'How does William\'s quote link to the message of the poster?', m: 1, k: 'tick', memo: 'Both encourage trying, testing and not giving up.' }] },
+    { id: 'D', title: 'Part D: Language structures and conventions', area: 'Language structures and conventions', qs: [
+      { n: '4.1', q: 'Identify the subject and the object in: "William built a windmill."', m: 2, k: 'multi', a: [['subject', 'william'], ['object', 'a windmill|windmill']] },
+      { n: '4.2', q: 'Change to the passive voice: "The villagers laughed at William."', m: 2, k: 'tick', memo: 'William was laughed at by the villagers.' },
+      { n: '4.3', q: 'Change to indirect speech: William said, "I will build a windmill."', m: 2, k: 'tick', memo: 'William said that he would build a windmill.' },
+      { n: '4.4', q: 'Combine using a relative pronoun: "William built a windmill. It powered his home."', m: 1, k: 'tick', memo: 'William built a windmill which/that powered his home.' },
+      { n: '4.5', q: 'Give the noun form of: (a) invent (b) curious', m: 2, k: 'multi', a: [['(a)', 'invention|inventor'], ['(b)', 'curiosity']] },
+      { n: '4.6', q: 'Correct the concord error: "The villagers was amazed."', m: 1, k: 'txt', a: 'the villagers were amazed' },
+      { n: '4.7', q: 'Identify the figure of speech: "The blades sang in the wind."', m: 1, k: 'mc', opts: ['personification', 'simile', 'onomatopoeia'], a: 0 },
+      { n: '4.8', q: 'Punctuate: "trust yourself and believe said william whatever happens dont give up"', m: 3, k: 'tick', memo: '"Trust yourself and believe," said William. "Whatever happens, don\'t give up." (speech marks/commas 1, capitals 1, apostrophe 1)' },
+      { n: '4.9', q: 'Write the abbreviation for "for example", and explain the difference between an abbreviation and an acronym (such as NASA).', m: 2, k: 'tick', memo: 'e.g. (1); an acronym is pronounced as a word made from initials (NASA), an abbreviation is a shortened form (1).' },
+      { n: '4.10', q: 'Rewrite in the future tense: "He studied in the United States."', m: 1, k: 'txt', a: 'he will study in the united states' },
+      { n: '4.11', q: 'Give a synonym for "famine" and an antonym for "scarce".', m: 2, k: 'multi', a: [['synonym', 'hunger|starvation|food shortage'], ['antonym', 'plentiful|abundant|common']] },
+      { n: '4.12', q: 'Add the correct suffix: "Villagers thought William\'s idea was hope___ (without hope)."', m: 1, k: 'txt', a: 'hopeless', alt: ['less'] }] },
+    { id: 'E', title: 'Part E: Writing', area: 'Writing and presenting', qs: [
+      { n: '5.1', q: 'Write an essay (200 to 250 words) on ONE topic: (a) "The invention that went wrong" (narrative) or (b) "Should children be allowed smartphones at school?" (argumentative). Plan first and use paragraphs.', m: 15, k: 'essay', rub: [['Content: ideas suited to the type of essay, well developed', 5], ['Structure: introduction, paragraphs, conclusion', 4], ['Language: vocabulary, sentence variety, tone', 3], ['Spelling and punctuation', 3]] },
+      { n: '5.2', q: 'Write a formal letter (120 to 150 words) to your principal asking for permission to hold an Inventors\' Fair. Include the address, date, salutation, subject line, body and formal ending.', m: 10, k: 'essay', rub: [['Correct formal letter format', 3], ['Clear purpose and convincing reasons', 3], ['Formal register', 2], ['Spelling and punctuation', 2]] }] }
+  ] };
+const CAM7_RUB = [['Content and purpose: ideas well developed, form and audience suit the task', 8], ['Structure and organisation: paragraphs, cohesion, effective opening and ending', 6], ['Sentence structure and punctuation: varied, controlled and accurate', 6], ['Vocabulary and spelling: precise, ambitious, accurate', 5]];
+EXAM['cam:5:eng1'] = { title: 'English Stage 7: Paper 1 (Non-fiction)', theme: 'Living with less plastic', mins: 70,
+  intro: 'Spend about 35 minutes on Section A (reading) and 35 minutes on Section B (writing). Pay attention to punctuation, spelling and handwriting.',
+  sections: [
+    { id: 'A', title: 'Section A: Reading', area: 'Reading',
+      text: 'My Plastic-Free Month (blog)\n\nDay 1. I made a rash promise to my class: for 30 days, I would buy nothing wrapped in single-use plastic. How hard could it be?\n\nDay 3. Very hard. My usual breakfast cereal comes in a plastic bag inside a cardboard box (why both?). Bread arrives in plastic, cheese is sealed in plastic, and even the "eco" toothbrush I found was packed in a plastic window. I ate a sad apple.\n\nDay 9. Breakthrough! I discovered the weekly market, where the baker puts loaves straight into my cloth bag and the fruit seller laughs at my jar collection. I now carry a "survival kit": a metal bottle, a tub, a spoon and two cloth bags.\n\nDay 17. I counted. In an ordinary month, my family throws away around 320 pieces of plastic packaging. This month: 41. Most of those were things I simply could not avoid, like medicine packets.\n\nDay 30. Did I fail? Technically, yes: I bought a pen in a plastic sleeve when mine ran out during an exam. But I have learned something important. Individual choices matter, but they are not enough on their own. Shops and manufacturers must change too, because no one should need a jar collection to buy lunch.\n\nWill I keep going? Mostly. The survival kit stays in my bag. And the sad apple has become a happy habit.',
+      qs: [
+      { n: '1', q: 'What promise did the writer make?', m: 1, k: 'tick', memo: 'To buy nothing wrapped in single-use plastic for 30 days.' },
+      { n: '2', q: 'Find a word in Day 1 that suggests the promise was made without careful thought.', m: 1, k: 'txt', a: 'rash' },
+      { n: '3', q: 'Day 3: why does the writer include the question in brackets "(why both?)"?', m: 2, k: 'tick', memo: 'To show frustration / humour (1) at unnecessary double packaging (1).' },
+      { n: '4', q: 'What does "I ate a sad apple" suggest about the writer\'s day?', m: 1, k: 'tick', memo: 'There was little choice of food / it was disappointing.' },
+      { n: '5', q: 'What helped the writer on Day 9? Give two details.', m: 2, k: 'tick', memo: 'The weekly market; baker puts bread into a cloth bag; carrying a survival kit (any two).' },
+      { n: '6', q: 'Calculate by how much the plastic waste was reduced (in pieces).', m: 1, k: 'num', a: '279' },
+      { n: '7', q: 'Why does the writer say they "technically" failed?', m: 1, k: 'tick', memo: 'They bought a pen in a plastic sleeve.' },
+      { n: '8', q: 'Explain the writer\'s conclusion about individual choices.', m: 2, k: 'tick', memo: 'Individual choices matter (1) but shops and manufacturers must change too (1).' },
+      { n: '9', q: 'Identify two features that show this is a blog.', m: 2, k: 'tick', memo: 'Dated/day entries; first person; informal, chatty tone; personal opinions (any two).' },
+      { n: '10', q: 'How does the writer use humour? Give one example and explain its effect.', m: 2, k: 'tick', memo: 'E.g. "the fruit seller laughs at my jar collection" / "sad apple" (1); keeps the reader engaged / makes the message less preachy (1).' },
+      { n: '11', q: 'The final sentence links back to Day 3. Explain how and why.', m: 2, k: 'tick', memo: 'The "sad apple" becomes a "happy habit" (1), showing how the writer\'s attitude changed / a satisfying circular ending (1).' },
+      { n: '12', q: 'Summarise in no more than 50 words what the writer learned from the challenge.', m: 4, k: 'tick', memo: 'Avoiding plastic is hard (1); planning and reusable items help (1); waste can be cut greatly (1); companies must change too (1). Own words, within limit.' },
+      { n: '13', q: 'Would this blog persuade readers to try a plastic-free month? Give your opinion with two reasons from the text.', m: 4, k: 'tick', memo: 'Clear opinion (1); two reasons with textual support (3).' }] },
+    { id: 'B', title: 'Section B: Writing', area: 'Writing', qs: [
+      { n: '14', q: 'Your school is deciding whether to ban single-use plastic in the tuck shop. Write a speech to be given at assembly arguing your view. Use rhetorical techniques, address counter-arguments and end with a call to action.', m: 25, k: 'essay', rub: CAM7_RUB }] }
+  ] };
+EXAM['cam:5:eng2'] = { title: 'English Stage 7: Paper 2 (Fiction)', theme: 'The last train', mins: 70,
+  intro: 'Spend about 35 minutes on Section A (reading) and 35 minutes on Section B (writing). Pay attention to punctuation, spelling and handwriting.',
+  sections: [
+    { id: 'A', title: 'Section A: Reading', area: 'Reading',
+      text: 'The Last Train\n\nThe station clock said 11:52 when Tomas realised he had missed it. The last train home had slid away into the dark, its red tail-light shrinking to a pinprick and then nothing at all.\n\nHe stood on the empty platform, his breath making ghosts in the cold air. A single bulb buzzed overhead, flickering as though it, too, was tired of waiting. Somewhere a pigeon shuffled in the rafters.\n\nHis phone was dead. Of course it was.\n\n"You look lost."\n\nTomas spun round. An old woman sat on the bench he could have sworn was empty a moment ago. She wore a coat the colour of autumn leaves and held a paper bag of oranges on her lap, as calmly as if it were noon.\n\n"I missed my train," Tomas admitted, trying to sound older than thirteen.\n\n"Ah." She peeled an orange in one long, unbroken curl and offered him half. "Trains are like chances. Some you catch, some you miss, and some," she smiled, "come round again if you wait."\n\nThey sat together, sharing the orange. She asked about his school, his little sister, the model bridge he was building for the science fair. Tomas found himself talking more than he had in weeks.\n\nAt 12:20, headlights swept the platform. A maintenance train, slow and rattling, drew up beside them. The driver leaned out. "Going into the city, lad? Hop in the back. Can\'t have you freezing."\n\nTomas turned to thank the old woman.\n\nThe bench was empty. Only a long, unbroken curl of orange peel lay on the seat, bright as a small flame.',
+      qs: [
+      { n: '1', q: 'What time was it when Tomas realised he had missed the train?', m: 1, k: 'txt', a: '11:52', alt: ['11.52', '1152'] },
+      { n: '2', q: '"his breath making ghosts in the cold air". Explain this image and what it adds to the mood.', m: 2, k: 'tick', memo: 'His breath forms white clouds like ghosts (1); creates an eerie, spooky / lonely mood (1).' },
+      { n: '3', q: 'Find an example of personification in paragraph 2 and explain its effect.', m: 2, k: 'tick', memo: '"flickering as though it, too, was tired of waiting" (1); reflects Tomas\'s own tiredness / adds atmosphere (1).' },
+      { n: '4', q: '"His phone was dead. Of course it was." What does the second sentence reveal about Tomas\'s feelings?', m: 2, k: 'tick', memo: 'Frustration / resignation (1): it feels like everything is going wrong (1).' },
+      { n: '5', q: 'Why does the writer mention that the bench seemed empty a moment ago?', m: 2, k: 'tick', memo: 'It creates mystery (1) and hints that the woman may not be ordinary / foreshadows the ending (1).' },
+      { n: '6', q: 'How does Tomas try to appear when he speaks to the woman? Why?', m: 2, k: 'tick', memo: 'Older / confident (1) because he is embarrassed or scared to seem young and lost (1).' },
+      { n: '7', q: 'Explain the woman\'s comparison of trains to chances.', m: 2, k: 'tick', memo: 'Opportunities can be taken or missed (1), but some come again if you are patient (1).' },
+      { n: '8', q: 'How does Tomas feel while talking to the woman? Give evidence.', m: 2, k: 'tick', memo: 'Comfortable / relaxed / cared for (1): he talks more than he had in weeks (1).' },
+      { n: '9', q: 'How does the ending connect to an earlier detail?', m: 2, k: 'tick', memo: 'The unbroken curl of orange peel (1) repeats how she peeled the orange, proving she was there / adding mystery (1).' },
+      { n: '10', q: 'The peel is "bright as a small flame". What might this suggest at the end of the story?', m: 2, k: 'tick', memo: 'Warmth / hope / comfort (1) left behind in the cold, dark station (1).' },
+      { n: '11', q: 'Who do you think the woman was? Use evidence to support your interpretation.', m: 3, k: 'tick', memo: 'A reasonable interpretation (ghost, guardian figure, imagination) (1) with two pieces of evidence (2).' },
+      { n: '12', q: 'How does the writer use short paragraphs and sentences to create effect? Give one example.', m: 3, k: 'tick', memo: 'Identifies technique (1), example such as "His phone was dead." or "The bench was empty." (1), effect: tension / emphasis / surprise (1).' }] },
+    { id: 'B', title: 'Section B: Writing', area: 'Writing', qs: [
+      { n: '13', q: 'Write a short story that begins: "The station was completely empty, or so I thought." Create atmosphere through setting, build suspense and include a twist or surprising ending.', m: 25, k: 'essay', rub: CAM7_RUB }] }
+  ] };
+Object.assign(EXGUIDE, {
+  'caps:5:eng': { 'Listening': ['Note facts, numbers and the speaker\'s main message'], 'Speaking and reading aloud': ['Read unseen text with dates, names and quotations', 'Prepared 3-minute persuasive speech with a cue card'], 'Reading and viewing': ['Reading articles: facts, evidence, purpose', 'Visual texts: posters, purpose and techniques', 'Character with evidence; figurative meanings; linking texts'], 'Language structures and conventions': ['Subject and object; active and passive voice', 'Direct and indirect speech; relative pronouns', 'Concord; noun forms; suffixes; synonyms and antonyms', 'Abbreviations and acronyms; punctuation of speech'], 'Writing and presenting': ['Narrative or argumentative essay with planning and paragraphs', 'Formal letter format and register'] },
+  'cam:5:eng1': { 'Reading': ['Features of blogs, articles and speeches', 'Writer\'s tone and humour; word choice', 'Structure: circular endings and links', 'Summary within a word limit; evaluating persuasion'], 'Writing': ['Speeches: rhetorical questions, triples, direct address', 'Addressing counter-arguments; call to action', 'Paragraphing and cohesive devices'] },
+  'cam:5:eng2': { 'Reading': ['Imagery and mood; personification and its effect', 'Inference about character feelings', 'Foreshadowing and endings that link back', 'Interpretation supported by evidence', 'Effect of short sentences and paragraphs'], 'Writing': ['Atmospheric settings; suspense; twists', 'Show-not-tell; dialogue; varied sentences'] }
 });
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
