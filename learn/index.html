@@ -357,7 +357,10 @@ const artsCore = (p, g) => ((p && p.cur) || 'caps') === 'caps' && g >= 6 && g <=
 const subjOpt = (s, p, g) => (!!s.l2 && lang2Of(p) !== s.id) || !!s.bonus || (s.id === 'arts' && !artsCore(p, g)) || (g >= 9 && SUBJ_FET_CHOICE.indexOf(s.id) >= 0);
 const subjKey = (p, g) => (p.cur || 'caps') + ':' + g;
 const subjPicked = (s, p, g) => { const sel = (p.subSel || {})[subjKey(p, g)]; return sel ? sel.indexOf(s.id) >= 0 : !s.l2; };
-const subjShown = (s, p) => { const g = p.grade || 0; return subjBase(s, p, g) && (subjOpt(s, p, g) ? subjPicked(s, p, g) : (!s.l2 || lang2Of(p) === s.id)); };
+/* v111: Cambridge families can also turn core subjects off (schools choose their own Cambridge subjects) */
+const coreFlex = p => ((p && p.cur) || 'caps') === 'cam';
+const coreOff = (p, g) => coreFlex(p) ? ((p.coreOff || {})[subjKey(p, g)] || []) : [];
+const subjShown = (s, p) => { const g = p.grade || 0; return subjBase(s, p, g) && (subjOpt(s, p, g) ? subjPicked(s, p, g) : (!s.l2 || lang2Of(p) === s.id) && coreOff(p, g).indexOf(s.id) < 0); };
 const sName = id => { const p = P(), cur = (p && p.cur) || 'caps', g = (p && p.grade) || 0;
   if (cur === 'cam' && g >= 2 && g <= 4) { if (id === 'life') return 'Wellbeing, PE & Arts'; if (id === 'ss') return 'History & Geography (extra)'; }
   if (cur === 'caps') { if (id === 'life' && g >= 6) return 'Life Orientation'; if (id === 'ns' && g >= 6) return 'Natural Sciences'; if (id === 'code' && g >= 9) return 'Information Technology'; }
@@ -10636,20 +10639,22 @@ const ELECTIVES_SOON = (cur, g) => {
 };
 XVIEWS.subjPick = () => { const p = P(), C = CUR[p.cur], g = ctx.g !== undefined ? +ctx.g : p.grade, key = subjKey(p, g);
   const avail = SUBJ.filter(s => subjBase(s, p, g) && actsFor(s.id, g).length), core = avail.filter(s => !subjOpt(s, p, g) && (!s.l2 || lang2Of(p) === s.id)), opt = avail.filter(s => subjOpt(s, p, g));
-  const tile = (s, on, lock) => `<button class="item" ${lock ? 'disabled style="opacity:1"' : `data-act="sp-tog" data-v="${s.id}"`} aria-pressed="${on}"><span class="ic" style="background:${s.col}22">${s.icon}</span><span class="t"><b>${esc(sName(s.id))}</b><span>${lock ? 'Core: always included' : on ? 'Included' : 'Not included'}</span></span><span style="font-size:22px;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;${on ? 'background:var(--sea);color:#fff' : 'border:2px solid var(--line)'}">${on ? '✓' : ''}</span></button>`;
+  const flex = coreFlex(p), off = coreOff(p, g);
+  const tile = (s, on, lock, act) => `<button class="item" ${lock ? 'disabled style="opacity:1"' : `data-act="${act || 'sp-tog'}" data-v="${s.id}"`} aria-pressed="${on}"><span class="ic" style="background:${s.col}22">${s.icon}</span><span class="t"><b>${esc(sName(s.id))}</b><span>${lock ? 'Core: always included' : act === 'sp-core' ? (on ? 'Usually taken: included' : 'Usually taken: turned off') : on ? 'Included' : 'Not included'}</span></span><span style="font-size:22px;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;${on ? 'background:var(--sea);color:#fff' : 'border:2px solid var(--line)'}">${on ? '✓' : ''}</span></button>`;
   const groups = [['Choice subjects', g >= 9 && p.cur === 'caps' ? 'CAPS learners take at least 3 of these for the NSC. Pick the ones your child is taking.' : 'Pick the subjects your child is taking.', opt.filter(s => SUBJ_FET_CHOICE.indexOf(s.id) >= 0)],
     ['Extra languages', `On top of the second language (${esc(L2_EXTRA_NOTE[lang2Of(p)] || '')}). You can change the second language in Settings.`, opt.filter(s => s.l2)],
     ['Bonus subjects', '', opt.filter(s => s.bonus || s.id === 'arts')]];
   const nChoice = g >= 9 ? opt.filter(s => SUBJ_FET_CHOICE.indexOf(s.id) >= 0 && subjPicked(s, p, g)).length : 3;
-  return top('✅ Choose subjects', 'parent') + `<p class="mut" style="margin:0">${C.flag} ${C.full}${(p.subSel || {})[key] ? '' : ' · using the standard set'}</p>
-  <p class="small mut">Core subjects are always included. Turn extra subjects on or off for each grade. Your choices for each grade are kept, so they are ready when ${esc(p.name)} moves up.</p>
+  return top('✅ Choose subjects', 'parent') + `<p class="mut" style="margin:0">${C.flag} ${C.full}${(p.subSel || {})[key] || off.length ? '' : ' · using the standard set'}</p>
+  <p class="small mut">${flex ? 'Cambridge schools choose which Cambridge subjects to offer, so you can turn any subject on or off, including the usual core ones.' : 'Core subjects are always included.'} Turn extra subjects on or off for each grade. Your choices for each grade are kept, so they are ready when ${esc(p.name)} moves up.</p>
   <div class="tabs" style="flex-wrap:wrap">${C.grades.map((n, i) => `<button class="${i === g ? 'on' : ''}" data-act="sp-g" data-v="${i}">${esc(n.replace('Grade ', 'Gr ').replace('Year ', 'Yr '))}${i === p.grade ? ' •' : ''}</button>`).join('')}</div>
   ${g !== p.grade ? `<p class="small mut">Setting up ${esc(C.grades[g])}. ${esc(p.name)} is in ${esc(C.grades[p.grade])} now.</p>` : ''}
-  <p class="sec">Core subjects</p><div class="list">${core.map(s => tile(s, true, true)).join('') || '<p class="small mut">None at this level yet.</p>'}</div>
+  <p class="sec">${flex ? 'Usual core subjects' : 'Core subjects'}</p><div class="list">${core.map(s => flex ? tile(s, off.indexOf(s.id) < 0, false, 'sp-core') : tile(s, true, true)).join('') || '<p class="small mut">None at this level yet.</p>'}</div>
+  ${flex && core.some(s => (s.id === 'eng' || s.id === 'maths') && off.indexOf(s.id) >= 0) ? `<div class="banner" style="background:#FFF4E0">⚠️ English and Maths are the base of every Cambridge stage and checkpoint. Turn them off only if your child studies them somewhere else.</div>` : ''}
   ${groups.filter(x => x[2].length).map(([h, note, list]) => `<p class="sec">${h}</p>${note ? `<p class="small mut" style="margin-top:0">${note}</p>` : ''}<div class="list">${list.map(s => tile(s, subjPicked(s, p, g), false)).join('')}</div>`).join('')}
   ${(() => { const L = ELECTIVES_SOON(p.cur || 'caps', g); if (!L.length) return ''; const head = L[0], rest = L.slice(1); return `<p class="sec">More subjects at this level</p><div class="card"><p class="small" style="margin-top:0">${esc(head)}</p>${rest.length ? `<p class="small mut" style="margin-bottom:0">${rest.map(esc).join(', ')}.</p>` : ''}<p class="small mut" style="margin-bottom:0">New subjects are added to the app regularly.</p></div>`; })()}
   ${g >= 9 && p.cur === 'caps' && nChoice < 3 ? `<div class="banner" style="background:#FFF4E0">⚠️ Only ${nChoice} choice subject${nChoice === 1 ? '' : 's'} selected. The NSC needs at least 3.</div>` : ''}
-  ${(p.subSel || {})[key] ? `<button class="btn alt" data-act="sp-reset">↺ Go back to the standard set for this grade</button>` : ''}`; };
+  ${(p.subSel || {})[key] || off.length ? `<button class="btn alt" data-act="sp-reset">↺ Go back to the standard set for this grade</button>` : ''}`; };
 EXT['subj-pick'] = () => go('subjPick', {});
 EXT['sp-g'] = b => { ctx.g = +b.dataset.v; render(); };
 EXT['sp-tog'] = b => { const p = P(), g = ctx.g !== undefined ? +ctx.g : p.grade, key = subjKey(p, g);
@@ -10657,7 +10662,10 @@ EXT['sp-tog'] = b => { const p = P(), g = ctx.g !== undefined ? +ctx.g : p.grade
   let sel = p.subSel[key] || SUBJ.filter(s => subjBase(s, p, g) && subjOpt(s, p, g) && subjPicked(s, p, g)).map(s => s.id);
   const id = b.dataset.v; sel = sel.indexOf(id) >= 0 ? sel.filter(x => x !== id) : sel.concat([id]);
   p.subSel[key] = sel; save(); render(); };
-EXT['sp-reset'] = () => { const p = P(), g = ctx.g !== undefined ? +ctx.g : p.grade; if (p.subSel) delete p.subSel[subjKey(p, g)]; save(); render(); toast('Standard subjects restored'); };
+EXT['sp-core'] = b => { const p = P(), g = ctx.g !== undefined ? +ctx.g : p.grade, key = subjKey(p, g), id = b.dataset.v; if (!coreFlex(p)) return; p.coreOff = p.coreOff || {}; let off = p.coreOff[key] || [];
+  if (off.indexOf(id) >= 0) off = off.filter(x => x !== id); else { const left = SUBJ.filter(s => subjBase(s, p, g) && actsFor(s.id, g).length && s.id !== id && off.indexOf(s.id) < 0 && (subjOpt(s, p, g) ? subjPicked(s, p, g) : (!s.l2 || lang2Of(p) === s.id))); if (!left.length) return toast('Keep at least one subject'); off = off.concat([id]); }
+  if (off.length) p.coreOff[key] = off; else delete p.coreOff[key]; save(); render(); };
+EXT['sp-reset'] = () => { const p = P(), g = ctx.g !== undefined ? +ctx.g : p.grade; if (p.subSel) delete p.subSel[subjKey(p, g)]; if (p.coreOff) delete p.coreOff[subjKey(p, g)]; save(); render(); toast('Standard subjects restored'); };
 EXT['tn-sub'] = b => { ctx.ps = b.dataset.v; render(); };
 /* ---- the parent planner ---- */
 const plWeeks = x => { const m = String(x.weeks).match(/Weeks? (\d+)(?:–(\d+))?/); return m ? [+m[1], +(m[2] || m[1])] : [1, 9]; };
