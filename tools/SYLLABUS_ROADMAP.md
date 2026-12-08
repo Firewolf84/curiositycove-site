@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-08 (v94): Missions for every term of Grade 4 / Stage 5 (Term 1 Open the Curiosity Museum, Term 2 Garden Detectives, Term 3 Build a Tiny Town, Term 4 Mission to the Moon) plus Grade 3 The Cove Bake Sale, Grade 5 Build a Weather Station and Grade 6 The Eco Inventors' Fair. Missions list with badge shelf; the home card shows this term's mission (from the term calendar). Lesson links can be keyword refs ('subj,subj:word|word') so missions find matching lessons in any curriculum.
+
 - 2026-12-08 (v93): Project missions (idea from a project-based homeschool course): MISSIONS data (story hook, three weekly Operations with a Mon–Fri plan linked to real lessons, toolbox, build steps, Mission File task, photo of the build, grown-up check), printable Top Secret Mission File, badge, p.missions state, home card. Pilot for Grade 4 / Stage 5: "Build a Tiny Town" (map it out, build it strong, bring it to life). Lessons that don't exist in a curriculum are simply not shown.
 
 - 2026-12-07 (v92): Hemisphere from location: hemi() uses S.hemi if set, otherwise the device time zone (HEMI_S list), otherwise the curriculum. Content can carry ⟦southern text¦northern text⟧ tokens, resolved in esc(). Grown-up settings: Seasons and weather (Automatic / Southern / Northern). Cambridge Stage 5 seasons lesson now uses hemispheres (and tells the child which one they live in); Cambridge time-zones lesson no longer mentions South Africa (uses Nairobi).
