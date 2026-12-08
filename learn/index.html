@@ -17148,6 +17148,66 @@ EXT['art-done'] = () => { const p = P(), a = ctx.act, mins = Math.min(90, Math.m
   if (typeof ding === 'function') ding(); toast('🎨 Artwork finished! ★★★'); go('subject', { s: a.s }); };
 EXT['tc-back-art'] = () => { ctx.st = 1; render(); window.scrollTo(0, 0); };
 { const bw0 = buildWorksheet; buildWorksheet = (a, g) => artPrac(a) ? [] : bw0(a, g); }
+/* v128: hands-on art steps show HOW, in three small actions that appear one after another (instead of one emoji per step) */
+const HOW = {
+  v79_clay_g4: [
+    [['✊', 'squeeze and knead'], ['🤲', 'roll between palms'], ['🟤', 'smooth ball, no cracks']],
+    [['👍', 'thumb into the middle'], ['🤏', 'pinch: thumb in, fingers out'], ['🔄', 'turn a little, pinch again']],
+    [['🙃', 'turn the pot over'], ['⚪', 'roll balls and coils'], ['🐢', 'ears, legs, eyes, nose']],
+    [['#️⃣', 'score both pieces'], ['💧', 'dab of slip'], ['🤝', 'press and smooth the join']],
+    [['🪥', 'take a toothpick'], ['📍', 'press in lines and dots'], ['🦔', 'spikes, scales or fur']],
+    [['🌤️', 'dry in the shade 2–3 days'], ['🎨', 'paint it'], ['🏷️', 'give it a name']]],
+  v79_collage_g4: [
+    [['📰', 'page through magazines'], ['🟦🟩', 'find big patches of one colour'], ['✋', 'tear them out']],
+    [['🟦', 'tear blue strips'], ['🧴', 'glue across the top'], ['🔁', 'overlap: no white gaps']],
+    [['🟩', 'pale hill at the back'], ['🌲', 'darker hill in front'], ['🔍', 'biggest and darkest at the front']],
+    [['✂️', 'cut one sharp shape'], ['☀️', 'a sun, house or tree'], ['👀', 'glue it where it stands out']],
+    [['🌼', 'tear tiny flowers'], ['🗞️', 'newspaper for a field'], ['🐦', 'small birds or a path']]],
+  v79_print_g4: [
+    [['✏️', 'draw a simple shape'], ['📏', 'big, bold lines'], ['🔤', 'letters print back to front']],
+    [['🧴', 'draw with glue on card'], ['🧶', 'press string on the glue'], ['⏳', 'let it dry']],
+    [['🍱', 'cut a foam tray flat'], ['✏️', 'press lines with a blunt pencil'], ['〰️', 'lines must be deep']],
+    [['🎨', 'sponge on thin paint'], ['📄', 'paper on top, rub all over'], ['🙌', 'peel off slowly']],
+    [['🔁', 'print again in a row'], ['🔄', 'turn the block each time'], ['🌈', 'try a second colour']]],
+  v79_draw_g4: [
+    [['🍎', 'fruit next to a lamp'], ['👀', 'look for light and dark'], ['🌑', 'find the shadow on the table']],
+    [['✏️', 'hold the pencil lightly'], ['⭕', 'draw the big outline'], ['🧽', 'fix it gently']],
+    [['⬜', 'box 1: white paper'], ['◽', 'boxes 2–4: press harder'], ['⬛', 'box 5: darkest dark']],
+    [['💡', 'leave a white highlight'], ['🌗', 'darker away from the light'], ['🌀', 'shade round the curve']],
+    [['🌑', 'dark shadow under the fruit'], ['➡️', 'away from the lamp'], ['✨', 'soften the edge']]],
+  v104_weave_g4: [
+    [['📄', 'fold paper in half'], ['✂️', 'cut slits from the fold'], ['🛑', 'stop 2 cm from the edge']],
+    [['🌈', 'cut strips of other colours'], ['🧶', 'or use wool'], ['📏', 'longer than the loom']],
+    [['⬆️', 'over the first slit'], ['⬇️', 'under the next'], ['🔁', 'over, under, to the end']],
+    [['⬇️', 'start the next strip under'], ['⬆️', 'then over'], ['🏁', 'a chequerboard appears']],
+    [['👉', 'push the strips close'], ['🧴', 'glue the ends'], ['✨', 'add a fringe or beads']]],
+  v104_papier_g4: [
+    [['🥣', 'flour in a bowl'], ['💧', 'add water slowly'], ['🥄', 'stir to a smooth paste']],
+    [['🥣', 'bowl upside down'], ['🎞️', 'cover with cling wrap'], ['📰', 'tear newspaper strips']],
+    [['🖐️', 'dip a strip, wipe off extra'], ['🔁', 'lay strips criss-cross'], ['📚', 'build 4–5 layers']],
+    [['☀️', 'dry for 1–2 days'], ['🫳', 'lift it off the mould'], ['✂️', 'trim the edge']],
+    [['⚪', 'white paint first'], ['🎨', 'paint your design'], ['✨', 'glue-water to seal']]],
+  v104_wash_g4: [
+    [['🩹', 'tape the paper down'], ['🖌️', 'brush clean water all over'], ['💦', 'shiny, not puddles']],
+    [['🟨', 'yellow at the bottom'], ['🟧', 'orange above it'], ['🌊', 'let the colours run together']],
+    [['🟪', 'purple at the top'], ['🟦', 'blue at the very top'], ['🤫', 'do not over-brush']],
+    [['🧻', 'scrunch a tissue'], ['☁️', 'dab to lift cloud shapes'], ['⏳', 'let it all dry']],
+    [['⬛', 'dark paint, small brush'], ['🌳', 'trees and hills on the horizon'], ['🐦', 'a few birds']]],
+  v104_recycle_g4: [
+    [['📦', 'collect clean boxes and tubes'], ['🧢', 'caps, lids, egg boxes'], ['🗂️', 'sort by shape']],
+    [['✏️', 'sketch your idea'], ['🤖', 'robot, animal or building?'], ['🔍', 'match parts to shapes']],
+    [['📦', 'big box at the bottom'], ['🩹', 'tape it firmly'], ['🧱', 'check it stands up']],
+    [['🧻', 'tubes for arms or towers'], ['🧢', 'caps for eyes or buttons'], ['🩹', 'tape and glue on']],
+    [['⚪', 'white paint covers print'], ['🎨', 'paint bright colours'], ['🏷️', 'give it a name']]],
+  v104_resist_g4: [
+    [['🖍️', 'white crayon'], ['⭐', 'draw stars, swirls, patterns'], ['💪', 'press hard']],
+    [['🌈', 'coloured crayons now'], ['🐠', 'fish, flowers or a city'], ['💪', 'press hard again']],
+    [['💧', 'watery paint'], ['🖌️', 'brush across the page'], ['✨', 'the crayon shows through']],
+    [['🕯️', 'wax and water'], ['🚫', 'wax pushes paint away'], ['🦆', 'like rain on a duck']],
+    [['🧂', 'sprinkle salt on wet paint'], ['🫧', 'or dab with a tissue'], ['🔍', 'watch the texture appear']]] };
+const howStrip = (acts, i, n) => `<div class="howstrip" role="img" aria-label="${esc(acts.map(x => x[1]).join(', then '))}">${acts.map((x, k) => (k ? '<div class="howarr" aria-hidden="true">➜</div>' : '') + `<div class="howp" style="animation-delay:${0.3 + k * 0.9}s"><div class="howe">${x[0]}</div><div class="howl">${esc(x[1])}</div></div>`).join('')}</div><div class="small mut" style="text-align:center;margin-top:4px">Step ${i + 1} of ${n}</div><div class="card" style="background:var(--mint,#EAF3EC);border:0;margin-top:6px"><b>✋ Your turn:</b> put the screen down and do this step with your hands. Then tap Next.</div>`;
+try { document.head.insertAdjacentHTML('beforeend', '<style>.howstrip{display:flex;align-items:stretch;justify-content:center;gap:4px;margin:6px 0}.howp{flex:1;min-width:0;background:#fff;border:2px solid #EADFCB;border-radius:12px;padding:8px 4px;text-align:center;animation:howpop .5s ease-out both}.howe{font-size:38px;line-height:1.2}.howl{font-size:13px;font-weight:700;line-height:1.25;margin-top:4px}.howarr{align-self:center;color:#C28D91;font-weight:900}@keyframes howpop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.howp{animation:none}}</style>'); } catch (e) {}
+for (const [id, steps] of Object.entries(HOW)) { const T = TEACH[id]; if (!T || !T.pages) continue; steps.forEach((acts, i) => { const pg = T.pages[i + 1]; if (pg) pg.v = howStrip(acts, i, steps.length); }); }
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
