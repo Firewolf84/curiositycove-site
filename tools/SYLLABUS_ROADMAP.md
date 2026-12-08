@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-08 (v96): "Parents corner" button at the bottom of every child's home screen opens the Parents area (PIN protected), as the user asked to keep access from inside the child's profile.
+
 - 2026-12-08 (v95): Cambridge Stage 7 Science papers 1 and 2 (45 min, 50 marks); Grade 6 CAPS Afrikaans FAL (100), Life Skills (100), NS&Tech (50) and Social Sciences (80) year-end examinations, with study guides. Grades 4–6 and Cambridge Stages 5–7 now have complete paper sets.
 
 - 2026-12-08 (v94): Missions for every term of Grade 4 / Stage 5 (Term 1 Open the Curiosity Museum, Term 2 Garden Detectives, Term 3 Build a Tiny Town, Term 4 Mission to the Moon) plus Grade 3 The Cove Bake Sale, Grade 5 Build a Weather Station and Grade 6 The Eco Inventors' Fair. Missions list with badge shelf; the home card shows this term's mission (from the term calendar). Lesson links can be keyword refs ('subj,subj:word|word') so missions find matching lessons in any curriculum.
