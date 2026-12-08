@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-08 (v97): Grade 3 CAPS end-of-Foundation-Phase papers in the benchmark mission format: Mathematics (100, A day at the Seaside Zoo), English HL (120: prepared speaking 20, unprepared reading 20, comprehension 25, phonics 20, language 15, creative writing 20), Afrikaans FAL (100: hardoplees 20, luister 10, begrip 20, taal 20, klanke 10, skryf 20) and Life Skills (80, four club missions with practicals), with study guides. Fixed list marking: answers separated by spaces, commas or semicolons now mark correctly, 3-digit number lists no longer merge as thousands, and word lists are compared word by word (previously any text passed).
+
 - 2026-12-08 (v96): "Parents corner" button at the bottom of every child's home screen opens the Parents area (PIN protected), as the user asked to keep access from inside the child's profile.
 
 - 2026-12-08 (v95): Cambridge Stage 7 Science papers 1 and 2 (45 min, 50 marks); Grade 6 CAPS Afrikaans FAL (100), Life Skills (100), NS&Tech (50) and Social Sciences (80) year-end examinations, with study guides. Grades 4–6 and Cambridge Stages 5–7 now have complete paper sets.
