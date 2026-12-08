@@ -187,3 +187,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v130 (2026-12-08): Art Studio lessons (all grades) no longer offer written colour-theory questions.
 - v131 (2026-12-08): 2 draw-alongs for Grade 4 / Stage 5 (a cat and an owl built from simple shapes), each step animated.
 - v132 (2026-12-08): 6 more Grade 4 Afrikaans FAL written answers (every Grade 4 Afrikaans lesson now has one).
+- v133 (2026-12-08): 2 more Cambridge Stage 5 Science lessons with pictures and written answers: gravity, mass and weight (newtons, force meters, Earth vs Moon); day, night and the Sun's apparent path (rotation, east to west, shadows through the day).
