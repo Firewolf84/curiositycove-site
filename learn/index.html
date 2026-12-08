@@ -16914,6 +16914,34 @@ TCH('c3_turtle', [
   ['Using a loop', 'A square is **repeat 4 [forward 50, right 90]**. A triangle is **repeat 3 [forward 50, right 120]**. Loops make shape code short.', 'repeat 4 [forward 50, right 90] draws a…|square|triangle|circle']
 ], 'Designers and engineers use code like this to draw shapes for games and machines.', 'The turtle turns 120° for a triangle, not 60°: the inside angle is 60°, but the turtle turns the outside angle.',
   [() => ilBoxGrid([['⬆️', 'forward 50'], ['↪️', 'right 90'], ['↩️', 'left 120']], 1, 'Turtle commands'), () => ilShapes(['square', 'triangle', 'hexagon'], 'Turns: 90°, 120°, 60°', false), () => ilBoxGrid([['🟦', 'repeat 4 [forward 50, right 90]'], ['🔺', 'repeat 3 [forward 50, right 120]']], 1, 'Shapes with loops')]);
+/* v120: word-card pictures for French, Mandarin and Portuguese lessons that had none */
+const L2EMO = { 'hello / good day': '👋', 'hello': '👋', 'good evening': '🌆', 'goodbye': '👋', 'hi / bye (informal)': '🙋', 'thank you': '🙏', 'please': '🙏', 'yes': '✅', 'no': '❌', 'sorry': '😔', 'you are welcome': '😊', 'good morning': '🌅', 'good afternoon': '☀️', 'good night': '🌙', 'How are you?': '❓', 'how are you?': '❓', 'My name is…': '📛', 'my name is…': '📛', 'hello, teacher': '👩‍🏫',
+  '1': '1️⃣', '2': '2️⃣', '3': '3️⃣', '4': '4️⃣', '5': '5️⃣', '6': '6️⃣', '7': '7️⃣', '8': '8️⃣', '9': '9️⃣', '10': '🔟',
+  red: '🟥', blue: '🟦', green: '🟩', yellow: '🟨', orange: '🟧', purple: '🟪', pink: '🌸', black: '⬛', white: '⬜', brown: '🟫',
+  mother: '👩', mom: '👩', father: '👨', dad: '👨', brother: '👦', sister: '👧', 'older brother': '👦', 'younger brother': '👦', 'older sister': '👧', 'younger sister': '👧', grandmother: '👵', grandfather: '👴', "grandmother (dad's mom)": '👵', "grandfather (dad's dad)": '👴', baby: '👶', uncle: '👨', aunt: '👩', family: '👨‍👩‍👧', 'home / family': '🏠', friend: '🧑‍🤝‍🧑',
+  dog: '🐶', cat: '🐱', bird: '🐦', fish: '🐟', horse: '🐴', cow: '🐮', 'cow / ox': '🐮', rabbit: '🐰', lion: '🦁', mouse: '🐭', elephant: '🐘', panda: '🐼', tiger: '🐯', dragon: '🐉', monkey: '🐵',
+  bread: '🍞', apple: '🍎', banana: '🍌', cheese: '🧀', milk: '🥛', water: '💧', egg: '🥚', chicken: '🍗', cake: '🍰', rice: '🍚', noodles: '🍜', dumplings: '🥟', tea: '🍵', chopsticks: '🥢',
+  book: '📖', pencil: '✏️', pen: '🖊️', table: '🪑', 'table / desk': '🪑', chair: '🪑', 'exercise book': '📓', ruler: '📏', teacher: '👩‍🏫', school: '🏫', bag: '🎒', 'school bag': '🎒', student: '🧑‍🎓', classroom: '🏫',
+  head: '🙂', eyes: '👀', nose: '👃', mouth: '👄', ears: '👂', hand: '✋', foot: '🦶', arm: '💪', leg: '🦵', hair: '💇', tummy: '🫃', tooth: '🦷',
+  'T-shirt': '👕', trousers: '👖', dress: '👗', skirt: '👗', jersey: '🧥', shoes: '👟', socks: '🧦', hat: '👒', jacket: '🧥', shorts: '🩳', clothes: '👕', 'school uniform': '👔',
+  house: '🏠', home: '🏠', room: '🚪', kitchen: '🍳', bedroom: '🛏️', lounge: '🛋️', bathroom: '🛁', garden: '🌳', door: '🚪', window: '🪟', bed: '🛏️',
+  happy: '😊', sad: '😢', tired: '😴', angry: '😠', sick: '🤒', calm: '😌', nervous: '😬', surprised: '😮', scared: '😨', hungry: '😋', thirsty: '🥤', 'I am hungry': '😋', 'I am thirsty': '🥤', 'good / well': '👍', 'not good': '👎',
+  listen: '👂', look: '👀', 'stand up': '🧍', 'sit down': '🪑', 'please sit down': '🪑', 'please stand up': '🧍', write: '✍️', read: '📖', repeat: '🔁', 'repeat after me': '🔁', 'open the book': '📖', 'close the door': '🚪', quiet: '🤫', speak: '🗣️', 'I understand': '💡', "I don't understand": '🤔',
+  Monday: '📅', Tuesday: '📅', Wednesday: '📅', Thursday: '📅', Friday: '📅', Saturday: '📅', Sunday: '📅', January: '🗓️', July: '🗓️', December: '🗓️', today: '📅', tomorrow: '➡️', yesterday: '⬅️',
+  'the weather is nice': '🌤️', 'it is hot': '🥵', hot: '🥵', 'it is cold': '🥶', cold: '🥶', 'it is raining': '🌧️', 'to rain': '🌧️', 'it is snowing': '❄️', 'it snows': '❄️', 'to snow': '❄️', 'it is windy': '💨', windy: '💨', 'it is sunny': '☀️', 'sunny day': '☀️', spring: '🌷', summer: '🏖️', autumn: '🍂', winter: '⛄',
+  'to swim': '🏊', 'to dance': '💃', 'to sing': '🎤', 'to read': '📚', 'to play soccer': '⚽', 'to ride a bike': '🚲', 'to watch TV': '📺', 'to listen to music': '🎧', 'to draw': '🎨', 'to cook': '🍳', 'to play basketball': '🏀', 'to play games': '🎮',
+  shop: '🏪', supermarket: '🛒', park: '🌳', hospital: '🏥', library: '📚', beach: '🏖️', cinema: '🎬', 'train station': '🚉', bakery: '🥖', pharmacy: '💊', restaurant: '🍽️', bank: '🏦', money: '💰', expensive: '💸', cheap: '🪙', 'till / checkout': '🧾',
+  'by car': '🚗', 'drive a car': '🚗', 'by bus': '🚌', 'take the bus': '🚌', 'by train': '🚆', 'take the train': '🚆', 'by plane': '✈️', 'take a plane': '✈️', 'by bicycle': '🚲', 'ride a bicycle': '🚲', 'on foot': '🚶', walk: '🚶', station: '🚉', airport: '🛫', ticket: '🎫', left: '⬅️', right: '➡️',
+  doctor: '🩺', 'a doctor': '🩺', medicine: '💊', headache: '🤕', 'I have a headache': '🤕', 'have a fever': '🤒', 'I have a fever': '🤒', cough: '😷', 'I am coughing': '😷', 'a cold': '🤧', rest: '🛌', 'stay in bed': '🛌', 'drink water': '💧', 'drink lots of water': '💧',
+  'I wake up': '⏰', 'I get up': '⏰', 'get up': '⏰', 'I shower': '🚿', 'I get dressed': '👕', 'I have breakfast': '🥣', 'eat breakfast': '🥣', 'I go to school': '🏫', 'go to school': '🏫', 'I do my homework': '📝', 'do homework': '📝', 'I have supper': '🍽️', 'eat supper': '🍽️', 'I go to bed': '🛏️', 'go to sleep': '🛏️', 'brush teeth': '🪥', morning: '🌅', noon: '🕛', afternoon: '☀️', evening: '🌆', hour: '⏰', "o'clock": '🕐', 'what time': '⏰',
+  tall: '🦒', short: '🐭', big: '🐘', small: '🐜', 'tall / big': '🦒', 'small / short': '🐭', kind: '💗', funny: '😂', clever: '🧠', shy: '🙈', sporty: '⚽', friendly: '🤗', pretty: '🌸', busy: '🏃',
+  'the environment': '🌍', environment: '🌍', pollution: '🏭', recycling: '♻️', 'global warming': '🌡️', 'waste / rubbish': '🗑️', rubbish: '🗑️', 'to save energy': '💡', 'save energy': '💡', 'to protect the planet': '🌍', 'protect the Earth': '🌍', 'public transport': '🚌', drought: '🏜️', 'solar energy': '☀️',
+  university: '🎓', engineer: '👷', 'an engineer': '👷', lawyer: '⚖️', 'a lawyer': '⚖️', 'to travel': '🧳', travel: '🧳', 'in the future': '🔮' };
+for (const id of Object.keys(L2_TOPIC)) { if (ILL[id]) continue; const tp = L2_TOPIC[id].tp, pairs = tp[5] || [], ic = tp[3]; if (pairs.length < 2) continue;
+  const card = ([f, e]) => [L2EMO[e] || ic, f + ' = ' + e];
+  const half = pairs.length > 6 ? Math.ceil(pairs.length / 2) : pairs.length, A = pairs.slice(0, half), B = pairs.slice(half);
+  const cols = list => list.some(([f, e]) => (f + ' = ' + e).length > 20) ? 1 : 2;
+  ILL[id] = () => [ilBoxGrid(A.map(card), cols(A), tp[2])].concat(B.length ? [ilBoxGrid(B.map(card), cols(B), tp[2] + ' (more)')] : []); }
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();

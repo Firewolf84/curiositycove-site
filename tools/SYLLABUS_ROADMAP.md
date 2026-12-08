@@ -174,3 +174,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v117 (2026-12-08): 4 new Cambridge Global Perspectives lessons for Stage 5 (sharing water fairly, protecting wildlife, checking sources, teamwork and presenting) with pictures; Stage 5 GP now has 12 lessons.
 - v118 (2026-12-08): 24 written-answer questions for the Grade 4 / Stage 5 NS, SS, English and Life Skills lessons that got teaching pages in v113-v115 (each model answer scores full marks; unrelated answers score 0).
 - v119 (2026-12-08): printed story worksheets now include the story before the questions (and no on-screen 'Read the story again' button, which crashed on paper); teaching pages with worked examples and pictures for the 10 Grade 4 / Stage 5 Coding lessons.
+- v120 (2026-12-08): word-card pictures (emoji + word = meaning) for all 468 French, Mandarin and Portuguese lessons that had no picture.
