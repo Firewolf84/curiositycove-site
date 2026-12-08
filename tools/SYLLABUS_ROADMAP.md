@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-08 (v103): pictures for 16 new Grade 4 / Stage 5 maths lessons (place value charts, written methods, fraction bars, grids, compass, rulers, jugs, area grids, tallies, bar graphs, clocks, angles, Venn and Carroll diagrams). The grid lesson's compass rhyme now matches the picture (Naughty Elephants Squirt Water).
+
 - 2026-12-08 (v102): 44 written-answer questions for the new Grade 4 / Stage 5 lessons (English, NS&Tech, Life Skills, Social Sciences, Afrikaans, Cambridge Maths). Every model answer scores full marks and junk answers score 0.
 
 - 2026-12-08 (v100–v101): Grade 4 focus, part 2. Afrikaans FAL +10 lessons (lidwoorde en meervoude, verkleinwoorde, vraagwoorde, voorsetsels, byvoeglike naamwoorde en kleure, trappe van vergelyking, voornaamwoorde, getalle en tyd, voegwoorde, my liggaam). Cambridge Stage 5 Maths +4 lessons (numbers to a million, angles, Carroll and Venn diagrams, money with written methods) plus the neutral area and data-collection lessons, placed in teaching order in CUR_PLAN.cam.maths[3] (now 28 lessons).
