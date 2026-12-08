@@ -177,3 +177,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v120 (2026-12-08): word-card pictures (emoji + word = meaning) for all 468 French, Mandarin and Portuguese lessons that had no picture.
 - v121 (2026-12-08): 25 written-answer questions for Cambridge Stage 5 Science and Global Perspectives (model answers score full marks; unrelated answers score 0).
 - v122 (2026-12-08): 9 more Reading Library books from Project Gutenberg (public domain): Ten of Aesop's Fables, How the Rhinoceros Got His Skin, The Frog-Prince, The Golden Goose, Snow-White and Rose-Red, The Real Princess, The Leap-Frog, The White Seal and Toomai of the Elephants (about 23 000 words), each with comprehension questions.
+- v123 (2026-12-08): 24 'explain your thinking' written questions for Grade 4 / Stage 5 maths (method plus answer marks); they also appear on the printed worksheets.
