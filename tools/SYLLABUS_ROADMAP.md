@@ -190,3 +190,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v133 (2026-12-08): 2 more Cambridge Stage 5 Science lessons with pictures and written answers: gravity, mass and weight (newtons, force meters, Earth vs Moon); day, night and the Sun's apparent path (rotation, east to west, shadows through the day).
 - v134 (2026-12-08): 10 written answers for Grade 4 / Stage 5 Spanish (every lesson at this age now has one).
 - v135 (2026-12-08): Grade 4 Life Skills music, drama and PE lessons end with a hands-on 'Try it now' page (body percussion, freeze-frame story, 10-minute fitness game) shown as action steps.
+- v136 (2026-12-09): user decision 'Keep in line with the curriculum'. CAPS maths: decimals (tenths; fractions as decimals) and prime numbers moved from Grade 5 to Grade 6; integers (negative numbers) and the area of triangles moved from Grade 6 to Grade 7 (CUR_PLAN.caps.maths drop/add). Cambridge Stage 5-7 plans unchanged.

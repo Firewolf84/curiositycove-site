@@ -17303,6 +17303,11 @@ const PERF = {
   v99_ls4_games: ['⚽ Try it now: 10-minute fitness game', 'Make some space, warm up first and drink water afterwards. Do each move for 30 seconds.', [[['🚶', 'march on the spot to warm up'], ['⭐', '10 star jumps'], ['🦵', '10 slow squats']], [['🏃', 'run on the spot, knees high'], ['🤸', 'balance on one leg, then swap'], ['🧘', 'stretch and breathe slowly']]]] };
 for (const [id, [h, t, strips]] of Object.entries(PERF)) { const T = TEACH[id]; if (!T || !T.pages) continue;
   T.pages.push({ h, t, c: null, v: strips.map((s, i) => howStrip(s, i, strips.length).replace(/<div class="card" style="background:var\(--mint[^]*?<\/div>$/, '')).join('') + '<div class="card" style="background:var(--mint,#EAF3EC);border:0;margin-top:6px"><b>🙌 Your turn:</b> put the screen down and try it now. Then tap Next.</div>' }); }
+/* v136: CAPS maths topics in their CAPS grade ("Keep in line with the curriculum"): decimal fractions and prime numbers start in Grade 6; integers and the area of triangles start in Grade 7. Cambridge is unchanged. */
+CUR_PLAN.caps = CUR_PLAN.caps || {}; CUR_PLAN.caps.maths = CUR_PLAN.caps.maths || {};
+CUR_PLAN.caps.maths[4] = { drop: ['m4_decadd', 'g4_fracdec', 'g4_prime'] };
+CUR_PLAN.caps.maths[5] = { drop: ['m5_negative', 'm5_triarea'], add: ['m4_decadd', 'g4_fracdec', 'g4_prime'] };
+CUR_PLAN.caps.maths[6] = { add: ['m5_triarea', 'm5_negative'] };
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
