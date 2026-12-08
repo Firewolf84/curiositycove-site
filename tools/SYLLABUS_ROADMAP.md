@@ -186,3 +186,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v129 (2026-12-08): 3 more Grade 4 / Stage 5 paint-alongs, each step animated: moonlight on the lake, sunset at the seaside, a wildflower meadow (Art Studio now has 5 paint-alongs and 9 make-alongs at this age).
 - v130 (2026-12-08): Art Studio lessons (all grades) no longer offer written colour-theory questions.
 - v131 (2026-12-08): 2 draw-alongs for Grade 4 / Stage 5 (a cat and an owl built from simple shapes), each step animated.
+- v132 (2026-12-08): 6 more Grade 4 Afrikaans FAL written answers (every Grade 4 Afrikaans lesson now has one).

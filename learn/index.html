@@ -17258,6 +17258,13 @@ for (const [id, steps] of Object.entries(HOW)) { const T = TEACH[id]; if (!T || 
 ACTS.forEach(a => { if (artPrac(a) && WQ[a.id]) delete WQ[a.id]; });
 /* v131: wording for draw-alongs */
 ['v131_draw_cat', 'v131_draw_owl'].forEach(id => { const T = TEACH[id]; if (!T) return; T.pages.forEach(pg => { if (typeof pg.v === 'string') pg.v = pg.v.replace('paint this step on your own paper', 'draw this step on your own paper').replace('<b>Paint-along tip:</b> Watch the picture on each page, then pause and paint that step yourself.', '<b>Draw-along tip:</b> Watch the picture on each page, then pause and draw that step yourself.').replace('🖌️</div>', '✏️</div>').replace('<b>🖌️ Your turn:</b>', '<b>✏️ Your turn:</b>'); }); });
+/* v132: more Grade 4 Afrikaans FAL written answers */
+WA('v15_g3_af_storie', [['Lees weer die storie oor Lebo. Wat eet Lebo vir ontbyt, en saam met wie loop sy skool toe? (What does Lebo eat for breakfast, and who does she walk to school with?)', 'Lebo eet pap vir ontbyt. Sy loop saam met haar broer skool toe.', 'pap~eats pap', 'broer~walks with her brother']]);
+WA('v100_af4_byvoeglik', [['Beskryf jou gunsteling speelding met twee byvoeglike naamwoorde. (Describe your favourite toy with two describing words.)', 'My gunsteling speelding is \'n groot, rooi bal.', 'groot/klein/rooi/blou/geel/groen/swart/wit/pienk/pers/oranje/bruin/sag/nuut/oud/lang/kort/vinnig/snaaks~uses describing words', 'speelding/bal/pop/motor/beer/fiets/trein/blokkies/hond~names the toy']]);
+WA('v100_af4_voornaam', [['Vervang die naam met \'n voornaamwoord: Sipho speel sokker. Sipho is vinnig. (Replace the name with a pronoun.)', 'Sipho speel sokker. Hy is vinnig.', 'hy is vinnig/hy~uses hy']]);
+WA('v100_af4_getalle', [['Skryf die getalle in woorde: 21, 35 en 50. (Write the numbers in words.)', 'een-en-twintig, vyf-en-dertig en vyftig', 'een-en-twintig/een en twintig/eenentwintig~21', 'vyf-en-dertig/vyf en dertig/vyfendertig~35', 'vyftig~50']]);
+WA('v100_af4_lyf', [['Noem vier liggaamsdele in Afrikaans. (Name four body parts in Afrikaans.)', 'kop, oë, neus en hande', 'kop/hare/oë/oe/ore/neus/mond/tande~a part of the head', 'arm/arms/hand/hande/vinger/vingers/been/bene/voet/voete/knie/maag~a part of the body']]);
+WA('p3_af4_resep', [['Skryf drie stappe om \'n toebroodjie te maak. (Write three steps to make a sandwich.)', 'Eerstens smeer ek botter op die brood. Dan sit ek kaas op. Laastens sny ek die toebroodjie met \'n mes.', 'brood~uses bread', 'botter/kaas/konfyt/ham/tamatie/smeer~a filling', 'eerstens/eers/dan/daarna/laastens/sny/mes/sit~steps in order']]);
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
