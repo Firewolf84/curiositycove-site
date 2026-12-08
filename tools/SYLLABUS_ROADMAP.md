@@ -189,3 +189,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v132 (2026-12-08): 6 more Grade 4 Afrikaans FAL written answers (every Grade 4 Afrikaans lesson now has one).
 - v133 (2026-12-08): 2 more Cambridge Stage 5 Science lessons with pictures and written answers: gravity, mass and weight (newtons, force meters, Earth vs Moon); day, night and the Sun's apparent path (rotation, east to west, shadows through the day).
 - v134 (2026-12-08): 10 written answers for Grade 4 / Stage 5 Spanish (every lesson at this age now has one).
+- v135 (2026-12-08): Grade 4 Life Skills music, drama and PE lessons end with a hands-on 'Try it now' page (body percussion, freeze-frame story, 10-minute fitness game) shown as action steps.
