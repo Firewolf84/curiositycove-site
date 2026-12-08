@@ -27,12 +27,15 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 - DBE: https://www.education.gov.za (curriculum news, CAPS amendments, ATPs, circulars). Also https://www.eccurriculum.co.za/Circulars.htm for circular titles.
   - 2026 ATPs changed for Mathematics Grades 4, 5, 8, 9 and Natural Sciences (and NS & Tech) Grades 4 to 9. Lessons in those grades still need checking against them.
-  - Draft revised History CAPS Grades 4 to 12 (Government Notice 7285, 20 March 2026). Comment closed 19 April 2026. Update History lessons once the final version is gazetted.
+  - Draft revised History CAPS Grades 4 to 12 (Government Notice 7285, 20 March 2026). Comment was extended by 30 days into May 2026 (EWN, 20 April 2026). No final version found on 8 Dec 2026. Update History lessons once the final version is gazetted.
+  - Circular S19 of 2025 (11 Dec 2025): 2023/2024 ATPs kept for 2026 except CAT, IT, Maths Grades 4-5 and 8-9 and NS / NS&Tech Grades 4-9. Maths topics cut during Covid are coming back ahead of TIMSS 2027. The 2026 Grade 4 Maths ATP adds probability in Term 3 and has no decimal fractions or prime numbers.
+  - Draft notice (Gazette 54853, GN 7598, 19 June 2026): repeal of the proviso letting external practical music exams (ABRSM, Trinity, Unisa) count for NSC Music from 1 Jan 2027. Matters only if FET Music is added.
   - Circular S13 of 2025: compulsory inclusion of Mathematics as a core subject. Confirm what it means for Mathematical Literacy before building Maths Lit.
   - Circular S9 of 2025: updated CAT and IT CAPS.
   - General Education Certificate (Grade 9): phased in from 2025, full rollout expected by 2027.
 - Cambridge: https://www.cambridgeinternational.org (Primary and Lower Secondary "What's new").
   - Digital Literacy curricula updated February 2026 (AI and media literacy).
+  - From 2026: fixed Checkpoint test dates, no retakes or carry-forward, a new March series for Primary and Lower Secondary (checked 8 Dec 2026, https://www.cambridgeinternational.org/checkpoint-changes-2026). No new Primary or Lower Secondary curriculum change found.
   - Checkpoint March and May series; Primary Checkpoint Maths 2 x 45 min, Science 2 x 35 min, English 2 x 1 hour; Lower Secondary Maths 2 x 1 hour (March 2027 timetable).
 
 ## Current focus (user, 3 Dec)
@@ -79,7 +82,7 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 8. Creative Arts Grade 9 (index 8): 7 lessons.
 9. Economics Grade 11 (index 10): 8 lessons.
 10. Economics Grade 12 (index 11): 8 lessons, NSC-style written answers.
-11. Check Mathematics Grades 4, 5, 8, 9 lessons against the 2026 ATPs; add or reorder lessons.
+11. Check Mathematics Grades 4, 5, 8, 9 lessons against the 2026 ATPs; add or reorder lessons. Grade 5 (v111) now has 8 detailed lessons. Still to do for Grade 5: 2-D shapes and angles, 3-D objects, symmetry, transformations and tessellations, viewing objects, volume, the data cycle (bar graphs and pie charts), time, and Grade 5 pictures for the older one-page lessons. **For the user to decide:** CAPS Grade 5 still shows older lessons on decimals (m4_decadd, g4_fracdec) and prime numbers (g4_prime). In CAPS, decimal fractions start in Grade 6, and the 2026 Grade 4 ATP has neither topic. Move them to Grade 6 for CAPS only, or keep them as extension work? (Cambridge Stage 6 uses its own plan and is not affected.)
 12. Check Natural Sciences / NS & Tech Grades 4 to 9 against the 2026 ATPs.
 13. Mathematical Literacy Grades 10 to 12 (after confirming Circular S13).
 14. Cambridge Digital Literacy Stages 1 to 9 (2026 update: AI, media literacy, online safety).
@@ -162,3 +165,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v108 (2026-12-08): pictures for the 10 Typing lessons (finger-coloured keyboards, hands on the home row, sitting position) and for 42 Grade 4 / Stage 5 Life Skills, Social Sciences, Natural Sciences, Cambridge Science and Afrikaans lessons. Grid-reference pictures now use lettered squares (ilGridRef). Moon phases picture follows the child's hemisphere and no longer names a country.
 - v109 (2026-12-08): pictures for the remaining Grade 4 / Stage 5 maths lessons (35) and English lessons (28): number lines, arrays, area models, fraction bars, clocks, scales, place value, sentence diagrams, word sorts, letter and paragraph layouts, news report layout, dictionary page.
 - v110 (2026-12-08): Reading Library: 26 longer books read part by part with saved place (public-domain classics from Project Gutenberg via the GITenberg GitHub mirror: Wilde, Kipling, Margery Williams, Beatrix Potter, Grimm, Andersen, Jacobs, Grahame; 3 retold southern African folk tales; an original mystery; an Afrikaans chapter story), 3-6 questions each, links to African Storybook, StoryWeaver and Project Gutenberg.
+- v111 (2026-12-08): CAPS Grade 5 Mathematics, 8 detailed lessons with pictures and written answers: six-digit numbers and rounding, adding and subtracting 5-digit numbers, number sentences and properties, mixed numbers and fractions of whole numbers, number patterns and flow diagrams, mass, perimeter, probability. Regulation check: no new CAPS, ATP or Cambridge curriculum changes. History CAPS not finalised yet; draft notice on external music exams (GN 7598) noted.
