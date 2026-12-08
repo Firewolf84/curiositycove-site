@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-08 (v98): Cambridge Primary Stage 4 papers: Maths 1 (40 min, 35) and 2 (25 min, 20), English 1 non-fiction and 2 fiction (1 hour, 40), Science 1 and 2 (30 min, 25), with study guides. Grades 3–6 and Cambridge Stages 4–7 now have complete paper sets.
+
 - 2026-12-08 (v97): Grade 3 CAPS end-of-Foundation-Phase papers in the benchmark mission format: Mathematics (100, A day at the Seaside Zoo), English HL (120: prepared speaking 20, unprepared reading 20, comprehension 25, phonics 20, language 15, creative writing 20), Afrikaans FAL (100: hardoplees 20, luister 10, begrip 20, taal 20, klanke 10, skryf 20) and Life Skills (80, four club missions with practicals), with study guides. Fixed list marking: answers separated by spaces, commas or semicolons now mark correctly, 3-digit number lists no longer merge as thousands, and word lists are compared word by word (previously any text passed).
 
 - 2026-12-08 (v96): "Parents corner" button at the bottom of every child's home screen opens the Parents area (PIN protected), as the user asked to keep access from inside the child's profile.

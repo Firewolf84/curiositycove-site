@@ -15472,6 +15472,175 @@ Object.assign(EXGUIDE, {
   'caps:2:afr': { 'Hardoplees': ['Lees \'n brief hardop met uitdrukking'], 'Luister': ['Luister vir feite: wie, wat, wanneer, hoekom'], 'Leesbegrip': ['Feite uit die storie; gevoelens; waar of onwaar; woordbetekenis'], 'Taal': ['Selfstandige naamwoorde en werkwoorde', 'Meervoude en verkleinwoorde', 'Verlede tyd met "het ge-"', 'Leestekens; woordorde'], 'Klanke': ['oe, ui, ei, ou; klanke bymekaarsit; spelling; rym'], 'Skryf': ['\'n Kort brief: Liewe …, inhoud, slot'] },
   'caps:2:life': { 'Personal and Social Wellbeing': ['Feelings and what to do about them', 'Safe and unsafe choices; asking for help', 'Rights and responsibilities; rules', 'Healthy food and hygiene; emergency numbers'], 'Beginning Knowledge': ['Plant parts and needs', 'Life cycles of a butterfly and a frog', 'Seasons; helpful animals and insects'], 'Environment and Physical Education': ['Pollution; reduce, reuse, recycle', 'Obstacle course skills: jump, balance, crawl, throw'], 'Creative Arts': ['A poster picture with colour and a message', 'A chant or song with a beat and actions'] }
 });
+/* v98: Cambridge Primary Stage 4 papers: Maths 1 (40 min, 35 marks) and Maths 2 (25 min, 20 marks), English 1 non-fiction and 2 fiction (1 hour, 40 marks), Science 1 and 2 (30 min, 25 marks) */
+EXAM['cam:2:maths1'] = { title: 'Mathematics Stage 4: Paper 1', theme: 'The toy shop', mins: 40, calc: false,
+  intro: 'Answer all the questions. You may not use a calculator. Show your working where asked.',
+  sections: [
+    { id: '1', title: 'Number', area: 'Number', qs: [
+      { n: '1', q: 'Write 4 076 in words.', m: 1, k: 'tick', memo: 'Four thousand and seventy-six.' },
+      { n: '2', q: 'What is the value of the digit 8 in 3 842?', m: 1, k: 'num', a: '800' },
+      { n: '3', q: 'Round 2 649 to the nearest 100.', m: 1, k: 'num', a: '2600' },
+      { n: '4', q: 'Order from smallest: 3 099, 3 909, 3 990, 3 009', m: 1, k: 'list', a: '3009 3099 3909 3990' },
+      { n: '5', q: 'Calculate 467 + 285.', m: 1, k: 'num', a: '752' },
+      { n: '6', q: 'Calculate 803 − 457. Show your working.', m: 2, k: 'num', a: '346', work: 1 },
+      { n: '7', q: 'Calculate 36 × 7.', m: 1, k: 'num', a: '252' },
+      { n: '8', q: 'Calculate 84 ÷ 6.', m: 1, k: 'num', a: '14' },
+      { n: '9', q: 'A toy robot costs $18. How much do 5 robots cost?', m: 1, k: 'num', a: '90' },
+      { n: '10', q: 'Ben has $50. He buys a puzzle for $23 and a ball for $9. How much money is left?', m: 2, k: 'num', a: '18', work: 1 },
+      { n: '11', q: 'Write a fraction equivalent to 1/2 with a denominator of 8.', m: 1, k: 'txt', a: '4/8' },
+      { n: '12', q: 'Find 1/5 of 35.', m: 1, k: 'num', a: '7' },
+      { n: '13', q: 'Which is greater: 3/4 or 2/4?', m: 1, k: 'txt', a: '3/4' },
+      { n: '14', q: 'Write 0.7 as a fraction.', m: 1, k: 'txt', a: '7/10' },
+      { n: '15', q: 'Complete: −3, −1, 1, 3, …', m: 1, k: 'num', a: '5' },
+      { n: '16', q: 'Is 1 235 odd or even? Explain how you know.', m: 1, k: 'tick', memo: 'Odd: it ends in 5.' },
+      { n: '17', q: 'Find the missing number: □ × 8 = 56', m: 1, k: 'num', a: '7' },
+      { n: '18', q: 'Toy cars are packed in boxes of 4. How many boxes are needed for 30 cars?', m: 1, k: 'num', a: '8', memo: '30 ÷ 4 = 7 r 2, so 8 boxes are needed.' },
+      { n: '18b', q: 'Double 245.', m: 1, k: 'num', a: '490' } ] },
+    { id: '2', title: 'Geometry and measure', area: 'Geometry and Measure', qs: [
+      { n: '19', q: 'How many right angles does a rectangle have?', m: 1, k: 'num', a: '4' },
+      { n: '20', q: 'Name a 3-D shape with 6 square faces.', m: 1, k: 'txt', a: 'cube' },
+      { n: '21', q: 'The shop opens at 9:15 a.m. and closes at 4:45 p.m. How long is it open?', m: 1, k: 'txt', a: '7 hours 30 minutes', alt: ['7h30', '7 h 30 min', '7.5 hours', '7 and a half hours', '7:30'] },
+      { n: '22', q: 'Write 2:40 p.m. as a 24-hour time.', m: 1, k: 'txt', a: '14:40', alt: ['1440'] },
+      { n: '23', q: 'Convert 3 m 25 cm to centimetres.', m: 1, k: 'num', a: '325' },
+      { n: '24', q: 'A rectangle is 6 cm long and 3 cm wide. Find its perimeter.', m: 1, k: 'num', a: '18' },
+      { n: '25', q: 'How many lines of symmetry does a rectangle have?', m: 1, k: 'num', a: '2' },
+      { n: '25b', q: 'A square has sides of 5 cm. What is its area in square centimetres?', m: 1, k: 'num', a: '25' },
+      { n: '25c', q: 'How many grams are in 2 kg?', m: 1, k: 'num', a: '2000' } ] },
+    { id: '3', title: 'Statistics and probability', area: 'Statistics and Probability', qs: [
+      { n: '26', q: 'Toy sales: robots 12, dolls 8, puzzles 15, balls 10. Which toy sold the most?', m: 1, k: 'txt', a: 'puzzles', alt: ['puzzle'] },
+      { n: '27', q: 'How many more puzzles than dolls were sold?', m: 1, k: 'num', a: '7' },
+      { n: '28', q: 'In a Venn diagram, children who like red and blue go in the overlap. Where does a child who likes only blue go?', m: 1, k: 'tick', memo: 'In the blue circle, outside the overlap.' },
+      { n: '29', q: 'Choose the best word: It is ___ that it will snow in a hot desert today. (certain, likely, unlikely)', m: 1, k: 'txt', a: 'unlikely' },
+      { n: '30', q: 'A bag has 6 red balls and 0 green balls. Is picking a green ball impossible, unlikely or certain?', m: 1, k: 'txt', a: 'impossible' }] }
+  ] };
+EXAM['cam:2:maths2'] = { title: 'Mathematics Stage 4: Paper 2', theme: 'Sports day', mins: 25, calc: false,
+  intro: 'Answer all the questions. Show your working where asked.',
+  sections: [
+    { id: '1', title: 'Problem solving', area: 'Number', qs: [
+      { n: '1', q: '128 children run races. 59 are in the morning races. How many run in the afternoon?', m: 1, k: 'num', a: '69' },
+      { n: '2', q: 'Each team has 9 players. How many players are in 7 teams?', m: 1, k: 'num', a: '63' },
+      { n: '3', q: 'Medals come in packs of 10. The school needs 74 medals. How many packs must they buy?', m: 1, k: 'num', a: '8' },
+      { n: '4', q: 'Water bottles cost $1.50. How much do 4 bottles cost?', m: 2, k: 'num', a: '6', work: 1 },
+      { n: '5', q: 'Complete the number sentence: 45 + 38 = 50 + □', m: 1, k: 'num', a: '33' },
+      { n: '6', q: 'A relay team runs 4 laps of 100 m. How far altogether in metres? In kilometres?', m: 2, k: 'multi', a: [['metres', '400'], ['kilometres', '0.4|0,4']] },
+      { n: '7', q: 'Sam\'s jump was 1.4 m. Lee jumped 0.3 m further. How far did Lee jump?', m: 1, k: 'num', a: '1.7' },
+      { n: '8', q: 'Write the next two numbers: 1 000, 900, 800, …, …', m: 1, k: 'list', a: '700 600' },
+      { n: '9', q: 'Explain how you know 63 ÷ 7 = 9 is correct.', m: 1, k: 'tick', memo: '9 × 7 = 63 (inverse).' }] },
+    { id: '2', title: 'Measure and data', area: 'Geometry and Measure', qs: [
+      { n: '10', q: 'Races start at 10:05. Each race lasts 15 minutes with a 5-minute break. When does the third race finish?', m: 2, k: 'txt', a: '11:05', alt: ['1105', '11.05'], work: 1, memo: 'Race 1 10:05–10:20; race 2 10:25–10:40; race 3 10:45–11:05' },
+      { n: '11', q: 'A field is 50 m long and 30 m wide. Find its perimeter.', m: 1, k: 'num', a: '160' },
+      { n: '12', q: 'Which is heavier: 1 500 g or 1 kg?', m: 1, k: 'txt', a: '1500 g', alt: ['1 500 g', '1500g', '1500'] }] },
+    { id: '3', title: 'Data', area: 'Statistics and Probability', qs: [
+      { n: '13', q: 'Points: Red team 45, Blue 38, Green 52, Yellow 41. Which team won?', m: 1, k: 'txt', a: 'green' },
+      { n: '14', q: 'What is the difference between the highest and lowest scores?', m: 1, k: 'num', a: '14' },
+      { n: '15', q: 'Draw a bar chart of the points on paper with a title and labelled axes.', m: 2, k: 'rubric', rub: [['Title and labelled axes', 1], ['Bars correct height', 1]] },
+      { n: '16', q: 'What was the total number of points scored by all teams?', m: 1, k: 'num', a: '176' } ] }
+  ] };
+EXAM['cam:2:eng1'] = { title: 'English Stage 4: Paper 1 (Non-fiction)', theme: 'Amazing octopuses', mins: 60,
+  intro: 'Spend about 30 minutes on Section A (reading) and 30 minutes on Section B (writing).',
+  sections: [
+    { id: 'A', title: 'Section A: Reading', area: 'Reading',
+      text: 'Octopuses: Masters of Disguise\n\nAn octopus is a sea animal with a soft body and eight long arms. It has no bones at all, so it can squeeze through a gap as small as a coin!\n\nClever colour changers\nOctopuses can change the colour of their skin in less than a second. They do this to hide from enemies and to sneak up on food. Some can even make their skin bumpy to look like rocks or seaweed.\n\nWhat do they eat?\nOctopuses eat crabs, shrimps and small fish. They use the suckers on their arms to grab their food.\n\nAmazing facts\n• An octopus has three hearts.\n• Its blood is blue.\n• If it loses an arm, it can grow a new one.\n\nOctopuses are very clever. Scientists have watched them open jars to reach food inside. Some people think the octopus is the most amazing animal in the sea.',
+      qs: [
+      { n: '1', q: 'How many arms does an octopus have?', m: 1, k: 'num', a: '8' },
+      { n: '2', q: 'Why can an octopus squeeze through tiny gaps?', m: 1, k: 'tick', memo: 'It has no bones.' },
+      { n: '3', q: 'Give two reasons why an octopus changes colour.', m: 2, k: 'tick', memo: 'To hide from enemies; to sneak up on food.' },
+      { n: '4', q: 'Name two things an octopus eats.', m: 2, k: 'tick', memo: 'Any two: crabs, shrimps, small fish.' },
+      { n: '5', q: 'What does an octopus use to grab its food?', m: 1, k: 'txt', a: 'suckers', alt: ['its suckers', 'the suckers on its arms', 'suckers on its arms'] },
+      { n: '6', q: 'Why does the writer use subheadings?', m: 1, k: 'tick', memo: 'To organise the information / help the reader find facts.' },
+      { n: '7', q: 'Why are the amazing facts written as bullet points?', m: 1, k: 'tick', memo: 'To list short facts clearly.' },
+      { n: '8', q: 'Write T for true or F for false: (a) An octopus has blue blood. (b) An octopus has one heart.', m: 2, k: 'multi', a: [['(a)', 't|true'], ['(b)', 'f|false']] },
+      { n: '9', q: 'Find a word that means "creep up quietly".', m: 1, k: 'txt', a: 'sneak', alt: ['sneak up'] },
+      { n: '10', q: 'What evidence shows that octopuses are clever?', m: 1, k: 'tick', memo: 'They can open jars to reach food.' },
+      { n: '11', q: '"Some people think the octopus is the most amazing animal in the sea." Is this a fact or an opinion?', m: 1, k: 'txt', a: 'opinion', alt: ['an opinion'] },
+      { n: '12', q: 'Which fact surprised you most? Explain why.', m: 2, k: 'tick', memo: 'A fact from the text (1) with a reason (1).' },
+      { n: '13', q: 'What is the purpose of this text?', m: 1, k: 'mc', opts: ['to give information', 'to tell a made-up story', 'to give instructions'], a: 0 },
+      { n: '14', q: 'Write one question you would like to ask a scientist about octopuses.', m: 1, k: 'tick', memo: 'A sensible question with a question mark.' },
+      { n: '15', q: 'Summarise in one sentence why the octopus is called a "master of disguise".', m: 2, k: 'tick', memo: 'It can change colour and texture (1) to blend in with its surroundings (1).' }] },
+    { id: 'B', title: 'Section B: Writing', area: 'Writing', qs: [
+      { n: '16', q: 'Write a fact file about your favourite animal. Use a title, subheadings (such as Appearance, Habitat, Food, Amazing facts) and some bullet points.', m: 20, k: 'essay', rub: [['Content: accurate, interesting facts', 6], ['Organisation: title, subheadings, bullet points', 5], ['Sentences and punctuation', 5], ['Vocabulary and spelling', 4]] }] }
+  ] };
+EXAM['cam:2:eng2'] = { title: 'English Stage 4: Paper 2 (Fiction)', theme: 'The magic paintbrush', mins: 60,
+  intro: 'Spend about 30 minutes on Section A (reading) and 30 minutes on Section B (writing).',
+  sections: [
+    { id: 'A', title: 'Section A: Reading', area: 'Reading',
+      text: 'The Magic Paintbrush\n\nMaya found the paintbrush in an old box in her grandmother\'s attic. Its handle was golden and its bristles sparkled like frost.\n\nShe painted a small red bird on a piece of paper. Suddenly, the bird fluttered its wings, chirped and flew out of the window! Maya gasped.\n\nNext, she painted a big, juicy apple. When she touched the paper, the apple fell into her hand. It was crunchy and sweet.\n\nMaya grinned. She could paint anything she wanted! But then she looked out of the window and saw Mr Gray, her old neighbour, trying to fix his broken fence in the rain.\n\nMaya thought for a moment. Then she painted a strong, new fence and a bright yellow umbrella.\n\nThe next morning, Mr Gray stood in his garden, scratching his head and smiling at his beautiful new fence. Maya smiled too. She had discovered that the best magic is the kind you share.',
+      qs: [
+      { n: '1', q: 'Where did Maya find the paintbrush?', m: 1, k: 'tick', memo: 'In an old box in her grandmother\'s attic.' },
+      { n: '2', q: 'Describe the paintbrush. Give two details.', m: 2, k: 'tick', memo: 'Golden handle; sparkling bristles (like frost).' },
+      { n: '3', q: '"its bristles sparkled like frost". What kind of language is this?', m: 1, k: 'mc', opts: ['a simile', 'a question', 'a fact'], a: 0 },
+      { n: '4', q: 'What happened to the bird Maya painted?', m: 2, k: 'tick', memo: 'It fluttered, chirped (1) and flew out of the window (1).' },
+      { n: '5', q: 'Find two words that describe the apple.', m: 2, k: 'tick', memo: 'Any two: big, juicy, crunchy, sweet.' },
+      { n: '6', q: 'How did Maya feel when she realised she could paint anything? Find the word that shows this.', m: 1, k: 'txt', a: 'grinned' },
+      { n: '7', q: 'What problem did Mr Gray have?', m: 2, k: 'tick', memo: 'His fence was broken (1) and he was trying to fix it in the rain (1).' },
+      { n: '8', q: 'Why do you think Maya painted an umbrella as well?', m: 1, k: 'tick', memo: 'To keep Mr Gray dry / it was raining.' },
+      { n: '9', q: 'Why was Mr Gray "scratching his head"?', m: 1, k: 'tick', memo: 'He was confused / surprised about the new fence.' },
+      { n: '10', q: 'What does "the best magic is the kind you share" mean?', m: 2, k: 'tick', memo: 'Using your gifts to help others (1) makes you happier than using them for yourself (1).' },
+      { n: '11', q: 'What kind of person is Maya? Give one word and a reason from the story.', m: 2, k: 'tick', memo: 'E.g. kind / thoughtful (1) because she helped Mr Gray (1).' },
+      { n: '12', q: 'What would you paint with a magic paintbrush? Explain.', m: 3, k: 'tick', memo: 'An idea (1) with a reason (1) linked to the story\'s message (1).' }] },
+    { id: 'B', title: 'Section B: Writing', area: 'Writing', qs: [
+      { n: '13', q: 'Write a story about a magical object that a child finds. What does it do? What problem does it solve? Use descriptive words and include some dialogue.', m: 20, k: 'essay', rub: [['Content: imaginative story that fits the task', 6], ['Structure: beginning, problem, ending', 5], ['Sentences and punctuation (including speech marks)', 5], ['Vocabulary and spelling', 4]] }] }
+  ] };
+EXAM['cam:2:sci1'] = { title: 'Science Stage 4: Paper 1', theme: 'The human body and materials', mins: 30,
+  intro: 'Answer all the questions.',
+  sections: [
+    { id: '1', title: 'Biology', area: 'Biology', qs: [
+      { n: '1', q: 'Name the bones that protect the brain.', m: 1, k: 'txt', a: 'skull', alt: ['the skull'] },
+      { n: '2', q: 'Give two jobs of the skeleton.', m: 2, k: 'tick', memo: 'Any two: support the body; protect organs; help us move.' },
+      { n: '3', q: 'Muscles work in pairs. What happens to the biceps when you bend your arm?', m: 1, k: 'mc', opts: ['it contracts (gets shorter)', 'it relaxes', 'it breaks'], a: 0 },
+      { n: '4', q: 'Name the organ that pumps blood.', m: 1, k: 'txt', a: 'heart', alt: ['the heart'] },
+      { n: '5', q: 'Name the organ we use for breathing.', m: 1, k: 'txt', a: 'lungs', alt: ['the lungs', 'lung'] },
+      { n: '6', q: 'Why do animals need food?', m: 1, k: 'tick', memo: 'For energy and to grow.' },
+      { n: '7', q: 'Sort into vertebrates and invertebrates: dog, worm, fish, spider.', m: 2, k: 'tick', memo: 'Vertebrates: dog, fish. Invertebrates: worm, spider.' },
+      { n: '8', q: 'Name one way living things can be grouped.', m: 1, k: 'tick', memo: 'E.g. by whether they have a backbone; plant or animal; number of legs.' },
+      { n: '8b', q: 'Why is exercise good for your body?', m: 1, k: 'tick', memo: 'It makes muscles and heart stronger / keeps you healthy.' } ] },
+    { id: '2', title: 'Chemistry', area: 'Chemistry', qs: [
+      { n: '9', q: 'Name the three states of matter.', m: 3, k: 'tick', memo: 'Solid, liquid, gas.' },
+      { n: '10', q: 'What happens to chocolate when it is heated?', m: 1, k: 'txt', a: 'it melts', alt: ['melts', 'melt', 'it melts into a liquid'] },
+      { n: '11', q: 'At what temperature does water freeze?', m: 1, k: 'txt', a: '0 °C', alt: ['0', '0°c', '0 degrees', '0c'] },
+      { n: '12', q: 'Is water vapour a solid, a liquid or a gas?', m: 1, k: 'txt', a: 'gas', alt: ['a gas'] },
+      { n: '13', q: 'Give one property of a liquid.', m: 1, k: 'tick', memo: 'It flows / takes the shape of its container / can be poured.' }] },
+    { id: '3', title: 'Thinking and working scientifically', area: 'Thinking and Working Scientifically', qs: [
+      { n: '14', q: 'Asha wants to find out which material is best for keeping ice frozen. Write one thing she should keep the same.', m: 1, k: 'tick', memo: 'E.g. size of ice cube / same place / same time.' },
+      { n: '15', q: 'What should she measure?', m: 1, k: 'tick', memo: 'How long the ice takes to melt.' },
+      { n: '16', q: 'Results: foil 20 min, wool 45 min, paper 30 min. Which material kept the ice frozen longest?', m: 1, k: 'txt', a: 'wool' },
+      { n: '17', q: 'Write a conclusion for Asha.', m: 2, k: 'tick', memo: 'Wool kept the ice frozen longest (1), so it is the best insulator of these (1).' },
+      { n: '18', q: 'Why should Asha repeat the test?', m: 1, k: 'tick', memo: 'To check the results are reliable.' },
+      { n: '19', q: 'Which equipment measures time?', m: 1, k: 'mc', opts: ['a stopwatch', 'a ruler', 'a thermometer'], a: 0 }] }
+  ] };
+EXAM['cam:2:sci2'] = { title: 'Science Stage 4: Paper 2', theme: 'Electricity and our planet', mins: 30,
+  intro: 'Answer all the questions.',
+  sections: [
+    { id: '1', title: 'Physics', area: 'Physics', qs: [
+      { n: '1', q: 'Name three things you need to make a bulb light up in a circuit.', m: 3, k: 'tick', memo: 'Cell/battery, wires, bulb.' },
+      { n: '2', q: 'Why does the bulb not light if there is a gap in the circuit?', m: 1, k: 'tick', memo: 'Electricity cannot flow / the circuit is not complete.' },
+      { n: '3', q: 'Which material would let electricity flow: a metal paperclip or a plastic straw?', m: 1, k: 'txt', a: 'a metal paperclip', alt: ['metal paperclip', 'paperclip', 'the paperclip', 'metal'] },
+      { n: '4', q: 'Name a material that is an electrical insulator.', m: 1, k: 'tick', memo: 'E.g. plastic, rubber, wood, glass.' },
+      { n: '5', q: 'Give one safety rule about electricity.', m: 1, k: 'tick', memo: 'E.g. never touch plugs with wet hands.' },
+      { n: '6', q: 'How is sound made?', m: 1, k: 'tick', memo: 'By something vibrating.' },
+      { n: '7', q: 'Sound travels to your ears through the…', m: 1, k: 'mc', opts: ['air', 'light', 'shadow'], a: 0 }] },
+    { id: '2', title: 'Earth and space', area: 'Earth and Space', qs: [
+      { n: '8', q: 'Name the layers of the Earth from the outside in.', m: 3, k: 'list', a: 'crust mantle core', alt: ['crust mantle outer core inner core'] },
+      { n: '9', q: 'What comes out of a volcano when it erupts?', m: 1, k: 'tick', memo: 'Lava (also ash, gases, rocks).' },
+      { n: '10', q: 'Give one danger of earthquakes.', m: 1, k: 'tick', memo: 'E.g. buildings fall; tsunamis; injuries.' },
+      { n: '10b', q: 'Why are rocks and soil important to living things?', m: 2, k: 'tick', memo: 'Plants grow in soil (1); animals live in or under them / they provide minerals (1).' } ] },
+    { id: '3', title: 'Thinking and working scientifically', area: 'Thinking and Working Scientifically', qs: [
+      { n: '11', q: 'Leo tests which materials let electricity flow. Draw a table on paper to record his results with two columns.', m: 2, k: 'tick', memo: 'Columns for material (1) and whether the bulb lit / conductor or insulator (1).' },
+      { n: '12', q: 'Make a prediction: will a metal spoon conduct electricity?', m: 1, k: 'tick', memo: 'Yes, because it is made of metal.' },
+      { n: '13', q: 'Leo\'s bulb did not light with a key he thought was metal. Suggest one reason.', m: 1, k: 'tick', memo: 'E.g. the key is painted / loose connection / flat battery / not metal.' },
+      { n: '14', q: 'Sort into a Carroll diagram: conductor / insulator for: foil, wood, copper, rubber.', m: 2, k: 'tick', memo: 'Conductors: foil, copper. Insulators: wood, rubber.' },
+      { n: '15', q: 'Why is it important to test one material at a time?', m: 1, k: 'tick', memo: 'So you know which material made the difference (fair test).' },
+      { n: '16', q: 'Name a scientist\'s job that uses electricity knowledge.', m: 1, k: 'tick', memo: 'E.g. electrician, engineer.' },
+      { n: '17', q: 'How could Leo share his findings with the class?', m: 1, k: 'tick', memo: 'E.g. a poster, a chart, a presentation.' }] }
+  ] };
+Object.assign(EXGUIDE, {
+  'cam:2:maths1': { 'Number': ['Place value to 10 000; rounding; ordering', 'Adding and subtracting 3-digit numbers', 'Times tables to 10; multiplying and dividing', 'Money problems in $', 'Equivalent fractions; fractions of amounts; tenths', 'Negative number patterns; odd and even'], 'Geometry and Measure': ['Right angles and 3-D shapes', '12- and 24-hour time; time intervals', 'Converting cm and m; perimeter', 'Symmetry'], 'Statistics and Probability': ['Reading data; Venn diagrams', 'Chance words: certain, likely, unlikely, impossible'] },
+  'cam:2:maths2': { 'Number': ['Word problems with all four operations', 'Rounding up in real life (packs, boxes)', 'Decimals in measures; number sentences'], 'Geometry and Measure': ['Timetables and time intervals; perimeter; mass'], 'Statistics and Probability': ['Bar charts with titles and labels; differences'] },
+  'cam:2:eng1': { 'Reading': ['Finding facts in non-fiction', 'Subheadings and bullet points', 'Fact and opinion; word meanings', 'Purpose of a text; summarising'], 'Writing': ['Fact files with a title, subheadings and bullet points', 'Clear sentences and correct punctuation'] },
+  'cam:2:eng2': { 'Reading': ['Describing words and similes', 'Characters\' feelings with evidence', 'The message of a story'], 'Writing': ['Story with a problem and ending', 'Descriptive words and speech marks'] },
+  'cam:2:sci1': { 'Biology': ['Skeleton and muscles', 'Heart and lungs', 'Vertebrates and invertebrates; why animals need food'], 'Chemistry': ['Solids, liquids and gases; melting and freezing'], 'Thinking and Working Scientifically': ['Fair tests: keep the same, measure', 'Conclusions; repeating tests; equipment'] },
+  'cam:2:sci2': { 'Physics': ['Simple circuits; conductors and insulators; electrical safety', 'How sound is made and travels'], 'Earth and Space': ['Layers of the Earth; volcanoes and earthquakes'], 'Thinking and Working Scientifically': ['Results tables and Carroll diagrams', 'Predictions and explaining unexpected results'] }
+});
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
