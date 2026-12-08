@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-08 (v93): Project missions (idea from a project-based homeschool course): MISSIONS data (story hook, three weekly Operations with a Mon–Fri plan linked to real lessons, toolbox, build steps, Mission File task, photo of the build, grown-up check), printable Top Secret Mission File, badge, p.missions state, home card. Pilot for Grade 4 / Stage 5: "Build a Tiny Town" (map it out, build it strong, bring it to life). Lessons that don't exist in a curriculum are simply not shown.
+
 - 2026-12-07 (v92): Hemisphere from location: hemi() uses S.hemi if set, otherwise the device time zone (HEMI_S list), otherwise the curriculum. Content can carry ⟦southern text¦northern text⟧ tokens, resolved in esc(). Grown-up settings: Seasons and weather (Automatic / Southern / Northern). Cambridge Stage 5 seasons lesson now uses hemispheres (and tells the child which one they live in); Cambridge time-zones lesson no longer mentions South Africa (uses Nairobi).
 - 2026-12-07 (v90–v91): Grade 6 CAPS Maths and English HL year-end examinations (100 each); Cambridge Stage 7 Maths papers 1 and 2 (1 hour, 50 marks) and English papers 1 and 2 (1 hour 10 minutes, 50 marks), with study guides.
 
