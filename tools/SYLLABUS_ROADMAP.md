@@ -172,3 +172,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v115 (2026-12-08): 8 single-page Afrikaans and 8 Spanish lessons at grade index 3 now have 3 teaching pages each with check questions, worked examples and pictures. Spanish questions no longer mention South Africa or Durban (Cambridge rule).
 - v116 (2026-12-08): 4 new Afrikaans stories in the Reading Library for CAPS FAL (Wolfie se groot avontuur, Ouma se groentetuin, Reis na die maan, Die span van Graad 4), 4 parts each with Afrikaans questions.
 - v117 (2026-12-08): 4 new Cambridge Global Perspectives lessons for Stage 5 (sharing water fairly, protecting wildlife, checking sources, teamwork and presenting) with pictures; Stage 5 GP now has 12 lessons.
+- v118 (2026-12-08): 24 written-answer questions for the Grade 4 / Stage 5 NS, SS, English and Life Skills lessons that got teaching pages in v113-v115 (each model answer scores full marks; unrelated answers score 0).
