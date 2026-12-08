@@ -185,3 +185,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v128 (2026-12-08): the 9 Grade 4 / Stage 5 hands-on art lessons (clay, collage, printmaking, drawing, weaving, papier-mâché, watercolour, recycled sculpture, wax resist) show each step as three small actions that appear one after another, with a 'Your turn' prompt, instead of a single emoji.
 - v129 (2026-12-08): 3 more Grade 4 / Stage 5 paint-alongs, each step animated: moonlight on the lake, sunset at the seaside, a wildflower meadow (Art Studio now has 5 paint-alongs and 9 make-alongs at this age).
 - v130 (2026-12-08): Art Studio lessons (all grades) no longer offer written colour-theory questions.
+- v131 (2026-12-08): 2 draw-alongs for Grade 4 / Stage 5 (a cat and an owl built from simple shapes), each step animated.
