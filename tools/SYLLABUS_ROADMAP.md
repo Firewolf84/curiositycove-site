@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-08 (v102): 44 written-answer questions for the new Grade 4 / Stage 5 lessons (English, NS&Tech, Life Skills, Social Sciences, Afrikaans, Cambridge Maths). Every model answer scores full marks and junk answers score 0.
+
 - 2026-12-08 (v100–v101): Grade 4 focus, part 2. Afrikaans FAL +10 lessons (lidwoorde en meervoude, verkleinwoorde, vraagwoorde, voorsetsels, byvoeglike naamwoorde en kleure, trappe van vergelyking, voornaamwoorde, getalle en tyd, voegwoorde, my liggaam). Cambridge Stage 5 Maths +4 lessons (numbers to a million, angles, Carroll and Venn diagrams, money with written methods) plus the neutral area and data-collection lessons, placed in teaching order in CUR_PLAN.cam.maths[3] (now 28 lessons).
 
 - 2026-12-08 (v99): Grade 4 focus, part 1. Life Skills +10 lessons (strengths and growth mindset, respecting my body and safe/unsafe secrets, hygiene and germs, home safety, rights and responsibilities, cultures and religions, caring for the environment, music: beat/rhythm/dynamics, drama: characters and role-play, PE: fitness, fair play and team games). Social Sciences +6 (communication through time, map symbols/keys/grid references, timelines and sources, Nelson Mandela, rural and urban settlements, water in our community; the last two SA-specific ones are CAPS-only).
