@@ -95,6 +95,8 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 
 ## Log
 
+- 2026-12-08 (v104): five more hands-on Art Studio lessons for Grade 4 / Stage 5: weaving, papier-mâché, wet-on-wet watercolour sunset, recycled sculpture, wax resist (Art Studio now 11 lessons for this age).
+
 - 2026-12-08 (v103): pictures for 16 new Grade 4 / Stage 5 maths lessons (place value charts, written methods, fraction bars, grids, compass, rulers, jugs, area grids, tallies, bar graphs, clocks, angles, Venn and Carroll diagrams). The grid lesson's compass rhyme now matches the picture (Naughty Elephants Squirt Water).
 
 - 2026-12-08 (v102): 44 written-answer questions for the new Grade 4 / Stage 5 lessons (English, NS&Tech, Life Skills, Social Sciences, Afrikaans, Cambridge Maths). Every model answer scores full marks and junk answers score 0.
