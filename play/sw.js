@@ -1,5 +1,5 @@
 // Robot Lab Breakout offline support: game files come from the cache, the daily puzzle from the network when possible.
-const CACHE = "rlb-cc20261209b";
+const CACHE = "rlb-cc20261209c";
 const FILES = ["./", "index.html", "worlds.json", "manifest.webmanifest", "../brand/fonts/fredoka-600.woff2", "../brand/fonts/fredoka-700.woff2", "../brand/fonts/nunito-400.woff2", "../brand/fonts/nunito-700.woff2", "../brand/fonts/nunito-800.woff2", "../brand/wordmark-clear.webp", "../fluent/fluent.js", "../fluent/index.json", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("rlb-") && k !== CACHE && k !== "rlb-voice").map(k => caches.delete(k)))).then(() => self.clients.claim())); });
