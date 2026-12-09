@@ -950,6 +950,21 @@ footer {
   font-size: 14px;
   color: var(--soft);
 }
+.shelfwrap{background:linear-gradient(#f6e7cf,#eed6b0);border:6px solid #8a5a32;border-radius:20px;padding:14px 10px 6px;margin:0 0 10px;box-shadow:inset 0 6px 14px rgba(58,41,66,.18)}
+.shelfwrap h3{font:800 18px/1.2 "Baloo 2",sans-serif;color:#5a3a22;margin:4px 6px 6px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));grid-auto-rows:132px;margin-bottom:12px;background:repeating-linear-gradient(transparent 0 112px,#c8925e 112px 115px,#a06a3f 115px 126px,#5a3a22 126px 128px,transparent 128px 132px)}
+.tro{position:relative;height:132px;border:0;background:none;box-shadow:none;border-radius:0;transform:none;padding:0 4px 20px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font:inherit;color:#3A2942}
+.tro svg{width:60px;height:70px;display:block}
+.tro .em{position:absolute;font-size:24px;line-height:1;bottom:56px}
+.tro.medal .em{bottom:44px}
+.tro.off svg{filter:grayscale(1);opacity:.35}
+.tro.off .em{filter:grayscale(1);opacity:.35}
+.tro.on:hover svg,.tro.on:focus-visible svg{transform:translateY(-3px) scale(1.06)}
+.tro.on.fresh svg{animation:troShine 1.6s ease-in-out 2}
+@keyframes troShine{50%{filter:drop-shadow(0 0 10px #ffd23f)}}
+.tro:focus-visible{outline:3px solid #4A84A6;outline-offset:2px;border-radius:10px}
+.troinfo{min-height:44px;background:#fffdf7;border:2px dashed #c8925e;border-radius:14px;padding:8px 12px;margin:0 0 26px;font-size:15px}
+@media (prefers-reduced-motion:reduce){.tro.on.fresh svg{animation:none}.tro.on:hover svg{transform:none}}
 .badges {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -3619,7 +3634,8 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     const x = stats2(), bl = badgeList2(), got = bl.filter((b) => S.badges[b.id]).length, B = S.best, K = Object.keys(B);
     const fastK = K.filter((k) => lvOf(k) || k[0] === "d").sort((a, b) => B[a].t - B[b].t);
     let h = `<div class="stats"><div class="stat"><b>${K.length}</b><span>levels finished</span></div><div class="stat"><b>\u2605 ${x.stars}</b><span>stars of ${(LV.length + 100) * 3}</span></div><div class="stat"><b>${got}/${bl.length}</b><span>badges earned</span></div><div class="stat"><b>${isFinite(x.fast) ? fmt2(x.fast) : "--:--"}</b><span>fastest level</span></div><div class="stat"><b>${x.streak}</b><span>best daily streak</span></div><div class="stat"><b>${Math.floor((S.f.played || 0) / 3600)}h ${Math.floor((S.f.played || 0) % 3600 / 60)}m</b><span>time spent solving</span></div></div>`;
-    h += `<h2>Badges</h2><p class="lede">Earn badges by finishing levels, collecting stars, cracking lots of one kind of puzzle and playing the daily challenge.</p><div class="badges">${bl.map((b) => {
+    h += `<h2>Trophy shelf</h2>${shelfHtml(bl)}`;
+    h += `<h2>All badges and progress</h2><p class="lede">Earn badges by finishing levels, collecting stars, cracking lots of one kind of puzzle and playing the daily challenge.</p><div class="badges">${bl.map((b) => {
       const [hv, n] = b.p(x), on = !!S.badges[b.id];
       return `<div class="bdg ${on ? "on" : "off"}"><span class="ic" aria-hidden="true">${b.i}</span><b>${esc(b.n)}</b><small>${on ? `Earned ${esc(S.badges[b.id])}` : esc(b.d)}</small>${on ? "" : `<span class="bar" title="${Math.min(hv, n)} of ${n}"><i style="width:${Math.round(Math.min(hv, n) / n * 100)}%"></i></span>`}</div>`;
     }).join("")}</div>`;
@@ -3633,6 +3649,8 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
     }).join("") || `<tr><td colspan="5" class="note">Nothing here yet.</td></tr>`}</tbody></table>
     <p class="note">How stars work: \u2605 finish the level. \u2605\u2605 finish before the timer runs out. \u2605\u2605\u2605 finish with no hints in 60% of the time (for example, under 15 minutes on a 25-minute level).</p>`;
     $("achBody").innerHTML = h;
+    const tb = $("achBody");
+    if (!tb.dataset.tro) { tb.dataset.tro = "1"; tb.addEventListener("click", (e) => { const t = e.target.closest("[data-tro]"); if (!t) return; const b = badgeList2().find((z) => z.id === t.dataset.tro), info = $("troInfo"); if (!b || !info) return; const on = S.badges[b.id], [hv, n] = b.p(stats2()); info.innerHTML = `<b>${b.i} ${esc(b.n)}</b>: ${esc(b.d)} ${on ? `<span style="color:#2e7d32;font-weight:700">Earned ${esc(on)}.</span>` : `<span style="color:#8a5a32">${Math.min(hv, n)} of ${n} so far.</span>`}`; }); }
   }, renderLB2 = function() {
     const sel = lbSel || S.cur;
     const opt = (k) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(lvName(k))}</option>`;
@@ -4103,6 +4121,11 @@ ${"-".repeat(d.a.length + 2)}
       return n > d.hi ? "" : txt ? String(n) : `Number ${n}`;
     })}<p class="skill">Tap numbers to cross them out as you rule them out.</p>`
   };
+const cupSvg = (on) => `<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M14 8 H46 V22 Q46 42 30 44 Q14 42 14 22Z" fill="${on ? "#f2c200" : "#9aa6c4"}" stroke="#3A2942" stroke-width="3"/><path d="M14 13 Q2 13 4 24 Q6 32 16 32 M46 13 Q58 13 56 24 Q54 32 44 32" fill="none" stroke="#3A2942" stroke-width="3"/><rect x="26" y="44" width="8" height="10" fill="${on ? "#d9a400" : "#8a94b0"}" stroke="#3A2942" stroke-width="3"/><rect x="16" y="54" width="28" height="10" rx="3" fill="#6b4426" stroke="#3A2942" stroke-width="3"/><path d="M19 13 Q20 30 27 38" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/></svg>`;
+  const medalSvg = (on, k) => { const r = ["#e5383b", "#4A84A6", "#8EB599", "#9b5cff", "#f28c28"][k % 5]; return `<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M18 2 L30 26 L42 2Z" fill="${on ? r : "#9aa6c4"}" stroke="#3A2942" stroke-width="3"/><circle cx="30" cy="40" r="17" fill="${on ? "#f2c200" : "#9aa6c4"}" stroke="#3A2942" stroke-width="3"/><circle cx="30" cy="40" r="12" fill="none" stroke="${on ? "#fff3b0" : "#c3cada"}" stroke-width="2"/><rect x="18" y="58" width="24" height="8" rx="3" fill="#6b4426" stroke="#3A2942" stroke-width="3"/></svg>`; };
+  const shelfHtml = (bl) => { const shelves = [["Adventure trophies", (b) => /^(w\d|reboot|lab)$/.test(b.id), 1], ["Milestones", (b) => /^(lv|s\d|t25)/.test(b.id), 0], ["Puzzle skills", (b) => /^(speed|light|nohint|brain|bull|c_)/.test(b.id), 0], ["Daily and special", () => true, 0]], used = new Set();
+    return `<div class="shelfwrap">${shelves.map(([t, f, cup]) => { const list = bl.filter((b) => !used.has(b.id) && f(b)); list.forEach((b) => used.add(b.id)); const n = list.filter((b) => S.badges[b.id]).length;
+      return list.length ? `<h3>${esc(t)} <small style="font-weight:600;color:#8a5a32">${n} of ${list.length}</small></h3><div class="shelf">${list.map((b, k) => { const on = !!S.badges[b.id]; return `<button type="button" class="tro ${cup ? "cup" : "medal"} ${on ? "on" : "off"}${on && S.badges[b.id] === today() ? " fresh" : ""}" data-tro="${esc(b.id)}" aria-label="${esc(b.n)}: ${on ? "earned" : "not earned yet"}">${cup ? cupSvg(on) : medalSvg(on, k)}<span class="em" aria-hidden="true">${on ? b.i : "\u{1F512}"}</span></button>`; }).join("")}</div>` : ""; }).join("")}</div><div class="troinfo" id="troInfo" aria-live="polite">Tap a trophy or medal to see what it is for.</div>`; };
   const WB = ["Jungle Hero", "Ocean Explorer", "Dino Tamer", "Sky Captain", "Ice Adventurer", "Pyramid Pro", "Music Maestro", "Lava Legend", "Space Commander", "Mega Builder"];
   let DB = null, UID = null, OWNER = false, SHARED = [], shareState = "off";
   const BAD = /\b(poo+|butt|stupid|idiot|dumb|hate|kill|sex|fart)\b/i;
