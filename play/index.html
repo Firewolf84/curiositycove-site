@@ -2066,24 +2066,27 @@ button.go:not([disabled]) {
             <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a5c"/><stop offset="1" stop-color="#121a3d"/></linearGradient>
           </defs>
           <ellipse cx="200" cy="378" rx="130" ry="14" fill="#3A2942" opacity=".22"/>
+          <g id="outfitBack"></g>
           <g id="boltHead">
-          <line x1="200" y1="58" x2="200" y2="24" stroke="#3A2942" stroke-width="6"/>
+          <line id="antLine" x1="200" y1="58" x2="200" y2="24" stroke="#3A2942" stroke-width="6"/>
           <circle id="ant" cx="200" cy="20" r="12" fill="#e5383b" stroke="#3A2942" stroke-width="4"/>
           <rect x="96" y="56" width="208" height="132" rx="30" fill="url(#metal)" stroke="#3A2942" stroke-width="6"/>
-          <rect x="70" y="100" width="28" height="48" rx="10" fill="#4A84A6" stroke="#3A2942" stroke-width="5"/>
-          <rect x="302" y="100" width="28" height="48" rx="10" fill="#4A84A6" stroke="#3A2942" stroke-width="5"/>
+          <rect class="boltTrim" x="70" y="100" width="28" height="48" rx="10" fill="#4A84A6" stroke="#3A2942" stroke-width="5"/>
+          <rect class="boltTrim" x="302" y="100" width="28" height="48" rx="10" fill="#4A84A6" stroke="#3A2942" stroke-width="5"/>
           <rect x="120" y="78" width="160" height="88" rx="16" fill="url(#scr)" stroke="#3A2942" stroke-width="5"/>
           <text id="scrText" x="200" y="134" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="34" fill="#ff5c5c">ERROR</text>
+          <g id="outfitHead"></g>
           </g>
           <rect x="176" y="188" width="48" height="18" fill="#9aa6c4" stroke="#3A2942" stroke-width="5"/>
           <rect x="108" y="204" width="184" height="150" rx="26" fill="url(#metal)" stroke="#3A2942" stroke-width="6"/>
           <path d="M118 340 h164" stroke="#8e99b8" stroke-width="6" stroke-linecap="round" opacity=".6"/>
           <rect x="132" y="224" width="136" height="84" rx="14" fill="#2b2547" stroke="#3A2942" stroke-width="4"/>
           <g id="lights"></g>
-          <g id="armL"><rect x="56" y="214" width="46" height="110" rx="22" fill="#4A84A6" stroke="#3A2942" stroke-width="6" transform="rotate(10 79 214)"/></g>
-          <g id="armR"><rect x="298" y="214" width="46" height="110" rx="22" fill="#4A84A6" stroke="#3A2942" stroke-width="6" transform="rotate(-10 321 214)"/></g>
+          <g id="armL"><rect class="boltTrim" x="56" y="214" width="46" height="110" rx="22" fill="#4A84A6" stroke="#3A2942" stroke-width="6" transform="rotate(10 79 214)"/></g>
+          <g id="armR"><rect class="boltTrim" x="298" y="214" width="46" height="110" rx="22" fill="#4A84A6" stroke="#3A2942" stroke-width="6" transform="rotate(-10 321 214)"/></g>
           <circle cx="150" cy="324" r="9" fill="#F58E7C" stroke="#3A2942" stroke-width="4"/>
           <circle cx="250" cy="324" r="9" fill="#F58E7C" stroke="#3A2942" stroke-width="4"/>
+          <g id="outfitFront"></g>
           <g id="badge"></g>
         </svg>
       </div>
@@ -3482,6 +3485,7 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
       return `<circle cx="${x}" cy="${y}" r="13" fill="${on ? COLS[i % COLS.length] : "#4a4270"}" stroke="#3A2942" stroke-width="3"/>`;
     }).join("");
     $("ant").setAttribute("fill", daily ? "#C28D91" : W ? W.colour : ANT[mi % ANT.length]);
+    boltOutfit(W && !daily ? L.w : -1);
     const won = Object.keys(S.best).length;
     $("badge").innerHTML = won ? `<circle cx="268" cy="214" r="22" fill="#FCD89E" stroke="#3A2942" stroke-width="4"/><text x="268" y="222" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="800" font-size="${won > 99 ? 14 : won > 9 ? 18 : 22}" fill="#3A2942">${won}</text>` : "";
     const scr = $("scrText");
@@ -3805,6 +3809,52 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   const LV = D.levels;
   const COLS = ["#FCD89E", "#8EB599", "#A9D3E6", "#F58E7C", "#C28D91", "#b48cff"];
   const ANT = ["#e5383b", "#8EB599", "#A9D3E6", "#FCD89E"];
+  /* BOLT dresses for each adventure world: [arm colour, back layer, head layer, front layer, hide antenna] */
+  const K = 'stroke="#3A2942" stroke-width="5" stroke-linejoin="round"';
+  const OUTFITS = [
+    ["#2e9e4f", "",
+      `<path d="M84 64 Q200 40 316 64 Q200 84 84 64Z" fill="#d8b26e" ${K}/><path d="M124 62 Q130 6 200 4 Q270 6 276 62Z" fill="#e8c98a" ${K}/><rect x="126" y="46" width="148" height="12" fill="#2e9e4f" stroke="#3A2942" stroke-width="4"/>`,
+      `<path d="M120 214 Q112 280 124 336 Q200 352 276 336 Q288 280 280 214" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round"/>${[[118,250,-60],[124,312,40],[176,344,-10],[230,344,15],[278,300,-40],[282,238,60]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="6" fill="#7DB56A" ${K} stroke-width="3" transform="rotate(${r} ${x} ${y})"/>`).join("")}`, true],
+    ["#1f8fd1",
+      ``,
+      ``,
+      `<circle cx="200" cy="124" r="122" fill="#bfe6ff" fill-opacity=".22" stroke="#1f8fd1" stroke-width="7"/><path d="M130 52 Q160 26 196 22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/><circle cx="342" cy="60" r="10" fill="#bfe6ff" stroke="#1f8fd1" stroke-width="3"/><circle cx="360" cy="30" r="7" fill="#bfe6ff" stroke="#1f8fd1" stroke-width="3"/><circle cx="332" cy="14" r="5" fill="#bfe6ff" stroke="#1f8fd1" stroke-width="3"/><ellipse cx="150" cy="366" rx="34" ry="12" fill="#1f8fd1" ${K} stroke-width="4"/><ellipse cx="250" cy="366" rx="34" ry="12" fill="#1f8fd1" ${K} stroke-width="4"/>`, false],
+    ["#e09b4a",
+      `<path d="M286 300 Q350 300 384 250 Q370 320 290 336Z" fill="#7DB56A" ${K}/>`,
+      `<path d="M110 60 L126 28 L144 58 L162 22 L182 56 L200 16 L218 56 L238 22 L256 58 L274 28 L290 60Z" fill="#c76b1e" ${K}/>`,
+      `<path d="M150 214 l12 -18 l12 18 M186 214 l14 -22 l14 22 M226 214 l12 -18 l12 18" fill="#c76b1e" ${K} stroke-width="4"/>`, true],
+    ["#5b7cfa",
+      `<path d="M104 236 Q30 190 8 236 Q40 238 30 262 Q60 252 60 280 Q88 262 104 280Z" fill="#fff" ${K}/><path d="M296 236 Q370 190 392 236 Q360 238 370 262 Q340 252 340 280 Q312 262 296 280Z" fill="#fff" ${K}/>`,
+      `<path d="M150 58 Q150 26 200 24 Q250 26 250 58Z" fill="#5b7cfa" ${K}/><line x1="200" y1="24" x2="200" y2="10" stroke="#3A2942" stroke-width="5"/><ellipse cx="200" cy="10" rx="46" ry="7" fill="#FCD89E" ${K} stroke-width="4"/><path d="M98 70 H302" stroke="#6B4A3A" stroke-width="8"/><circle cx="160" cy="70" r="15" fill="#A9D3E6" ${K}/><circle cx="240" cy="70" r="15" fill="#A9D3E6" ${K}/>`,
+      ``, true],
+    ["#2bb3e8", "",
+      `<path d="M100 74 Q104 6 200 4 Q296 6 300 74Z" fill="#e5383b" ${K}/><rect x="96" y="58" width="208" height="22" rx="10" fill="#fff" ${K} stroke-width="4"/><circle cx="200" cy="2" r="15" fill="#fff" ${K} stroke-width="4"/><circle cx="84" cy="124" r="24" fill="#fff" ${K} stroke-width="4"/><circle cx="316" cy="124" r="24" fill="#fff" ${K} stroke-width="4"/>`,
+      `<rect x="138" y="182" width="124" height="28" rx="12" fill="#e5383b" ${K} stroke-width="4"/><path d="M252 204 l20 62 l22 -8 l-18 -56Z" fill="#e5383b" ${K} stroke-width="4"/><path d="M146 196 h108" stroke="#fff" stroke-width="5" stroke-dasharray="10 8"/>`, true],
+    ["#d99a00", "",
+      `<path d="M70 66 Q200 44 330 66 Q200 86 70 66Z" fill="#a8743e" ${K}/><path d="M134 62 Q138 14 200 12 Q262 14 266 62Z" fill="#c48a4c" ${K}/><path d="M136 48 Q200 40 264 48" stroke="#7a4a22" stroke-width="10" fill="none"/>`,
+      `<path d="M138 206 L262 206 L200 238Z" fill="#e5383b" ${K} stroke-width="4"/><circle cx="178" cy="214" r="3.5" fill="#fff"/><circle cx="222" cy="214" r="3.5" fill="#fff"/><circle cx="200" cy="226" r="3.5" fill="#fff"/>`, true],
+    ["#9b5cff", "",
+      `<path d="M84 116 Q84 14 200 14 Q316 14 316 116" fill="none" stroke="#3A2942" stroke-width="16" stroke-linecap="round"/><path d="M84 116 Q84 14 200 14 Q316 14 316 116" fill="none" stroke="#9b5cff" stroke-width="8" stroke-linecap="round"/><rect x="60" y="94" width="40" height="62" rx="16" fill="#9b5cff" ${K}/><rect x="300" y="94" width="40" height="62" rx="16" fill="#9b5cff" ${K}/>`,
+      `<path d="M172 192 L200 204 L172 216Z M228 192 L200 204 L228 216Z" fill="#e5383b" ${K} stroke-width="4"/><circle cx="200" cy="204" r="7" fill="#e5383b" ${K} stroke-width="4"/><text x="40" y="70" font-size="40" fill="#9b5cff" font-family="serif">♪</text><text x="342" y="80" font-size="44" fill="#9b5cff" font-family="serif">♫</text>`, true],
+    ["#e5383b", "",
+      `<path d="M92 66 Q200 50 308 66 Q200 82 92 66Z" fill="#f2c200" ${K}/><path d="M122 62 Q126 10 200 8 Q274 10 278 62Z" fill="#FCD89E" ${K}/><rect x="188" y="8" width="24" height="54" rx="8" fill="#f2c200" stroke="#3A2942" stroke-width="4"/><circle cx="200" cy="40" r="10" fill="#fff8c4" ${K} stroke-width="3"/>`,
+      `<path d="M120 216 V344 M280 216 V344 M136 326 H264" stroke="#f2c200" stroke-width="12"/><path d="M120 216 V344 M280 216 V344 M136 326 H264" stroke="#e9edf7" stroke-width="4" stroke-dasharray="12 8"/>`, true],
+    ["#e9edf7",
+      `<rect x="340" y="200" width="34" height="96" rx="14" fill="#9aa6c4" ${K}/><path d="M346 298 Q357 342 368 298Z" fill="#F58E7C" ${K} stroke-width="3"/><rect x="26" y="200" width="34" height="96" rx="14" fill="#9aa6c4" ${K}/><path d="M32 298 Q43 342 54 298Z" fill="#F58E7C" ${K} stroke-width="3"/>`,
+      ``,
+      `<circle cx="200" cy="122" r="120" fill="#fff" fill-opacity=".14" stroke="#e9edf7" stroke-width="9"/><circle cx="200" cy="122" r="120" fill="none" stroke="#3A2942" stroke-width="3"/><rect x="128" y="186" width="144" height="24" rx="12" fill="#e9edf7" ${K} stroke-width="4"/><text x="24" y="60" font-size="34" fill="#FCD89E">★</text><text x="350" y="120" font-size="26" fill="#FCD89E">★</text><text x="340" y="36" font-size="18" fill="#FCD89E">★</text>`, false],
+    ["#3a3550",
+      `<path d="M120 210 L280 210 L320 368 L80 368Z" fill="#e5383b" ${K}/>`,
+      `<path d="M136 56 L148 26 L174 46 L200 14 L226 46 L252 26 L264 56Z" fill="#f2c200" ${K}/>`,
+      `<g fill="#f2c200" ${K} stroke-width="3"><circle cx="128" cy="222" r="11"/><circle cx="272" cy="222" r="11"/></g><circle cx="128" cy="222" r="4" fill="#3A2942"/><circle cx="272" cy="222" r="4" fill="#3A2942"/>`, false]];
+  function boltOutfit(wi) {
+    const o = OUTFITS[wi], set = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h || ""; };
+    set("outfitBack", o && o[1]); set("outfitHead", o && o[2]); set("outfitFront", o && o[3]);
+    document.querySelectorAll(".boltTrim").forEach((r) => r.setAttribute("fill", o ? o[0] : "#4A84A6"));
+    const hide = !!(o && o[4]), a = document.getElementById("ant"), l = document.getElementById("antLine");
+    if (a) a.style.display = hide ? "none" : ""; if (l) l.style.display = hide ? "none" : "";
+  }
+
   const AB = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   const MORSE = { A: ".-", B: "-...", C: "-.-.", D: "-..", E: ".", F: "..-.", G: "--.", H: "....", I: "..", J: ".---", K: "-.-", L: ".-..", M: "--", N: "-.", O: "---", P: ".--.", Q: "--.-", R: ".-.", S: "...", T: "-", U: "..-", V: "...-", W: ".--", X: "-..-", Y: "-.--", Z: "--.." };
   const hash = (s) => {
