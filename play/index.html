@@ -2062,7 +2062,7 @@ button.go:not([disabled]) {
         <div class="say" id="say" role="status" aria-live="polite"></div>
         <svg viewBox="0 0 400 400" aria-hidden="true">
           <defs>
-            <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#e9edf7"/><stop offset="1" stop-color="#b9c3dc"/></linearGradient>
+            <linearGradient id="metal" x1="0" x2="1"><stop id="metal0" offset="0" stop-color="#e9edf7"/><stop id="metal1" offset="1" stop-color="#b9c3dc"/></linearGradient>
             <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f2a5c"/><stop offset="1" stop-color="#121a3d"/></linearGradient>
           </defs>
           <ellipse cx="200" cy="378" rx="130" ry="14" fill="#3A2942" opacity=".22"/>
@@ -2079,13 +2079,14 @@ button.go:not([disabled]) {
           </g>
           <rect x="176" y="188" width="48" height="18" fill="#9aa6c4" stroke="#3A2942" stroke-width="5"/>
           <rect x="108" y="204" width="184" height="150" rx="26" fill="url(#metal)" stroke="#3A2942" stroke-width="6"/>
+          <g id="outfitBody"></g>
           <path d="M118 340 h164" stroke="#8e99b8" stroke-width="6" stroke-linecap="round" opacity=".6"/>
           <rect x="132" y="224" width="136" height="84" rx="14" fill="#2b2547" stroke="#3A2942" stroke-width="4"/>
           <g id="lights"></g>
           <g id="armL"><rect class="boltTrim" x="56" y="214" width="46" height="110" rx="22" fill="#4A84A6" stroke="#3A2942" stroke-width="6" transform="rotate(10 79 214)"/></g>
           <g id="armR"><rect class="boltTrim" x="298" y="214" width="46" height="110" rx="22" fill="#4A84A6" stroke="#3A2942" stroke-width="6" transform="rotate(-10 321 214)"/></g>
-          <circle cx="150" cy="324" r="9" fill="#F58E7C" stroke="#3A2942" stroke-width="4"/>
-          <circle cx="250" cy="324" r="9" fill="#F58E7C" stroke="#3A2942" stroke-width="4"/>
+          <circle class="boltFeet" cx="150" cy="324" r="9" fill="#F58E7C" stroke="#3A2942" stroke-width="4"/>
+          <circle class="boltFeet" cx="250" cy="324" r="9" fill="#F58E7C" stroke="#3A2942" stroke-width="4"/>
           <g id="outfitFront"></g>
           <g id="badge"></g>
         </svg>
@@ -3809,49 +3810,69 @@ var _a, _b, _c, _d, _e, _f, _g, _h;
   const LV = D.levels;
   const COLS = ["#FCD89E", "#8EB599", "#A9D3E6", "#F58E7C", "#C28D91", "#b48cff"];
   const ANT = ["#e5383b", "#8EB599", "#A9D3E6", "#FCD89E"];
-  /* BOLT dresses for each adventure world: [arm colour, back layer, head layer, front layer, hide antenna] */
-  const K = 'stroke="#3A2942" stroke-width="5" stroke-linejoin="round"';
+  /* BOLT turns into a themed robot in each adventure world.
+     Each entry: { m: [metal light, metal dark], t: arm/ear colour, f: button colour, back, body (under the chest lights), head, front, ant: hide antenna } */
+  const K = 'stroke="#3A2942" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+  const K3 = 'stroke="#3A2942" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
   const OUTFITS = [
-    ["#2e9e4f", "",
-      `<path d="M84 64 Q200 40 316 64 Q200 84 84 64Z" fill="#d8b26e" ${K}/><path d="M124 62 Q130 6 200 4 Q270 6 276 62Z" fill="#e8c98a" ${K}/><rect x="126" y="46" width="148" height="12" fill="#2e9e4f" stroke="#3A2942" stroke-width="4"/>`,
-      `<path d="M120 214 Q112 280 124 336 Q200 352 276 336 Q288 280 280 214" fill="none" stroke="#2e7d32" stroke-width="7" stroke-linecap="round"/>${[[118,250,-60],[124,312,40],[176,344,-10],[230,344,15],[278,300,-40],[282,238,60]].map(([x,y,r]) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="6" fill="#7DB56A" ${K} stroke-width="3" transform="rotate(${r} ${x} ${y})"/>`).join("")}`, true],
-    ["#1f8fd1",
-      ``,
-      ``,
-      `<circle cx="200" cy="124" r="122" fill="#bfe6ff" fill-opacity=".22" stroke="#1f8fd1" stroke-width="7"/><path d="M130 52 Q160 26 196 22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/><circle cx="342" cy="60" r="10" fill="#bfe6ff" stroke="#1f8fd1" stroke-width="3"/><circle cx="360" cy="30" r="7" fill="#bfe6ff" stroke="#1f8fd1" stroke-width="3"/><circle cx="332" cy="14" r="5" fill="#bfe6ff" stroke="#1f8fd1" stroke-width="3"/><ellipse cx="150" cy="366" rx="34" ry="12" fill="#1f8fd1" ${K} stroke-width="4"/><ellipse cx="250" cy="366" rx="34" ry="12" fill="#1f8fd1" ${K} stroke-width="4"/>`, false],
-    ["#e09b4a",
-      `<path d="M286 300 Q350 300 384 250 Q370 320 290 336Z" fill="#7DB56A" ${K}/>`,
-      `<path d="M110 60 L126 28 L144 58 L162 22 L182 56 L200 16 L218 56 L238 22 L256 58 L274 28 L290 60Z" fill="#c76b1e" ${K}/>`,
-      `<path d="M150 214 l12 -18 l12 18 M186 214 l14 -22 l14 22 M226 214 l12 -18 l12 18" fill="#c76b1e" ${K} stroke-width="4"/>`, true],
-    ["#5b7cfa",
-      `<path d="M104 236 Q30 190 8 236 Q40 238 30 262 Q60 252 60 280 Q88 262 104 280Z" fill="#fff" ${K}/><path d="M296 236 Q370 190 392 236 Q360 238 370 262 Q340 252 340 280 Q312 262 296 280Z" fill="#fff" ${K}/>`,
-      `<path d="M150 58 Q150 26 200 24 Q250 26 250 58Z" fill="#5b7cfa" ${K}/><line x1="200" y1="24" x2="200" y2="10" stroke="#3A2942" stroke-width="5"/><ellipse cx="200" cy="10" rx="46" ry="7" fill="#FCD89E" ${K} stroke-width="4"/><path d="M98 70 H302" stroke="#6B4A3A" stroke-width="8"/><circle cx="160" cy="70" r="15" fill="#A9D3E6" ${K}/><circle cx="240" cy="70" r="15" fill="#A9D3E6" ${K}/>`,
-      ``, true],
-    ["#2bb3e8", "",
-      `<path d="M100 74 Q104 6 200 4 Q296 6 300 74Z" fill="#e5383b" ${K}/><rect x="96" y="58" width="208" height="22" rx="10" fill="#fff" ${K} stroke-width="4"/><circle cx="200" cy="2" r="15" fill="#fff" ${K} stroke-width="4"/><circle cx="84" cy="124" r="24" fill="#fff" ${K} stroke-width="4"/><circle cx="316" cy="124" r="24" fill="#fff" ${K} stroke-width="4"/>`,
-      `<rect x="138" y="182" width="124" height="28" rx="12" fill="#e5383b" ${K} stroke-width="4"/><path d="M252 204 l20 62 l22 -8 l-18 -56Z" fill="#e5383b" ${K} stroke-width="4"/><path d="M146 196 h108" stroke="#fff" stroke-width="5" stroke-dasharray="10 8"/>`, true],
-    ["#d99a00", "",
-      `<path d="M70 66 Q200 44 330 66 Q200 86 70 66Z" fill="#a8743e" ${K}/><path d="M134 62 Q138 14 200 12 Q262 14 266 62Z" fill="#c48a4c" ${K}/><path d="M136 48 Q200 40 264 48" stroke="#7a4a22" stroke-width="10" fill="none"/>`,
-      `<path d="M138 206 L262 206 L200 238Z" fill="#e5383b" ${K} stroke-width="4"/><circle cx="178" cy="214" r="3.5" fill="#fff"/><circle cx="222" cy="214" r="3.5" fill="#fff"/><circle cx="200" cy="226" r="3.5" fill="#fff"/>`, true],
-    ["#9b5cff", "",
-      `<path d="M84 116 Q84 14 200 14 Q316 14 316 116" fill="none" stroke="#3A2942" stroke-width="16" stroke-linecap="round"/><path d="M84 116 Q84 14 200 14 Q316 14 316 116" fill="none" stroke="#9b5cff" stroke-width="8" stroke-linecap="round"/><rect x="60" y="94" width="40" height="62" rx="16" fill="#9b5cff" ${K}/><rect x="300" y="94" width="40" height="62" rx="16" fill="#9b5cff" ${K}/>`,
-      `<path d="M172 192 L200 204 L172 216Z M228 192 L200 204 L228 216Z" fill="#e5383b" ${K} stroke-width="4"/><circle cx="200" cy="204" r="7" fill="#e5383b" ${K} stroke-width="4"/><text x="40" y="70" font-size="40" fill="#9b5cff" font-family="serif">♪</text><text x="342" y="80" font-size="44" fill="#9b5cff" font-family="serif">♫</text>`, true],
-    ["#e5383b", "",
-      `<path d="M92 66 Q200 50 308 66 Q200 82 92 66Z" fill="#f2c200" ${K}/><path d="M122 62 Q126 10 200 8 Q274 10 278 62Z" fill="#FCD89E" ${K}/><rect x="188" y="8" width="24" height="54" rx="8" fill="#f2c200" stroke="#3A2942" stroke-width="4"/><circle cx="200" cy="40" r="10" fill="#fff8c4" ${K} stroke-width="3"/>`,
-      `<path d="M120 216 V344 M280 216 V344 M136 326 H264" stroke="#f2c200" stroke-width="12"/><path d="M120 216 V344 M280 216 V344 M136 326 H264" stroke="#e9edf7" stroke-width="4" stroke-dasharray="12 8"/>`, true],
-    ["#e9edf7",
-      `<rect x="340" y="200" width="34" height="96" rx="14" fill="#9aa6c4" ${K}/><path d="M346 298 Q357 342 368 298Z" fill="#F58E7C" ${K} stroke-width="3"/><rect x="26" y="200" width="34" height="96" rx="14" fill="#9aa6c4" ${K}/><path d="M32 298 Q43 342 54 298Z" fill="#F58E7C" ${K} stroke-width="3"/>`,
-      ``,
-      `<circle cx="200" cy="122" r="120" fill="#fff" fill-opacity=".14" stroke="#e9edf7" stroke-width="9"/><circle cx="200" cy="122" r="120" fill="none" stroke="#3A2942" stroke-width="3"/><rect x="128" y="186" width="144" height="24" rx="12" fill="#e9edf7" ${K} stroke-width="4"/><text x="24" y="60" font-size="34" fill="#FCD89E">★</text><text x="350" y="120" font-size="26" fill="#FCD89E">★</text><text x="340" y="36" font-size="18" fill="#FCD89E">★</text>`, false],
-    ["#3a3550",
-      `<path d="M120 210 L280 210 L320 368 L80 368Z" fill="#e5383b" ${K}/>`,
-      `<path d="M136 56 L148 26 L174 46 L200 14 L226 46 L252 26 L264 56Z" fill="#f2c200" ${K}/>`,
-      `<g fill="#f2c200" ${K} stroke-width="3"><circle cx="128" cy="222" r="11"/><circle cx="272" cy="222" r="11"/></g><circle cx="128" cy="222" r="4" fill="#3A2942"/><circle cx="272" cy="222" r="4" fill="#3A2942"/>`, false]];
+    { /* Jungle Rescue: monkey robot */ m: ["#c8925e", "#8a5a32"], t: "#6b4426", f: "#F7C9A3", ant: true,
+      back: `<circle cx="78" cy="96" r="40" fill="#8a5a32" ${K}/><circle cx="78" cy="96" r="22" fill="#F7C9A3" ${K3}/><circle cx="322" cy="96" r="40" fill="#8a5a32" ${K}/><circle cx="322" cy="96" r="22" fill="#F7C9A3" ${K3}/><path d="M284 330 C350 350 380 280 348 250 C326 230 300 252 318 272 C328 282 342 272 336 262" fill="none" stroke="#3A2942" stroke-width="16"/><path d="M284 330 C350 350 380 280 348 250 C326 230 300 252 318 272 C328 282 342 272 336 262" fill="none" stroke="#8a5a32" stroke-width="9"/>`,
+      body: `<ellipse cx="200" cy="270" rx="80" ry="66" fill="#F7C9A3" ${K3}/>`,
+      head: `<path d="M170 60 Q178 28 196 44 Q204 18 214 46 Q230 30 232 60" fill="#8a5a32" ${K}/><path d="M228 34 Q252 6 272 22 Q252 26 240 46Z" fill="#7DB56A" ${K3}/>`,
+      front: `` },
+    { /* Ocean Deep: fish robot */ m: ["#8fd3f7", "#2f8fcf"], t: "#f2a03a", f: "#f2a03a", ant: true,
+      back: `<path d="M286 290 L380 236 Q362 290 380 348Z" fill="#f2a03a" ${K}/>`,
+      body: `<path d="M120 330 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0 q12 -12 24 0" fill="none" stroke="#1f6fa8" stroke-width="4"/>`,
+      head: `<path d="M150 58 Q180 -6 262 12 Q236 30 240 58Z" fill="#f2a03a" ${K}/><path d="M104 120 q10 14 0 28 M114 116 q12 18 0 36 M296 120 q-10 14 0 28 M286 116 q-12 18 0 36" fill="none" stroke="#1f6fa8" stroke-width="4"/>`,
+      front: `<circle cx="346" cy="70" r="11" fill="#d9f2ff" stroke="#2f8fcf" stroke-width="3"/><circle cx="364" cy="38" r="8" fill="#d9f2ff" stroke="#2f8fcf" stroke-width="3"/><circle cx="338" cy="16" r="5" fill="#d9f2ff" stroke="#2f8fcf" stroke-width="3"/><circle cx="40" cy="160" r="7" fill="#d9f2ff" stroke="#2f8fcf" stroke-width="3"/>` },
+    { /* Dino Valley: dinosaur robot */ m: ["#9ad68f", "#4f9f4a"], t: "#3f8a3f", f: "#FCD89E", ant: true,
+      back: `<path d="M120 60 L132 22 L152 54 L170 12 L190 52 L210 6 L230 52 L250 12 L268 54 L288 22 L300 60Z" fill="#f28c28" ${K}/><path d="M286 296 Q356 300 394 232 Q388 316 296 342Z" fill="#4f9f4a" ${K}/><path d="M330 300 l10 -16 l8 14 M356 284 l10 -18 l8 14" fill="#f28c28" ${K3}/>`,
+      body: `<path d="M150 318 h100 M160 334 h80" stroke="#c9e9b4" stroke-width="7"/>`,
+      head: `<path d="M122 186 l12 -16 l12 16 l12 -16 l12 16 l12 -16 l12 16 l12 -16 l12 16 l12 -16 l12 16 l12 -16 l12 16 l12 -16 l12 16" fill="#fff" ${K3}/><circle cx="112" cy="74" r="6" fill="#3A2942"/><circle cx="288" cy="74" r="6" fill="#3A2942"/>`,
+      front: `<path d="M128 352 l-6 16 l14 -8 M150 354 l-2 16 l12 -10 M250 354 l2 16 l-12 -10 M272 352 l6 16 l-14 -8" fill="#fff" ${K3}/><path d="M150 212 l10 -16 l10 16 M188 212 l12 -20 l12 20 M230 212 l10 -16 l10 16" fill="#f28c28" ${K3}/>` },
+    { /* Sky City: bird-plane robot */ m: ["#ffffff", "#c9d6f2"], t: "#5b7cfa", f: "#FCD89E", ant: true,
+      back: `<path d="M104 236 Q30 186 4 238 Q38 240 26 266 Q58 254 58 284 Q88 264 104 284Z" fill="#fff" ${K}/><path d="M296 236 Q370 186 396 238 Q362 240 374 266 Q342 254 342 284 Q312 264 296 284Z" fill="#fff" ${K}/><path d="M170 352 L150 384 L200 368 L250 384 L230 352Z" fill="#5b7cfa" ${K}/>`,
+      body: ``,
+      head: `<path d="M150 58 Q150 26 200 24 Q250 26 250 58Z" fill="#5b7cfa" ${K}/><line x1="200" y1="24" x2="200" y2="10" stroke="#3A2942" stroke-width="5"/><ellipse cx="200" cy="10" rx="46" ry="7" fill="#FCD89E" ${K} stroke-width="4"/><path d="M98 70 H302" stroke="#6B4A3A" stroke-width="8"/><circle cx="160" cy="70" r="15" fill="#A9D3E6" ${K}/><circle cx="240" cy="70" r="15" fill="#A9D3E6" ${K}/><path d="M184 168 L216 168 L200 186Z" fill="#f2c200" ${K3}/>`,
+      front: `` },
+    { /* Ice Cave: penguin robot */ m: ["#4a5070", "#262a40"], t: "#262a40", f: "#f28c28", ant: true,
+      back: `<ellipse cx="150" cy="364" rx="30" ry="11" fill="#f28c28" ${K}/><ellipse cx="250" cy="364" rx="30" ry="11" fill="#f28c28" ${K}/>`,
+      body: `<ellipse cx="200" cy="282" rx="82" ry="70" fill="#fff" ${K3}/>`,
+      head: `<path d="M100 74 Q104 6 200 4 Q296 6 300 74Z" fill="#2bb3e8" ${K}/><rect x="96" y="58" width="208" height="22" rx="10" fill="#fff" ${K} stroke-width="4"/><circle cx="200" cy="2" r="15" fill="#fff" ${K} stroke-width="4"/><path d="M178 166 L222 166 L200 190Z" fill="#f28c28" ${K3}/>`,
+      front: `<rect x="138" y="184" width="124" height="24" rx="11" fill="#e5383b" ${K} stroke-width="4"/><path d="M252 204 l20 46 l22 -8 l-18 -40Z" fill="#e5383b" ${K} stroke-width="4"/><text x="30" y="80" font-size="30" fill="#fff">❄</text><text x="346" y="130" font-size="24" fill="#fff">❄</text>` },
+    { /* Desert Pyramids: pharaoh robot */ m: ["#f6dc95", "#c9a24a"], t: "#2b5aa8", f: "#2b5aa8", ant: true,
+      back: `<path d="M110 52 Q200 18 290 52 L330 226 L270 226 L292 96 L108 96 L130 226 L70 226Z" fill="#f2c200" ${K}/><path d="M318 170 L282 170 M310 130 L288 130 M326 206 L276 206 M82 170 L118 170 M90 130 L112 130 M74 206 L124 206" stroke="#2b5aa8" stroke-width="8"/>`,
+      body: `<path d="M110 312 H290 M110 330 H290" stroke="#2b5aa8" stroke-width="7"/>`,
+      head: `<path d="M96 66 Q200 40 304 66 L304 80 Q200 56 96 80Z" fill="#2b5aa8" ${K3}/><path d="M192 54 Q200 26 208 54 Q214 40 220 46" fill="#f2c200" ${K3}/><rect x="186" y="186" width="28" height="30" rx="4" fill="#2b5aa8" ${K3}/><path d="M186 196 H214 M186 206 H214" stroke="#f2c200" stroke-width="3"/>`,
+      front: `<path d="M20 120 L46 76 L72 120Z M340 150 L362 112 L384 150Z" fill="#e8c37a" ${K3}/>` },
+    { /* Music Factory: jukebox robot */ m: ["#d6bcff", "#8a5ce0"], t: "#5a2fb8", f: "#FCD89E", ant: true,
+      back: ``,
+      body: `<path d="M116 222 Q200 196 284 222" fill="none" stroke="#e5383b" stroke-width="6"/><path d="M116 230 Q200 204 284 230" fill="none" stroke="#f2c200" stroke-width="6"/><path d="M116 238 Q200 212 284 238" fill="none" stroke="#2e9e4f" stroke-width="6"/><circle cx="134" cy="334" r="14" fill="#3A2942"/><circle cx="134" cy="334" r="6" fill="#d6bcff"/><circle cx="266" cy="334" r="14" fill="#3A2942"/><circle cx="266" cy="334" r="6" fill="#d6bcff"/>`,
+      head: `<path d="M84 116 Q84 14 200 14 Q316 14 316 116" fill="none" stroke="#3A2942" stroke-width="16"/><path d="M84 116 Q84 14 200 14 Q316 14 316 116" fill="none" stroke="#f2c200" stroke-width="8"/><rect x="58" y="92" width="42" height="64" rx="16" fill="#5a2fb8" ${K}/><rect x="300" y="92" width="42" height="64" rx="16" fill="#5a2fb8" ${K}/>`,
+      front: `<path d="M172 192 L200 204 L172 216Z M228 192 L200 204 L228 216Z" fill="#e5383b" ${K} stroke-width="4"/><circle cx="200" cy="204" r="7" fill="#e5383b" ${K} stroke-width="4"/><text x="30" y="70" font-size="44" fill="#5a2fb8" font-family="serif">♪</text><text x="342" y="84" font-size="48" fill="#5a2fb8" font-family="serif">♫</text><text x="24" y="250" font-size="36" fill="#5a2fb8" font-family="serif">♬</text>` },
+    { /* Volcano Island: lava robot */ m: ["#6b5757", "#352a2a"], t: "#ff7a1a", f: "#ffd23f", ant: true,
+      back: `<path d="M118 62 Q112 20 140 30 Q138 0 168 18 Q176 -14 200 10 Q222 -14 232 18 Q262 0 260 30 Q288 20 282 62Z" fill="#ff7a1a" ${K}/><path d="M150 60 Q152 34 170 42 Q178 18 200 34 Q222 18 230 42 Q248 34 250 60Z" fill="#ffd23f" stroke="none"/>`,
+      body: `<path d="M118 220 l14 26 l-8 18 l16 26 M282 222 l-12 24 l10 20 l-14 28 M150 316 l20 10 l24 -6 l20 12 l26 -8" fill="none" stroke="#ff7a1a" stroke-width="6"/>`,
+      head: `<path d="M104 80 l18 14 l-6 20 M296 84 l-16 12 l8 22" fill="none" stroke="#ff7a1a" stroke-width="5"/>`,
+      front: `<circle cx="40" cy="200" r="6" fill="#ff7a1a"/><circle cx="360" cy="180" r="8" fill="#ffd23f"/><circle cx="352" cy="230" r="5" fill="#ff7a1a"/>` },
+    { /* Space Station: rocket robot */ m: ["#ffffff", "#d3dbf0"], t: "#e5383b", f: "#5b7cfa", ant: true,
+      back: `<path d="M108 290 L60 352 L112 344Z M292 290 L340 352 L288 344Z" fill="#e5383b" ${K}/><path d="M160 354 Q170 396 182 354 M218 354 Q230 396 240 354" fill="#ffd23f" ${K3}/>`,
+      body: `<path d="M108 314 H292" stroke="#e5383b" stroke-width="10"/>`,
+      head: `<path d="M120 60 Q200 -40 280 60Z" fill="#e5383b" ${K}/><circle cx="200" cy="34" r="10" fill="#A9D3E6" ${K3}/>`,
+      front: `<text x="24" y="60" font-size="34" fill="#FCD89E">★</text><text x="350" y="130" font-size="26" fill="#FCD89E">★</text><text x="340" y="40" font-size="18" fill="#FCD89E">★</text><text x="30" y="300" font-size="20" fill="#FCD89E">★</text><circle cx="356" cy="250" r="16" fill="#c76b1e" ${K3}/><path d="M336 252 Q356 236 376 248" fill="none" stroke="#FCD89E" stroke-width="3"/>` },
+    { /* The Mega Machine: golden mega robot */ m: ["#ffe08a", "#c99a1a"], t: "#3a3550", f: "#e5383b", ant: false,
+      back: `<path d="M120 210 L280 210 L326 370 L74 370Z" fill="#e5383b" ${K}/>`,
+      body: `<g fill="#3a3550"><circle cx="122" cy="220" r="5"/><circle cx="278" cy="220" r="5"/><circle cx="122" cy="340" r="5"/><circle cx="278" cy="340" r="5"/></g>`,
+      head: `<path d="M136 56 L148 26 L174 46 L200 14 L226 46 L252 26 L264 56Z" fill="#f2c200" ${K}/><g fill="#3a3550"><circle cx="110" cy="70" r="5"/><circle cx="290" cy="70" r="5"/><circle cx="110" cy="174" r="5"/><circle cx="290" cy="174" r="5"/></g>`,
+      front: `<ellipse cx="80" cy="214" rx="34" ry="18" fill="#3a3550" ${K}/><ellipse cx="320" cy="214" rx="34" ry="18" fill="#3a3550" ${K}/>` }];
   function boltOutfit(wi) {
     const o = OUTFITS[wi], set = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h || ""; };
-    set("outfitBack", o && o[1]); set("outfitHead", o && o[2]); set("outfitFront", o && o[3]);
-    document.querySelectorAll(".boltTrim").forEach((r) => r.setAttribute("fill", o ? o[0] : "#4A84A6"));
-    const hide = !!(o && o[4]), a = document.getElementById("ant"), l = document.getElementById("antLine");
+    set("outfitBack", o && o.back); set("outfitBody", o && o.body); set("outfitHead", o && o.head); set("outfitFront", o && o.front);
+    const m0 = document.getElementById("metal0"), m1 = document.getElementById("metal1");
+    if (m0) m0.setAttribute("stop-color", o ? o.m[0] : "#e9edf7"); if (m1) m1.setAttribute("stop-color", o ? o.m[1] : "#b9c3dc");
+    document.querySelectorAll(".boltTrim").forEach((r) => r.setAttribute("fill", o ? o.t : "#4A84A6"));
+    document.querySelectorAll(".boltFeet").forEach((r) => r.setAttribute("fill", o ? o.f : "#F58E7C"));
+    const hide = !!(o && o.ant), a = document.getElementById("ant"), l = document.getElementById("antLine");
     if (a) a.style.display = hide ? "none" : ""; if (l) l.style.display = hide ? "none" : "";
   }
 
