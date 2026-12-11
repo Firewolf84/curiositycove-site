@@ -227,3 +227,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v170 (2026-12-11): Cambridge Stage 9 maths plan CUR_PLAN.cam.maths[7]; 6 LS Number lessons (9Ni, 9Np, 9Nf).
 - v171 (2026-12-11): Cambridge Stage 9 maths Algebra: 7 LS lessons (9Ae, 9As).
 - v172 (2026-12-11): Cambridge Stage 9 maths part 3: 9 LS lessons (9Gg, 9Gp, 9Ss, 9Sp); plan 35 lessons.
+- v173 (2026-12-11): Cambridge Stage 9 English plan CUR_PLAN.cam.eng[7]: 8 new LS lessons + 10 reused.
