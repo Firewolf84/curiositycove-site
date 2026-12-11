@@ -214,3 +214,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v157 (2026-12-11): index 6 Spanish 8 TCH + 10 WA (loose). Grade index 6 (CAPS Grade 7) now has teaching pages and written answers in every subject except stories, arts games and Typing.
 - v158 (2026-12-11): Cambridge Stage 8 Science: sci maxG 6, ns hidden for cam <= 6; 10 new SC lessons (8B*, 8C*) + plan CUR_PLAN.cam.sci[6] reusing 6 lessons; mix_sci_g6.
 - v159 (2026-12-11): Cambridge Stage 8 Science part 2: 7 SC lessons (8Pf, 8Pe, 8ES*), TCH for s8_ns_eco, g7_ns_atoms, s8_ns_light; plan 22 lessons.
+- v160 (2026-12-11): Cambridge Stage 8 maths plan CUR_PLAN.cam.maths[6]; 7 new LS Number lessons (8Ni, 8Np, 8Nf); negative-number keyword marking fix.
