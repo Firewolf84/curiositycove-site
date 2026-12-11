@@ -218,3 +218,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v161 (2026-12-11): Cambridge Stage 8 maths Algebra: 5 LS lessons (8Ae, 8As); TCH m7_expand; WA for 4 reused lessons.
 - v162 (2026-12-11): Cambridge Stage 8 maths part 3: 9 LS lessons (8Gg, 8Gp, 8Ss, 8Sp); plan 30 lessons, all with TCH and WA.
 - v163 (2026-12-11): Cambridge Stage 8 English plan CUR_PLAN.cam.eng[6]: 9 new LS lessons (8Rv, 8Rg, 8Ri, 8Ra, 8Wg, 8Ws, 8Wc, 8Wp) + 9 reused.
+- v164 (2026-12-11): CAPS Grade 8 (index 7) maths 7 TCH + 10 WA; English 7 TCH.
