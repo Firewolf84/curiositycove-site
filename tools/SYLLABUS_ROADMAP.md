@@ -223,3 +223,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v166 (2026-12-11): TCH for 24 CAPS Grade 8 (index 7) lessons: 8 Tech, 8 EMS, 8 Coding.
 - v167 (2026-12-11): CAPS Grade 8 (index 7) Afrikaans 8 TCH + 10 WA, Spanish 8 TCH + 10 WA (loose). Grade index 7 complete for TCH and WA (except stories, arts games, Typing).
 - v168 (2026-12-11): Cambridge Stage 9 Science: sci maxG 7, ns hidden for cam <= 7; 10 SC lessons (9B*, 9C*), plan CUR_PLAN.cam.sci[7], mix_sci_g7.
+- v169 (2026-12-11): Cambridge Stage 9 Science part 2: 6 SC lessons (9Pf, 9Ps, 9Pe, 9ES*); TCH+WA for 3 reused; plan 21 lessons.
