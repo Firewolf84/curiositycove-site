@@ -210,3 +210,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v153 (2026-12-11): TCH for the 8 grade index 5 Coding lessons (c5_trace, v14_g5_code_alg, v14_g5_code_safe, v14_g5_code_data, s6_code_scratch, s6_code_loops, s6_code_binary, s6_code_if). Grade index 5 now complete for teaching pages and written answers (except stories, arts games, Typing).
 - v154 (2026-12-11): TCH for 18 single-page CAPS Grade 7 (index 6) lessons: 8 LO, 8 SS, 2 NS.
 - v155 (2026-12-11): TCH for 24 CAPS Grade 7 (index 6) lessons: 8 Tech, 8 EMS, 8 Coding.
+- v156 (2026-12-11): CAPS Grade 7 Afrikaans 8 TCH + 10 WA (loose); m6_pctchange TCH, 3 maths WA; s7_eng_letters TCH.
