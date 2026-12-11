@@ -225,3 +225,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v168 (2026-12-11): Cambridge Stage 9 Science: sci maxG 7, ns hidden for cam <= 7; 10 SC lessons (9B*, 9C*), plan CUR_PLAN.cam.sci[7], mix_sci_g7.
 - v169 (2026-12-11): Cambridge Stage 9 Science part 2: 6 SC lessons (9Pf, 9Ps, 9Pe, 9ES*); TCH+WA for 3 reused; plan 21 lessons.
 - v170 (2026-12-11): Cambridge Stage 9 maths plan CUR_PLAN.cam.maths[7]; 6 LS Number lessons (9Ni, 9Np, 9Nf).
+- v171 (2026-12-11): Cambridge Stage 9 maths Algebra: 7 LS lessons (9Ae, 9As).
