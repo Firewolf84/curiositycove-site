@@ -211,3 +211,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v154 (2026-12-11): TCH for 18 single-page CAPS Grade 7 (index 6) lessons: 8 LO, 8 SS, 2 NS.
 - v155 (2026-12-11): TCH for 24 CAPS Grade 7 (index 6) lessons: 8 Tech, 8 EMS, 8 Coding.
 - v156 (2026-12-11): CAPS Grade 7 Afrikaans 8 TCH + 10 WA (loose); m6_pctchange TCH, 3 maths WA; s7_eng_letters TCH.
+- v157 (2026-12-11): index 6 Spanish 8 TCH + 10 WA (loose). Grade index 6 (CAPS Grade 7) now has teaching pages and written answers in every subject except stories, arts games and Typing.
