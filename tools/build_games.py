@@ -40,6 +40,19 @@ GAMES = {
     "spell": dict(title="Spelling Splash", short="Spelling", emoji="🔤", theme="#4A8E86", bg="#FCF9F4", voice=True,
                   desc="Spelling Splash: a free spelling game for ages 5 to 10. Listen to a word, build it from letter tiles "
                        "and learn the spelling patterns, from cat to beautiful. No ads, no sign-up."),
+    # ages 3 to 5: these also include tots.css and tots.js (shared toddler screens); data from tools/games/make_little.py
+    "count": dict(title="Counting Garden", short="Counting", emoji="🌻", theme="#5E9C4C", bg="#FCF9F4", voice=True, tots=True,
+                  desc="Counting Garden: a free counting game for ages 3 to 5. Tap and count, how many, find the number, more and fewer, "
+                       "with every instruction read aloud by Miss Emma. No reading needed, no ads, no sign-up."),
+    "colours": dict(title="Rainbow Shapes", short="Rainbow", emoji="🌈", theme="#8E6BB8", bg="#FCF9F4", voice=True, tots=True,
+                    desc="Rainbow Shapes: a free colours and shapes game for ages 3 to 5. Find the colour, find the shape, big and small "
+                         "and colour buckets, read aloud by Miss Emma. No reading needed, no ads, no sign-up."),
+    "letters": dict(title="ABC Safari", short="ABC Safari", emoji="🦁", theme="#C9822B", bg="#FCF9F4", voice=True, tots=True,
+                    desc="ABC Safari: a free letters and sounds game for ages 3 to 5. Meet the letters, find the letter, first sounds "
+                         "and big and small letters, read aloud by Miss Emma. No ads, no sign-up."),
+    "memory": dict(title="Puzzle Pals", short="Puzzle Pals", emoji="🧩", theme="#3D8FB0", bg="#FCF9F4", voice=True, tots=True,
+                   desc="Puzzle Pals: free memory and puzzle games for ages 3 to 5. Find the pairs, shadow match, odd one out and "
+                        "what comes next, read aloud by Miss Emma. No reading needed, no ads, no sign-up."),
 }
 
 ERRBOX = ("<script>window.onerror=function(m,s,l){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';"
@@ -171,8 +184,8 @@ def build(gid):
     teach = json.loads(read("teacher.json"))
     js = ("(function () {\n'use strict';\n" + f"var TEACH = {json.dumps(teach, ensure_ascii=False, separators=(',', ':'))};\n" +
           (f"var DATA = {json.dumps(data, ensure_ascii=False, separators=(',', ':'))};\n" if data else "") +
-          read("kit.js") + "\n" + read(gid + ".js") + "\n})();")
-    css = read("kit.css") + "\n" + read(gid + ".css")
+          read("kit.js") + "\n" + (read("tots.js") + "\n" if g.get("tots") else "") + read(gid + ".js") + "\n})();")
+    css = read("kit.css") + "\n" + (read("tots.css") + "\n" if g.get("tots") else "") + read(gid + ".css")
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>

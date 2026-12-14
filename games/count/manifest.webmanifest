@@ -1,0 +1,28 @@
+{
+ "name": "Counting Garden",
+ "short_name": "Counting",
+ "description": "Counting Garden: a free counting game for ages 3 to 5. Tap and count, how many, find the number, more and fewer, with every instruction read aloud by Miss Emma. No reading needed, no ads, no sign-up.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FCF9F4",
+ "theme_color": "#5E9C4C",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

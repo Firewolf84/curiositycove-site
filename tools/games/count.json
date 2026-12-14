@@ -1,0 +1,317 @@
+{
+ "praise": [
+  "Yes!",
+  "Well done!",
+  "Clever you!",
+  "That's right!",
+  "Super!",
+  "Hooray!"
+ ],
+ "try": [
+  "Oops! Try again.",
+  "Not that one. Try again!",
+  "Have another look."
+ ],
+ "end": [
+  "You did it! Here is a sticker for you.",
+  "Hooray! You earned a sticker."
+ ],
+ "home": [
+  "Pick a game. Tap a picture to start."
+ ],
+ "stickers": [
+  "🦄",
+  "🐼",
+  "🦁",
+  "🐸",
+  "🦋",
+  "🐙",
+  "🦒",
+  "🐧",
+  "🦕",
+  "🐢",
+  "🦉",
+  "🐝",
+  "🐬",
+  "🦩",
+  "🐵",
+  "🦔",
+  "🌈",
+  "🚀",
+  "🌻",
+  "🍓",
+  "🍩",
+  "🧁",
+  "🎈",
+  "⭐",
+  "🌟",
+  "🍉",
+  "🚂",
+  "🍄",
+  "🌵",
+  "🐌"
+ ],
+ "items": [
+  [
+   "🍎",
+   "apple",
+   "apples"
+  ],
+  [
+   "🐞",
+   "ladybird",
+   "ladybirds"
+  ],
+  [
+   "🦆",
+   "duck",
+   "ducks"
+  ],
+  [
+   "⭐",
+   "star",
+   "stars"
+  ],
+  [
+   "🌸",
+   "flower",
+   "flowers"
+  ],
+  [
+   "🐟",
+   "fish",
+   "fish"
+  ],
+  [
+   "🎈",
+   "balloon",
+   "balloons"
+  ],
+  [
+   "🦋",
+   "butterfly",
+   "butterflies"
+  ],
+  [
+   "🚗",
+   "car",
+   "cars"
+  ],
+  [
+   "🍌",
+   "banana",
+   "bananas"
+  ],
+  [
+   "🐸",
+   "frog",
+   "frogs"
+  ],
+  [
+   "🧁",
+   "cupcake",
+   "cupcakes"
+  ]
+ ],
+ "tapCount": {
+  "🍎": "Tap the apples to count them.",
+  "🐞": "Tap the ladybirds to count them.",
+  "🦆": "Tap the ducks to count them.",
+  "⭐": "Tap the stars to count them.",
+  "🌸": "Tap the flowers to count them.",
+  "🐟": "Tap the fish to count them.",
+  "🎈": "Tap the balloons to count them.",
+  "🦋": "Tap the butterflies to count them.",
+  "🚗": "Tap the cars to count them.",
+  "🍌": "Tap the bananas to count them.",
+  "🐸": "Tap the frogs to count them.",
+  "🧁": "Tap the cupcakes to count them."
+ },
+ "howMany": {
+  "🍎": "How many apples?",
+  "🐞": "How many ladybirds?",
+  "🦆": "How many ducks?",
+  "⭐": "How many stars?",
+  "🌸": "How many flowers?",
+  "🐟": "How many fish?",
+  "🎈": "How many balloons?",
+  "🦋": "How many butterflies?",
+  "🚗": "How many cars?",
+  "🍌": "How many bananas?",
+  "🐸": "How many frogs?",
+  "🧁": "How many cupcakes?"
+ },
+ "counted": [
+  "",
+  "One! You counted one.",
+  "Two! You counted two.",
+  "Three! You counted three.",
+  "Four! You counted four.",
+  "Five! You counted five.",
+  "Six! You counted six.",
+  "Seven! You counted seven.",
+  "Eight! You counted eight.",
+  "Nine! You counted nine.",
+  "Ten! You counted ten."
+ ],
+ "num": [
+  "",
+  "One!",
+  "Two!",
+  "Three!",
+  "Four!",
+  "Five!",
+  "Six!",
+  "Seven!",
+  "Eight!",
+  "Nine!",
+  "Ten!"
+ ],
+ "findNum": [
+  "",
+  "Find the number one.",
+  "Find the number two.",
+  "Find the number three.",
+  "Find the number four.",
+  "Find the number five.",
+  "Find the number six.",
+  "Find the number seven.",
+  "Find the number eight.",
+  "Find the number nine.",
+  "Find the number ten."
+ ],
+ "more": "Which side has more?",
+ "moreYes": "Yes! That side has more.",
+ "fewer": "Which side has fewer?",
+ "fewerYes": "Yes! That side has fewer.",
+ "levels": [
+  {
+   "id": "tap5",
+   "icon": "👆",
+   "title": "Tap and count to 5",
+   "kind": "tap",
+   "max": 5
+  },
+  {
+   "id": "how5",
+   "icon": "🍎",
+   "title": "How many? Up to 5",
+   "kind": "how",
+   "max": 5
+  },
+  {
+   "id": "find5",
+   "icon": "🔢",
+   "title": "Find the number 1 to 5",
+   "kind": "find",
+   "max": 5
+  },
+  {
+   "id": "more",
+   "icon": "⚖️",
+   "title": "Which has more?",
+   "kind": "more",
+   "max": 6
+  },
+  {
+   "id": "tap10",
+   "icon": "🖐️",
+   "title": "Tap and count to 10",
+   "kind": "tap",
+   "max": 10
+  },
+  {
+   "id": "how10",
+   "icon": "🧺",
+   "title": "How many? Up to 10",
+   "kind": "how",
+   "max": 10
+  },
+  {
+   "id": "find10",
+   "icon": "🔟",
+   "title": "Find the number 1 to 10",
+   "kind": "find",
+   "max": 10
+  },
+  {
+   "id": "fewer",
+   "icon": "🪶",
+   "title": "Which has fewer?",
+   "kind": "fewer",
+   "max": 8
+  }
+ ],
+ "voice": [
+  "Clever you!",
+  "Eight!",
+  "Eight! You counted eight.",
+  "Find the number eight.",
+  "Find the number five.",
+  "Find the number four.",
+  "Find the number nine.",
+  "Find the number one.",
+  "Find the number seven.",
+  "Find the number six.",
+  "Find the number ten.",
+  "Find the number three.",
+  "Find the number two.",
+  "Five!",
+  "Five! You counted five.",
+  "Four!",
+  "Four! You counted four.",
+  "Have another look.",
+  "Hooray!",
+  "Hooray! You earned a sticker.",
+  "How many apples?",
+  "How many balloons?",
+  "How many bananas?",
+  "How many butterflies?",
+  "How many cars?",
+  "How many cupcakes?",
+  "How many ducks?",
+  "How many fish?",
+  "How many flowers?",
+  "How many frogs?",
+  "How many ladybirds?",
+  "How many stars?",
+  "Nine!",
+  "Nine! You counted nine.",
+  "Not that one. Try again!",
+  "One!",
+  "One! You counted one.",
+  "Oops! Try again.",
+  "Pick a game. Tap a picture to start.",
+  "Seven!",
+  "Seven! You counted seven.",
+  "Six!",
+  "Six! You counted six.",
+  "Super!",
+  "Tap the apples to count them.",
+  "Tap the balloons to count them.",
+  "Tap the bananas to count them.",
+  "Tap the butterflies to count them.",
+  "Tap the cars to count them.",
+  "Tap the cupcakes to count them.",
+  "Tap the ducks to count them.",
+  "Tap the fish to count them.",
+  "Tap the flowers to count them.",
+  "Tap the frogs to count them.",
+  "Tap the ladybirds to count them.",
+  "Tap the stars to count them.",
+  "Ten!",
+  "Ten! You counted ten.",
+  "That's right!",
+  "Three!",
+  "Three! You counted three.",
+  "Two!",
+  "Two! You counted two.",
+  "Well done!",
+  "Which side has fewer?",
+  "Which side has more?",
+  "Yes!",
+  "Yes! That side has fewer.",
+  "Yes! That side has more.",
+  "You did it! Here is a sticker for you."
+ ]
+}

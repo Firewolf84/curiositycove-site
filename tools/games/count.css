@@ -1,0 +1,13 @@
+:root { --band: #5E9C4C; --band2: #FCD89E; }
+body { background: #f2f9e8; }
+.hero { background: linear-gradient(180deg, #7DB463, #5E9C4C); }
+.field { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; max-width: 420px; }
+.it { display: inline-block; }
+.show .it { font-size: 52px; }
+.grp { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 6px; font-size: 38px; }
+.opt.side { min-height: 170px; align-items: center; }
+.cntwrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; background: #fff; border: 3px solid var(--ink); border-radius: 24px; padding: 14px; margin: 6px 0 12px; }
+.cnt { position: relative; width: 92px; height: 92px; min-width: 0; padding: 0; border-radius: 50%; font-size: 52px; background: #fffdf3; }
+.cnt.done { background: #c9f2b0; }
+.cnt b { position: absolute; right: -6px; top: -8px; min-width: 36px; height: 36px; border-radius: 18px; background: var(--band); color: #fff; border: 3px solid var(--ink); font: 600 22px/30px "Fredoka", sans-serif; }
+@media (max-width: 380px) { .cnt { width: 78px; height: 78px; font-size: 44px; } .grp { font-size: 32px; } }

@@ -1,0 +1,164 @@
+{
+ "praise": [
+  "Yes!",
+  "Well done!",
+  "Clever you!",
+  "That's right!",
+  "Super!",
+  "Hooray!"
+ ],
+ "try": [
+  "Oops! Try again.",
+  "Not that one. Try again!",
+  "Have another look."
+ ],
+ "end": [
+  "You did it! Here is a sticker for you.",
+  "Hooray! You earned a sticker."
+ ],
+ "home": [
+  "Pick a game. Tap a picture to start."
+ ],
+ "stickers": [
+  "🦄",
+  "🐼",
+  "🦁",
+  "🐸",
+  "🦋",
+  "🐙",
+  "🦒",
+  "🐧",
+  "🦕",
+  "🐢",
+  "🦉",
+  "🐝",
+  "🐬",
+  "🦩",
+  "🐵",
+  "🦔",
+  "🌈",
+  "🚀",
+  "🌻",
+  "🍓",
+  "🍩",
+  "🧁",
+  "🎈",
+  "⭐",
+  "🌟",
+  "🍉",
+  "🚂",
+  "🍄",
+  "🌵",
+  "🐌"
+ ],
+ "pics": [
+  "🐶",
+  "🐱",
+  "🐰",
+  "🐻",
+  "🐼",
+  "🦁",
+  "🐸",
+  "🐵",
+  "🐷",
+  "🐮",
+  "🐔",
+  "🐧",
+  "🦉",
+  "🐢",
+  "🐙",
+  "🐳",
+  "🍎",
+  "🍌",
+  "🍓",
+  "🍉",
+  "🚗",
+  "🚂",
+  "🚀",
+  "⚽",
+  "🎈",
+  "🌻",
+  "🌈",
+  "☀️",
+  "🌙",
+  "🍦",
+  "🧸",
+  "🎁"
+ ],
+ "pairs": "Turn over two cards. Can you find a pair?",
+ "pairYes": [
+  "A pair!",
+  "You found a pair!"
+ ],
+ "shadow": "Which picture makes this shadow?",
+ "odd": "Which one is different?",
+ "next": "What comes next?",
+ "levels": [
+  {
+   "id": "pairs2",
+   "icon": "🃏",
+   "title": "Find the pairs: 4 cards",
+   "kind": "pairs",
+   "n": 2
+  },
+  {
+   "id": "shadow",
+   "icon": "🌑",
+   "title": "Shadow match",
+   "kind": "shadow"
+  },
+  {
+   "id": "odd",
+   "icon": "🔍",
+   "title": "Odd one out",
+   "kind": "odd"
+  },
+  {
+   "id": "pairs3",
+   "icon": "🎴",
+   "title": "Find the pairs: 6 cards",
+   "kind": "pairs",
+   "n": 3
+  },
+  {
+   "id": "next",
+   "icon": "➡️",
+   "title": "What comes next?",
+   "kind": "next"
+  },
+  {
+   "id": "pairs4",
+   "icon": "🧠",
+   "title": "Find the pairs: 8 cards",
+   "kind": "pairs",
+   "n": 4
+  },
+  {
+   "id": "pairs6",
+   "icon": "🏆",
+   "title": "Find the pairs: 12 cards",
+   "kind": "pairs",
+   "n": 6
+  }
+ ],
+ "voice": [
+  "A pair!",
+  "Clever you!",
+  "Have another look.",
+  "Hooray!",
+  "Hooray! You earned a sticker.",
+  "Not that one. Try again!",
+  "Oops! Try again.",
+  "Pick a game. Tap a picture to start.",
+  "Super!",
+  "That's right!",
+  "Turn over two cards. Can you find a pair?",
+  "Well done!",
+  "What comes next?",
+  "Which one is different?",
+  "Which picture makes this shadow?",
+  "Yes!",
+  "You did it! Here is a sticker for you.",
+  "You found a pair!"
+ ]
+}
