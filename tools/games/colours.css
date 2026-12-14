@@ -1,0 +1,6 @@
+:root { --band: #8E6BB8; --band2: #FCD89E; }
+body { background: #f6f0fb; }
+.hero { background: linear-gradient(90deg, #E57373, #FFB74D, #FFF176, #81C784, #64B5F6, #BA68C8); }
+.hero h1, .hero p { text-shadow: 0 2px 0 rgba(58,41,66,.45); }
+.shp { display: block; max-width: 100%; height: auto; }
+.opt .shp { width: 100%; max-width: 110px; }

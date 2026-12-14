@@ -1,0 +1,16 @@
+:root { --band: #3D8FB0; --band2: #FCD89E; }
+body { background: #eaf5fa; }
+.hero { background: linear-gradient(180deg, #5AA8C7, #3D8FB0); }
+.shadow { font-size: 110px; filter: brightness(0); opacity: .85; }
+.shadow img.fe { filter: brightness(0); }
+.seq { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; font-size: 40px; }
+.seq .qm { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border: 3px dashed var(--ink); border-radius: 14px; font: 600 40px "Fredoka", sans-serif; background: var(--yellow); }
+.cards { display: grid; gap: 10px; grid-template-columns: repeat(2, 1fr); }
+.cards.c3 { grid-template-columns: repeat(3, 1fr); }
+.cards.c4 { grid-template-columns: repeat(4, 1fr); }
+.mc { min-width: 0; padding: 0; aspect-ratio: 1 / 1; min-height: 76px; border-radius: 20px; font-size: 52px; background: var(--band); }
+.mc .back { font-size: 36px; opacity: .9; }
+.mc.up { background: #fff; }
+.mc.got { background: #c9f2b0; }
+.cards.c4 .mc { font-size: 40px; }
+@supports not (aspect-ratio: 1 / 1) { .mc { height: 100px; } }

@@ -69,6 +69,33 @@ ART = {
       <rect x="213" y="294" width="126" height="26" rx="10" fill="#E58A2E"/>
       <text x="276" y="296" text-anchor="middle" font-family="B" font-size="112" fill="{INK}">F</text>
       <circle cx="120" cy="120" r="18" fill="#fff" opacity=".8"/><circle cx="160" cy="80" r="11" fill="#fff" opacity=".8"/><circle cx="420" cy="420" r="15" fill="#fff" opacity=".8"/>"""),
+    "count": dict(bg="#5E9C4C", title="Counting Garden", sub="Counting for ages 3 to 5", emo="🌻 🍎 🐞 🦆 ⭐", svg=f"""
+      <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
+      {''.join(f'<circle cx="{x}" cy="{y}" r="58" fill="#E53935" stroke="{INK}" stroke-width="11"/><path d="M{x} {y - 56} q 6 -26 26 -34" fill="none" stroke="{INK}" stroke-width="9" stroke-linecap="round"/><ellipse cx="{x + 26}" cy="{y - 74}" rx="20" ry="11" fill="#7ccf3f" stroke="{INK}" stroke-width="6" transform="rotate(-25 {x + 26} {y - 74})"/>' for x, y in ((150, 190), (362, 190), (256, 330)))}
+      <text x="150" y="214" text-anchor="middle" font-family="B" font-size="66" fill="#fff">1</text>
+      <text x="362" y="214" text-anchor="middle" font-family="B" font-size="66" fill="#fff">2</text>
+      <text x="256" y="354" text-anchor="middle" font-family="B" font-size="66" fill="#fff">3</text>"""),
+    "colours": dict(bg="#8E6BB8", title="Rainbow Shapes", sub="Colours and shapes for ages 3 to 5", emo="🌈 🎈 ⭐ 🔺 🟦", svg=f"""
+      <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
+      <path d="M86 250 A170 170 0 0 1 426 250" fill="none" stroke="#E53935" stroke-width="26"/>
+      <path d="M112 250 A144 144 0 0 1 400 250" fill="none" stroke="#FDD835" stroke-width="26"/>
+      <path d="M138 250 A118 118 0 0 1 374 250" fill="none" stroke="#1E88E5" stroke-width="26"/>
+      <circle cx="146" cy="350" r="74" fill="#E53935" stroke="{INK}" stroke-width="12"/>
+      <polygon points="256,236 340,410 172,410" fill="#FDD835" stroke="{INK}" stroke-width="12" stroke-linejoin="round"/>
+      <rect x="300" y="284" width="138" height="138" rx="10" fill="#1E88E5" stroke="{INK}" stroke-width="12"/>"""),
+    "letters": dict(bg="#C9822B", title="ABC Safari", sub="Letters and sounds for ages 3 to 5", emo="🦁 🍎 ⚽ 🐱 🦓", svg=f"""
+      <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
+      <g transform="rotate(-8 150 270)"><rect x="70" y="190" width="160" height="160" rx="28" fill="#E53935" stroke="{INK}" stroke-width="12"/><text x="150" y="315" text-anchor="middle" font-family="B" font-size="132" fill="#fff">A</text></g>
+      <g transform="rotate(4 270 230)"><rect x="190" y="150" width="160" height="160" rx="28" fill="#FDD835" stroke="{INK}" stroke-width="12"/><text x="270" y="275" text-anchor="middle" font-family="B" font-size="132" fill="{INK}">B</text></g>
+      <g transform="rotate(10 370 300)"><rect x="290" y="220" width="160" height="160" rx="28" fill="#43A047" stroke="{INK}" stroke-width="12"/><text x="370" y="345" text-anchor="middle" font-family="B" font-size="132" fill="#fff">C</text></g>"""),
+    "memory": dict(bg="#3D8FB0", title="Puzzle Pals", sub="Memory and puzzles for ages 3 to 5", emo="🧩 🃏 🐶 🐱 🌑", svg=f"""
+      <circle cx="256" cy="256" r="196" fill="#ffffff" opacity=".22"/>
+      <g transform="rotate(-10 150 260)"><rect x="70" y="150" width="160" height="220" rx="24" fill="#ffffff" stroke="{INK}" stroke-width="12"/>
+      <path d="M150 300 C 104 268 98 236 112 220 C 126 204 146 210 150 230 C 154 210 174 204 188 220 C 202 236 196 268 150 300 Z" fill="#F06292" stroke="{INK}" stroke-width="8"/></g>
+      <g transform="rotate(10 362 260)"><rect x="282" y="150" width="160" height="220" rx="24" fill="#ffffff" stroke="{INK}" stroke-width="12"/>
+      <path d="M362 300 C 316 268 310 236 324 220 C 338 204 358 210 362 230 C 366 210 386 204 400 220 C 414 236 408 268 362 300 Z" fill="#F06292" stroke="{INK}" stroke-width="8"/></g>
+      <rect x="196" y="250" width="120" height="170" rx="20" fill="#FDD835" stroke="{INK}" stroke-width="12"/>
+      <text x="256" y="372" text-anchor="middle" font-family="B" font-size="110" fill="{INK}">?</text>"""),
 }
 
 

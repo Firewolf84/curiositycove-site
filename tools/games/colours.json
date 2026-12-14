@@ -1,0 +1,294 @@
+{
+ "praise": [
+  "Yes!",
+  "Well done!",
+  "Clever you!",
+  "That's right!",
+  "Super!",
+  "Hooray!"
+ ],
+ "try": [
+  "Oops! Try again.",
+  "Not that one. Try again!",
+  "Have another look."
+ ],
+ "end": [
+  "You did it! Here is a sticker for you.",
+  "Hooray! You earned a sticker."
+ ],
+ "home": [
+  "Pick a game. Tap a picture to start."
+ ],
+ "stickers": [
+  "🦄",
+  "🐼",
+  "🦁",
+  "🐸",
+  "🦋",
+  "🐙",
+  "🦒",
+  "🐧",
+  "🦕",
+  "🐢",
+  "🦉",
+  "🐝",
+  "🐬",
+  "🦩",
+  "🐵",
+  "🦔",
+  "🌈",
+  "🚀",
+  "🌻",
+  "🍓",
+  "🍩",
+  "🧁",
+  "🎈",
+  "⭐",
+  "🌟",
+  "🍉",
+  "🚂",
+  "🍄",
+  "🌵",
+  "🐌"
+ ],
+ "colours": [
+  [
+   "red",
+   "#E53935"
+  ],
+  [
+   "blue",
+   "#1E88E5"
+  ],
+  [
+   "yellow",
+   "#FDD835"
+  ],
+  [
+   "green",
+   "#43A047"
+  ],
+  [
+   "orange",
+   "#FB8C00"
+  ],
+  [
+   "purple",
+   "#8E24AA"
+  ],
+  [
+   "pink",
+   "#F06292"
+  ],
+  [
+   "brown",
+   "#8D6E63"
+  ]
+ ],
+ "shapes": [
+  "circle",
+  "square",
+  "triangle",
+  "star",
+  "heart",
+  "rectangle",
+  "oval",
+  "diamond"
+ ],
+ "tapColour": {
+  "red": "Tap the red balloon.",
+  "blue": "Tap the blue balloon.",
+  "yellow": "Tap the yellow balloon.",
+  "green": "Tap the green balloon.",
+  "orange": "Tap the orange balloon.",
+  "purple": "Tap the purple balloon.",
+  "pink": "Tap the pink balloon.",
+  "brown": "Tap the brown balloon."
+ },
+ "tapShape": {
+  "circle": "Tap the circle.",
+  "square": "Tap the square.",
+  "triangle": "Tap the triangle.",
+  "star": "Tap the star.",
+  "heart": "Tap the heart.",
+  "rectangle": "Tap the rectangle.",
+  "oval": "Tap the oval.",
+  "diamond": "Tap the diamond."
+ },
+ "tapBoth": {
+  "red circle": "Tap the red circle.",
+  "red square": "Tap the red square.",
+  "red triangle": "Tap the red triangle.",
+  "red star": "Tap the red star.",
+  "red heart": "Tap the red heart.",
+  "red rectangle": "Tap the red rectangle.",
+  "blue circle": "Tap the blue circle.",
+  "blue square": "Tap the blue square.",
+  "blue triangle": "Tap the blue triangle.",
+  "blue star": "Tap the blue star.",
+  "blue heart": "Tap the blue heart.",
+  "blue rectangle": "Tap the blue rectangle.",
+  "yellow circle": "Tap the yellow circle.",
+  "yellow square": "Tap the yellow square.",
+  "yellow triangle": "Tap the yellow triangle.",
+  "yellow star": "Tap the yellow star.",
+  "yellow heart": "Tap the yellow heart.",
+  "yellow rectangle": "Tap the yellow rectangle.",
+  "green circle": "Tap the green circle.",
+  "green square": "Tap the green square.",
+  "green triangle": "Tap the green triangle.",
+  "green star": "Tap the green star.",
+  "green heart": "Tap the green heart.",
+  "green rectangle": "Tap the green rectangle."
+ },
+ "name": {
+  "red": "Red!",
+  "blue": "Blue!",
+  "yellow": "Yellow!",
+  "green": "Green!",
+  "orange": "Orange!",
+  "purple": "Purple!",
+  "pink": "Pink!",
+  "brown": "Brown!",
+  "circle": "A circle!",
+  "square": "A square!",
+  "triangle": "A triangle!",
+  "star": "A star!",
+  "heart": "A heart!",
+  "rectangle": "A rectangle!",
+  "oval": "An oval!",
+  "diamond": "A diamond!"
+ },
+ "sort": "Put it in the bucket with the same colour.",
+ "big": "Tap the big one.",
+ "small": "Tap the small one.",
+ "levels": [
+  {
+   "id": "col4",
+   "icon": "🎈",
+   "title": "Find the colour",
+   "kind": "colour",
+   "n": 4
+  },
+  {
+   "id": "shp4",
+   "icon": "🔺",
+   "title": "Find the shape",
+   "kind": "shape",
+   "n": 4
+  },
+  {
+   "id": "size",
+   "icon": "🐘",
+   "title": "Big and small",
+   "kind": "size"
+  },
+  {
+   "id": "sort",
+   "icon": "🪣",
+   "title": "Colour buckets",
+   "kind": "sort",
+   "n": 4
+  },
+  {
+   "id": "col8",
+   "icon": "🌈",
+   "title": "More colours",
+   "kind": "colour",
+   "n": 8
+  },
+  {
+   "id": "shp8",
+   "icon": "⭐",
+   "title": "More shapes",
+   "kind": "shape",
+   "n": 8
+  },
+  {
+   "id": "both",
+   "icon": "🎨",
+   "title": "Colour and shape",
+   "kind": "both"
+  },
+  {
+   "id": "sort8",
+   "icon": "🧺",
+   "title": "More colour buckets",
+   "kind": "sort",
+   "n": 6
+  }
+ ],
+ "voice": [
+  "A circle!",
+  "A diamond!",
+  "A heart!",
+  "A rectangle!",
+  "A square!",
+  "A star!",
+  "A triangle!",
+  "An oval!",
+  "Blue!",
+  "Brown!",
+  "Clever you!",
+  "Green!",
+  "Have another look.",
+  "Hooray!",
+  "Hooray! You earned a sticker.",
+  "Not that one. Try again!",
+  "Oops! Try again.",
+  "Orange!",
+  "Pick a game. Tap a picture to start.",
+  "Pink!",
+  "Purple!",
+  "Put it in the bucket with the same colour.",
+  "Red!",
+  "Super!",
+  "Tap the big one.",
+  "Tap the blue balloon.",
+  "Tap the blue circle.",
+  "Tap the blue heart.",
+  "Tap the blue rectangle.",
+  "Tap the blue square.",
+  "Tap the blue star.",
+  "Tap the blue triangle.",
+  "Tap the brown balloon.",
+  "Tap the circle.",
+  "Tap the diamond.",
+  "Tap the green balloon.",
+  "Tap the green circle.",
+  "Tap the green heart.",
+  "Tap the green rectangle.",
+  "Tap the green square.",
+  "Tap the green star.",
+  "Tap the green triangle.",
+  "Tap the heart.",
+  "Tap the orange balloon.",
+  "Tap the oval.",
+  "Tap the pink balloon.",
+  "Tap the purple balloon.",
+  "Tap the rectangle.",
+  "Tap the red balloon.",
+  "Tap the red circle.",
+  "Tap the red heart.",
+  "Tap the red rectangle.",
+  "Tap the red square.",
+  "Tap the red star.",
+  "Tap the red triangle.",
+  "Tap the small one.",
+  "Tap the square.",
+  "Tap the star.",
+  "Tap the triangle.",
+  "Tap the yellow balloon.",
+  "Tap the yellow circle.",
+  "Tap the yellow heart.",
+  "Tap the yellow rectangle.",
+  "Tap the yellow square.",
+  "Tap the yellow star.",
+  "Tap the yellow triangle.",
+  "That's right!",
+  "Well done!",
+  "Yellow!",
+  "Yes!",
+  "You did it! Here is a sticker for you."
+ ]
+}

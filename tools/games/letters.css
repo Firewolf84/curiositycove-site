@@ -1,0 +1,14 @@
+:root { --band: #C9822B; --band2: #FCD89E; }
+body { background: #fcf4e6; }
+.hero { background: linear-gradient(180deg, #E0A44C, #C9822B); }
+.let { color: var(--ink); }
+.show .let { font-size: 96px; }
+.let.lsm { font-size: 70px; color: var(--band); margin-left: 6px; }
+.meetcard { gap: 4px 12px; }
+.mpic { font-size: 70px; }
+.mword { flex-basis: 100%; text-align: center; font: 600 30px "Fredoka", sans-serif; }
+.abc { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.ab { min-width: 0; min-height: 62px; padding: 2px; border-radius: 16px; font: 600 30px/1 "Fredoka", sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ab small { font-size: 18px; color: var(--soft); }
+.ab.seen { background: #c9f2b0; }
+.ab.now { background: var(--yellow); }
