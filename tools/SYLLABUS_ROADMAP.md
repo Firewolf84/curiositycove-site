@@ -234,3 +234,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v177 (2026-12-11): CAPS Grade 9 (index 8) Afrikaans 8 TCH + 10 WA, Spanish 8 TCH + 10 WA. Grade 9 sweep complete.
 - v178 (2026-12-15): CAPS Grade 10 (index 9) maths 9 TCH + 15 WA; English 7 TCH.
 - v179 (2026-12-15): CAPS Grade 10 (index 9) LO 8 TCH, Coding/IT 8 TCH.
+- v180 (2026-12-15): CAPS Grade 10 (index 9) Physical Sciences 8 TCH, Life Sciences 8 TCH.
