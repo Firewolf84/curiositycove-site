@@ -238,3 +238,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v181–v183 (2026-12-15): CAPS Grade 10 (index 9) Geo 8, Hist 8, Acc 8, Bus 8, Afr 8 + 10 WA, Spa 8 + 10 WA TCH; Fre/Man/Por 4 WA each. Grade 10 sweep complete.
 - v184–v185 (2026-12-15): CAPS Grade 11 (index 10) maths 8 TCH + 15 WA, English 7 TCH, LO 8 TCH, Coding/IT 8 TCH.
 - v186–v187 (2026-12-15): CAPS Grade 11 Physical and Life Sciences, Geography, History, Accounting and Business Studies teaching pages (8 each).
+- v188 (2026-12-15): CAPS Grade 11 Afrikaans and Spanish 8 TCH + 10 WA each; French, Mandarin and Portuguese 4 WA each. Grade 11 now complete.
