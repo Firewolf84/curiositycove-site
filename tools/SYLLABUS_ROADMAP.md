@@ -240,3 +240,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v186–v187 (2026-12-15): CAPS Grade 11 Physical and Life Sciences, Geography, History, Accounting and Business Studies teaching pages (8 each).
 - v188 (2026-12-15): CAPS Grade 11 Afrikaans and Spanish 8 TCH + 10 WA each; French, Mandarin and Portuguese 4 WA each. Grade 11 now complete.
 - v189–v190 (2026-12-15): CAPS Grade 12 maths 8 TCH + 14 WA, English 7 TCH, LO 8 TCH, Coding/IT 8 TCH; maths icon fixes.
+- v191–v192 (2026-12-15): CAPS Grade 12 Physical and Life Sciences, Geography, History, Accounting and Business Studies teaching pages (8 each).
