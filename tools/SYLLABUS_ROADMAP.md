@@ -33,9 +33,11 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
   - Circular S13 of 2025: compulsory inclusion of Mathematics as a core subject. Confirm what it means for Mathematical Literacy before building Maths Lit.
   - Circular S9 of 2025: updated CAT and IT CAPS.
   - General Education Certificate (Grade 9): phased in from 2025, full rollout expected by 2027.
+  - Checked 15 Dec 2026: no new CAPS, ATP, circular or exam change found. DBE school-readiness briefing to the Portfolio Committee (Nov 2026, https://www.education.gov.za/ArchivedDocuments/ArchivedArticles/2027SchoolReadiness.aspx): schools reopen 13 January 2027; Foundation Phase textbook delivery expected January to February 2027. Revised History CAPS still not gazetted.
 - Cambridge: https://www.cambridgeinternational.org (Primary and Lower Secondary "What's new").
   - Digital Literacy curricula updated February 2026 (AI and media literacy).
   - From 2026: fixed Checkpoint test dates, no retakes or carry-forward, a new March series for Primary and Lower Secondary (checked 8 Dec 2026, https://www.cambridgeinternational.org/checkpoint-changes-2026). No new Primary or Lower Secondary curriculum change found.
+  - Checked 15 Dec 2026 (https://www.cambridgeinternational.org/programmes-and-qualifications/primary-lower-secondary-changes/): no new Primary or Lower Secondary curriculum or test change.
   - Checkpoint March and May series; Primary Checkpoint Maths 2 x 45 min, Science 2 x 35 min, English 2 x 1 hour; Lower Secondary Maths 2 x 1 hour (March 2027 timetable).
 
 ## Current focus (user, 3 Dec)
@@ -81,6 +83,7 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 7. Creative Arts Grade 8 (index 7): 7 lessons across visual arts, music, drama and dance.
 8. Creative Arts Grade 9 (index 8): 7 lessons.
 9. Economics Grade 11 (index 10): 8 lessons.
+   - **Grade 11 sweep, continue (v186 did Physical Sciences):** Life Sciences, Geography, History, Accounting, Business Studies, Afrikaans, Spanish TCH/WA at index 10. Physical Sciences Grade 11 still lacks a lesson on 2-D and 3-D wavefronts (diffraction) and on the lithosphere (mining). Grade 10 still lacks quantitative aspects of chemical change and vectors/scalars depth; Grade 12 Physical Sciences lessons need TCH and a CAPS check (e.g. g11_ps_acids mixes Grade 11 acid-base with Grade 12 rates).
 10. Economics Grade 12 (index 11): 8 lessons, NSC-style written answers.
 11. Check Mathematics Grades 4, 5, 8, 9 lessons against the 2026 ATPs; add or reorder lessons. Grade 5 (v112) now has 8 detailed lessons. Still to do for Grade 5: 2-D shapes and angles, 3-D objects, symmetry, transformations and tessellations, viewing objects, volume, the data cycle (bar graphs and pie charts), time, and Grade 5 pictures for the older one-page lessons. **For the user to decide:** CAPS Grade 5 still shows older lessons on decimals (m4_decadd, g4_fracdec) and prime numbers (g4_prime). In CAPS, decimal fractions start in Grade 6, and the 2026 Grade 4 ATP has neither topic. Move them to Grade 6 for CAPS only, or keep them as extension work? (Cambridge Stage 6 uses its own plan and is not affected.)
 12. Check Natural Sciences / NS & Tech Grades 4 to 9 against the 2026 ATPs.
@@ -237,3 +240,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v180 (2026-12-15): CAPS Grade 10 (index 9) Physical Sciences 8 TCH, Life Sciences 8 TCH.
 - v181–v183 (2026-12-15): CAPS Grade 10 (index 9) Geo 8, Hist 8, Acc 8, Bus 8, Afr 8 + 10 WA, Spa 8 + 10 WA TCH; Fre/Man/Por 4 WA each. Grade 10 sweep complete.
 - v184–v185 (2026-12-15): CAPS Grade 11 (index 10) maths 8 TCH + 15 WA, English 7 TCH, LO 8 TCH, Coding/IT 8 TCH.
+- v186 (2026-12-15): CAPS Grade 11 (index 10) Physical Sciences: TCH for 7 lessons (F = ma with friction and slopes, Newton's laws and universal gravitation, geometrical optics with Snell's law and critical angle, intermolecular forces, gas laws and pV = nRT with mole calculations, Coulomb's law, electric fields and Faraday's law) plus 2 new lessons with pictures and WA: vectors in two dimensions, electric circuits (Ohm's law, series/parallel, power and kWh). CAPS grade fixes: chemical bonding (ionic, covalent, metallic) moved to Grade 10 with new Grade 10 teaching pages; work, energy and power moved to Grade 12 (work–energy theorem, power) with a Grade 12 WA. Regulation check: no curriculum changes.
