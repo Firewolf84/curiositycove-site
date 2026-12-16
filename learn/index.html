@@ -23103,6 +23103,87 @@ TCH('c0_beat', [
   ['Make a pattern', 'Choose sounds for each beat: **boom**, **clap**, **boom**, **clap**. A **rest** is a quiet beat.', 'A quiet beat is a…|rest|boom|clap', ['Make a 4-beat pattern with boom and clap.', ['Pick a sound for each of 4 beats.', 'For example boom, clap, boom, clap.'], 'boom, clap, boom, clap']],
   ['Repeat it', 'Play your pattern **again and again**: that is a **loop**, just like in coding!', 'Playing a pattern again and again is a…|loop|bug|rest']
 ], 'Music apps use loops of beats to make songs.', 'Rushing the beats instead of keeping them steady.', [_Hq9([['🥁', 'boom'], ['👏', 'clap'], ['🥁', 'boom'], ['👏', 'clap']], 'A beat pattern', 'Beat'), _Bq9([['🤫', 'rest = quiet']], 1, 'Rest'), _Bq9([['🔁', 'loop: play again']], 1, 'Repeat')]);
+/* ===== v200: layout option C — side menu on wide screens, bottom tabs on phones ===== */
+const NAV_SCREENS = ['home', 'subject', 'year', 'library', 'missions', 'calm', 'assess', 'compass', 'memos'];
+const NAV_ACTIVE = { home: 'home', subject: 'home', compass: 'home', memos: 'home', year: 'year', library: 'library', missions: 'missions', calm: 'calm', assess: 'assess' };
+function navItems(p) {
+  const it = [['home', '🏠', 'Home'], ['year', '🗺️', 'My year']];
+  try { if (libFor(p).length) it.push(['library', '📚', 'Library']); } catch (e) { }
+  try { if (msFor(p).length) it.push(['missions', '🚀', 'Missions']); } catch (e) { }
+  it.push(['calm', '🌿', 'Calm Corner'], ['assess', '📝', 'Practice papers'], ['compass', '🧭', 'Career Compass']);
+  return it;
+}
+function navHTML() {
+  const p = P(); if (!p) return '';
+  const on = NAV_ACTIVE[screen] || '', items = navItems(p), c = CUR[p.cur];
+  const side = `<nav class="ccnav" aria-label="Main menu"><button class="ccme" data-go="start" aria-label="Switch child"><span class="av">${p.av}</span><span><b>${esc(p.name)}</b><span>${c.grades[p.grade]} · ⭐ ${p.stars || 0}</span></span></button>
+  ${items.map(([g, ic, t]) => `<button class="ccn${on === g ? ' on' : ''}" data-go="${g}"${on === g ? ' aria-current="page"' : ''}><span class="ni" aria-hidden="true">${ic}</span>${t}</button>`).join('')}
+  <div class="ccsp"></div><button class="ccn ccpar" data-act="area-parents"><span class="ni" aria-hidden="true">👪</span>Parents corner</button><a class="ccn" href="../"><span class="ni" aria-hidden="true">🏡</span>Curiosity Cove website</a></nav>`;
+  const tabs = items.filter(x => ['home', 'year', 'library', 'missions', 'calm'].includes(x[0]));
+  const bar = `<nav class="cctabs" aria-label="Main menu">${tabs.map(([g, ic, t]) => `<button class="${on === g ? 'on' : ''}" data-go="${g}"${on === g ? ' aria-current="page"' : ''}><span class="ni" aria-hidden="true">${ic}</span>${t === 'Calm Corner' ? 'Calm' : t}</button>`).join('')}</nav>`;
+  return side + bar;
+}
+const homeNext = (p, sid) => { try { const plan = planFor(p, sid), nx = nextIdx(p, sid); return !plan.length ? '' : nx < 0 ? 'All done this year 🎉' : 'Next: ' + plan[nx].a.t; } catch (e) { return ''; } };
+const viewHomeB = viewHome;
+viewHome = function () {
+  const p = P(), html = viewHomeB(), t = document.createElement('template'); t.innerHTML = html; const d = t.content;
+  const hero = d.querySelector('.hero'); if (hero) hero.remove();
+  const em = d.querySelector('.emma'); if (em) { const w = document.createElement('div'); w.className = 'carry'; em.replaceWith(w); w.appendChild(em); }
+  const tiles = d.querySelector('.tiles');
+  if (tiles) {
+    tiles.querySelectorAll('.tile[data-s]').forEach(b => { const nm = b.querySelector('.nm'); if (!nm) return; const s = SUBJ.find(x => x.id === b.dataset.s), extra = s && s.bonus ? 'Bonus · ' : s && subjOpt(s, p, p.grade) ? 'Extra · ' : ''; const nx = homeNext(p, b.dataset.s); nm.textContent = nx ? extra + nx : extra.replace(' · ', '') || ''; });
+    const pl = p.plan || { t: 1, w: 1 }, h = document.createElement('div'); h.className = 'cchd'; h.innerHTML = `<h3>My subjects</h3><span class="small mut">Term ${pl.t}, week ${pl.w}</span>`; tiles.before(h);
+  }
+  d.querySelectorAll('#app > .card, .card').forEach(c => { const h3 = c.querySelector('h3'); if (h3 && /^(Today's path|Explore the whole year|Theme of the week)/.test(h3.textContent)) c.classList.add('duo'); });
+  const duo = [...d.querySelectorAll('.card.duo')]; if (duo.length > 1) { const g = document.createElement('div'); g.className = 'ccduo'; duo[0].before(g); duo.forEach(c => g.appendChild(c)); }
+  d.querySelectorAll('button.item.card').forEach(b => { const g = b.dataset.go, a = b.dataset.act; if (g === 'calm' || g === 'library') b.classList.add('dup-all'); else if (g === 'assess' || a === 'area-parents') b.classList.add('dup-wide'); });
+  const cp = d.querySelector('.tile.compass'); if (cp) cp.classList.add('dup-wide');
+  const x = document.createElement('div'); x.appendChild(d); return x.innerHTML;
+};
+const renderNavB = render;
+render = function () {
+  renderNavB();
+  const on = NAV_SCREENS.indexOf(screen) >= 0 && !!P();
+  document.body.classList.toggle('shell', on);
+  if (on) app.insertAdjacentHTML('afterbegin', navHTML());
+};
+(() => { const st = document.createElement('style'); st.textContent = `
+.ccnav,.cctabs{display:none}
+body.shell .ccnav{position:fixed;left:0;top:0;bottom:0;width:224px;background:#3A2942;color:#fff;flex-direction:column;gap:4px;padding:calc(16px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));overflow-y:auto;z-index:20;box-sizing:border-box}
+.ccnav .ccme{display:flex;gap:10px;align-items:center;text-align:left;padding:6px 8px 14px;color:#fff;width:100%}
+.ccnav .ccme .av{width:46px;height:46px;border-radius:50%;background:#F7B9A8;display:grid;place-items:center;font-size:26px;flex:none}
+.ccnav .ccme b{display:block;font-family:Fredoka,Nunito,sans-serif;font-size:20px;line-height:1.1}
+.ccnav .ccme span span{font-size:14px;opacity:.85}
+.ccnav .ccn{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:14px;color:#fff;font-weight:800;font-size:16px;text-align:left;text-decoration:none;width:100%;box-sizing:border-box}
+.ccnav .ccn .ni{font-size:22px;width:26px;text-align:center}.ccnav .ccn .ni img.fe{width:24px;height:24px}
+.ccnav .ccn.on{background:#FCD89E;color:#3A2942}
+.ccnav .ccn:not(.on):hover{background:rgba(255,255,255,.1)}
+.ccnav .ccsp{flex:1;min-height:12px}
+.ccnav .ccpar{border:1.5px solid rgba(255,255,255,.3)}
+.ccnav a.ccn{font-size:14px;font-weight:700;opacity:.85}
+.carry{background:#16274E;border-radius:22px;padding:16px 18px;margin:6px 0 4px}
+.carry .emma{margin:0}
+.cchd{display:flex;align-items:baseline;gap:10px;margin:18px 0 0}.cchd h3{font-size:22px}
+.ccduo{display:grid;gap:14px;margin-top:14px}.ccduo .card{margin:0}
+@media (min-width:760px){
+body.shell{padding-left:224px}
+body.shell .ccnav{display:flex}
+body.shell #app{max-width:900px;padding:0 28px 40px}
+body.shell .ccduo{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+body.shell .dup-all,body.shell .dup-wide{display:none!important}
+body.shell .top .back[data-go="start"],body.shell .top .pill,body.shell .top .sitehome{display:none}
+}
+@media (min-width:980px){body.shell .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:759px){
+body.shell .cctabs{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));z-index:20;justify-content:space-around}
+.cctabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:800;color:var(--mut);padding:4px 2px;border-radius:12px;min-height:52px}
+.cctabs button .ni{font-size:22px;line-height:1}.cctabs button .ni img.fe{width:24px;height:24px}
+.cctabs button.on{color:var(--ink);background:var(--sea2)}
+body.shell #app{padding-bottom:96px}
+body.shell .dup-all{display:none!important}
+}
+@media print{.ccnav,.cctabs{display:none!important}body.shell{padding-left:0!important}}
+`; document.head.appendChild(st); })();
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();

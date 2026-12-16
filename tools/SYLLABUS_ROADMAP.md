@@ -249,3 +249,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v195 (2026-12-15): CAPS Grade 3 Afrikaans 8, Spanish 8, Life Skills 6, Coding 9 TCH; Grade 3 complete except stories and arts games.
 - v196–v197 (2026-12-15): CAPS Grade 2 maths 14, English 8, Afrikaans 8, Spanish 8, Life Skills 5, Coding 8 TCH; Grade 2 complete except stories and arts games.
 - v198–v199 (2026-12-16): CAPS Grade 1 maths 18, English 8, Afrikaans 8, Spanish 8, Life Skills 8, Coding 8 TCH. CAPS Grades 1–12 complete for teaching pages.
+- v200 (16 Dec): layout option C: side menu on wide screens, bottom tabs on phones, carry-on card and 3-column subjects on home
