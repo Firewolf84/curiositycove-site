@@ -251,3 +251,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v198–v199 (2026-12-16): CAPS Grade 1 maths 18, English 8, Afrikaans 8, Spanish 8, Life Skills 8, Coding 8 TCH. CAPS Grades 1–12 complete for teaching pages.
 - v200 (16 Dec): layout option C: side menu on wide screens, bottom tabs on phones, carry-on card and 3-column subjects on home
 - v201 (16 Dec): CAPS Grade 4 lessons pinned to ATP terms (PLAN_TERMS/setTerms); new v201_g4_ratio; cam5_chance used for CAPS Grade 4 probability
+- v202 (16 Dec): theme of the week opens a page (THEME_MORE, XVIEWS.theme, p.themes)
