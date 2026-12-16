@@ -5087,6 +5087,13 @@ LS('cam9_e_discussion', 'eng', 7, 'Speaking and listening', 'Leading discussion 
   ['Drama and communication', 'In drama, take on **roles** to explore complex ideas (hot-seating, freeze-frames, thought-tracking). Analyse how communication varies: **accent**, **dialect**, **register** and **tone** change meaning and impact in different situations.', 'Hot-seating means…|a character answers questions in role|sitting on a hot chair|reading a script silently']],
   ['Building on an idea means…|developing what someone else said|repeating it word for word|ignoring it', 'A compromise…|combines or balances different views|means one person wins|ends the discussion', 'Signposting phrases include…|"On the other hand"|"um"|"whatever"', 'Freeze-frame is…|a still image showing a moment in drama|a film camera|a type of essay', 'Inviting quieter members helps…|everyone contribute|end the talk|waste time', 'Register refers to…|how formal language is|loudness only|the speaker\'s age', 'Constructive feedback is…|specific and helpful|rude|silent'],
   'Team leaders, diplomats and actors use these skills to communicate and collaborate.', 'Dominating a discussion instead of building on others\' ideas.');
+/* v201: CAPS Grade 4 ratio and rate (2026 ATP Mathematics Grade 4, Terms 1-2: "Solving problems: comparing two or more quantities of the same kind (ratio) and of different kinds (rate)") */
+LC('v201_g4_ratio', 'maths', 3, 'Solving problems', 'Ratio and rate: comparing quantities', '⚖️', [
+  ['Comparing things of the same kind', 'A **ratio** compares two amounts of the **same kind**. In a bead pattern with **2 red beads for every 3 blue beads**, the ratio of red to blue is **2 to 3**. Make the pattern twice and you use 4 red and 6 blue beads.', 'A pattern has 1 yellow bead for every 4 green beads. With 3 yellow beads you need…|12 green beads|7 green beads|3 green beads', ['A juice mix uses 1 cup of juice for every 3 cups of water. How much water goes with 4 cups of juice?', ['Every 1 cup of juice needs 3 cups of water.', '4 cups of juice is 4 groups of that.', '4 × 3 = 12 cups of water.'], '12 cups of water']],
+  ['Comparing things of different kinds', 'A **rate** compares two amounts of **different kinds**, such as rand and pens, or kilometres and hours. **R5 per pen** means each pen costs R5. A taxi that travels **60 km in 1 hour** goes at 60 km per hour.', '3 apples cost R6. How much does 1 apple cost?|R2|R3|R18', ['4 pens cost R20. How much do 7 pens cost?', ['First find the cost of 1 pen: R20 ÷ 4 = R5.', 'Then multiply: 7 × R5 = R35.'], 'R35']],
+  ['Which is the better buy?', 'To compare prices, find the price of **one item** at each shop. Shop A sells 2 rolls for R8, so one roll costs R4. Shop B sells 5 rolls for R15, so one roll costs R3. Shop B is the **better buy**.', 'Pack A: 3 bars for R12. Pack B: 2 bars for R10. Which is cheaper per bar?|Pack A|Pack B|they cost the same']],
+  ['A recipe uses 2 eggs for every 1 cup of flour. For 3 cups of flour you need…|6 eggs|3 eggs|5 eggs', '"R5 per pen" compares…|rand and pens|pens and pens|rand and rand', '5 sweets cost R10. One sweet costs…|R2|R5|R50', 'A car goes 80 km in 1 hour. In 2 hours it goes…|160 km|82 km|40 km', 'A class has 2 boys for every 3 girls. If there are 6 boys, there are…|9 girls|6 girls|5 girls', 'A ratio compares amounts of…|the same kind|different kinds|money only', '4 oranges cost R12. How much do 10 oranges cost?|R30|R40|R120'],
+  'Shops show prices like R25 per kg, and recipes say how much of each ingredient to mix. Working out the price of one item helps your family find the better buy.', 'Adding instead of multiplying. With 1 yellow bead for every 4 green beads, 3 yellow beads need 3 × 4 = 12 green beads, not 3 + 4 = 7.');
 /* ===== Grade 6 (index 5) ===== */
 LC('p3_g6_pattern', 'maths', 5, 'Patterns', 'Numeric and geometric patterns', '🔢', [
   ['Finding the rule', 'A **number pattern** follows a rule. In 4, 7, 10, 13 … each term is **3 more** than the one before, so the rule is "add 3".', 'What is the next term in 5, 9, 13, 17, …?|21|20|22', ['Find the next two terms: 2, 6, 18, 54, …', ['Each term is multiplied by 3.', '54 × 3 = 162, 162 × 3 = 486.'], '162; 486']],
@@ -23184,6 +23191,45 @@ body.shell .dup-all{display:none!important}
 }
 @media print{.ccnav,.cctabs{display:none!important}body.shell{padding-left:0!important}}
 `; document.head.appendChild(st); })();
+/* v201: CAPS Grade 4 term order follows the official Annual Teaching Plans (2026 ATP Mathematics Grade 4; 2023/24 ATPs for NS&Tech, Social Sciences, Life Skills and English HL, kept for 2026 by Circular S19 of 2025).
+   PLAN_TERMS pins each lesson to its ATP term; planFor uses it instead of splitting the list into four equal parts. */
+const PLAN_TERMS = {};
+const setTerms = (cur, sid, g, terms) => { CUR_PLAN[cur] = CUR_PLAN[cur] || {}; CUR_PLAN[cur][sid] = CUR_PLAN[cur][sid] || {}; CUR_PLAN[cur][sid][g] = [].concat(...terms); const m = {}; terms.forEach((t, i) => t.forEach(id => { m[id] = i + 1; })); PLAN_TERMS[cur + ':' + sid + ':' + g] = m; };
+setTerms('caps', 'maths', 3, [
+  ['m3_expand', 'm3_round', 'ip4_numsent', 'v82_g4_addsub', 'm3_times10', 'm3_mult21', 'g3_shop', 'v82_g4_multiples', 'v201_g4_ratio'],
+  ['m3_divrem', 'g3_numpat', 'v82_g4_2dshapes', 'm3_angle', 'g3_3dprops', 'ip4_sym'],
+  ['m3_equiv', 'v82_g4_fraccomp', 'g3_fracnum', 'v82_g4_datacollect', 'g3_bar', 'ip4_mass', 'v82_g4_transform', 'cam5_chance'],
+  ['g3_24h', 'v82_g4_elapsed', 'v82_g4_length', 'm3_perim', 'v82_g4_area', 'v82_g4_capacity', 'v82_g4_temp', 'v82_g4_position']]);
+setTerms('caps', 'ns', 3, [
+  ['g3_living', 'p3_ns4_animals', 'v84_g4_plantparts', 'g3_plants', 'g3_habitat', 'v84_g4_shelters', 'v84_g4_foodchain'],
+  ['g3_materials', 'v84_g4_states', 'g3_struct'],
+  ['g3_energy', 'p3_ns4_move', 'g3_sound', 'g3_light'],
+  ['g3_earth', 'v84_g4_moon', 'v84_g4_rockets']]);
+setTerms('caps', 'ss', 3, [
+  ['p3_ss4_family', 'v99_ss4_timeline', 'v15_g3_ss_settle', 'v99_ss4_urbanrural'],
+  ['g3_leaders', 'v99_ss4_mandela', 'g3_maps', 'v99_ss4_mapkeys', 'g3_prov', 'g3_world'],
+  ['g3_transport', 'v15_g3_ss_food'],
+  ['v99_ss4_communication', 'v15_g3_ss_water', 'v99_ss4_savewater']]);
+setTerms('caps', 'life', 3, [
+  ['v99_ls4_hygiene', 'g3_health', 'v99_ls4_strengths', 'v99_ls4_mybody', 'move_g3', 'p3_ls4_art', 'draw_g3'],
+  ['v15_g3_life_feel', 'v99_ls4_rights', 'v99_ls4_games', 'v99_ls4_music', 'rhythm_g3'],
+  ['v99_ls4_diversity', 'g3_festivals', 'g3_firstaid', 'v99_ls4_drama'],
+  ['v99_ls4_homesafety', 'v15_g3_life_food', 'v99_ls4_environment', 'p3_ls4_pe']]);
+setTerms('caps', 'eng', 3, [
+  ['g3_parts', 'v83_g4_pronouns', 'v83_g4_sentypes', 'g3_proper', 'v83_g4_dictionary', 'v83_g4_figurative', 'g3_story'],
+  ['v83_g4_tenses', 'g3_speech', 'v83_g4_poetry', 'g3_prep', 'v83_g4_compare', 'g3_story13', 'g3_story14'],
+  ['v83_g4_wordparts', 'v83_g4_paragraph', 'v83_g4_adverbs', 'v83_g4_conj', 'g3_homo', 'g3_spell', 'v124_g3_story17'],
+  ['g3_apos', 'v83_g4_letter', 'v124_g3_story18', 'v124_g3_story19', 'v124_g3_story20']]);
+const planForTermsB = planFor;
+planFor = function (p, sid, withRev = false) {
+  const m = PLAN_TERMS[p.cur + ':' + sid + ':' + p.grade]; if (!m) return planForTermsB(p, sid, withRev);
+  const C = CUR[p.cur], items = actsFor(sid, p.grade).map((a, i) => ({ a, term: m[a.id] || 4, i }));
+  items.sort((x, y) => x.term - y.term || x.i - y.i);
+  return items.map(x => { const inT = items.filter(y => y.term === x.term), idx = inT.indexOf(x), n = inT.length, span = Math.max(1, Math.floor(9 / n)), w1 = n > 9 ? Math.floor(idx * 9 / n) + 1 : idx * span + 1, w2 = n > 9 ? w1 : idx === n - 1 ? 9 : Math.min(9, w1 + span - 1);
+    return { a: x.a, term: x.term, weeks: w1 === w2 ? `Week ${w1}` : `Weeks ${w1}–${w2}`, N: notesFor(x.a), goal: goalOf(x.a), level: C.grades[p.grade] }; });
+};
+ILL.v201_g4_ratio = () => [ilCap(ilBoxGrid([['🔴', '2 red beads'], ['🔵', 'for every 3 blue beads'], ['🔁', 'make it twice: 4 red, 6 blue']], 1, 'Ratio 2 to 3'), 'Ratio: 2 red to 3 blue'), ilCap(ilFlow('R20', '÷ 4', 'R5', null, '4 pens cost R20'), '4 pens cost R20, so 1 pen costs R5'), ilCap(ilBoxGrid([['🏪', 'Shop A: 2 rolls for R8, R4 each'], ['🏬', 'Shop B: 5 rolls for R15, R3 each']], 1, 'Price of one roll'), 'Shop B is the better buy')];
+WA('v201_g4_ratio', [['At one shop, 6 bread rolls cost R18. At another shop, 4 bread rolls cost R16. Which shop is the better buy? Show how you worked it out.', 'At the first shop one roll costs R18 ÷ 6 = R3. At the second shop one roll costs R16 ÷ 4 = R4. The first shop is the better buy because each roll is cheaper.', 'r3/3 each/3 rand/r 3~price of one roll at the first shop', 'r4/4 each/4 rand/r 4~price of one roll at the second shop', 'first/shop 1/shop one/cheaper~the first shop is the better buy']]);
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
