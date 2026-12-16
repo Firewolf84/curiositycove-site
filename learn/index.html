@@ -22809,6 +22809,300 @@ TCH('c1_machine', [
   ['Find the rule', 'Look at the inputs and outputs: 1 → 4, 2 → 5, 3 → 6. Each output is **3 more**, so the rule is **+ 3**.', 'Input 5 → output 10, input 6 → output 11. The rule is…|+ 5|+ 10|+ 1', ['The machine changes 2 → 6 and 4 → 8. What is the rule? What comes out for 10?', ['6 − 2 = 4 and 8 − 4 = 4.', 'The rule is + 4.'], 'The rule is + 4, so 10 → 14.']],
   ['Computers use functions', 'Computers use functions all the time: a calculator takes numbers in and gives an answer out.', 'A calculator is like a…|function machine|robot maze|pixel']
 ], 'Function machines are how computers turn inputs into outputs.', 'Looking at only one pair before deciding the rule.', [_Hq7([['3️⃣', 'in: 3'], ['⚙️', '+ 2'], ['5️⃣', 'out: 5']], 'Function machine', 'Machine'), _Tq7([['in', 'out'], ['1', '4'], ['2', '5'], ['3', '6']], 'Rule: + 3', [60, 60]), _Bq7([['🧮', 'calculator'], ['📥', 'input'], ['📤', 'output']], 1, 'Functions')]);
+/* v198: CAPS Grade 1 (grade index 0) Mathematics and English teaching pages: very short pages with big pictures */
+const _Bq8 = (items, cols, label) => () => ilBoxGrid(items, cols, label), _Cq8 = (l, r, cap, label) => () => ilCompare(l, r, cap, label), _Tq8 = (rows, label, w) => () => ilTable(rows, null, label, w), _Hq8 = (items, cap, label) => () => ilChain(items, cap, label);
+TCH('count', [
+  ['Touch and count', 'Point to **each** thing and say **one** number: 1, 2, 3, 4, 5. Touch each thing **only once**.', 'How many fish? 🐟🐟🐟|3|2|4'],
+  ['The last number', 'The **last number** you say tells you **how many** there are. 1, 2, 3, 4 → there are **4**.', 'You count 1, 2, 3, 4, 5. How many are there?|5|1|4', ['Count the crabs: 🦀🦀🦀🦀🦀🦀', ['Touch each crab once.', '1, 2, 3, 4, 5, 6.'], '6 crabs']],
+  ['Counting tricks', 'Move each thing to the side **after** you count it, so you don\'t count it twice. Count in a **line** from left to right.', 'Why move things after counting them?|so you don\'t count them twice|to hide them|to make more']
+], 'Counting helps you know how many sweets, friends or toys there are.', 'Counting the same thing twice.', [_Hq8([['🐟', '1'], ['🐟', '2'], ['🐟', '3'], ['🐟', '4'], ['🐟', '5']], 'There are 5 fish', 'Counting'), _Bq8([['🦀', '1'], ['🦀', '2'], ['🦀', '3'], ['🦀', '4'], ['🦀', '5'], ['🦀', '6']], 3, '6 crabs'), _Bq8([['👆', 'touch each one once'], ['➡️', 'count from left to right']], 1, 'Counting tricks')]);
+TCH('numsym', [
+  ['Numbers and words', 'Each number has a **name**: 1 **one**, 2 **two**, 3 **three**, 4 **four**, 5 **five**.', 'The word for 3 is…|three|two|five'],
+  ['Six to ten', '6 **six**, 7 **seven**, 8 **eight**, 9 **nine**, 10 **ten**.', 'The word for 8 is…|eight|six|ten', ['Match: two, seven, ten.', ['two = 2.', 'seven = 7, ten = 10.'], 'two = 2, seven = 7, ten = 10']],
+  ['Show the number', 'Show a number on your **fingers**: 5 is one whole hand. 7 is one hand and 2 more fingers.', 'One hand and 1 more finger is…|6|5|7']
+], 'Number names help you read and write numbers in stories.', 'Mixing up six and seven.', [_Tq8([['number', 'name'], ['1', 'one'], ['2', 'two'], ['3', 'three'], ['4', 'four'], ['5', 'five']], 'One to five', [70, 80]), _Tq8([['number', 'name'], ['6', 'six'], ['7', 'seven'], ['8', 'eight'], ['9', 'nine'], ['10', 'ten']], 'Six to ten', [70, 80]), _Bq8([['🖐️', '5'], ['✌️', '+ 2'], ['🟰', '7']], 1, 'Fingers')]);
+TCH('neighbours', [
+  ['Before and after', 'The number **after** is **one more**. The number **before** is **one less**. After 5 comes **6**. Before 5 comes **4**.', 'What comes after 7?|8|6|9'],
+  ['Number neighbours', '**Neighbours** are the numbers just before and just after: the neighbours of 10 are **9** and **11**.', 'What comes before 3?|2|4|1', ['What are the neighbours of 15?', ['One less: 14.', 'One more: 16.'], '14 and 16']],
+  ['Use a number line', 'Put your finger on the number. Jump **one back** for before, **one forward** for after.', 'On a number line, "after" is to the…|right|left|top']
+], 'Neighbours help you count on and count back.', 'Mixing up before and after.', [() => ilNumLine(0, 10, 1, [4, 5, 6], [], '4, 5, 6'), _Hq8([['⬅️', '14'], ['🎯', '15'], ['➡️', '16']], 'Neighbours of 15', 'Neighbours'), _Cq8(['⬅️', 'before', ['one less']], ['➡️', 'after', ['one more']], 'Before and after', 'Neighbours')]);
+TCH('add', [
+  ['Putting together', '**Adding** means putting together. 2 apples and 3 apples make **5** apples. We write **2 + 3 = 5**.', '3 + 1 = …|4|2|5'],
+  ['Count on', 'Start with the **bigger** number and count on: 5 + 2 → 6, 7. **5 + 2 = 7**.', '6 + 2 = …|8|7|4', ['There are 4 birds. 3 more come. How many now?', ['Start at 4.', 'Count on 3: 5, 6, 7.'], '7 birds']],
+  ['Use your fingers', 'Show 4 fingers on one hand and 3 on the other. Count them all: **7**.', '5 fingers and 5 fingers make…|10|5|9']
+], 'Adding helps you count how many there are altogether.', 'Starting to count on from the wrong number.', [() => ilGroups(2, 3, '3 + 3 = 6', '🍎'), _Hq8([['5️⃣', '5'], ['➕', '6'], ['✅', '7']], '5 + 2: count on', 'Count on'), _Bq8([['🖐️', '4'], ['🤟', '3'], ['🟰', '7']], 1, 'Fingers')]);
+TCH('sub', [
+  ['Taking away', '**Taking away** means some go away. 5 balloons, 2 pop: **3** are left. We write **5 − 2 = 3**.', '4 − 1 = …|3|5|2'],
+  ['Count back', 'Start at the big number and **count back**: 8 − 2 → 7, 6. **8 − 2 = 6**.', '7 − 2 = …|5|9|6', ['There are 6 cookies. You eat 2. How many are left?', ['Start at 6.', 'Count back 2: 5, 4.'], '4 cookies']],
+  ['Cross them out', 'Draw the things, then **cross out** the ones that go away. Count what is left.', 'After crossing out, you count the ones…|left|crossed out|in the bin']
+], 'Taking away tells you how many are left.', 'Counting the number you start on when counting back.', [_Cq8(['🎈', '5 balloons', ['2 pop']], ['🎈', '3 left', ['5 − 2 = 3']], 'Taking away', 'Take away'), _Hq8([['8️⃣', '8'], ['➖', '7'], ['✅', '6']], '8 − 2: count back', 'Count back'), _Bq8([['🍪', '6 cookies'], ['😋', 'eat 2'], ['🟰', '4 left']], 1, 'Cookies')]);
+TCH('compare', [
+  ['More and fewer', 'Line the things up in pairs. The row with things **left over** has **more**. The other row has **fewer**.', '5 cats and 3 dogs. There are more…|cats|dogs|the same'],
+  ['How many more?', '5 cats and 3 dogs: pair them up, **2 cats** are left over. There are **2 more** cats.', '4 cars and 2 buses. How many more cars?|2|6|4', ['There are 7 red balls and 4 blue balls. How many more red balls?', ['Pair them: 4 pairs.', '3 red balls are left.'], '3 more red balls']],
+  ['The same', 'If every thing has a partner, the rows have the **same** number: **equal**.', 'If nothing is left over, the rows are…|the same|more|fewer']
+], 'Comparing helps you see who has more or less.', 'Thinking bigger things mean more things.', [_Cq8(['🐱', '5 cats', ['more']], ['🐶', '3 dogs', ['fewer']], '2 more cats', 'Compare'), _Bq8([['🧦', 'pair'], ['🧦', 'pair'], ['🧦', 'pair'], ['🧦', 'pair']], 2, 'Every sock has a partner: the same'), _Bq8([['🔴', '7 red'], ['🔵', '4 blue'], ['➕', '3 more red']], 1, 'How many more?')]);
+TCH('pattern', [
+  ['What is a pattern?', 'A **pattern** repeats in the **same order**: 🔴🔵🔴🔵🔴🔵. Red, blue, red, blue…', 'What comes next? 🔴🔵🔴🔵🔴 …|🔵|🔴|🟢'],
+  ['Find the part that repeats', 'Find the **part that repeats**: ⭐⭐🌙 ⭐⭐🌙 → the repeating part is **⭐⭐🌙**.', 'In 🍎🍌🍎🍌, the part that repeats is…|🍎🍌|🍎|🍌🍌', ['What comes next? 🐶🐱🐱🐶🐱🐱🐶 …', ['The part that repeats is 🐶🐱🐱.', 'After 🐶 comes 🐱.'], '🐱']],
+  ['Number patterns', 'Numbers can make patterns too: 2, 4, 6, 8… (jump 2). 5, 10, 15, 20… (jump 5).', 'What comes next? 1, 2, 3, 4, …|5|6|1']
+], 'Patterns are in clothes, music, beads and numbers.', 'Copying only part of the repeating group.', [_Hq8([['🔴', 'red'], ['🔵', 'blue'], ['🔴', 'red'], ['🔵', 'blue']], 'Red, blue, red, blue', 'Pattern'), _Bq8([['⭐', 'star'], ['⭐', 'star'], ['🌙', 'moon']], 3, 'The part that repeats'), _Hq8([['2️⃣', '2'], ['4️⃣', '4'], ['6️⃣', '6'], ['8️⃣', '8']], 'Jump 2', 'Numbers')]);
+TCH('shapes', [
+  ['Flat shapes', '**Circle** (round, no corners), **triangle** (3 sides, 3 corners), **square** (4 sides the same), **rectangle** (4 sides: 2 long, 2 short).', 'How many corners does a triangle have?|3|4|0'],
+  ['Find shapes', 'Look around: a **clock** is a circle, a **window** can be a square, a **door** is a rectangle, a **slice of pizza** is a triangle.', 'A door is a…|rectangle|circle|triangle', ['Name the shape: it has 4 sides that are all the same.', ['Count the sides: 4.', 'All the same length.'], 'A square']],
+  ['Sort shapes', 'Sort shapes by **sides** and **corners**. Shapes with **no corners** can roll if they are solid, like a ball.', 'Which shape has no corners?|circle|square|triangle']
+], 'Shapes are everywhere: in signs, buildings and toys.', 'Calling every 4-sided shape a square.', [_Bq8([['⚪', 'circle'], ['🔺', 'triangle'], ['🟥', 'square'], ['📄', 'rectangle']], 2, 'Shapes'), _Bq8([['🕐', 'clock: circle'], ['🚪', 'door: rectangle'], ['🍕', 'pizza: triangle']], 1, 'Around us'), _Tq8([['shape', 'corners'], ['circle', '0'], ['triangle', '3'], ['square', '4']], 'Corners', [80, 70])]);
+TCH('g0_tens', [
+  ['Count in tens', 'Counting in **tens** is fast: **10, 20, 30, 40, 50**. Each jump adds **one more ten**.', 'After 30 comes…|40|31|20'],
+  ['Bundles of ten', 'A **bundle** has 10 sticks. 3 bundles = **30**. Ten fingers = **10**.', '2 bundles of ten = …|20|12|2', ['Count in tens from 10 to 60.', ['Start at 10.', 'Add one ten each time.'], '10, 20, 30, 40, 50, 60']],
+  ['Up to 100', 'Keep going: 60, 70, 80, 90, **100**. Ten tens make **one hundred**.', 'Ten tens make…|100|10|20']
+], 'Counting in tens helps you count big groups fast.', 'Saying "ten-ty" instead of twenty.', [() => ilNumLine(0, 100, 10, [10, 20, 30, 40, 50, 60, 70, 80, 90, 100], [], 'Counting in tens'), _Bq8([['🥢', '10'], ['🥢', '20'], ['🥢', '30']], 3, '3 bundles of ten = 30'), _Bq8([['🔟', '10 tens'], ['💯', '100']], 1, 'One hundred')]);
+TCH('g0_days', [
+  ['Seven days', 'There are **7 days** in a week: **Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday**. Then it starts again!', 'How many days are in a week?|7|5|10'],
+  ['School and weekend', 'We go to school **Monday to Friday**. **Saturday** and **Sunday** are the **weekend**.', 'Which day is on the weekend?|Sunday|Monday|Wednesday', ['If today is Tuesday, what day is tomorrow?', ['Say the days in order.', 'After Tuesday comes Wednesday.'], 'Wednesday']],
+  ['Yesterday, today, tomorrow', '**Yesterday** was the day before today. **Tomorrow** is the day after today.', 'If today is Friday, yesterday was…|Thursday|Saturday|Sunday']
+], 'Days of the week help you know when things happen.', 'Mixing up Tuesday and Thursday.', [_Hq8([['📅', 'Mon'], ['📅', 'Tue'], ['📅', 'Wed'], ['📅', 'Thu'], ['📅', 'Fri']], 'School days', 'Week'), _Bq8([['🎉', 'Saturday'], ['☀️', 'Sunday']], 1, 'Weekend'), _Hq8([['⏪', 'yesterday'], ['📅', 'today'], ['⏩', 'tomorrow']], 'Days in order', 'Order')]);
+TCH('g0_measure', [
+  ['Longer and shorter', '**Longer** means it stretches further. Put the ends **side by side** at the same start. A snake is **longer** than a worm.', 'Which is longer?|a snake|a worm|the same'],
+  ['Taller and shorter', '**Taller** means it reaches higher. A giraffe is **taller** than a dog. Stand things on the **same floor** to compare.', 'Which is taller?|a tree|a flower|a mouse', ['Which is heavier: a watermelon or an apple? How can you check?', ['Hold one in each hand.', 'The one that pulls down more is heavier.'], 'The watermelon is heavier. Hold one in each hand, or use a balance scale.']],
+  ['Heavier and lighter', '**Heavier** means it weighs more. On a **balance scale**, the heavier side goes **down**.', 'On a balance scale, the heavier side goes…|down|up|sideways']
+], 'Measuring helps you choose the right size and weight.', 'Comparing lengths without lining up the ends.', [_Cq8(['🐍', 'longer', ['snake']], ['🪱', 'shorter', ['worm']], 'Length', 'Longer'), _Cq8(['🦒', 'taller', ['giraffe']], ['🐕', 'shorter', ['dog']], 'Height', 'Taller'), _Cq8(['🍉', 'heavier', ['goes down']], ['🍎', 'lighter', ['goes up']], 'Balance scale', 'Heavier')]);
+TCH('g0_coins', [
+  ['Our coins', 'South African coins: **10c**, **20c**, **50c**, **R1**, **R2**, **R5**. The number tells you how much it is worth.', 'Which coin is worth the most?|R5|R1|50c'],
+  ['Counting coins', 'Start with the **biggest** coin and **count on**: R2, then R1 → R2, **R3**.', 'R2 + R1 = …|R3|R21|R1', ['You have R5, R2 and R1. How much money is that?', ['Start with R5.', 'R5 + R2 = R7, + R1 = R8.'], 'R8']],
+  ['Size is not value', 'A big coin is not always worth more! Look at the **number** on the coin.', 'To know a coin\'s value, look at the…|number on it|size|colour']
+], 'Coins help you buy things at the tuck shop.', 'Thinking bigger coins are always worth more.', [_Bq8([['🪙', '10c'], ['🪙', '20c'], ['🪙', '50c'], ['🪙', 'R1'], ['🪙', 'R2'], ['🪙', 'R5']], 3, 'Our coins'), _Hq8([['🪙', 'R5'], ['➕', 'R7'], ['✅', 'R8']], 'Count on', 'Counting'), _Bq8([['🔍', 'look at the number']], 1, 'Value')]);
+TCH('g0_bonds', [
+  ['Pairs that make 10', 'Number **bonds** are pairs that make **10**: **1 + 9**, **2 + 8**, **3 + 7**, **4 + 6**, **5 + 5**.', '7 + ? = 10|3|2|4'],
+  ['Use your fingers', 'Hold up **10 fingers**. Fold down the first number. The fingers still up show the other number: fold down 4, **6** are up.', 'Fold down 2 of 10 fingers. How many are up?|8|2|10', ['What goes with 6 to make 10?', ['Hold up 10 fingers.', 'Fold down 6: 4 are up.'], '4']],
+  ['Turn around', '3 + 7 and 7 + 3 both make 10. You can **swap** the numbers.', '8 + 2 = 10, so 2 + 8 = …|10|6|28']
+], 'Bonds to 10 make adding and taking away quick.', 'Counting every time instead of remembering the pairs.', [_Tq8([['pair', 'makes'], ['1 + 9', '10'], ['2 + 8', '10'], ['3 + 7', '10'], ['4 + 6', '10'], ['5 + 5', '10']], 'Bonds to 10', [70, 60]), _Bq8([['🖐️', '10 fingers'], ['✊', 'fold down 6'], ['✌️', '4 up']], 1, 'Fingers'), _Cq8(['3️⃣', '3 + 7', ['10']], ['7️⃣', '7 + 3', ['10']], 'Swap', 'Turn around')]);
+TCH('g0_3d', [
+  ['Balls and boxes', 'Some objects are like **balls** (**spheres**): they **roll**. Some are like **boxes**: they have **flat faces** and **corners** and they **slide**.', 'A ball is a…|sphere|box|cone'],
+  ['Cylinders and cones', 'A **can** is a **cylinder**: it rolls and has 2 flat round faces. An **ice-cream cone** is a **cone**: it has a point.', 'A tin of beans is a…|cylinder|cone|sphere', ['Which objects can roll and which can stack: a ball, a box, a can?', ['Round parts roll; flat faces stack.', 'A can has both.'], 'The ball and the can roll; the box and the can stack.']],
+  ['Roll, slide or stack', 'Round shapes **roll**. Flat faces **slide** and can be **stacked**.', 'Which can you stack easily?|boxes|balls|cones']
+], '3-D objects are the real things we hold and build with.', 'Calling a ball a circle (a circle is flat).', [_Bq8([['⚽', 'sphere'], ['📦', 'box'], ['🥫', 'cylinder'], ['🍦', 'cone']], 2, '3-D objects'), _Cq8(['⚽', 'rolls', ['round']], ['📦', 'slides, stacks', ['flat faces']], 'Roll or slide', 'Moving'), _Bq8([['🥫', 'can: rolls and stacks']], 1, 'Both')]);
+TCH('g0_data', [
+  ['Picture graphs', 'A **picture graph** uses pictures to show how many. Count the pictures in each row.', 'In a picture graph you count the…|pictures|colours|lines'],
+  ['Most and fewest', 'The **longest** row has the **most**. The **shortest** row has the **fewest**.', 'The longest row shows the…|most|fewest|same', ['Pets: 🐶🐶🐶🐶, 🐱🐱, 🐟🐟🐟. Which pet do most children have?', ['Count each row: dogs 4, cats 2, fish 3.', 'The biggest number is 4.'], 'Dogs (4)']],
+  ['Make your own', 'Ask your friends a question, like **"What is your favourite fruit?"** Draw one picture for each answer.', 'Each picture in your graph shows…|one answer|ten answers|nothing']
+], 'Graphs help you see answers quickly.', 'Drawing pictures of different sizes so the rows don\'t match.', [_Tq8([['pet', 'how many'], ['🐶🐶🐶🐶', '4'], ['🐱🐱', '2'], ['🐟🐟🐟', '3']], 'Our pets', [120, 70]), () => ilBars([['🐶', 4], ['🐱', 2], ['🐟', 3]], 'Pets'), _Bq8([['❓', 'ask'], ['🖍️', 'draw one picture each']], 1, 'Make a graph')]);
+TCH('g0_order', [
+  ['Biggest and smallest', 'The **biggest** number is the one you reach **last** when you count. The **smallest** is the one you reach **first**.', 'Which is the biggest: 3, 8, 5?|8|3|5'],
+  ['Put them in order', 'Order from **smallest to biggest**: 7, 2, 9 → **2, 7, 9**.', 'Smallest to biggest: 4, 1, 6|1, 4, 6|6, 4, 1|4, 1, 6', ['Put these in order from biggest to smallest: 12, 5, 9.', ['Biggest first: 12.', 'Then 9, then 5.'], '12, 9, 5']],
+  ['Use a number line', 'Numbers further to the **right** on a number line are **bigger**.', 'On a number line, bigger numbers are to the…|right|left|top']
+], 'Ordering numbers helps you know who came first and who scored most.', 'Looking at the size of the written number instead of its value.', [() => ilNumLine(0, 10, 1, [2, 7, 9], [], '2, 7, 9'), _Hq8([['1️⃣', '1'], ['4️⃣', '4'], ['6️⃣', '6']], 'Smallest to biggest', 'Order'), _Cq8(['⬅️', 'left', ['smaller']], ['➡️', 'right', ['bigger']], 'Number line', 'Size')]);
+TCH('g0_doubles', [
+  ['What is a double?', 'A **double** is the **same number twice**. Double 3 = 3 + 3 = **6**.', 'Double 2 = …|4|2|3'],
+  ['Use your hands', 'Show the same number on **both hands**: 4 fingers and 4 fingers = **8**. Double 4 is 8.', 'Double 5 = …|10|5|15', ['What is double 4? Show it on your hands.', ['4 fingers on each hand.', 'Count all: 8.'], '8']],
+  ['Doubles to remember', 'Double 1 = 2, double 2 = 4, double 3 = 6, double 4 = 8, double 5 = **10**.', 'Double 1 = …|2|1|11']
+], 'Doubles help you add quickly.', 'Adding one more instead of the same number again.', [_Bq8([['🖐️', '4'], ['🖐️', '4'], ['🟰', '8']], 1, 'Double 4'), _Tq8([['double', 'answer'], ['1', '2'], ['2', '4'], ['3', '6'], ['4', '8'], ['5', '10']], 'Doubles', [70, 70]), () => ilArray(2, 3, 'Double 3 = 6', '🐞')]);
+TCH('g0_share', [
+  ['Sharing fairly', '**Sharing** means everyone gets the **same**. Give **one** to each friend, then another, until there are none left.', 'Sharing fairly means everyone gets…|the same|different amounts|nothing'],
+  ['Share between two', 'Share 6 sweets between 2 friends: **3** each. Share 10: **5** each.', '8 shared between 2 = …|4|6|8', ['Share 4 apples between 2 children. How many does each get?', ['Give one each: 1, 1.', 'Give another each: 2, 2.'], 'Each gets 2.']],
+  ['Left over', 'Sometimes one is **left over**: 5 shared between 2 → **2 each and 1 left over**.', '7 shared between 2: how many are left over?|1|2|0']
+], 'Sharing fairly is kind and uses maths.', 'Giving one friend more than the other.', [() => ilGroups(2, 3, '6 shared between 2 = 3 each', '🍬'), _Hq8([['🍎', '1 each'], ['🍎', '2 each'], ['✅', 'done']], 'Share 4 apples', 'One at a time'), _Bq8([['🍪', '5 cookies'], ['👭', '2 each'], ['➕', '1 left over']], 1, 'Left over')]);
+TCH('sounds', [
+  ['First sounds', 'Every word starts with a **sound**. **Sun** starts with **s**. **Moon** starts with **m**. **Ball** starts with **b**.', 'Which word starts with "d"?|dog|cat|sun'],
+  ['Listen carefully', 'Say the word **slowly** and listen to the very first sound: **f-f-f-fish**. Fish starts with **f**.', 'Fish starts with…|f|s|h', ['What sound do "cat", "cup" and "cow" start with?', ['Say each word slowly.', 'Listen to the first sound.'], 'c (k sound)']],
+  ['Sound and letter', 'Each sound has a **letter**: the **s** sound is the letter **s**. Match the picture to the letter it starts with.', 'Apple starts with the letter…|a|p|e']
+], 'Hearing first sounds is the first step to reading.', 'Listening to the last sound instead of the first.', [_Bq8([['☀️', 's: sun'], ['🌙', 'm: moon'], ['⚽', 'b: ball'], ['🐟', 'f: fish']], 2, 'First sounds'), _Bq8([['🐱', 'cat'], ['🥤', 'cup'], ['🐄', 'cow']], 1, 'All start with c'), _Bq8([['🍎', 'a: apple']], 1, 'Sound and letter')]);
+TCH('letters', [
+  ['Letters make words', 'Words are made of **letters**. There are **26** letters in the alphabet: a, b, c, d…', 'How many letters are in the alphabet?|26|10|5'],
+  ['Find the letter', 'Look carefully: **b** and **d** look alike! **b** has its tummy on the **right**; **d** has its tummy on the **left**.', 'In "dog", the first letter is…|d|b|g', ['Find the letter "a" in: cat, hat, mat.', ['Look at each word.', 'It is the middle letter.'], 'Each word has "a" in the middle.']],
+  ['Say and point', 'Point to each letter and say its **sound**: **m-a-t**.', 'When you point to "m" you say…|mmm|ah|t']
+], 'Knowing letters helps you read signs, names and books.', 'Mixing up b and d.', [_Bq8([['🅰️', 'a'], ['🅱️', 'b'], ['🔤', 'c']], 3, 'Letters'), _Cq8(['🅱️', 'b', ['tummy on the right']], ['🔤', 'd', ['tummy on the left']], 'b or d?', 'Tricky letters'), _Hq8([['👆', 'm'], ['👆', 'a'], ['👆', 't']], 'm-a-t', 'Say and point')]);
+TCH('trace', [
+  ['Hold the pencil', 'Hold your pencil with your **thumb** and **pointing finger**, resting on your **middle finger**. Sit up straight with your feet on the floor.', 'You hold a pencil with your…|thumb and pointing finger|whole fist|toes'],
+  ['Start at the top', 'Most letters start at the **top**. Follow the **arrows** and the **numbers** on the letter.', 'Most letters start at the…|top|bottom|middle', ['How do you write a small "o"?', ['Start at the top.', 'Go round to the left and join up.'], 'Start at the top, go round anticlockwise and join up.']],
+  ['Neat letters', 'Sit tall letters (**b, d, h, k, l**) high, small letters (**a, c, o**) in the middle, and tail letters (**g, p, y**) hanging below the line.', 'Which letter has a tail below the line?|g|a|l']
+], 'Neat handwriting helps others read what you write.', 'Starting letters at the bottom.', [_Bq8([['✍️', 'thumb and finger'], ['🪑', 'sit up straight']], 1, 'Get ready'), _Hq8([['⬇️', 'start at the top'], ['➡️', 'follow arrows'], ['✅', 'stop']], 'Tracing', 'Trace'), _Tq8([['kind', 'letters'], ['tall', 'b d h k l'], ['small', 'a c o'], ['tail', 'g p y']], 'Letter sizes', [70, 100])]);
+TCH('rhyme', [
+  ['Rhyming words', 'Words **rhyme** when they **end with the same sound**: **cat**, **hat**, **mat**, **bat**.', 'Which word rhymes with "cat"?|hat|dog|cup'],
+  ['Listen to the end', 'Say the words and listen to the **end**: **sun**, **run**, **fun** all end in **-un**.', 'Which word rhymes with "sun"?|fun|sad|map', ['Find two words that rhyme with "bee".', ['Listen for the -ee sound.', 'tree, see, me, three.'], 'tree and three']],
+  ['Rhymes in songs', 'Songs and poems use rhymes: **Twinkle, twinkle, little star, how I wonder what you are.** Star and are rhyme!', 'In the song, "star" rhymes with…|are|little|wonder']
+], 'Rhymes help you hear sounds in words and learn to read.', 'Choosing words that start the same instead of end the same.', [_Bq8([['🐱', 'cat'], ['🎩', 'hat'], ['🦇', 'bat']], 3, '-at words'), _Bq8([['☀️', 'sun'], ['🏃', 'run'], ['🎉', 'fun']], 3, '-un words'), _Bq8([['🐝', 'bee'], ['🌳', 'tree'], ['3️⃣', 'three']], 3, '-ee words')]);
+TCH('sight', [
+  ['Sight words', '**Sight words** are words we see **a lot**. Learn them by heart so you can read them **fast**: **the, and, is, I, a, to, see, my, we, go**.', 'Which is a sight word?|the|elephant|banana'],
+  ['Read them fast', 'Look at the word, say it, and read it in a sentence: **I see the dog. We go to school.**', 'In "I see the cat", the sight words are…|I, see, the|cat only|none', ['Read: "I can see my mom."', ['Sight words: I, can, see, my.', 'mom is easy to sound out.'], 'I can see my mom.']],
+  ['Practise', 'Make **flashcards** and read them every day. Find sight words in books and signs.', 'A good way to learn sight words is…|flashcards every day|reading once a year|skipping them']
+], 'Sight words help you read sentences quickly and smoothly.', 'Trying to sound out words like "the" letter by letter.', [_Bq8([['📖', 'the'], ['➕', 'and'], ['🙋', 'I'], ['👀', 'see']], 2, 'Sight words'), _Bq8([['🐶', 'I see the dog.'], ['🏫', 'We go to school.']], 1, 'Read'), _Bq8([['🃏', 'flashcards'], ['📅', 'every day']], 1, 'Practise')]);
+TCH('g0_cvc', [
+  ['Sound it out', 'Say each letter\'s **sound**: **c-a-t**. Then **blend** them together quickly: **cat**!', 'Blend d-o-g …|dog|god|dig'],
+  ['Change one sound', 'Change the first sound to make new words: **cat → hat → mat → sat**. Change the middle: **pin → pan → pen**.', 'Change the c in "cat" to h. The new word is…|hat|cot|cut', ['Sound out and read: s-u-n, p-i-g, b-e-d.', ['Say each sound.', 'Blend them together.'], 'sun, pig, bed']],
+  ['Read and check', 'After you read a word, check: **does it make sense** with the picture?', 'After reading a word, check that it…|makes sense|is long|has a capital']
+], 'Sounding out helps you read new words by yourself.', 'Saying the letter names instead of their sounds.', [_Hq8([['🔤', 'c'], ['🔤', 'a'], ['🔤', 't'], ['🐱', 'cat']], 'Sound and blend', 'Blend'), _Bq8([['🐱', 'cat'], ['🎩', 'hat'], ['🧘', 'mat']], 3, 'Change one sound'), _Bq8([['☀️', 'sun'], ['🐷', 'pig'], ['🛏️', 'bed']], 3, 'Read these')]);
+TCH('g0_capital', [
+  ['Big and small letters', 'Every letter has a **small** (lowercase) and a **big** (capital) shape: **a – A**, **b – B**, **m – M**.', 'The capital of "b" is…|B|D|P'],
+  ['When to use capitals', 'Use a **capital letter** at the **start of a sentence** and for **names**: **Zola**, **Thabo**, **Cape Town**.', 'Which needs a capital letter?|a name|every word|the last word', ['Fix: "my dog is called rex."', ['Start of sentence: My.', 'Name of the dog: Rex. Add a full stop.'], 'My dog is called Rex.']],
+  ['Match them', 'Some look the same (**c – C**, **o – O**, **s – S**). Some look different (**a – A**, **g – G**, **r – R**).', 'Which pair looks almost the same?|o and O|a and A|g and G']
+], 'Capital letters show where sentences and names begin.', 'Writing capitals in the middle of words.', [_Tq8([['small', 'big'], ['a', 'A'], ['b', 'B'], ['m', 'M']], 'Small and capital', [70, 70]), _Bq8([['🔠', 'start of a sentence'], ['👧', 'names']], 1, 'Use capitals'), _Cq8(['⭕', 'o – O', ['look the same']], ['🔤', 'a – A', ['look different']], 'Matching', 'Pairs')]);
+TCH('g0_sequence', [
+  ['First, next, last', 'Stories and days happen **in order**: what happens **first**, what happens **next**, and what happens **last**.', 'What do you do first in the morning?|wake up|go to bed|eat supper'],
+  ['Order words', 'Use **first**, **then**, **next** and **last** to tell what happened: **First** I woke up. **Then** I ate breakfast. **Last** I went to school.', 'Which word tells the end?|last|first|then', ['Put in order: plant the seed, water it, see a flower.', ['First you plant.', 'Then water; last the flower grows.'], 'First plant the seed, then water it, last see a flower.']],
+  ['Retell a story', 'When you retell a story, say the **beginning**, **middle** and **end** in the right order.', 'A story has a beginning, a middle and an…|end|start|cover']
+], 'Putting things in order helps you tell stories and follow steps.', 'Telling the end of the story first.', [_Hq8([['🌱', 'plant'], ['💧', 'water'], ['🌻', 'flower']], 'First, next, last', 'Order'), _Hq8([['⏰', 'wake up'], ['🥣', 'breakfast'], ['🏫', 'school']], 'My morning', 'Morning'), _Bq8([['1️⃣', 'beginning'], ['2️⃣', 'middle'], ['3️⃣', 'end']], 1, 'A story')]);
+/* v199: CAPS Grade 1 (grade index 0) Afrikaans, Spanish, Life Skills and Coding teaching pages: very short pages with big pictures */
+const _Bq9 = (items, cols, label) => () => ilBoxGrid(items, cols, label), _Cq9 = (l, r, cap, label) => () => ilCompare(l, r, cap, label), _Tq9 = (rows, label, w) => () => ilTable(rows, null, label, w), _Hq9 = (items, cap, label) => () => ilChain(items, cap, label);
+TCH('af_kleure', [
+  ['Kleure', '**rooi** (red), **blou** (blue), **geel** (yellow), **groen** (green).', 'Rooi means…|red|blue|green'],
+  ['Meer kleure', '**swart** (black), **wit** (white), **pienk** (pink), **pers** (purple), **oranje** (orange), **bruin** (brown).', 'Swart means…|black|white|brown', ['What colour is grass in Afrikaans?', ['Grass is green.', 'Green = groen.'], 'groen']],
+  ['Sê dit', '**Die appel is rooi.** (The apple is red.) **Die son is geel.** (The sun is yellow.)', '"Die son is geel" means the sun is…|yellow|red|blue']
+], 'Colour words help you describe your world in Afrikaans.', 'Mixing up geel (yellow) and groen (green).', [_Bq9([['🔴', 'rooi'], ['🔵', 'blou'], ['🟡', 'geel'], ['🟢', 'groen']], 2, 'Kleure'), _Bq9([['⚫', 'swart'], ['⚪', 'wit'], ['🟣', 'pers'], ['🟤', 'bruin']], 2, 'Meer kleure'), _Bq9([['🍎', 'Die appel is rooi.'], ['☀️', 'Die son is geel.']], 1, 'Sê dit')]);
+TCH('af_getalle', [
+  ['Een tot vyf', '**een** (1), **twee** (2), **drie** (3), **vier** (4), **vyf** (5).', 'Drie is…|3|2|5'],
+  ['Ses tot tien', '**ses** (6), **sewe** (7), **agt** (8), **nege** (9), **tien** (10).', 'Agt is…|8|6|10', ['Count to five in Afrikaans.', ['Start with een.', 'een, twee, drie, vier, vyf.'], 'een, twee, drie, vier, vyf']],
+  ['Hoeveel?', '**Hoeveel?** means **how many?** **Ek het drie appels.** (I have three apples.)', '"Hoeveel?" means…|how many?|what colour?|where?']
+], 'Numbers help you count and play games in Afrikaans.', 'Mixing up ses (6) and sewe (7).', [_Tq9([['1', '2', '3', '4', '5'], ['een', 'twee', 'drie', 'vier', 'vyf']], 'Een tot vyf', [56, 56, 56, 56, 56]), _Tq9([['6', '7', '8', '9', '10'], ['ses', 'sewe', 'agt', 'nege', 'tien']], 'Ses tot tien', [56, 56, 56, 56, 56]), _Bq9([['🍎', 'Ek het drie appels.']], 1, 'Hoeveel?')]);
+TCH('af_diere', [
+  ['Diere', '**hond** (dog), **kat** (cat), **koei** (cow), **perd** (horse), **voël** (bird), **vis** (fish).', 'Hond means…|dog|cat|fish'],
+  ['Wilde diere', '**leeu** (lion), **olifant** (elephant), **kameelperd** (giraffe), **sebra** (zebra), **aap** (monkey).', 'Olifant means…|elephant|lion|monkey', ['What is a "kat" and what sound does it make?', ['kat = cat.', 'A cat says miaau.'], 'A cat; it says miaau.']],
+  ['Sê dit', '**Ek sien \'n hond.** (I see a dog.) **Die kat sê miaau.**', '"Ek sien \'n vis" means…|I see a fish|I have a fish|I like fish']
+], 'Animal words help you talk about pets and the zoo.', 'Mixing up kat (cat) and hond (dog).', [_Bq9([['🐶', 'hond'], ['🐱', 'kat'], ['🐄', 'koei'], ['🐟', 'vis']], 2, 'Diere'), _Bq9([['🦁', 'leeu'], ['🐘', 'olifant'], ['🦒', 'kameelperd'], ['🦓', 'sebra']], 2, 'Wilde diere'), _Bq9([['🐶', 'Ek sien \'n hond.']], 1, 'Sê dit')]);
+TCH('af_liggaam', [
+  ['My liggaam', '**kop** (head), **oë** (eyes), **neus** (nose), **mond** (mouth), **ore** (ears).', 'Neus means…|nose|mouth|ear'],
+  ['Meer', '**hande** (hands), **voete** (feet), **arms** (arms), **bene** (legs), **hare** (hair).', 'Voete means…|feet|hands|legs', ['Touch your mond. What are you touching?', ['mond = mouth.', 'Touch your mouth.'], 'My mouth']],
+  ['Speel', 'Play "Simon sê": **Raak jou neus!** (Touch your nose!) **Klap jou hande!** (Clap your hands!)', '"Klap jou hande" means…|clap your hands|touch your nose|stamp your feet']
+], 'Body words help you tell people how you feel and play games.', 'Mixing up oë (eyes) and ore (ears).', [_Bq9([['🗣️', 'kop'], ['👀', 'oë'], ['👃', 'neus'], ['👄', 'mond'], ['👂', 'ore']], 2, 'My liggaam'), _Bq9([['👐', 'hande'], ['🦶', 'voete'], ['💪', 'arms']], 1, 'Meer'), _Bq9([['👃', 'Raak jou neus!'], ['👏', 'Klap jou hande!']], 1, 'Speel')]);
+TCH('g0_af_familie', [
+  ['My familie', '**ma** (mom), **pa** (dad), **ouma** (granny), **oupa** (grandpa), **broer** (brother), **suster** (sister), **baba** (baby).', 'Ouma means…|granny|grandpa|mom'],
+  ['Dit is my…', '**Dit is my ma.** (This is my mom.) **Dit is my broer.** (This is my brother.)', '"Dit is my pa" means…|This is my dad|I love my dad|Where is dad?', ['Say in Afrikaans: "This is my sister."', ['This is my = Dit is my.', 'sister = suster.'], 'Dit is my suster.']],
+  ['Ek is lief vir…', '**Ek is lief vir my ouma.** (I love my granny.)', '"Ek is lief vir…" means…|I love…|I see…|I have…']
+], 'Family words help you talk about the people you love.', 'Mixing up broer (brother) and suster (sister).', [_Bq9([['👩', 'ma'], ['👨', 'pa'], ['👵', 'ouma'], ['👴', 'oupa']], 2, 'Familie'), _Bq9([['👦', 'broer'], ['👧', 'suster'], ['👶', 'baba']], 1, 'Meer'), _Bq9([['❤️', 'Ek is lief vir my ouma.']], 1, 'Lief')]);
+TCH('g0_af_groete', [
+  ['Hallo!', '**Hallo** (hello), **goeie môre** (good morning), **goeie middag** (good afternoon), **goeie naand** (good evening).', 'Goeie môre means…|good morning|good night|goodbye'],
+  ['Totsiens en dankie', '**Totsiens** (goodbye), **dankie** (thank you), **asseblief** (please), **jammer** (sorry).', 'Dankie means…|thank you|please|sorry', ['What do you say when someone gives you a present?', ['Say thank you.', 'thank you = dankie.'], 'Dankie!']],
+  ['Hoe gaan dit?', '**Hoe gaan dit?** (How are you?) **Goed, dankie.** (Fine, thanks.) **Wat is jou naam?** **My naam is…**', '"Wat is jou naam?" asks…|your name|your age|where you live']
+], 'Greetings help you be friendly and polite in Afrikaans.', 'Saying goeie nag in the morning.', [_Bq9([['👋', 'hallo'], ['🌅', 'goeie môre'], ['🌙', 'goeie naand']], 1, 'Groete'), _Bq9([['👋', 'totsiens'], ['🙏', 'dankie'], ['🥺', 'asseblief'], ['😔', 'jammer']], 2, 'Goeie maniere'), _Bq9([['❓', 'Hoe gaan dit?'], ['🙂', 'Goed, dankie.']], 1, 'Gesels')]);
+TCH('v15_g0_af_speel', [
+  ['Speelgoed', '**bal** (ball), **pop** (doll), **fiets** (bicycle), **kar** (car), **blokkies** (blocks), **beer** (teddy bear).', 'Pop means…|doll|ball|car'],
+  ['Ek speel met…', '**Ek speel met my bal.** (I play with my ball.) **Ek speel met my beer.**', '"Ek speel met my kar" means…|I play with my car|I drive my car|I see a car', ['Say in Afrikaans: "I play with my blocks."', ['I play with my = Ek speel met my.', 'blocks = blokkies.'], 'Ek speel met my blokkies.']],
+  ['Deel', 'Be kind and share: **Kom ons speel saam!** (Let\'s play together!)', '"Kom ons speel saam" means…|Let\'s play together|Go away|It\'s mine']
+], 'Toy words help you play with friends in Afrikaans.', 'Mixing up pop (doll) and bal (ball).', [_Bq9([['⚽', 'bal'], ['🪆', 'pop'], ['🚲', 'fiets'], ['🚗', 'kar']], 2, 'Speelgoed'), _Bq9([['🧸', 'Ek speel met my beer.']], 1, 'Ek speel met…'), _Bq9([['🤝', 'Kom ons speel saam!']], 1, 'Deel')]);
+TCH('v15_g0_af_vrugte', [
+  ['Vrugte', '**appel** (apple), **piesang** (banana), **lemoen** (orange), **druiwe** (grapes).', 'Piesang means…|banana|apple|orange'],
+  ['Groente', '**wortel** (carrot), **aartappel** (potato), **ertjies** (peas), **tamatie** (tomato).', 'Wortel means…|carrot|potato|peas', ['Is a lemoen a vrug or a groente?', ['lemoen = orange.', 'An orange is a fruit.'], '\'n Vrug (a fruit).']],
+  ['Ek eet…', '**Ek eet \'n appel.** (I eat an apple.) **Ek hou van wortels.** (I like carrots.)', '"Ek eet \'n piesang" means…|I eat a banana|I like a banana|I buy a banana']
+], 'Fruit and vegetable words help you talk about healthy food.', 'Mixing up vrugte (fruit) and groente (vegetables).', [_Bq9([['🍎', 'appel'], ['🍌', 'piesang'], ['🍊', 'lemoen'], ['🍇', 'druiwe']], 2, 'Vrugte'), _Bq9([['🥕', 'wortel'], ['🥔', 'aartappel'], ['🟢', 'ertjies'], ['🍅', 'tamatie']], 2, 'Groente'), _Bq9([['🍎', 'Ek eet \'n appel.']], 1, 'Ek eet…')]);
+TCH('es0_greet', [
+  ['¡Hola!', '**Hola** (hello), **buenos días** (good morning), **buenas tardes** (good afternoon), **buenas noches** (good night).', 'Hola means…|hello|goodbye|thank you'],
+  ['Adiós y gracias', '**Adiós** (goodbye), **gracias** (thank you), **por favor** (please).', 'Gracias means…|thank you|please|goodbye', ['How do you say "good morning" in Spanish?', ['Morning = días.', 'buenos días.'], 'Buenos días']],
+  ['¿Cómo te llamas?', '**¿Cómo te llamas?** (What is your name?) **Me llamo Lebo.** (My name is Lebo.)', '"Me llamo Ana" means…|My name is Ana|I like Ana|Where is Ana?']
+], 'Greetings help you make friends in Spanish.', 'Saying buenas noches in the morning.', [_Bq9([['👋', 'hola'], ['🌅', 'buenos días'], ['🌙', 'buenas noches']], 1, 'Saludos'), _Bq9([['👋', 'adiós'], ['🙏', 'gracias'], ['🥺', 'por favor']], 1, 'Manners'), _Bq9([['❓', '¿Cómo te llamas?'], ['🙂', 'Me llamo Lebo.']], 1, 'Names')]);
+TCH('es0_colours', [
+  ['Los colores', '**rojo** (red), **azul** (blue), **verde** (green), **amarillo** (yellow).', 'Azul means…|blue|red|green'],
+  ['Más colores', '**naranja** (orange), **morado** (purple), **rosa** (pink), **negro** (black), **blanco** (white), **marrón** (brown).', 'Negro means…|black|white|brown', ['What colour is a banana in Spanish?', ['A banana is yellow.', 'yellow = amarillo.'], 'amarillo']],
+  ['Dilo', '**La manzana es roja.** (The apple is red.) **El cielo es azul.** (The sky is blue.)', '"El cielo es azul" means the sky is…|blue|green|white']
+], 'Colour words help you describe things in Spanish.', 'Mixing up negro (black) and blanco (white).', [_Bq9([['🔴', 'rojo'], ['🔵', 'azul'], ['🟢', 'verde'], ['🟡', 'amarillo']], 2, 'Los colores'), _Bq9([['🟠', 'naranja'], ['🟣', 'morado'], ['⚫', 'negro'], ['⚪', 'blanco']], 2, 'Más colores'), _Bq9([['🍎', 'La manzana es roja.']], 1, 'Dilo')]);
+TCH('es0_numbers', [
+  ['Uno a cinco', '**uno** (1), **dos** (2), **tres** (3), **cuatro** (4), **cinco** (5).', 'Tres is…|3|2|4'],
+  ['Seis a diez', '**seis** (6), **siete** (7), **ocho** (8), **nueve** (9), **diez** (10).', 'Ocho is…|8|6|9', ['Count to five in Spanish.', ['Start with uno.', 'uno, dos, tres, cuatro, cinco.'], 'uno, dos, tres, cuatro, cinco']],
+  ['¿Cuántos años tienes?', '**¿Cuántos años tienes?** (How old are you?) **Tengo seis años.** (I am six.)', '"Tengo siete años" means…|I am seven|I have seven toys|seven days']
+], 'Numbers help you count and say your age in Spanish.', 'Mixing up seis (6) and siete (7).', [_Tq9([['1', '2', '3', '4', '5'], ['uno', 'dos', 'tres', 'cuatro', 'cinco']], 'Uno a cinco', [56, 56, 56, 64, 56]), _Tq9([['6', '7', '8', '9', '10'], ['seis', 'siete', 'ocho', 'nueve', 'diez']], 'Seis a diez', [56, 56, 56, 60, 56]), _Bq9([['🎂', 'Tengo seis años.']], 1, 'My age')]);
+TCH('es0_family', [
+  ['La familia', '**mamá** (mom), **papá** (dad), **hermano** (brother), **hermana** (sister), **bebé** (baby).', 'Hermana means…|sister|brother|mom'],
+  ['Abuelos', '**abuelo** (grandpa), **abuela** (granny). **Esta es mi mamá.** (This is my mom.)', 'Abuela means…|granny|grandpa|aunt', ['Say in Spanish: "This is my dad."', ['This is my = Este es mi.', 'dad = papá.'], 'Este es mi papá.']],
+  ['Te quiero', '**Te quiero, mamá.** (I love you, mom.)', '"Te quiero" means…|I love you|thank you|goodbye']
+], 'Family words help you talk about the people you love.', 'Mixing up hermano (brother) and hermana (sister).', [_Bq9([['👩', 'mamá'], ['👨', 'papá'], ['👦', 'hermano'], ['👧', 'hermana']], 2, 'La familia'), _Bq9([['👴', 'abuelo'], ['👵', 'abuela'], ['👶', 'bebé']], 1, 'More'), _Bq9([['❤️', 'Te quiero, mamá.']], 1, 'Love')]);
+TCH('es0_animals', [
+  ['Los animales', '**perro** (dog), **gato** (cat), **pájaro** (bird), **pez** (fish).', 'Gato means…|cat|dog|bird'],
+  ['Más animales', '**caballo** (horse), **vaca** (cow), **conejo** (rabbit), **león** (lion).', 'Conejo means…|rabbit|horse|lion', ['What is "el perro" in English?', ['perro = dog.', 'el = the.'], 'the dog']],
+  ['Dilo', '**Tengo un gato.** (I have a cat.) **El león es grande.** (The lion is big.)', '"Tengo un perro" means…|I have a dog|I see a dog|I like dogs']
+], 'Animal words help you talk about pets and nature in Spanish.', 'Mixing up perro (dog) and pájaro (bird).', [_Bq9([['🐶', 'perro'], ['🐱', 'gato'], ['🐦', 'pájaro'], ['🐟', 'pez']], 2, 'Los animales'), _Bq9([['🐴', 'caballo'], ['🐄', 'vaca'], ['🐰', 'conejo'], ['🦁', 'león']], 2, 'Más animales'), _Bq9([['🐱', 'Tengo un gato.']], 1, 'Dilo')]);
+TCH('es0_body', [
+  ['El cuerpo', '**cabeza** (head), **ojos** (eyes), **nariz** (nose), **boca** (mouth), **orejas** (ears).', 'Nariz means…|nose|mouth|eyes'],
+  ['Más partes', '**manos** (hands), **pies** (feet), **brazos** (arms), **piernas** (legs).', 'Pies means…|feet|hands|arms', ['Touch your boca. What are you touching?', ['boca = mouth.', 'Touch your mouth.'], 'My mouth']],
+  ['Simón dice', '**Toca tu nariz.** (Touch your nose.) **Aplaude** (clap). **Salta** (jump).', '"Toca tu nariz" means…|touch your nose|clap your hands|jump']
+], 'Body words help you play games and say where it hurts.', 'Mixing up ojos (eyes) and orejas (ears).', [_Bq9([['🗣️', 'cabeza'], ['👀', 'ojos'], ['👃', 'nariz'], ['👄', 'boca'], ['👂', 'orejas']], 2, 'El cuerpo'), _Bq9([['👐', 'manos'], ['🦶', 'pies'], ['💪', 'brazos']], 1, 'Más partes'), _Bq9([['👃', 'Toca tu nariz.'], ['👏', 'Aplaude.']], 1, 'Simón dice')]);
+TCH('es0_food', [
+  ['La comida', '**manzana** (apple), **plátano** (banana), **pan** (bread), **leche** (milk).', 'Leche means…|milk|bread|water'],
+  ['Más comida', '**agua** (water), **queso** (cheese), **huevo** (egg), **arroz** (rice).', 'Huevo means…|egg|cheese|rice', ['Say in Spanish: "I like the apple."', ['I like = Me gusta.', 'the apple = la manzana.'], 'Me gusta la manzana.']],
+  ['Me gusta', '**Me gusta el pan.** (I like bread.) **No me gusta el queso.** (I don\'t like cheese.)', '"No me gusta" means…|I don\'t like|I like|I want']
+], 'Food words help you say what you like to eat.', 'Mixing up leche (milk) and agua (water).', [_Bq9([['🍎', 'manzana'], ['🍌', 'plátano'], ['🍞', 'pan'], ['🥛', 'leche']], 2, 'La comida'), _Bq9([['💧', 'agua'], ['🧀', 'queso'], ['🥚', 'huevo'], ['🍚', 'arroz']], 2, 'Más comida'), _Cq9(['👍', 'me gusta', ['el pan']], ['👎', 'no me gusta', ['el queso']], 'Likes', 'Me gusta')]);
+TCH('es0_class', [
+  ['En la clase', '**libro** (book), **lápiz** (pencil), **mesa** (table), **silla** (chair), **mochila** (school bag).', 'Lápiz means…|pencil|book|chair'],
+  ['La maestra', '**la maestra** / **el maestro** (teacher), **la escuela** (school). **Buenos días, maestra.**', 'La escuela means…|school|teacher|class', ['What is a mochila?', ['You carry it to school.', 'mochila = school bag.'], 'A school bag']],
+  ['Instrucciones', '**Escucha** (listen), **mira** (look), **siéntate** (sit down), **levántate** (stand up).', '"Siéntate" means…|sit down|stand up|listen']
+], 'Classroom words help you follow your teacher in Spanish.', 'Mixing up mesa (table) and silla (chair).', [_Bq9([['📕', 'libro'], ['✏️', 'lápiz'], ['🪑', 'silla'], ['🎒', 'mochila']], 2, 'En la clase'), _Bq9([['👩‍🏫', 'la maestra'], ['🏫', 'la escuela']], 1, 'School'), _Bq9([['👂', 'escucha'], ['👀', 'mira'], ['🪑', 'siéntate']], 1, 'Instrucciones')]);
+TCH('senses', [
+  ['Five senses', 'We have **five senses**: we **see** with our **eyes**, **hear** with our **ears**, **smell** with our **nose**, **taste** with our **tongue** and **feel** with our **skin**.', 'We hear with our…|ears|eyes|nose'],
+  ['Using our senses', 'Senses tell us about the world: the **smell** of bread, the **sound** of a bird, the **feel** of soft fur.', 'Which sense tells you the soup is hot?|touch|hearing|sight', ['Which sense do you use to enjoy music and which to see a rainbow?', ['Music: you listen.', 'A rainbow: you look.'], 'Hearing for music and sight for the rainbow.']],
+  ['Look after them', 'Protect your senses: wear a **hat** and don\'t look at the **sun**, keep **loud** music down, and wash your **hands**.', 'Never look straight at the…|sun|book|tree']
+], 'Our senses keep us safe and help us enjoy the world.', 'Mixing up taste (tongue) and smell (nose).', [_Tq9([['sense', 'body part'], ['see', '👀 eyes'], ['hear', '👂 ears'], ['smell', '👃 nose'], ['taste', '👅 tongue'], ['touch', '✋ skin']], 'Five senses', [70, 100]), _Bq9([['🍞', 'smell bread'], ['🐦', 'hear a bird'], ['🐱', 'feel soft fur']], 1, 'Using senses'), _Bq9([['😎', 'don\'t look at the sun'], ['🔉', 'keep music low']], 1, 'Look after them')]);
+TCH('healthy', [
+  ['Healthy food', 'Eat **fruit and vegetables** every day, drink **water**, and have sweets only **sometimes**.', 'A healthy drink is…|water|fizzy cooldrink|sweet juice every day'],
+  ['Move and rest', '**Play** and **move** every day: run, jump, dance. **Sleep** well at night (about 10 hours) so your body can grow.', 'Children need about how much sleep?|10 hours|2 hours|20 hours', ['Name two things you can do every day to stay healthy.', ['Think about food, moving and sleep.', 'Eat fruit, play outside, sleep well.'], 'Eat fruit and vegetables and play outside.']],
+  ['Healthy teeth', 'Brush your teeth **twice a day**: in the **morning** and **before bed**.', 'Brush your teeth…|twice a day|once a week|never']
+], 'Healthy habits help you grow strong and feel good.', 'Drinking fizzy drinks instead of water.', [_Bq9([['🍎', 'fruit'], ['🥦', 'vegetables'], ['💧', 'water']], 1, 'Healthy food'), _Bq9([['🏃', 'move'], ['😴', 'sleep']], 1, 'Move and rest'), _Bq9([['🪥', 'morning'], ['🪥', 'before bed']], 1, 'Brush twice')]);
+TCH('feelings', [
+  ['Feelings', 'We all have **feelings**: **happy**, **sad**, **angry**, **scared**, **excited**. All feelings are OK.', 'Feeling scared is…|OK, everyone feels it sometimes|bad|silly'],
+  ['Show and say', 'Our **face** and **body** show feelings. Use words: **"I feel sad because my toy broke."**', 'When you are sad you can…|say how you feel|break things|hide forever', ['What can you do when you feel angry?', ['Stop and breathe.', 'Talk to a grown-up you trust.'], 'Take deep breaths, count to 10 and talk to a grown-up.']],
+  ['Calm down', 'When feelings are big: **breathe slowly**, **count to 10**, get a **hug**, or **talk** to someone you trust.', 'A good way to calm down is…|breathe slowly|shout|run away']
+], 'Knowing your feelings helps you get along with others.', 'Hiding feelings instead of talking about them.', [_Bq9([['😀', 'happy'], ['😢', 'sad'], ['😠', 'angry'], ['😨', 'scared']], 2, 'Feelings'), _Bq9([['💬', 'I feel sad because…']], 1, 'Say it'), _Hq9([['🌬️', 'breathe'], ['🔢', 'count to 10'], ['🤗', 'hug'], ['💬', 'talk']], 'Calm down', 'Calm')]);
+TCH('safety', [
+  ['Safe at home', 'Don\'t touch **hot** stoves, **plugs** or **medicine**. Keep away from **matches**. Tell a grown-up if something is dangerous.', 'Medicine should only be given by…|a grown-up|a friend|yourself'],
+  ['Safe outside', 'Hold a grown-up\'s **hand** near roads. **Stop, look and listen** before crossing. Don\'t swim without a grown-up.', 'Before crossing the road you…|stop, look and listen|run fast|close your eyes', ['What should you do if a stranger asks you to go with them?', ['Say NO.', 'Run to a safe grown-up and tell them.'], 'Say no, go away and tell a grown-up you trust.']],
+  ['Strangers and secrets', 'Never go anywhere with a **stranger**. Know your **name**, **address** and a grown-up\'s **phone number**. Tell a trusted grown-up if someone makes you feel unsafe.', 'If someone makes you feel unsafe, you should…|tell a trusted grown-up|keep it secret|go with them']
+], 'Knowing safety rules helps keep you and your friends safe.', 'Keeping a scary secret instead of telling a trusted grown-up.', [_Bq9([['🔥', 'hot stove'], ['🔌', 'plugs'], ['💊', 'medicine']], 1, 'Don\'t touch'), _Hq9([['🛑', 'stop'], ['👀', 'look'], ['👂', 'listen']], 'Crossing the road', 'Road'), _Bq9([['🙅', 'say no'], ['🏃', 'go away'], ['🗣️', 'tell a grown-up']], 1, 'Strangers')]);
+TCH('g0_homes', [
+  ['Animal homes', 'Animals live in homes that keep them **safe**: **birds** in **nests**, **bees** in **hives**, **rabbits** in **burrows**, **spiders** in **webs**.', 'Bees live in a…|hive|nest|burrow'],
+  ['More homes', '**Fish** live in **water**, **ants** in an **anthill**, **dogs** in a **kennel**, **people** in **houses**.', 'A dog can sleep in a…|kennel|web|hive', ['Where does a bird live and why?', ['Birds build nests.', 'Nests keep eggs and chicks safe.'], 'In a nest, which keeps its eggs and chicks safe.']],
+  ['Why homes?', 'Homes keep animals **safe** from danger, **warm** and **dry**, and give them a place for their **babies**.', 'Homes keep animals…|safe, warm and dry|hungry|cold']
+], 'Knowing animal homes helps us protect animals.', 'Thinking all animals live in the same kind of home.', [_Tq9([['animal', 'home'], ['🐦 bird', 'nest'], ['🐝 bee', 'hive'], ['🐇 rabbit', 'burrow'], ['🕷️ spider', 'web']], 'Animal homes', [90, 80]), _Bq9([['🐟', 'water'], ['🐜', 'anthill'], ['🐶', 'kennel']], 1, 'More homes'), _Bq9([['🛡️', 'safe'], ['🔥', 'warm'], ['☂️', 'dry']], 1, 'Why homes?')]);
+TCH('g0_school', [
+  ['Class rules', 'Class rules help everyone **learn** and stay **safe**: **listen** when others talk, **take turns**, use **kind words** and keep the classroom **tidy**.', 'When the teacher talks, we…|listen|shout|run'],
+  ['Being a good friend', '**Share**, **help** others, say **please** and **thank you**, and include everyone in games.', 'A good friend…|shares and helps|pushes others|takes toys', ['What should you do if you want to speak in class?', ['Don\'t shout out.', 'Put up your hand and wait.'], 'Put up my hand and wait for my turn.']],
+  ['My school', 'Know your **teacher\'s name**, where the **toilets** are and who to ask for **help**.', 'If you need help at school, you ask…|a teacher|nobody|a stranger']
+], 'Rules make school a happy, safe place to learn.', 'Shouting out instead of putting up your hand.', [_Bq9([['👂', 'listen'], ['🔄', 'take turns'], ['💬', 'kind words'], ['🧹', 'keep tidy']], 2, 'Class rules'), _Bq9([['🤝', 'share'], ['🙏', 'please and thank you']], 1, 'Good friend'), _Bq9([['✋', 'put up your hand']], 1, 'Speaking')]);
+TCH('g0_clean', [
+  ['Wash your hands', 'Wash with **soap and water** before eating, after the **toilet** and after playing. Rub for as long as it takes to sing "Happy Birthday" twice.', 'When should you wash your hands?|before eating|only on Sundays|never'],
+  ['Keep your body clean', '**Bath** or **shower**, **brush your teeth**, **comb** your hair and wear **clean clothes**.', 'Clean teeth need…|brushing twice a day|sweets|no water', ['Why do we wash our hands?', ['Germs live on dirty hands.', 'Germs can make us sick.'], 'To wash away germs that can make us sick.']],
+  ['Cover coughs', '**Cough** or **sneeze** into your **elbow** or a tissue, then throw the tissue away and wash your hands.', 'When you sneeze, cover your nose with…|your elbow or a tissue|your hand only|nothing']
+], 'Keeping clean stops germs and keeps you healthy.', 'Washing hands without soap.', [_Hq9([['💧', 'wet'], ['🧼', 'soap'], ['🎵', 'rub'], ['🧻', 'dry']], 'Wash your hands', 'Wash'), _Bq9([['🛁', 'bath'], ['🪥', 'brush teeth'], ['👕', 'clean clothes']], 1, 'Keep clean'), _Bq9([['💪', 'sneeze into your elbow']], 1, 'Cover coughs')]);
+TCH('g0_weather', [
+  ['What is the weather?', 'Weather changes every day. It can be **sunny**, **cloudy**, **rainy**, **windy** or **cold**.', 'When it rains, the weather is…|rainy|sunny|windy'],
+  ['Dress for the weather', '**Sunny**: hat and sunscreen. **Rainy**: raincoat and umbrella. **Cold**: jersey and beanie.', 'On a rainy day you need…|an umbrella|sunglasses|a swimsuit', ['What should you wear on a cold, windy day?', ['Cold: keep warm.', 'Jersey, jacket, beanie.'], 'A warm jersey, a jacket and a beanie.']],
+  ['Weather chart', 'Look outside each morning and draw the weather on a **weather chart**: ☀️, ☁️, 🌧️ or 💨.', 'A weather chart shows…|the weather each day|your lunch|your toys']
+], 'Knowing the weather helps you dress right and stay safe.', 'Wearing a jersey on a hot day.', [_Bq9([['☀️', 'sunny'], ['☁️', 'cloudy'], ['🌧️', 'rainy'], ['💨', 'windy']], 2, 'Weather'), _Tq9([['weather', 'wear'], ['☀️ sunny', 'hat'], ['🌧️ rainy', 'raincoat'], ['❄️ cold', 'jersey']], 'Dress for it', [90, 90]), _Tq9([['Mon', 'Tue', 'Wed'], ['☀️', '☁️', '🌧️']], 'Weather chart', [60, 60, 60])]);
+TCH('robot', [
+  ['Steps for the robot', 'A robot needs **exact steps**. Each **arrow** moves it **one square**: **→** right, **←** left, **↑** up, **↓** down.', 'The arrow → moves the robot…|right|left|up'],
+  ['Plan the path', 'Trace the path to the **shell** with your finger. **Count** the squares and write one arrow for each.', 'To move 3 squares right you write…|→ → →|→|↑ ↑ ↑', ['The shell is 2 squares right. Write the arrows.', ['One arrow for each square.', 'Two squares right.'], '→ →']],
+  ['Try again', 'If the robot goes the wrong way, **find the wrong arrow**, change it and **try again**.', 'If the robot goes wrong, you…|fix the arrow and try again|give up|cry']
+], 'Robots follow exact steps, just like you do in this game.', 'Writing one arrow for many squares.', [_Bq9([['➡️', 'right'], ['⬅️', 'left'], ['⬆️', 'up'], ['⬇️', 'down']], 2, 'Arrows'), _Hq9([['🤖', 'robot'], ['➡️', '→'], ['➡️', '→'], ['🐚', 'shell']], '→ →', 'Path'), _Bq9([['🔍', 'find the wrong arrow'], ['🔁', 'try again']], 1, 'Try again')]);
+TCH('c0_meet', [
+  ['What is a robot?', 'A **robot** is a **machine** that follows **instructions** called **code**.', 'A robot follows…|code (instructions)|its feelings|the wind'],
+  ['Robot parts', 'A **battery** gives it **power**. **Motors** and **wheels** help it **move**. **Sensors** help it see or feel things.', 'What gives a robot power?|a battery|a wheel|a hat', ['Name two parts of a robot and what they do.', ['Battery: power.', 'Wheels: move.'], 'The battery gives power and the wheels help it move.']],
+  ['Who writes the code?', 'A **programmer** writes the code. **You** can be a programmer when you give the robot steps!', 'A person who writes code is a…|programmer|robot|battery']
+], 'Robots help in factories, hospitals and homes.', 'Thinking robots can think for themselves without code.', [_Bq9([['🤖', 'robot'], ['📜', 'code']], 1, 'What is a robot?'), _Bq9([['🔋', 'battery: power'], ['⚙️', 'motors: move'], ['🛞', 'wheels'], ['👁️', 'sensors']], 2, 'Parts'), _Bq9([['🧑‍💻', 'programmer writes code']], 1, 'Programmer')]);
+TCH('v15_g0_code_words', [
+  ['Algorithm', 'An **algorithm** is a **list of steps in order**, like a recipe.', 'An algorithm is…|a list of steps in order|a kind of robot|a mistake'],
+  ['Bug and debugging', 'A **bug** is a **mistake** in the steps. **Debugging** means **finding and fixing** the bug.', 'Finding and fixing a mistake is…|debugging|a loop|an algorithm', ['What is a bug in coding?', ['It is not an insect here!', 'It is a mistake in the steps.'], 'A mistake in the code.']],
+  ['Loop', 'A **loop** means doing the **same steps again**: clap, clap, clap = **repeat 3: clap**.', 'Repeating the same steps is a…|loop|bug|robot']
+], 'Coding words help you talk like a programmer.', 'Thinking a bug is an insect in coding.', [_Bq9([['📋', 'algorithm: steps in order']], 1, 'Algorithm'), _Cq9(['🐞', 'bug', ['a mistake']], ['🔧', 'debugging', ['find and fix']], 'Bugs', 'Debugging'), _Bq9([['🔁', 'loop: repeat']], 1, 'Loop')]);
+TCH('v15_g0_code_safe', [
+  ['Grown-ups say OK', 'Only use **apps and games** that a **grown-up** says are OK.', 'Who decides which apps you can use?|a grown-up|a stranger online|nobody'],
+  ['Keep it private', 'Never tell a **stranger online** your **name**, **address** or **school**. Don\'t share **passwords**.', 'Should you tell someone online where you live?|no|yes|only if they ask nicely', ['A game asks for your home address. What do you do?', ['Don\'t type it.', 'Tell a grown-up.'], 'Don\'t type it, and tell a grown-up.']],
+  ['Tell a grown-up', 'If something online makes you feel **sad**, **scared** or **confused**, **stop** and **tell a grown-up** straight away. Take **breaks** from screens too.', 'If something online scares you, you…|tell a grown-up|keep watching|keep it secret']
+], 'Staying safe on screens protects you and your family.', 'Sharing your name or address with people online.', [_Bq9([['👩', 'grown-up says OK']], 1, 'Apps'), _Bq9([['🙅', 'name'], ['🏠', 'address'], ['🏫', 'school'], ['🔑', 'password']], 2, 'Keep private'), _Bq9([['🛑', 'stop'], ['🗣️', 'tell a grown-up'], ['⏸️', 'take breaks']], 1, 'Stay safe')]);
+TCH('c0_order', [
+  ['Steps in order', 'Some things must happen **in order**. To brush teeth: get the brush, put on toothpaste, brush, rinse.', 'What do you do first when brushing teeth?|get the toothbrush|rinse|brush'],
+  ['Wrong order', 'In the **wrong order** it doesn\'t work: you can\'t eat a banana **before** you peel it!', 'What comes first?|peel the banana|eat the banana|throw away the peel', ['Put in order: put on shoes, put on socks, tie the laces.', ['Socks go on before shoes.', 'Laces are tied last.'], 'Put on socks, put on shoes, tie the laces.']],
+  ['First, then, last', 'Use **first**, **then**, **last** to tell the steps.', 'The last step is called…|last|first|then']
+], 'Steps in order are how computers and recipes work.', 'Mixing up the order of the steps.', [_Hq9([['🪥', 'get brush'], ['🧴', 'toothpaste'], ['😁', 'brush'], ['💧', 'rinse']], 'Brushing teeth', 'Steps'), _Hq9([['🧦', 'socks'], ['👟', 'shoes'], ['🎀', 'laces']], 'Getting dressed', 'Order'), _Hq9([['1️⃣', 'first'], ['2️⃣', 'then'], ['3️⃣', 'last']], 'Order words', 'Words')]);
+TCH('c0_pixel', [
+  ['Squares make pictures', 'Pictures on a screen are made of tiny **squares** called **pixels**.', 'Tiny squares on a screen are…|pixels|robots|bugs'],
+  ['Colour the squares', 'Colour the squares the code tells you. A **dark** square = **colour it**. An **empty** square = **leave it**.', 'An empty square means you…|leave it|colour it|tear it', ['How do you make a heart with pixels?', ['Colour squares in a heart shape.', 'Leave the others empty.'], 'Colour only the squares that make the heart shape.']],
+  ['Look and copy', 'Look at **one row at a time**, from the **top**, and copy it carefully.', 'Start copying pixels from the…|top row|bottom row|middle']
+], 'Every game and photo is made of pixels.', 'Skipping a row when copying.', [_Bq9([['⬛', 'colour'], ['⬜', 'empty']], 1, 'Pixels'), _Tq9([['⬜', '⬛', '⬜'], ['⬛', '⬛', '⬛'], ['⬜', '⬛', '⬜']], 'A pixel plus sign', [50, 50, 50]), _Bq9([['⬇️', 'one row at a time']], 1, 'Copy')]);
+TCH('c0_sorter', [
+  ['IF and ELSE', 'A computer asks a question: **IF** it is red, put it in the **red box**. **ELSE** (if not), put it in the **other box**.', 'IF it is red → red box. A blue ball goes in…|the other box|the red box|no box'],
+  ['Be the computer', 'Check **each** thing with the question: Is it an animal? 🐶 **yes** → animal box. 🚗 **no** → other box.', 'Is a cat an animal?|yes|no|maybe', ['Rule: IF it is a fruit, put it in the bowl, ELSE put it in the box. Where do 🍎 and ⚽ go?', ['🍎 is a fruit: bowl.', '⚽ is not: box.'], '🍎 in the bowl, ⚽ in the box.']],
+  ['Every day', '**IF** it is raining, wear a raincoat, **ELSE** wear a hat.', 'IF it is cold, wear a jersey, ELSE…|wear a T-shirt|wear a jersey|stay in bed']
+], 'Computers use IF and ELSE to make choices.', 'Forgetting to check every thing with the rule.', [_Cq9(['🔴', 'IF red', ['red box']], ['📦', 'ELSE', ['other box']], 'Sorting', 'IF/ELSE'), _Tq9([['thing', 'fruit?', 'goes to'], ['🍎', 'yes', 'bowl'], ['⚽', 'no', 'box']], 'Be the computer', [60, 60, 70]), _Cq9(['🌧️', 'IF rain', ['raincoat']], ['☀️', 'ELSE', ['hat']], 'Every day', 'Weather')]);
+TCH('c0_beat', [
+  ['Beats', 'Music has a **beat**: a steady **pulse** you can clap. Clap, clap, clap, clap.', 'A steady pulse in music is the…|beat|word|colour'],
+  ['Make a pattern', 'Choose sounds for each beat: **boom**, **clap**, **boom**, **clap**. A **rest** is a quiet beat.', 'A quiet beat is a…|rest|boom|clap', ['Make a 4-beat pattern with boom and clap.', ['Pick a sound for each of 4 beats.', 'For example boom, clap, boom, clap.'], 'boom, clap, boom, clap']],
+  ['Repeat it', 'Play your pattern **again and again**: that is a **loop**, just like in coding!', 'Playing a pattern again and again is a…|loop|bug|rest']
+], 'Music apps use loops of beats to make songs.', 'Rushing the beats instead of keeping them steady.', [_Hq9([['🥁', 'boom'], ['👏', 'clap'], ['🥁', 'boom'], ['👏', 'clap']], 'A beat pattern', 'Beat'), _Bq9([['🤫', 'rest = quiet']], 1, 'Rest'), _Bq9([['🔁', 'loop: play again']], 1, 'Repeat')]);
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
