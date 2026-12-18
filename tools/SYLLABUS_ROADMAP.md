@@ -264,3 +264,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - 2026-12-18 v224-v225: Cambridge Stage 5 Science (18) and GP (19) fleshed out (37 pages, 370 questions, 113 hints); seasons lesson now teaches moons/satellites.
 - 2026-12-18 v226: Art Studio Goal pages fixed app-wide (real materials from each lesson's What you need step; Stage 5 art lessons have their own openings, goals and warm-ups; Grade 7 Creative Arts materials match the art form).
 - 2026-12-18 v227: Stage 5 / Grade 4 Life Skills (17) and Social Sciences (9) fleshed out (26 pages, 208 questions, 31 hints); primary/secondary sources now taught.
+- 2026-12-18 v228: Stage 5 Coding (10 why pages), Spanish (10 why pages, 80 questions, 15 hints) and Typing (openings) fleshed out; every Cambridge Stage 5 subject done.
