@@ -252,3 +252,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v200 (16 Dec): layout option C: side menu on wide screens, bottom tabs on phones, carry-on card and 3-column subjects on home
 - v201 (16 Dec): CAPS Grade 4 lessons pinned to ATP terms (PLAN_TERMS/setTerms); new v201_g4_ratio; cam5_chance used for CAPS Grade 4 probability
 - v202 (16 Dec): theme of the week opens a page (THEME_MORE, XVIEWS.theme, p.themes)
+- v211 (18 Dec): CAPS terms pinned for Grades 1-3 Life Skills, Grades 5-6 (maths/ns/ss/life), Grades 7-9 (maths/ns/ss); 105 new lessons for missing ATP/CAPS topics; plate tectonics moved to Grade 7
