@@ -31,7 +31,7 @@ ROOT = os.environ.get("CC_VOICE_DIR") or os.path.join(os.path.dirname(os.path.ab
 # lesson lines: en 0.016 (bf_emma), es 0.017, fr 0.111, pt 0.062 (Brazilian accent; the only free European
 # Portuguese voice scored 0.40), zh 0.190 (same as the old recordings).
 VOICES = {
-    "en": ("kokoro-onnx", "bf_emma", "en-gb", 1.0),
+    "en": ("kokoro-onnx", "af_bella", "en-us", 1.0),  # Miss Emma's voice from 18 Dec 2026 (chosen by the user; was bf_emma)
     "es": ("kokoro-onnx", "ef_dora", "es", 0.9),
     "fr": ("kokoro-onnx", "ff_siwis", "fr-fr", 1.0),
     "pt": ("kokoro-onnx", "pf_dora", "pt-br", 0.9),

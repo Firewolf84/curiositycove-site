@@ -219,7 +219,7 @@ def build(gid):
     files = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"] + ["../../play/fonts/" + f for f in FONTS]
     sw = f"""// {g['title']} offline support (built by tools/build_games.py)
 const CACHE = "cc-{gid}-{ver}";
-const VOICE = "cc-{gid}-voice";
+const VOICE = "cc-{gid}-voice-bella";  // renamed when the English voice changed (18 Dec 2026), so phones drop the old recordings
 const FILES = {json.dumps(files)};
 self.addEventListener("install", e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); }});
 self.addEventListener("activate", e => {{ e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("cc-{gid}-") && k !== CACHE && k !== VOICE).map(k => caches.delete(k)))).then(() => self.clients.claim())); }});
