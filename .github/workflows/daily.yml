@@ -61,6 +61,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install ffmpeg (needed to make the mp3 recordings; no longer on the runner image)
+        run: command -v ffmpeg || (sudo apt-get update -q > /dev/null && sudo apt-get install -y -q ffmpeg > /dev/null)
       - name: Prepare pronunciations for the free Afrikaans voice (learn/afvoice/phon.json, only new lines)
         continue-on-error: true
         timeout-minutes: 10
