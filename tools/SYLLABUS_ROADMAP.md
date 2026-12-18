@@ -260,3 +260,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - 2026-12-18 v219: Cambridge Stage 5 Maths lessons 11-20 fleshed out (10 pages, 100 questions, 46 hints); decimal points for non-CAPS learners; duration and decimal-multiplying question fixes.
 - 2026-12-18 v220: Cambridge Stage 5 Maths lessons 21-38 fleshed out (18 pages, 180 questions, 68 hints); s6_m_geom written question fixed; tally glyph removed; cam5_median and cam5_likely text fixes.
 - 2026-12-18 v221-v222: Cambridge Stage 5 English 23 lessons fleshed out (23 pages, 230 questions, 64 hints); duplicate written questions removed app-wide; qbFix/wqFix helpers; apostrophe, speech and pronoun fixes.
+- 2026-12-18 v223: Cambridge Stage 5 English remaining 11 lessons fleshed out (11 pages, 110 questions, 34 hints); Stage 5 English complete.
