@@ -5911,6 +5911,7 @@ LC('v214_g11_ls_animals', 'lsci', 10, 'Diversity, change and continuity', 'Biodi
   'Bees (arthropods) pollinate many of South Africa\'s fruit crops, and earthworms (annelids) keep farm soil healthy.', 'Confusing radial symmetry (like a jellyfish) with bilateral symmetry (like a worm or a human).');
 /* no new lessons */
 /* no new lessons */
+/* no new lessons */
 /* ===== Grade 6 (index 5) ===== */
 LC('p3_g6_pattern', 'maths', 5, 'Patterns', 'Numeric and geometric patterns', '🔢', [
   ['Finding the rule', 'A **number pattern** follows a rule. In 4, 7, 10, 13 … each term is **3 more** than the one before, so the rule is "add 3".', 'What is the next term in 5, 9, 13, 17, …?|21|20|22', ['Find the next two terms: 2, 6, 18, 54, …', ['Each term is multiplied by 3.', '54 × 3 = 162, 162 × 3 = 486.'], '162; 486']],
@@ -24616,6 +24617,150 @@ setTerms('caps', 'hist', 11, [
   []]);
 /* v217: WA() appends, so the tightened keys in v213 sat beside the old loose ones. Keep only the newest question. */
 ['v208_g7_represent', 'v209_g9_prob'].forEach(id => { if (WQ[id] && WQ[id].length > 1) WQ[id] = WQ[id].slice(-1); });
+/* v218: richer lessons.
+   CX[id] = { say, goal, hook, res }: the lesson's own spoken opening, goal, warm-up and things to have ready.
+   Lessons without CX get a varied opening (never the same sentence for every lesson).
+   QX[question text] = [hint, why]: a hint button before answering and a short explanation after answering.
+   CXPAGES[id] = [[h, t, check, example], ...]: extra teaching pages added before the lesson's own pages.
+   (Extra quiz questions are added in the mid file, before the question banks are read.) */
+var CX = {}, QX = {}, CXPAGES = {};
+const CX_OPEN = [
+  ['Let\'s explore <b>{t}</b> together. Take your time.', 'Let\'s explore this together. Take your time.'],
+  ['Here is a new idea to think about: <b>{t}</b>.', 'Here is a new idea to think about.'],
+  ['Ready? Our topic is <b>{t}</b>. Ask questions as we go.', 'Ready? Ask questions as we go.'],
+  ['Today\'s big question is about <b>{t}</b>. Let\'s find out how it works.', 'Let\'s find out how it works.'],
+  ['Get comfortable: we\'re looking at <b>{t}</b>. Try each step with me.', 'Get comfortable. Try each step with me.'],
+  ['Time to learn about <b>{t}</b>. It\'s fine to go slowly.', 'Time to learn something useful. It\'s fine to go slowly.'],
+  ['Let\'s work on <b>{t}</b>. Watch how I think, then you try.', 'Watch how I think, then you try.'],
+  ['This lesson is about <b>{t}</b>. If something is tricky, we\'ll take it one step at a time.', 'If something is tricky, we\'ll take it one step at a time.'],
+  ['Let\'s dig into <b>{t}</b>. Every mistake shows us what to practise.', 'Let\'s dig in. Every mistake shows us what to practise.'],
+  ['Put on your thinking cap: <b>{t}</b>.', 'Put on your thinking cap.'],
+  ['We\'re going to understand <b>{t}</b>, not just remember it.', 'We\'re going to understand this, not just remember it.'],
+  ['Let\'s begin <b>{t}</b>. Read each page, then check your thinking.', 'Read each page, then check your thinking.']];
+const CX_GOAL = ['I am learning: {t}.', 'My goal today: {t}.', 'In this lesson I will work on: {t}.', 'Today I will learn about {t}.', 'I want to understand {t}.', 'This lesson helps me with {t}.'];
+const cxHash = s => { let h = 7; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const cxPick = (a, list) => list[cxHash(a.id) % list.length];
+const cxTitle = a => a.t.replace(/^Story: /, 'the story ');
+{ const _teach = XVIEWS.teach;
+  XVIEWS.teach = (...args) => {
+    cxAddPages(); const a = ctx.act, stages = a ? teachStages(ctx) : [], st = stages[ctx.st];
+    if (st !== 'Goal' || !a) return _teach(...args);
+    const first = !ctx.emmaSaid; ctx.emmaSaid = 1;
+    let h = _teach(...args);
+    const c = CX[a.id] || {}, N = notesFor(a), op = cxPick(a, CX_OPEN);
+    const screenLine = c.say ? esc(c.say) : op[0].replace('{t}', esc(cxTitle(a)));
+    h = h.replace(`Today we're learning <b>${esc(a.t)}</b>. Listen carefully, and remember: mistakes help us learn.`, screenLine);
+    const oldGoal = esc(goalOf(a)), newGoal = c.goal ? esc(c.goal) : esc(goalOf(a).replace(/^I am learning: /, '').replace(/^(.*?)\. By the end, /, (m, t) => cxPick(a, CX_GOAL).replace('{t}', t) + ' By the end, '));
+    h = h.replace(oldGoal, newGoal);
+    if (c.hook && N.hook) h = h.replace(esc(N.hook), esc(c.hook));
+    if (c.res && N.res) h = h.replace(esc(N.res), esc(c.res));
+    if (first) setTimeout(() => { if (screen === 'teach') say(c.say || op[1]); }, 400);
+    return h;
+  };
+}
+/* extra teaching pages go first, so the idea behind the method comes before the method */
+const cxAddPages = () => { for (const id in CXPAGES) { const T = TEACH[id]; if (!T || !T.pages || T.cxDone) continue;
+  T.pages.push(...CXPAGES[id].map(([h, t, c, ex]) => ({ h, t, c, ex: ex ? { q: ex[0], s: ex[1], a: ex[2] } : undefined })));
+  T.cxDone = 1; } };
+/* hints and explanations in quizzes */
+const qxOf = q => { if (!q || !q.form) return null; const t = String(q.form).replace(/^(mc|tf):/, '').split('|')[0]; return QX[t] || null; };
+{ const _vq = viewQuiz;
+  viewQuiz = function () { const h = _vq(), q = run && run.qs[run.i], x = qxOf(q);
+    if (!x || !x[0] || (q.story && !run.storyHeard)) return h;
+    return h + `<div id="qhintbox"><button class="btn alt" data-act="qhint">💡 Show me a hint</button></div>`; };
+  EXT['qhint'] = () => { const x = qxOf(run.qs[run.i]), box = document.getElementById('qhintbox'); if (!x || !box) return;
+    box.innerHTML = `<div class="card pop" style="border-left:5px solid var(--sun)"><b>💡 Hint</b><p class="story" style="margin:6px 0 0">${esc(x[0])}</p></div>`; say(x[0]); };
+  const _ans = answer;
+  answer = function (i, btn) { const q = run.qs[run.i], x = qxOf(q), right = String(q.options[i].val) === String(q.answer);
+    if (x && x[1] && right && run.mode !== 'assess') run.holdWhy = x[1];
+    _ans(i, btn);
+    if (x && x[1] && !right && run.mode !== 'assess') { const qb = document.querySelector('.q'); if (qb && !qb.querySelector('.cxwhy')) qb.insertAdjacentHTML('beforeend', `<div class="card pop cxwhy" style="border-left:5px solid var(--sea2)"><b>🧠 Think about it</b><p class="story" style="margin:6px 0 0">${esc(x[1])}</p></div>`); } };
+  const _next = nextQ;
+  nextQ = function () { if (run && run.holdWhy) { const w = run.holdWhy; run.holdWhy = null; const qb = document.querySelector('.q');
+      if (qb) { qb.insertAdjacentHTML('beforeend', `<div class="card pop cxwhy" style="border-left:5px solid var(--sea2)"><b>✅ Why it's right</b><p class="story" style="margin:6px 0 0">${esc(w)}</p></div><button class="btn coral" data-act="qnext">Next question ▶</button>`); say(w); return; } }
+    return _next(); };
+  EXT['qnext'] = () => _next();
+}
+/* QB[id] = extra questions ('q|right|wrong|wrong'), mixed with the lesson's own questions */
+var QB = {};
+const cxAddBanks = () => { for (const id in QB) { if (QB[id].done) continue; const a = actBy(id), orig = G[id]; if (!a) continue;
+  const bg = bankGen(QB[id], a.ic); G[id] = orig ? () => (Math.random() < 0.6 ? bg() : orig()) : bg; QB[id].done = 1; } };
+/* v218: Cambridge Stage 5 Maths, lessons 1–10: own openings, "why it works" pages, more questions with hints and explanations */
+Object.assign(CX, {
+  cam5_bigplace: { say: 'Big numbers are everywhere: crowds at stadiums, prices of houses, distances to the Moon. Let\'s learn to read them, round them and compare them.', goal: 'I can read and write numbers up to one million, say what each digit is worth, round to the nearest 10, 100, 1 000, 10 000 and 100 000, and put big numbers in order.', hook: 'A stadium holds 94 736 people. A newspaper says "about 95 000". Why do you think they rounded it?', res: 'Paper and a pencil. Optional: a place-value chart with six columns (HTh, TTh, Th, H, T, O).' },
+  m5_negative: { say: 'Have you ever seen a temperature below zero? Today we\'ll find out how numbers keep going past zero, and how to count up and down across it.', goal: 'I can place negative numbers on a number line, put them in order, and count on and back across zero to solve temperature and money problems.', hook: 'In winter the temperature at night was −3 °C and by lunchtime it was 12 °C. How many degrees warmer did it get?', res: 'A number line from −10 to 10 (draw one on a long strip of paper), and a counter or button to move along it.' },
+  m5_bodmas: { say: 'Two people can work out the same sum and get different answers! Today we\'ll learn the rule that makes sure everyone gets the same answer.', goal: 'I can explain why we need an order of operations and use it, with brackets, to work out calculations with more than one operation.', hook: 'Work out 2 + 3 × 4 in your head. Now ask a grown-up to try. Did you both get the same answer?', res: 'Paper and a pencil. A calculator is useful at the end to check answers.' },
+  m4_mult22: { say: 'Multiplying big numbers can look scary, but it\'s really lots of small multiplications added together. Let\'s see why the method works.', goal: 'I can multiply a 2-digit number by a 2-digit number using the grid method and long multiplication, explain why the method works, and estimate to check my answer.', hook: 'A school hall has 23 rows with 14 chairs in each row. How could you find the number of chairs without counting them one by one?', res: 'Squared paper (keeps digits lined up), a pencil and the times tables you know well.' },
+  m4_longdiv: { say: 'Sharing a big number fairly is easier when we share one place value at a time. Let\'s learn how long division does exactly that.', goal: 'I can divide a 3-digit number by a 1-digit number using long division, explain each step, deal with remainders and check my answer by multiplying.', hook: 'Three friends find R84 and share it equally. How much does each friend get? How did you work it out?', res: 'Squared paper, a pencil, and some play money or counters to share.' },
+  g4_prime: { say: 'Some numbers can only be made one way with equal rows. They are called prime numbers, and they are the building blocks of all the others.', goal: 'I can explain what a prime number is, tell prime and composite numbers apart, and test whether a number up to 100 is prime.', hook: 'Take 12 counters and arrange them in equal rows. How many different rectangles can you make? Now try with 7 counters.', res: '20 counters, buttons or dried beans, and paper for drawing arrays.' },
+  cam5_div48: { say: 'There are clever tricks to see whether a number divides exactly, without doing the division. Let\'s find out why the tricks for 4 and 8 work.', goal: 'I can find factors and multiples, and use divisibility tests for 4 and 8, explaining why the tests work.', hook: 'Eggs come in boxes of 4. Will 136 eggs fill the boxes exactly, with none left over? How could you know without sharing them all out?', res: 'Paper, a pencil and a times-table chart for 4 and 8.' },
+  cam5_sqtri: { say: 'Some numbers make perfect shapes with dots. Let\'s build square numbers and triangular numbers and discover their patterns.', goal: 'I can recognise square and triangular numbers, use the ² sign, explain how each pattern grows and find the next numbers in each pattern.', hook: 'Can you make a perfect square with 9 counters? With 10? With 16? What do you notice?', res: '30 counters or buttons, and dotted or squared paper.' },
+  cam5_seq: { say: 'Patterns help us predict what comes next, even far into the future. Today we\'ll find rules for sequences and use them to find any term.', goal: 'I can find the term-to-term rule of a linear sequence, use it to find terms far along the sequence, and work out the values of unknown shapes in number sentences.', hook: 'One table seats 4 people. When you push two tables together, 6 people can sit. How many can sit at 10 tables pushed together in a line?', res: 'Matchsticks or straws to build patterns, and squared paper.' },
+  g4_fracdec: { say: 'Fractions and decimals are two ways of writing the same amount. Let\'s learn to switch between them, and why it works.', goal: 'I can write fractions with denominators of 2, 4, 5, 10 and 100 as decimals, explain why they are equal, and use them in money and measuring.', hook: 'Half a rand is 50 cents. How else could you write half of R1?', res: 'Some coins (or pictures of coins), a ruler with millimetres, and paper.' }
+});
+Object.assign(CXPAGES, {
+  cam5_bigplace: [['Why a digit\'s place matters', 'Our number system uses only ten digits (0 to 9). What makes 5 different from 500 or 500 000 is **where** the 5 sits. Each place is worth **ten times** the place to its right: 10 ones make a ten, 10 tens make a hundred, and so on up to 10 hundred thousands, which make **one million**. That is why we can read any number by looking at the place of each digit.', 'How many thousands make ten thousand?|10|100|1 000', ['Write **six hundred and four thousand, two hundred and nine** in digits.', ['Six hundred and four thousand → 604 in the thousands part.', 'Two hundred and nine → 209 in the hundreds, tens and ones.', 'Put them together with a space: 604 209.'], '604 209']]],
+  m5_negative: [['Why numbers carry on below zero', 'Zero is not the smallest number. A number line carries on to the left of zero with **negative numbers**: −1, −2, −3 and so on. Each negative number is the same distance from zero as its positive partner, but on the other side. The further left a number is, the **smaller** it is: −9 is smaller than −2, because it is further below zero.', 'Which number is the same distance from 0 as 6, but on the other side?|−6|0|−5', ['The temperature is **2 °C** and falls by **7 degrees**. What is the new temperature?', ['Start at 2 on the number line.', 'Falling means moving left. 2 steps take you to 0.', '5 more steps left take you to −5.'], '−5 °C']]],
+  m5_bodmas: [['Why we need one agreed order', 'If everyone worked out 8 + 2 × 5 in their own order, some would get 50 and others 18. Mathematicians agreed: **multiplication and division come before addition and subtraction**, unless **brackets** say otherwise. Multiplication is done first because 2 × 5 is really a short way of writing 5 + 5, a group that belongs together.', '8 + 2 × 5 =|18|50|15', ['Work out **30 − (4 + 2) × 3**.', ['Brackets first: 4 + 2 = 6.', 'Then multiply: 6 × 3 = 18.', 'Then subtract: 30 − 18 = 12.'], '12']]],
+  m4_mult22: [['Why long multiplication works', '23 × 14 means 23 groups of 14, or 14 groups of 23. We can split 14 into **10 + 4**: 14 groups of 23 is the same as 10 groups of 23 **plus** 4 groups of 23. Long multiplication just writes those two smaller answers in rows and adds them: 230 + 92 = **322**. The zero in 230 is there because we multiplied by **ten**, not by one.', '23 × 10 =|230|23|2 300', ['Use the grid method for **36 × 24**.', ['Split: 36 = 30 + 6 and 24 = 20 + 4.', '30 × 20 = 600, 30 × 4 = 120, 6 × 20 = 120, 6 × 4 = 24.', 'Add: 600 + 120 + 120 + 24 = 864.'], '864']]],
+  m4_longdiv: [['Why we divide one place at a time', 'Sharing 84 between 3 is like sharing **8 tens** and **4 ones**. First share the tens: each person gets 2 tens, and 2 tens are left over. Change those 2 tens into **20 ones**, add the 4 ones to make 24 ones, and share them: 8 each. Each person gets 2 tens and 8 ones = **28**. "Bring down" just means joining the leftover to the next place.', 'Sharing 9 tens between 4 people gives each person … tens, with 1 ten left over.|2|3|4', ['Work out **157 ÷ 6** and give the remainder.', ['15 tens ÷ 6 = 2 tens (12 tens used), 3 tens left.', 'Bring down the 7: 3 tens and 7 ones make 37.', '37 ÷ 6 = 6 (36 used), remainder 1.'], '26 remainder 1']]],
+  g4_prime: [['Why prime numbers are special', 'Try to arrange counters in equal rows. 12 counters make many rectangles: 1 × 12, 2 × 6 and 3 × 4. But 7 counters only make **one** rectangle: a single row of 7. Numbers like 7 that only have the factors **1 and themselves** are **prime**. Every other whole number bigger than 1 can be built by multiplying primes: 12 = 2 × 2 × 3.', 'How many different rectangles can 5 counters make?|only one: 1 × 5|two|three', ['Is **51** prime?', ['51 is odd, so it does not divide by 2.', 'Digit sum 5 + 1 = 6, which divides by 3, so try 3.', '51 ÷ 3 = 17 exactly.'], 'No, 51 = 3 × 17, so it is composite.']]],
+  cam5_div48: [['Why the test for 4 works', 'Every hundred divides exactly by 4 (100 = 25 × 4). So in a number like 2 316, the 2 300 part always divides by 4 and we only need to test what is left: the **last two digits**, 16. If 16 divides by 4, the whole number does. The same idea works for 8: every thousand divides by 8 (1 000 = 125 × 8), so for big numbers you only need to test the **last three digits**.', 'Why do we only check the last two digits for 4?|100 divides exactly by 4|4 is an even number|the first digits are too big', ['Is **5 128** divisible by 8?', ['Every thousand divides by 8, so test the last three digits: 128.', '128 ÷ 2 = 64, ÷ 2 = 32, ÷ 2 = 16: whole numbers each time.', 'So 128 divides by 8, and 5 128 does too.'], 'Yes']]],
+  cam5_sqtri: [['Why square and triangular numbers grow as they do', 'To make the next square, you add a row **and** a column around two sides: from 3 × 3 to 4 × 4 you add 3 + 3 + 1 = **7** dots. That is why the gaps between square numbers grow by 2 each time: 3, 5, 7, 9… Triangular numbers add a new row that is **one longer** than the last: +2, +3, +4, +5. Two copies of a triangular number fit together to make a rectangle.', 'The gap between 25 and 36 is…|11|9|10', ['What is the **7th triangular number**?', ['Triangular numbers: 1, 3, 6, 10, 15, 21, …', 'The 7th adds a row of 7 to the 6th: 21 + 7.', '21 + 7 = 28.'], '28']]],
+  cam5_seq: [['Why the "steps" method works', 'In a sequence that starts at 3 and adds 5, the 1st term has had **no** steps added, the 2nd has had 1 step, the 3rd has had 2 steps. So the **10th term has had 9 steps**: 3 + 9 × 5 = **48**. The number of steps is always **one less** than the position. This lets us jump straight to the 100th term without writing them all out.', 'How many steps of the rule are added to reach the 20th term?|19|20|21', ['Tables in a row: 1 table seats 4, 2 tables seat 6, 3 tables seat 8. How many people can sit at **10 tables**?', ['The rule is "add 2", starting at 4.', 'The 10th term has 9 steps: 9 × 2 = 18.', '4 + 18 = 22.'], '22 people']]],
+  g4_fracdec: [['Why a fraction and a decimal can be equal', 'A decimal is a fraction whose denominator is **10, 100 or 1 000**, written using place value. 0,3 means 3 tenths (3/10) and 0,25 means 25 hundredths (25/100). To change a fraction into a decimal, find an **equivalent fraction** out of 10 or 100. 3/4 = 75/100 = **0,75**: we multiplied the top and bottom by 25, so the amount did not change.', '3/10 written as a decimal is…|0,3|3,10|0,03', ['Write **7/20** as a decimal.', ['20 × 5 = 100, so multiply the top and bottom by 5.', '7/20 = 35/100.', '35 hundredths = 0,35.'], '0,35']]]
+});
+Object.assign(QB, {
+  cam5_bigplace: ['A town has 382 640 people. Rounded to the nearest 10 000, that is…|380 000|390 000|382 000', 'Which digit is in the ten thousands place in 593 128?|9|5|3', '400 000 + 6 000 + 70 + 2 =|406 072|460 072|406 702', 'Which list is in order, smallest first?|98 500, 102 300, 120 300|102 300, 98 500, 120 300|120 300, 102 300, 98 500', 'A car costs R249 999. Rounded to the nearest 1 000, it costs about…|R250 000|R249 000|R240 000', '38 000 ÷ 1 000 =|38|380|3 800', 'Which number is 10 000 more than 795 300?|805 300|796 300|895 300', 'In 360 450, the 6 is worth…|60 000|6 000|600 000', 'Round 715 499 to the nearest 100 000.|700 000|800 000|720 000', 'A number rounded to the nearest 1 000 is 40 000. Which could it be?|39 600|38 400|40 600'],
+  m5_negative: ['The temperature is −2 °C and falls by 5 degrees. It is now…|−7 °C|3 °C|−3 °C', 'Which list is in order, coldest first?|−8 °C, −3 °C, 0 °C, 4 °C|−3 °C, −8 °C, 0 °C, 4 °C|0 °C, −3 °C, −8 °C, 4 °C', 'A lift is on floor −2. It goes up 5 floors. Which floor is it on now?|3|7|−7', 'How many degrees warmer is 6 °C than −4 °C?|10|2|−10', 'Which number is between −5 and −3?|−4|−6|−2', 'On a number line, −1 is … than −6.|greater|smaller|the same', '3 − 8 =|−5|5|−11', 'At midnight it was −6 °C. By noon it was 9 °C. The rise was…|15 degrees|3 degrees|9 degrees', 'Which is the warmest temperature?|−1 °C|−10 °C|−7 °C', 'Count back 4 from 2. You get…|−2|6|−4'],
+  m5_bodmas: ['20 − 4 × 3 =|8|48|12', '(20 − 4) × 3 =|48|8|36', '18 ÷ 3 + 3 =|9|3|6', '18 ÷ (3 + 3) =|3|9|6', '5 + 5 × 5 − 5 =|25|45|0', 'Where do brackets go in 5 + 3 × 5 to make the answer 40?|(5 + 3) × 5|5 + (3 × 5)|no brackets are needed', 'Pens cost R4 each. Tom buys 3 pens and a R10 file. Which calculation finds the total?|3 × 4 + 10|3 × (4 + 10)|(3 + 4) × 10', 'In 7 × (6 − 2), what do you do first?|6 − 2|7 × 6|7 × 2', '36 ÷ 6 × 2 =|12|3|18', '100 − 10 × 2 + 5 =|85|185|175'],
+  m4_mult22: ['42 × 13 =|546|504|420', 'A box holds 24 eggs. How many eggs are in 15 boxes?|360|240|390', '35 × 20 =|700|70|7 000', 'Estimate 48 × 21 by rounding.|about 1 000|about 100|about 10 000', '19 × 19 =|361|381|341', 'A bus has 52 seats. How many seats are on 12 buses?|624|604|520', 'In 27 × 13, the second row of long multiplication is 27 × 10 =|270|27|2 700', '64 × 15 =|960|940|900', 'Which is the best estimate for 31 × 29?|900|600|1 200', 'A garden is 18 m by 16 m. Its area is…|288 m²|34 m²|268 m²'],
+  m4_longdiv: ['375 ÷ 5 =|75|70|85', '144 ÷ 6 =|24|26|22', '7 children share 161 sweets equally. Each gets…|23|21|27', '250 ÷ 4 =|62 remainder 2|62|60 remainder 10', 'To check 192 ÷ 8 = 24, you work out…|24 × 8|192 × 8|24 + 8', '9 people share R342. Each gets…|R38|R36|R42', 'A ribbon 135 cm long is cut into 5 equal pieces. Each piece is…|27 cm|25 cm|130 cm', '100 ÷ 8 =|12 remainder 4|12 remainder 2|13', '28 children need tables of 6. How many tables are needed so everyone can sit?|5|4|6', '520 ÷ 4 =|130|113|105'],
+  g4_prime: ['Which number is prime?|31|33|35', 'Which number is composite?|27|23|29', 'How many factors does a prime number have?|exactly 2|exactly 1|more than 2', 'Which is the only even prime number?|2|4|8', 'Is 49 prime?|No, 49 = 7 × 7|Yes, it is odd|Yes, it ends in 9', 'The prime numbers between 10 and 20 are…|11, 13, 17, 19|11, 13, 15, 17, 19|12, 14, 16, 18', '1 is…|neither prime nor composite|prime|composite', 'Which pair are both prime?|5 and 13|9 and 13|5 and 15', 'The factors of 13 are…|1 and 13|1, 3 and 13|1, 13 and 26', 'Which number has more than two factors?|12|11|7'],
+  cam5_div48: ['Is 1 324 divisible by 4?|yes|no|only by 2', 'Which number is divisible by 4?|7 016|7 014|7 018', 'Which is a multiple of both 4 and 8?|48|36|20', 'Is 340 divisible by 8?|no|yes|only by 10', 'The common factors of 12 and 18 are…|1, 2, 3 and 6|1 and 6 only|2, 4 and 6', 'Which number is divisible by 8?|152|154|156', '24 is a multiple of…|4 and 8|5 and 8|7 and 4', 'Which test tells you a number is divisible by 4?|the last two digits make a multiple of 4|the last digit is 4|the digits add up to 4', '96 cupcakes go into boxes of 8. How many boxes are filled?|12|11|13', 'Which number is NOT a factor of 40?|6|8|5'],
+  cam5_sqtri: ['8² =|64|16|82', 'Which number is both square and triangular?|36|25|10', 'The 6th square number is…|36|30|12', 'The next triangular number after 21 is…|28|27|26', 'How many dots are in a 7 by 7 square?|49|14|56', 'Which number is NOT a square number?|50|49|64', 'The gaps between square numbers 1, 4, 9, 16 are…|3, 5, 7|3, 4, 5|2, 3, 4', '3² + 4² =|25|14|49', 'The 4th triangular number is…|10|16|8', 'Which is a square number?|100|10|50'],
+  cam5_seq: ['The 8th term of 2, 7, 12, 17, … is…|37|40|42', 'In 50, 46, 42, 38, … the rule is…|subtract 4|add 4|subtract 8', 'Squares made of matchsticks: 4, 7, 10, 13, … How many matchsticks for 6 squares?|19|16|24', '▲ + ▲ + ● = 20 and ▲ = 6. ● =|8|14|2', 'The 20th term of 5, 10, 15, … is…|100|95|105', 'Which sequence has the rule "add 6"?|3, 9, 15, 21|6, 12, 24, 48|1, 6, 11, 16', 'A sequence starts at 100 and subtracts 7. The 4th term is…|79|72|86', '★ − 4 = 9. ★ =|13|5|36', 'In 1, 4, 7, 10, … which term is 31?|11th|10th|31st', '● × 3 = 27 and ● + ◆ = 15. ◆ =|6|9|12'],
+  g4_fracdec: ['3/5 as a decimal is…|0,6|0,35|0,3', '0,4 as a fraction is…|4/10|1/4|4/100', '9/100 as a decimal is…|0,09|0,9|9,0', 'Which is equal to 0,5?|1/2|1/5|5/100', 'Which is bigger?|0,7|0,07|both are equal', '1/4 of R1 is…|R0,25|R0,14|R0,40', '13/100 as a decimal is…|0,13|1,3|0,013', '4/5 as a decimal is…|0,8|0,45|0,4', 'Order from smallest: 0,3, 1/4, 0,5|1/4, 0,3, 0,5|0,3, 1/4, 0,5|0,5, 0,3, 1/4', '6/20 as a decimal is…|0,3|0,6|0,2']
+});
+Object.assign(QX, {
+  'A town has 382 640 people. Rounded to the nearest 10 000, that is…': ['Look at the thousands digit to decide: is it 5 or more?', 'The thousands digit is 2, which is less than 5, so we round down to 380 000.'],
+  'Which digit is in the ten thousands place in 593 128?': ['Name the places from the right: ones, tens, hundreds, thousands, ten thousands.', '593 128: 5 is hundred thousands, 9 is ten thousands.'],
+  'A number rounded to the nearest 1 000 is 40 000. Which could it be?': ['Numbers from 39 500 up to 40 499 round to 40 000.', '39 600 is between 39 500 and 40 499, so it rounds to 40 000.'],
+  'Round 715 499 to the nearest 100 000.': ['Look at the ten thousands digit.', 'The ten thousands digit is 1, less than 5, so we round down to 700 000.'],
+  'The temperature is −2 °C and falls by 5 degrees. It is now…': ['Falling means moving left on the number line.', 'From −2, five steps left: −3, −4, −5, −6, −7.'],
+  'A lift is on floor −2. It goes up 5 floors. Which floor is it on now?': ['Going up means moving right on the number line.', 'From −2: −1, 0, 1, 2, 3. Five floors up is floor 3.'],
+  'How many degrees warmer is 6 °C than −4 °C?': ['Count from −4 up to 0, then from 0 up to 6.', '4 degrees to reach 0, then 6 more: 4 + 6 = 10 degrees.'],
+  '3 − 8 =': ['Start at 3 and move 8 steps left. You will pass zero.', '3 steps take you to 0, then 5 more steps take you to −5.'],
+  '20 − 4 × 3 =': ['Multiplication comes before subtraction.', '4 × 3 = 12 first, then 20 − 12 = 8.'],
+  '(20 − 4) × 3 =': ['Brackets are always worked out first.', '20 − 4 = 16 first, then 16 × 3 = 48.'],
+  '5 + 5 × 5 − 5 =': ['Do the multiplication first, then add and subtract from left to right.', '5 × 5 = 25, then 5 + 25 = 30, then 30 − 5 = 25.'],
+  'Pens cost R4 each. Tom buys 3 pens and a R10 file. Which calculation finds the total?': ['First find the cost of the pens, then add the file.', '3 pens cost 3 × 4 = R12. Adding the file: 12 + 10 = R22, which is 3 × 4 + 10.'],
+  '36 ÷ 6 × 2 =': ['Division and multiplication have equal rank: work from left to right.', '36 ÷ 6 = 6, then 6 × 2 = 12.'],
+  'A box holds 24 eggs. How many eggs are in 15 boxes?': ['Split 15 into 10 and 5.', '24 × 10 = 240 and 24 × 5 = 120. 240 + 120 = 360.'],
+  'Estimate 48 × 21 by rounding.': ['Round each number to the nearest ten.', '48 is about 50 and 21 is about 20. 50 × 20 = 1 000.'],
+  'In 27 × 13, the second row of long multiplication is 27 × 10 =': ['The 1 in 13 is worth one ten.', 'We multiply by 10, so the answer ends in 0: 270.'],
+  '7 children share 161 sweets equally. Each gets…': ['Share the tens first: 16 tens ÷ 7.', '16 tens ÷ 7 = 2 tens, 2 tens left. 2 tens and 1 one make 21. 21 ÷ 7 = 3. Each gets 23.'],
+  '250 ÷ 4 =': ['Divide, then check what is left over.', '4 × 62 = 248, so there are 2 left over: 62 remainder 2.'],
+  '28 children need tables of 6. How many tables are needed so everyone can sit?': ['28 ÷ 6 gives a remainder. What happens to the children left over?', '28 ÷ 6 = 4 remainder 4. The 4 children left over need a 5th table.'],
+  '100 ÷ 8 =': ['How many 8s fit into 100? Use 8 × 12.', '8 × 12 = 96, and 100 − 96 = 4, so the answer is 12 remainder 4.'],
+  'Is 49 prime?': ['Try dividing by 7.', '49 = 7 × 7, so it has the factors 1, 7 and 49: more than two, so it is composite.'],
+  '1 is…': ['A prime has exactly two factors. How many does 1 have?', '1 has only one factor (itself), so it is neither prime nor composite.'],
+  'The prime numbers between 10 and 20 are…': ['Check each odd number: does 3 or 5 divide it?', '15 = 3 × 5, so it is not prime. 11, 13, 17 and 19 are prime.'],
+  'Is 1 324 divisible by 4?': ['Look only at the last two digits.', 'The last two digits are 24, and 24 ÷ 4 = 6, so 1 324 divides by 4.'],
+  'Is 340 divisible by 8?': ['Halve it three times. Do you always get whole numbers?', '340 → 170 → 85 → 42.5. The third halving is not whole, so 340 does not divide by 8.'],
+  'Which test tells you a number is divisible by 4?': ['Think about why the hundreds do not matter.', 'Every hundred divides by 4, so only the last two digits need checking.'],
+  'Which number is both square and triangular?': ['List squares (1, 4, 9, 16, 25, 36) and triangular numbers (1, 3, 6, 10, 15, 21, 28, 36).', '36 is 6 × 6 and also the 8th triangular number.'],
+  'The gaps between square numbers 1, 4, 9, 16 are…': ['Subtract each square from the next one.', '4 − 1 = 3, 9 − 4 = 5, 16 − 9 = 7: the gaps grow by 2.'],
+  'The 8th term of 2, 7, 12, 17, … is…': ['How many steps of 5 are there from the 1st term to the 8th?', '7 steps of 5 = 35, and 2 + 35 = 37.'],
+  'Squares made of matchsticks: 4, 7, 10, 13, … How many matchsticks for 6 squares?': ['Each new square adds 3 matchsticks.', 'The 6th term has 5 steps: 4 + 5 × 3 = 19.'],
+  'In 1, 4, 7, 10, … which term is 31?': ['How many steps of 3 does it take to get from 1 to 31?', '31 − 1 = 30, and 30 ÷ 3 = 10 steps. 10 steps after the 1st term is the 11th term.'],
+  '● × 3 = 27 and ● + ◆ = 15. ◆ =': ['Find ● first.', '● = 27 ÷ 3 = 9, then ◆ = 15 − 9 = 6.'],
+  '3/5 as a decimal is…': ['Make the denominator 10.', '3/5 = 6/10 (multiply top and bottom by 2), which is 0,6.'],
+  '9/100 as a decimal is…': ['Hundredths need two decimal places.', '9 hundredths is 0,09: 0 tenths and 9 hundredths.'],
+  'Order from smallest: 0,3, 1/4, 0,5': ['Change 1/4 into a decimal first.', '1/4 = 0,25, so the order is 0,25 (1/4), 0,3, 0,5.'],
+  '6/20 as a decimal is…': ['Make the denominator 100 (or simplify first).', '6/20 = 30/100 = 0,3.']
+});
+cxAddPages(); cxAddBanks();
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();

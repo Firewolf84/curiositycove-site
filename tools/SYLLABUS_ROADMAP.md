@@ -256,3 +256,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v212-v215 (18 Dec): CAPS FET term order for Maths, Economics, Physical Sciences and Life Sciences; Economics Grades 11-12 (24 lessons) and Grade 10 gaps (5); FET Maths gaps (8); Physical Sciences Grade 10-11 gaps (8); Life Sciences Grade 11 animal biodiversity; Senior Phase Technology and EMS term order; tighter keys for v208_g7_represent and v209_g9_prob
 - v216 (18 Dec): CAPS FET Geography and History term order (setTerms geo/hist 9-11); no lesson changes
 - v217 (18 Dec): WA() appends, so v213's tightened keys duplicated the old ones on v208_g7_represent and v209_g9_prob; keep the newest only
+- 2026-12-18 v218: engine for per-lesson openings, why-it-works pages and quiz hints/explanations; Cambridge Stage 5 Maths lessons 1-10 fleshed out (10 pages, 100 questions, 36 hints).
