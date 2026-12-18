@@ -254,3 +254,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v202 (16 Dec): theme of the week opens a page (THEME_MORE, XVIEWS.theme, p.themes)
 - v211 (18 Dec): CAPS terms pinned for Grades 1-3 Life Skills, Grades 5-6 (maths/ns/ss/life), Grades 7-9 (maths/ns/ss); 88 new lessons for missing ATP/CAPS topics; plate tectonics moved to Grade 7
 - v212-v215 (18 Dec): CAPS FET term order for Maths, Economics, Physical Sciences and Life Sciences; Economics Grades 11-12 (24 lessons) and Grade 10 gaps (5); FET Maths gaps (8); Physical Sciences Grade 10-11 gaps (8); Life Sciences Grade 11 animal biodiversity; Senior Phase Technology and EMS term order; tighter keys for v208_g7_represent and v209_g9_prob
+- v216 (18 Dec): CAPS FET Geography and History term order (setTerms geo/hist 9-11); no lesson changes
