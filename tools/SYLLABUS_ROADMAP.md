@@ -257,3 +257,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v216 (18 Dec): CAPS FET Geography and History term order (setTerms geo/hist 9-11); no lesson changes
 - v217 (18 Dec): WA() appends, so v213's tightened keys duplicated the old ones on v208_g7_represent and v209_g9_prob; keep the newest only
 - 2026-12-18 v218: engine for per-lesson openings, why-it-works pages and quiz hints/explanations; Cambridge Stage 5 Maths lessons 1-10 fleshed out (10 pages, 100 questions, 36 hints).
+- 2026-12-18 v219: Cambridge Stage 5 Maths lessons 11-20 fleshed out (10 pages, 100 questions, 46 hints); decimal points for non-CAPS learners; duration and decimal-multiplying question fixes.
