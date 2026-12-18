@@ -258,3 +258,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - v217 (18 Dec): WA() appends, so v213's tightened keys duplicated the old ones on v208_g7_represent and v209_g9_prob; keep the newest only
 - 2026-12-18 v218: engine for per-lesson openings, why-it-works pages and quiz hints/explanations; Cambridge Stage 5 Maths lessons 1-10 fleshed out (10 pages, 100 questions, 36 hints).
 - 2026-12-18 v219: Cambridge Stage 5 Maths lessons 11-20 fleshed out (10 pages, 100 questions, 46 hints); decimal points for non-CAPS learners; duration and decimal-multiplying question fixes.
+- 2026-12-18 v220: Cambridge Stage 5 Maths lessons 21-38 fleshed out (18 pages, 180 questions, 68 hints); s6_m_geom written question fixed; tally glyph removed; cam5_median and cam5_likely text fixes.
