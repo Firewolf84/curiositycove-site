@@ -262,3 +262,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 - 2026-12-18 v221-v222: Cambridge Stage 5 English 23 lessons fleshed out (23 pages, 230 questions, 64 hints); duplicate written questions removed app-wide; qbFix/wqFix helpers; apostrophe, speech and pronoun fixes.
 - 2026-12-18 v223: Cambridge Stage 5 English remaining 11 lessons fleshed out (11 pages, 110 questions, 34 hints); Stage 5 English complete.
 - 2026-12-18 v224-v225: Cambridge Stage 5 Science (18) and GP (19) fleshed out (37 pages, 370 questions, 113 hints); seasons lesson now teaches moons/satellites.
+- 2026-12-18 v226: Art Studio Goal pages fixed app-wide (real materials from each lesson's What you need step; Stage 5 art lessons have their own openings, goals and warm-ups; Grade 7 Creative Arts materials match the art form).
