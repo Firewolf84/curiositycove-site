@@ -281,3 +281,4 @@ v241 Stage 9 Life/SS/Coding/Spanish/Typing overhaul (CX, CXPAGES, QB, QX)
 v242 index 8 (CAPS Gr 9 shared) Maths/Life/SS/Coding/Spanish/Typing overhaul
 v243 index 9 (CAPS Gr 10 shared) Maths/English/Life/IT/Spanish/Typing overhaul
 v244 index 10 (CAPS Gr 11 shared) Maths/English/Life/IT/Spanish/Typing overhaul
+v245 index 11 (CAPS Gr 12 shared) Maths/English/Life/IT/Spanish/Typing overhaul
