@@ -275,3 +275,4 @@ v235: Cambridge Stage 7 Life (11), SS (9), Coding (8), Spanish (10), Typing (10)
 v236: Cambridge Stage 8 Maths (27): openings, why pages, 216 bank questions, 49 hints
 v237: Cambridge Stage 8 English (17) and Science (22): openings, why pages, 311 bank questions, 40 hints; pages for untaught terms
 v238: Cambridge Stage 8 Life (10), SS (8), Creative Arts (5), Coding (8), Spanish (10), Typing (10): openings, why pages, 320 bank questions, hints
+v239: Cambridge Stage 9 Maths (35): openings, why pages, 244 bank questions, 41 hints; rand on % generator; decimal commas on circle/cylinder pages
