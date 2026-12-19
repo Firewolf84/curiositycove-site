@@ -270,3 +270,4 @@ v230: Cambridge Stage 6 English: CX openings, why pages, 160 bank questions, hin
 v231: Cambridge Stage 6 Science (15) and GP (8): CX openings, why pages, 184 bank questions, hints
 v232: Cambridge Stage 6 Life (11), SS (7), Coding (11), Spanish (10), Typing (10): openings, why pages, 216 bank questions, hints, fixes
 v233: Cambridge Stage 7 Maths (21): openings, why pages, 168 bank questions, 43 hints; median/mode/range page
+v234: Cambridge Stage 7 English (13) and Science (16): openings, why pages, 232 bank questions, 44 hints; pages for untaught terms
