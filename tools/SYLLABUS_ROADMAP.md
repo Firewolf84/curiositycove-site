@@ -272,3 +272,4 @@ v232: Cambridge Stage 6 Life (11), SS (7), Coding (11), Spanish (10), Typing (10
 v233: Cambridge Stage 7 Maths (21): openings, why pages, 168 bank questions, 43 hints; median/mode/range page
 v234: Cambridge Stage 7 English (13) and Science (16): openings, why pages, 232 bank questions, 44 hints; pages for untaught terms
 v235: Cambridge Stage 7 Life (11), SS (9), Coding (8), Spanish (10), Typing (10): openings, why pages, 296 bank questions, hints; braai question fixed
+v236: Cambridge Stage 8 Maths (27): openings, why pages, 216 bank questions, 49 hints
