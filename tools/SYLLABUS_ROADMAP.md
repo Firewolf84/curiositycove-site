@@ -268,3 +268,4 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 v229: Cambridge Stage 6 Maths: CX openings, why-it-works pages, 176 bank questions, hints (22 lessons)
 v230: Cambridge Stage 6 English: CX openings, why pages, 160 bank questions, hints; personification page, adverb and idiom fixes (20 lessons)
 v231: Cambridge Stage 6 Science (15) and GP (8): CX openings, why pages, 184 bank questions, hints
+v232: Cambridge Stage 6 Life (11), SS (7), Coding (11), Spanish (10), Typing (10): openings, why pages, 216 bank questions, hints, fixes
