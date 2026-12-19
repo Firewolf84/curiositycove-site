@@ -285,3 +285,4 @@ v245 index 11 (CAPS Gr 12 shared) Maths/English/Life/IT/Spanish/Typing overhaul
 v246 Stage 5 maths: 22 new lessons (38 → 60)
 v247 Stage 5 science: 14 new lessons (18 → 32)
 v248 Stage 6 maths: 17 new lessons (29 → 46)
+v249 Stage 6 science: 12 new lessons (15 → 27)
