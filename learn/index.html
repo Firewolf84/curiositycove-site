@@ -6609,6 +6609,7 @@ SC('c7x_analyse', 5, 'Thinking and working scientifically', 'Analysing data: gra
   ['Why best-fit lines beat dot-to-dot', 'Every measurement has small **errors**. Joining dots exaggerates those errors with zig-zags. A best-fit line uses **all** the points together to show the real trend, and helps you predict values you didn\'t measure.', 'A line of best fit helps you…|see the trend and make predictions|hide all results|change the data']],
   ['A graph that rises then levels off shows…|the increase stops after a point|a constant increase|a decrease', 'Repeating measurements makes results more…|reliable|anomalous|biased', 'Anomalous results should be…|checked or repeated|always kept in the average|ignored without thinking', 'To compare two numerical variables, use a…|line graph or scatter graph|pie chart|bar chart of categories', '"As force increases, stretch increases" describes a…|positive trend|negative trend|no trend', 'Reading a value between measured points is…|interpolation|extrapolation|anomaly', 'The variable you change goes on the…|horizontal (x) axis|vertical (y) axis|title', 'A trend statement should include…|both variables and the direction of change|only one variable|your opinion'],
   'Use a clear plastic ruler to position a best-fit line with roughly equal numbers of points above and below it.', 'Joining the points dot-to-dot instead of drawing a smooth best-fit line.');
+/* no new lessons */
 /* ===== Grade 6 (index 5) ===== */
 LC('p3_g6_pattern', 'maths', 5, 'Patterns', 'Numeric and geometric patterns', '🔢', [
   ['Finding the rule', 'A **number pattern** follows a rule. In 4, 7, 10, 13 … each term is **3 more** than the one before, so the rule is "add 3".', 'What is the next term in 5, 9, 13, 17, …?|21|20|22', ['Find the next two terms: 2, 6, 18, 54, …', ['Each term is multiplied by 3.', '54 × 3 = 162, 162 × 3 = 486.'], '162; 486']],
@@ -29914,6 +29915,46 @@ Object.assign(QX, {
   'Reading a value between measured points is…': ['Inter = between.', 'Interpolation.'],
   'Anomalous results should be…': ['They may be errors.', 'Checked or repeated.']
 });
+/* v252: fixes from the full test run of every subject and grade */
+/* broken question bank items */
+qbFix('f12_m_geom', 'In △ABC ||| △DEF, angle A equals angle…|D|E|F', 'If △ABC is similar to △DEF, angle A equals angle…|D|E|F');
+qbFix('v79_draw_g4', 'Value is…|lightness or darkness', 'In art, value is…|how light or dark a colour is|how big the paper is|the price of the drawing');
+qbFix('v79_draw_g4', 'The highlight is…|the brightest part', 'On a shaded fruit, the highlight is…|the brightest part, where the light hits|the darkest part of the shadow|the outline of the fruit');
+/* Cambridge-only lessons use dollars, not rand */
+const qbFixAll = (id, from, to) => { qbFix(id, from, to); const b = QB[id]; if (Array.isArray(b)) { const i = b.indexOf(from); if (i >= 0) b[i] = to; } };
+qbFixAll('cam5_bigplace', 'A car costs R249 999. Rounded to the nearest 1 000, it costs about…|R250 000|R249 000|R240 000', 'A car costs $249 999. Rounded to the nearest 1 000, it costs about…|$250 000|$249 000|$240 000');
+cxFixText('cam9_eqfrac', 'R120', '$120'); cxFixText('cam9_eqfrac', 'R20', '$20');
+(TEACH.cam9_eqfrac && TEACH.cam9_eqfrac.pages || []).forEach(p => { if (p && p.ex) p.ex = JSON.parse(JSON.stringify(p.ex).replace(/R(\d)/g, '$$$1')); });
+/* CAPS lessons show decimal commas (Cambridge shows points: camDec swaps them on screen) */
+{ const dc = v => typeof v === 'string' ? v.replace(/(\d)\.(\d)/g, '$1,$2') : Array.isArray(v) ? v.map(dc) : (v && typeof v === 'object') ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, dc(x)])) : v;
+  ['v204_g6_length', 'v204_g6_masscap'].forEach(id => { const m = MORE.find(x => x[0] === id); if (m && Array.isArray(m[7])) m[7].forEach((s, i) => { if (typeof s !== 'string') return; const n = dc(s); if (n === s) return; m[7][i] = n; const oq = s.split('|')[0], nq = n.split('|')[0]; if (oq !== nq && QX[oq] && !QX[nq]) QX[nq] = dc(QX[oq]); });
+    if (WQ[id]) WQ[id] = WQ[id].map(w => ({ ...w, q: dc(w.q), model: dc(w.model) })); });
+  ['v204_g6_length', 'v204_g6_masscap', 'm7_circle', 'm8_cyl'].forEach(cxCommaDec);
+  fixGen('m7_circle', (g, a) => { const q = g(...a); if (q) { if (typeof q.prompt === 'string') q.prompt = q.prompt.replace(/3\.14/g, '3,14'); if (typeof q.vis === 'string') q.vis = q.vis.replace(/3\.14/g, '3,14'); } return q; }); }
+/* Counting principle: more kinds of question than books on a shelf */
+fixGen('m11_count', (g, a) => { if (Math.random() < 0.35) return g(...a);
+  const t = rint(0, 4), W3 = (f, ws) => [...new Set(ws.filter(x => x !== f && x > 0 && Number.isInteger(x)))].slice(0, 3), num = o => o.map(x => ({ ...x, cls: 'num' }));
+  if (t === 0) { const s = rint(3, 7), p = rint(2, 5), f = s * p; return MQ(`You have ${s} shirts and ${p} pairs of trousers. How many different outfits can you make?`, `${s} shirts and ${p} pairs of trousers. How many different outfits?`, '<div class="big">👕👖</div>', num(tOpts(f, W3(f, [s + p, f + s, f * 2, f - 1]))), f); }
+  if (t === 1) { const x = rint(2, 4), y = rint(3, 5), z = rint(2, 4), f = x * y * z; return MQ(`A menu has ${x} starters, ${y} main meals and ${z} desserts. How many different three-course meals are possible?`, `${x} starters, ${y} mains and ${z} desserts. How many three-course meals?`, '<div class="big">🍽️</div>', num(tOpts(f, W3(f, [x + y + z, x * y + z, f / x, f + x]))), f); }
+  if (t === 2) { const k = rint(2, 4), f = 10 ** k; return MQ(`A code has ${k} digits, and each digit can be 0 to 9 (digits may repeat). How many different codes are possible?`, `A ${k}-digit code, digits 0 to 9, repeats allowed. How many codes?`, '<div class="big">🔐</div>', num(tOpts(f, W3(f, [10 * k, 9 ** k, [0, 0, 90, 720, 5040][k], f / 10]))), f); }
+  if (t === 3) { const n = rint(5, 9), f = n * (n - 1) * (n - 2); return MQ(`${n} runners are in a race. In how many ways can the gold, silver and bronze medals be given out?`, `${n} runners, gold, silver and bronze. How many ways?`, '<div class="big">🥇🥈🥉</div>', num(tOpts(f, W3(f, [n ** 3, f / 6, 3 * n, n * (n - 1)]))), f); }
+  const w = pick([['MATHS', 120], ['CODE', 24], ['TIGER', 120], ['PLANET', 720], ['FISH', 24]]), L = w[0].length, f = w[1];
+  return MQ(`How many different ways can the letters of the word ${w[0]} be arranged? (All ${L} letters are different.)`, `How many ways can the letters of ${w[0].split('').join(' ')} be arranged?`, `<div class="word">${w[0]}</div>`, num(tOpts(f, W3(f, [L * L, L * (L - 1), f / L, 2 ** L]))), f); });
+/* True-or-false versions of bank questions:
+   - a "Which is taller?" style question needs the other choices to make sense, so it stays multiple choice;
+   - a question (not a statement) is asked as "Is this the right answer?" with Yes / No;
+   - the answer being judged is read aloud too, not only the question. */
+{ const CMPW = /\b(most|least|best|worst|biggest|smallest|largest|longest|shortest|tallest|heaviest|lightest|greatest|highest|lowest|fastest|slowest|closest|nearest|furthest|farthest|oldest|youngest|hottest|coldest|warmest|coolest|more|less|fewer|bigger|smaller|larger|taller|longer|shorter|heavier|lighter|greater|higher|lower|faster|slower|warmer|colder|hotter|cooler|better|worse|odd one out|not|first|last|earliest|latest|strongest|weakest|brightest|darkest|loudest|quietest|deepest|widest|thickest|thinnest|cheapest|same|equal|different|differs)\b/i;
+  const tfParts = q => { const b = String(q.form).slice(3), k = b.lastIndexOf('|'); return [b.slice(0, k), b.slice(k + 1)]; };
+  const needsChoices = t => /\?\s*$/.test(t) && /^(which|who|what|where)\b/i.test(t) && CMPW.test(t) && !/:|\bor\b/i.test(t);
+  const tidy = q => { if (!q || !/^tf:/.test(q.form || '')) return q; const [t, c] = tfParts(q);
+    if (/\?\s*$/.test(t)) { q.prompt = 'Is this the right answer?'; q.options = [{ html: '✅ Yes', val: 'true' }, { html: '❌ No', val: 'false' }]; }
+    if (typeof q.say === 'string' && /[a-z0-9]/i.test(c) && q.say.indexOf(c) < 0) q.say = q.say.replace(/\s+$/, '') + ' ' + c + '.';
+    return q; };
+  Object.keys(G).forEach(id => { const g0 = G[id]; if (typeof g0 !== 'function') return;
+    G[id] = function () { let q = g0.apply(this, arguments);
+      for (let k = 0; k < 10 && q && /^tf:/.test(q.form || '') && needsChoices(tfParts(q)[0]); k++) q = g0.apply(this, arguments);
+      return tidy(q); }; }); }
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
