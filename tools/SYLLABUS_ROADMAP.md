@@ -279,3 +279,4 @@ v239: Cambridge Stage 9 Maths (35): openings, why pages, 244 bank questions, 41 
 v240: Cambridge Stage 9 English (17) and Science (21): openings, why pages, 263 bank questions, 37 hints
 v241 Stage 9 Life/SS/Coding/Spanish/Typing overhaul (CX, CXPAGES, QB, QX)
 v242 index 8 (CAPS Gr 9 shared) Maths/Life/SS/Coding/Spanish/Typing overhaul
+v243 index 9 (CAPS Gr 10 shared) Maths/English/Life/IT/Spanish/Typing overhaul
