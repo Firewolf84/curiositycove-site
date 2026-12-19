@@ -278,3 +278,4 @@ v238: Cambridge Stage 8 Life (10), SS (8), Creative Arts (5), Coding (8), Spanis
 v239: Cambridge Stage 9 Maths (35): openings, why pages, 244 bank questions, 41 hints; rand on % generator; decimal commas on circle/cylinder pages
 v240: Cambridge Stage 9 English (17) and Science (21): openings, why pages, 263 bank questions, 37 hints
 v241 Stage 9 Life/SS/Coding/Spanish/Typing overhaul (CX, CXPAGES, QB, QX)
+v242 index 8 (CAPS Gr 9 shared) Maths/Life/SS/Coding/Spanish/Typing overhaul
