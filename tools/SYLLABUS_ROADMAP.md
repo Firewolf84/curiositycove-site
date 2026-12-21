@@ -293,3 +293,4 @@ v253: Today page (Moon, ISS live + NASA Spot the Station, APOD, word, fact, birt
 v254: Today page read-aloud tidy-up for names with initials
 v255: Cambridge Stage 8 maths 30 → 50 lessons (cam8x_*)
 v256: Cambridge Stage 8 science 22 → 33 lessons (c8x_*)
+v257: L2Y year-by-year topics for fre/por/man grade indexes 5–8 (96 topics)
