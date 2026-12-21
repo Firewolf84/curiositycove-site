@@ -291,3 +291,4 @@ v251 Stage 7 science: 11 new lessons (16 → 27)
 v252: full test run of all subjects and grades; question fixes, CAPS decimal commas, clearer true/false questions
 v253: Today page (Moon, ISS live + NASA Spot the Station, APOD, word, fact, birthdays, number, riddle, place, mission, special days, streak)
 v254: Today page read-aloud tidy-up for names with initials
+v255: Cambridge Stage 8 maths 30 → 50 lessons (cam8x_*)
