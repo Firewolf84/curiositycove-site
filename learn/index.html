@@ -30908,10 +30908,12 @@ const tdStar = (p, n, msg) => { p.stars = (p.stars || 0) + n; ding(); if (msg) s
 const tdSayBtn = k => `<button class="tdmini" data-act="td-say" data-k="${k}" aria-label="Read aloud">🔊</button>`;
 const tdSubj = s => { const x = TD_SUBJ[s] || ['✨', 'Fun']; return `<span class="tdtag">${x[0]} ${x[1]}</span>`; };
 /* what Miss Emma reads aloud; tdAllLines lists every fixed line so the recorded voice can be made for them */
-const TDS = { word: w => `Today's word is ${w[0]}. It is ${/^[aeiou]/.test(w[1]) ? 'an' : 'a'} ${w[1]}. It means ${w[2]}. For example: ${w[3]}`, fact: f => `Did you know? ${f[1]}`,
+const tdSpk = t => String(t).replace(/\bDr\. /g, 'Doctor ').replace(/\bJr\./g, 'Junior').replace(/\bD\.C\./g, 'D C').replace(/\b([A-Z])\. (?=[A-Z])/g, '$1 ');
+const TDS0 = { word: w => `Today's word is ${w[0]}. It is ${/^[aeiou]/.test(w[1]) ? 'an' : 'a'} ${w[1]}. It means ${w[2]}. For example: ${w[3]}`, fact: f => `Did you know? ${f[1]}`,
   born: b => { const [mm, dd] = b[0].split('-'); return `${b[2]}, born on ${+dd} ${TD_MONTHS[+mm - 1]} ${b[1]}, ${b[4]}`; }, moon: (m, south) => `Tonight's Moon: ${m.name}. ${tdMoonWhy(m, south)}`,
   riddle: r => `Riddle of the day: ${r[0]}`, ans: r => `The answer is: ${r[1]}`, place: x => `Place of the day: ${x[0]}. ${x[1].startsWith('none') ? 'It has no capital city.' : 'The capital is ' + x[1] + '.'} ${x[3]}`,
   mission: (t, m) => `${t[2]}: ${m}`, day: x => `Today is ${x[1]}. ${x[2]}`, wrong: w => `Not quite. ${w[0]} means ${w[2]}.` };
+const TDS = Object.fromEntries(Object.entries(TDS0).map(([k, f]) => [k, (...a) => tdSpk(f(...a))]));
 const TD_FIXED = ['Correct! You earned a star.', 'Well done! You earned a star.', 'Amazing! You spotted the International Space Station. You earned two stars.'];
 const tdAllLines = () => { const out = [...TD_FIXED];
   Object.values(TD.words).forEach(L => L.forEach(w => out.push(TDS.word(w), TDS.wrong(w)))); TD.facts.forEach(f => out.push(TDS.fact(f))); TD.born.forEach(b => out.push(TDS.born(b)));
