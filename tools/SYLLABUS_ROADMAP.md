@@ -289,3 +289,4 @@ v249 Stage 6 science: 12 new lessons (15 → 27)
 v250 Stage 7 maths: 19 new lessons (21 → 40)
 v251 Stage 7 science: 11 new lessons (16 → 27)
 v252: full test run of all subjects and grades; question fixes, CAPS decimal commas, clearer true/false questions
+v253: Today page (Moon, ISS live + NASA Spot the Station, APOD, word, fact, birthdays, number, riddle, place, mission, special days, streak)
