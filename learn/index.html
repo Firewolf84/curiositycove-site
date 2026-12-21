@@ -6610,6 +6610,7 @@ SC('c7x_analyse', 5, 'Thinking and working scientifically', 'Analysing data: gra
   ['A graph that rises then levels off shows…|the increase stops after a point|a constant increase|a decrease', 'Repeating measurements makes results more…|reliable|anomalous|biased', 'Anomalous results should be…|checked or repeated|always kept in the average|ignored without thinking', 'To compare two numerical variables, use a…|line graph or scatter graph|pie chart|bar chart of categories', '"As force increases, stretch increases" describes a…|positive trend|negative trend|no trend', 'Reading a value between measured points is…|interpolation|extrapolation|anomaly', 'The variable you change goes on the…|horizontal (x) axis|vertical (y) axis|title', 'A trend statement should include…|both variables and the direction of change|only one variable|your opinion'],
   'Use a clear plastic ruler to position a best-fit line with roughly equal numbers of points above and below it.', 'Joining the points dot-to-dot instead of drawing a smooth best-fit line.');
 /* no new lessons */
+/* no new lessons */
 /* ===== Grade 6 (index 5) ===== */
 LC('p3_g6_pattern', 'maths', 5, 'Patterns', 'Numeric and geometric patterns', '🔢', [
   ['Finding the rule', 'A **number pattern** follows a rule. In 4, 7, 10, 13 … each term is **3 more** than the one before, so the rule is "add 3".', 'What is the next term in 5, 9, 13, 17, …?|21|20|22', ['Find the next two terms: 2, 6, 18, 54, …', ['Each term is multiplied by 3.', '54 × 3 = 162, 162 × 3 = 486.'], '162; 486']],
@@ -29955,6 +29956,1036 @@ fixGen('m11_count', (g, a) => { if (Math.random() < 0.35) return g(...a);
     G[id] = function () { let q = g0.apply(this, arguments);
       for (let k = 0; k < 10 && q && /^tf:/.test(q.form || '') && needsChoices(tfParts(q)[0]); k++) q = g0.apply(this, arguments);
       return tidy(q); }; }); }
+/* v253: Today in the Cove: the daily content (words, facts, birthdays, riddles, places, missions, special days, sky tips) */
+const TD = {};
+/* word of the day: [word, word class, meaning, example sentence]; y = Grades 1–3, m = Grades 4–7, o = Grades 8–12 */
+TD.words = {
+y: [
+['curious', 'adjective', 'wanting to find out about things', 'The curious puppy sniffed every corner of the garden.'],
+['enormous', 'adjective', 'very, very big', 'An elephant is an enormous animal.'],
+['tiny', 'adjective', 'very small', 'The ant carried a tiny crumb back to its nest.'],
+['brave', 'adjective', 'ready to do something even when you feel scared', 'Sipho was brave when he jumped into the pool for the first time.'],
+['gentle', 'adjective', 'soft and careful, not rough', 'Be gentle when you hold the baby chick.'],
+['sparkle', 'verb', 'to shine with little flashes of light', 'The stars sparkle in the night sky.'],
+['wobble', 'verb', 'to move unsteadily from side to side', 'The jelly began to wobble on the plate.'],
+['delicious', 'adjective', 'tasting very good', 'Gogo makes delicious pumpkin fritters.'],
+['whisper', 'verb', 'to speak very quietly', 'Please whisper in the library.'],
+['scurry', 'verb', 'to move quickly with short steps', 'The mouse saw the cat and scurried under the bed.'],
+['fragile', 'adjective', 'easily broken', 'Carry the eggs carefully, because they are fragile.'],
+['gloomy', 'adjective', 'dark and sad-looking', 'It was a gloomy, rainy afternoon.'],
+['giggle', 'verb', 'to laugh in a light, silly way', 'The twins giggled at the funny dog.'],
+['shiver', 'verb', 'to shake because you are cold or scared', 'We shivered as we waited for the bus on the cold morning.'],
+['explore', 'verb', 'to go around a place to find out about it', 'Let\'s explore the rock pools at the beach.'],
+['nibble', 'verb', 'to take small bites', 'The rabbit nibbled a carrot.'],
+['cosy', 'adjective', 'warm and comfortable', 'I feel cosy under my blanket.'],
+['splendid', 'adjective', 'very good or beautiful', 'What a splendid sandcastle you built!'],
+['grumpy', 'adjective', 'in a bad mood', 'Dad is grumpy before he has his coffee.'],
+['soar', 'verb', 'to fly high in the air', 'The eagle soared above the mountains.'],
+['puddle', 'noun', 'a small pool of water on the ground', 'Thabo jumped right into the muddy puddle.'],
+['sticky', 'adjective', 'able to stick to things', 'My fingers were sticky after eating honey.'],
+['crunchy', 'adjective', 'making a loud sound when you bite it', 'Fresh apples are crunchy.'],
+['fluffy', 'adjective', 'soft and light, like cotton wool', 'The kitten has fluffy fur.'],
+['jolly', 'adjective', 'happy and cheerful', 'The jolly clown waved at everyone.'],
+['swift', 'adjective', 'very fast', 'The cheetah is a swift runner.'],
+['drowsy', 'adjective', 'sleepy', 'I feel drowsy after a long day at the beach.'],
+['helpful', 'adjective', 'ready to help others', 'Amy was helpful and packed away the toys.'],
+['peculiar', 'adjective', 'strange or unusual', 'The soup had a peculiar smell.'],
+['glisten', 'verb', 'to shine because something is wet', 'The grass glistened with morning dew.'],
+['tumble', 'verb', 'to fall over and roll', 'The ball tumbled down the hill.'],
+['marvellous', 'adjective', 'wonderful', 'We had a marvellous day at the zoo.'],
+['nervous', 'adjective', 'a little worried or scared', 'Lindiwe felt nervous before her concert.'],
+['proud', 'adjective', 'pleased about something you or someone else did', 'Mom was proud when I read the whole book.'],
+['squeak', 'verb', 'to make a short, high sound', 'The door squeaks when you open it.'],
+['hatch', 'verb', 'to break out of an egg', 'The baby turtles hatched on the beach.'],
+['gather', 'verb', 'to bring things together in one place', 'We gathered shells in a bucket.'],
+['dazzling', 'adjective', 'so bright that it is hard to look at', 'The sun was dazzling on the water.'],
+['rumble', 'verb', 'to make a deep, rolling sound', 'Thunder rumbled across the sky.'],
+['sprout', 'verb', 'to start to grow', 'The bean seeds sprouted after three days.'],
+['stomp', 'verb', 'to walk with heavy steps', 'The giant stomped through the forest.'],
+['timid', 'adjective', 'shy and easily frightened', 'The timid kitten hid behind the couch.'],
+['chilly', 'adjective', 'quite cold', 'Take a jersey, because it is chilly outside.'],
+['pounce', 'verb', 'to jump on something suddenly', 'The cat pounced on the ball of wool.'],
+['tidy', 'adjective', 'neat, with everything in its place', 'Keep your desk tidy.'],
+['howl', 'verb', 'to make a long, loud cry', 'We heard a jackal howl in the night.'],
+['slither', 'verb', 'to slide along the ground, like a snake', 'The snake slithered under a rock.'],
+['hollow', 'adjective', 'empty inside', 'An owl lives in the hollow tree.'],
+['creep', 'verb', 'to move slowly and quietly', 'We crept past the sleeping baby.'],
+['shimmer', 'verb', 'to shine with a soft, wavy light', 'The lake shimmered in the moonlight.'],
+['kind', 'adjective', 'caring and nice to others', 'It was kind of you to share your lunch.'],
+['starving', 'adjective', 'very, very hungry', 'After soccer practice I was starving!'],
+['pebble', 'noun', 'a small, smooth stone', 'I found a white pebble on the beach.'],
+['bounce', 'verb', 'to spring back up after hitting something', 'The ball bounced over the wall.'],
+['clever', 'adjective', 'quick to learn and understand', 'The clever crow used a stick to reach the food.'],
+['messy', 'adjective', 'untidy or dirty', 'Painting can be messy, so wear an apron.'],
+['wonder', 'verb', 'to think about something and want to know more', 'I wonder how birds know where to fly.'],
+['polite', 'adjective', 'having good manners', 'It is polite to say please and thank you.'],
+['rapid', 'adjective', 'very quick', 'The river was rapid after the rain.'],
+['lonely', 'adjective', 'sad because you are alone', 'The new girl looked lonely, so we asked her to play.'],
+['swoop', 'verb', 'to fly down quickly', 'The owl swooped down to catch a mouse.'],
+['flutter', 'verb', 'to move wings quickly and lightly', 'Butterflies flutter from flower to flower.'],
+['sturdy', 'adjective', 'strong and not easily broken', 'We built a sturdy fort out of boxes.'],
+['juicy', 'adjective', 'full of juice', 'This mango is so juicy!'],
+['dash', 'verb', 'to run somewhere very quickly', 'I dashed to the door when the bell rang.'],
+['gigantic', 'adjective', 'extremely big', 'A blue whale is gigantic.'],
+['hum', 'verb', 'to sing with your lips closed', 'Grandpa hums while he cooks.'],
+['cheerful', 'adjective', 'happy and smiling', 'The cheerful waiter greeted us at the door.'],
+['rescue', 'verb', 'to save someone or something from danger', 'The lifeguard rescued the swimmer.'],
+['cuddle', 'verb', 'to hold someone close in your arms', 'I like to cuddle my teddy bear.'],
+['swirl', 'verb', 'to move round and round in circles', 'The leaves swirled in the wind.'],
+['nest', 'noun', 'a home that a bird builds for its eggs', 'The weaver bird made a nest from grass.'],
+['dangle', 'verb', 'to hang down and swing', 'My legs dangle when I sit on the tall chair.'],
+['roar', 'verb', 'to make a very loud, deep sound', 'The lion roared across the veld.'],
+['freezing', 'adjective', 'extremely cold', 'The water in the pool was freezing!'],
+['glow', 'verb', 'to give out a steady light', 'The fireflies glowed in the dark.'],
+['scatter', 'verb', 'to throw or spread things in different directions', 'The chickens scattered when the dog barked.'],
+['crumble', 'verb', 'to break into tiny pieces', 'The biscuit crumbled in my hand.'],
+['waddle', 'verb', 'to walk with short steps, rocking from side to side', 'The penguins waddled down to the sea.'],
+['patient', 'adjective', 'able to wait calmly', 'Be patient, the cake will be ready soon.'],
+['thrilled', 'adjective', 'very excited and happy', 'Zara was thrilled with her new bike.'],
+['silent', 'adjective', 'with no sound at all', 'The classroom was silent while everyone read.'],
+['dusty', 'adjective', 'covered in dust', 'We found a dusty old box in the garage.'],
+['invent', 'verb', 'to make something new that nobody has made before', 'I want to invent a robot that makes beds.'],
+['trickle', 'verb', 'to flow slowly in a thin line', 'Rain trickled down the window.'],
+['bumpy', 'adjective', 'not smooth, with lots of bumps', 'The farm road was very bumpy.'],
+['share', 'verb', 'to let someone else have or use some of what you have', 'We share the crayons at our table.'],
+['snooze', 'verb', 'to have a short sleep', 'The cat snoozed in the sun.'],
+['vanish', 'verb', 'to disappear suddenly', 'The rabbit vanished down its hole.'],
+['sour', 'adjective', 'having a sharp taste, like a lemon', 'Lemons taste sour.'],
+['rough', 'adjective', 'not smooth', 'Tree bark feels rough.'],
+['neighbour', 'noun', 'a person who lives next to you', 'Our neighbour has a big, friendly dog.'],
+['brilliant', 'adjective', 'very bright, or very clever', 'What a brilliant idea!'],
+['sway', 'verb', 'to move slowly from side to side', 'The tall trees swayed in the wind.'],
+['build', 'verb', 'to make something by putting parts together', 'Let\'s build a tower with blocks.'],
+['wise', 'adjective', 'knowing a lot and making good choices', 'The wise old tortoise gave good advice.'],
+['adventure', 'noun', 'an exciting trip or experience', 'Camping in the mountains was a big adventure.'],
+['hungry', 'adjective', 'wanting to eat', 'The hungry baby birds opened their beaks wide.']],
+m: [
+['persevere', 'verb', 'to keep trying even when something is difficult', 'She persevered with her piano practice until she could play the whole song.'],
+['inquisitive', 'adjective', 'eager to ask questions and find things out', 'The inquisitive learner asked how rainbows form.'],
+['abundant', 'adjective', 'more than enough; plenty', 'After the rains, there was abundant grass for the cattle.'],
+['reluctant', 'adjective', 'not wanting to do something', 'Tom was reluctant to jump into the cold water.'],
+['magnificent', 'adjective', 'very beautiful and impressive', 'Table Mountain looks magnificent at sunset.'],
+['resilient', 'adjective', 'able to recover quickly from difficulties', 'The resilient team bounced back after losing the first match.'],
+['cautious', 'adjective', 'careful to avoid danger', 'Be cautious when you cross a busy road.'],
+['generous', 'adjective', 'happy to give or share', 'Our generous neighbour gave us vegetables from her garden.'],
+['habitat', 'noun', 'the natural home of a plant or animal', 'Wetlands are the habitat of many frogs and birds.'],
+['predict', 'verb', 'to say what you think will happen', 'Can you predict what will happen to the ice in the sun?'],
+['investigate', 'verb', 'to examine something carefully to find out the truth', 'Scientists investigate why some bee colonies are shrinking.'],
+['ancient', 'adjective', 'very old; from a long time ago', 'We visited ancient rock art painted by the San.'],
+['fascinating', 'adjective', 'extremely interesting', 'The programme about octopuses was fascinating.'],
+['determined', 'adjective', 'having decided firmly to do something', 'Nomsa was determined to finish the race.'],
+['diligent', 'adjective', 'working hard and carefully', 'A diligent learner checks her work before handing it in.'],
+['frantic', 'adjective', 'wild and rushed because of worry', 'There was a frantic search for the lost keys.'],
+['vivid', 'adjective', 'bright and clear', 'She painted the sunset in vivid oranges and reds.'],
+['murky', 'adjective', 'dark and dirty, hard to see through', 'The water in the dam was murky after the storm.'],
+['elated', 'adjective', 'extremely happy', 'We were elated when our team won the cup.'],
+['hesitate', 'verb', 'to pause before doing something because you are unsure', 'Don\'t hesitate to ask for help.'],
+['observe', 'verb', 'to watch carefully', 'We observed the birds at the feeder for ten minutes.'],
+['consequence', 'noun', 'a result of an action', 'One consequence of leaving the tap on is wasted water.'],
+['summit', 'noun', 'the top of a mountain', 'The hikers reached the summit at noon.'],
+['vast', 'adjective', 'extremely large in area', 'The Karoo is a vast, dry area.'],
+['cooperate', 'verb', 'to work together', 'The class cooperated to clean up the playground.'],
+['debate', 'noun', 'a discussion where people give different views', 'We had a debate about school uniforms.'],
+['evidence', 'noun', 'facts or signs that show something is true', 'Footprints in the mud were evidence that a buck had passed.'],
+['fragment', 'noun', 'a small broken piece', 'The archaeologist found a fragment of an old pot.'],
+['gesture', 'noun', 'a movement of the hands or head that shows a meaning', 'He waved, a gesture that meant goodbye.'],
+['humble', 'adjective', 'not thinking you are better than others', 'Even after winning, the athlete stayed humble.'],
+['illuminate', 'verb', 'to light up', 'Streetlights illuminate the road at night.'],
+['journey', 'noun', 'travelling from one place to another', 'The journey from Durban to Cape Town takes many hours by car.'],
+['knowledge', 'noun', 'information and understanding that you have learnt', 'Reading every day grows your knowledge.'],
+['legend', 'noun', 'an old story that may or may not be true', 'The legend tells of a snake that lives under the waterfall.'],
+['migrate', 'verb', 'to move from one place to another with the seasons', 'Barn swallows migrate north to Europe before winter comes to South Africa.'],
+['navigate', 'verb', 'to find your way', 'Sailors once used the stars to navigate.'],
+['obstacle', 'noun', 'something that blocks your way', 'The fallen tree was an obstacle on the path.'],
+['precise', 'adjective', 'exact and accurate', 'Scientists need precise measurements.'],
+['quarrel', 'noun', 'an angry argument', 'The brothers had a quarrel about the TV remote.'],
+['rare', 'adjective', 'not often found or seen', 'The riverine rabbit is one of South Africa\'s rarest animals.'],
+['scarce', 'adjective', 'in short supply', 'Water becomes scarce during a drought.'],
+['transparent', 'adjective', 'clear enough to see through', 'Window glass is transparent.'],
+['unique', 'adjective', 'the only one of its kind', 'Every zebra\'s stripes are unique.'],
+['valiant', 'adjective', 'very brave', 'The valiant firefighters saved the house.'],
+['weary', 'adjective', 'very tired', 'The weary hikers rested under a tree.'],
+['anxious', 'adjective', 'worried and nervous', 'I felt anxious before my speech.'],
+['boast', 'verb', 'to talk proudly about yourself to show off', 'He liked to boast about his fast bicycle.'],
+['conclude', 'verb', 'to decide something after thinking about the facts', 'From our results, we concluded that plants need light.'],
+['dwindle', 'verb', 'to become smaller bit by bit', 'Our snacks dwindled during the long trip.'],
+['endangered', 'adjective', 'at risk of dying out completely', 'Rhinos are endangered because of poaching.'],
+['flexible', 'adjective', 'able to bend easily, or able to change plans', 'Rubber is flexible, but glass is not.'],
+['genuine', 'adjective', 'real, not fake', 'The ring is made of genuine gold.'],
+['hazard', 'noun', 'a danger', 'A wet floor is a hazard.'],
+['imitate', 'verb', 'to copy someone\'s actions or sounds', 'Parrots can imitate human voices.'],
+['justify', 'verb', 'to give reasons for something', 'Justify your answer with evidence from the text.'],
+['keen', 'adjective', 'eager and interested', 'Ayesha is keen to join the chess club.'],
+['loyal', 'adjective', 'always supporting a friend or team', 'A loyal friend sticks by you.'],
+['mimic', 'verb', 'to copy closely', 'Some harmless butterflies mimic the colours of poisonous ones.'],
+['nocturnal', 'adjective', 'active at night', 'Owls and bushbabies are nocturnal.'],
+['opinion', 'noun', 'what you think or believe about something', 'In my opinion, winter is the best season.'],
+['precaution', 'noun', 'something you do to prevent harm', 'Wearing a helmet is a sensible precaution.'],
+['quench', 'verb', 'to satisfy your thirst', 'A glass of cold water quenched my thirst.'],
+['recycle', 'verb', 'to make used things into new things', 'We recycle paper, glass and tins.'],
+['sympathy', 'noun', 'feeling sorry for someone who is sad or hurt', 'We showed sympathy when her dog died.'],
+['temporary', 'adjective', 'lasting only for a short time', 'The tent was a temporary shelter.'],
+['urgent', 'adjective', 'needing attention immediately', 'The doctor rushed to an urgent call.'],
+['vibrant', 'adjective', 'full of energy and colour', 'The market was vibrant with music and colour.'],
+['wilderness', 'noun', 'a wild area where few people live', 'The Richtersveld is a rocky wilderness.'],
+['yearn', 'verb', 'to want something very much', 'She yearned to see the ocean.'],
+['zeal', 'noun', 'great energy and enthusiasm', 'He cleaned the garden with zeal.'],
+['analyse', 'verb', 'to look at something closely to understand it', 'Analyse the graph to find the hottest month.'],
+['benefit', 'noun', 'something that helps you', 'One benefit of exercise is a healthy heart.'],
+['compassion', 'noun', 'caring about others who are suffering', 'Nurses treat patients with compassion.'],
+['contrast', 'verb', 'to show how things are different', 'Contrast the lion and the cheetah.'],
+['dense', 'adjective', 'packed closely together', 'The forest was so dense that little light reached the ground.'],
+['erode', 'verb', 'to wear away slowly', 'Waves erode the rocks along the coast.'],
+['exaggerate', 'verb', 'to make something seem bigger or more than it really is', 'He exaggerated when he said the fish was as big as a car.'],
+['fertile', 'adjective', 'able to grow good crops', 'The river valley has fertile soil.'],
+['gradual', 'adjective', 'happening slowly, step by step', 'There was a gradual change in the weather.'],
+['horizon', 'noun', 'the line where the land or sea seems to meet the sky', 'The ship disappeared over the horizon.'],
+['identical', 'adjective', 'exactly the same', 'The identical twins wore matching jerseys.'],
+['inhabit', 'verb', 'to live in a place', 'African penguins inhabit Boulders Beach.'],
+['majority', 'noun', 'more than half', 'The majority of the class chose pizza.'],
+['mysterious', 'adjective', 'strange and hard to explain', 'A mysterious light appeared in the sky.'],
+['optimistic', 'adjective', 'expecting good things to happen', 'She was optimistic about passing the test.'],
+['perspective', 'noun', 'a way of seeing or thinking about something', 'Try to see the problem from her perspective.'],
+['recommend', 'verb', 'to suggest something as good', 'I recommend this book to anyone who loves animals.'],
+['reliable', 'adjective', 'able to be trusted', 'Our reliable old bakkie never breaks down.'],
+['resource', 'noun', 'something useful that people can use', 'Water is a precious natural resource.'],
+['spectacular', 'adjective', 'amazing to see', 'The fireworks were spectacular.'],
+['strategy', 'noun', 'a plan to reach a goal', 'Our strategy was to pass the ball quickly.'],
+['sufficient', 'adjective', 'enough', 'We have sufficient food for the weekend.'],
+['thrive', 'verb', 'to grow strongly and well', 'Succulents thrive in dry places.'],
+['tradition', 'noun', 'a custom passed down over many years', 'Eating together on Sundays is a family tradition.'],
+['vacant', 'adjective', 'empty; not being used', 'There is a vacant seat next to me.'],
+['version', 'noun', 'one form of something that is a bit different from others', 'I prefer the new version of the game.'],
+['wary', 'adjective', 'careful because of possible danger', 'Be wary of dogs you don\'t know.'],
+['eager', 'adjective', 'wanting to do something very much', 'The eager puppy waited by the door.'],
+['altitude', 'noun', 'height above sea level', 'Aeroplanes fly at a high altitude.'],
+['ambition', 'noun', 'a strong wish to achieve something', 'Her ambition is to become an engineer.'],
+['courteous', 'adjective', 'polite and respectful', 'The courteous driver stopped to let us cross.']],
+o: [
+['ubiquitous', 'adjective', 'found everywhere', 'Smartphones have become ubiquitous.'],
+['ephemeral', 'adjective', 'lasting a very short time', 'Namaqualand\'s spring flowers are ephemeral; they bloom for only a few weeks.'],
+['pragmatic', 'adjective', 'dealing with things in a practical way', 'We took a pragmatic approach and fixed the leak first.'],
+['empathy', 'noun', 'the ability to understand and share someone else\'s feelings', 'Empathy helps us to be better friends.'],
+['hypothesis', 'noun', 'an idea that can be tested by an experiment', 'Our hypothesis was that plants grow faster with more light.'],
+['meticulous', 'adjective', 'showing great attention to detail', 'Her meticulous notes made revision easy.'],
+['ambiguous', 'adjective', 'having more than one possible meaning', 'The instructions were ambiguous, so we asked the teacher.'],
+['candid', 'adjective', 'honest and direct', 'He gave a candid answer about his mistakes.'],
+['eloquent', 'adjective', 'speaking or writing clearly and powerfully', 'Her eloquent speech moved the audience.'],
+['fallacy', 'noun', 'a mistaken belief or a faulty argument', 'It is a fallacy that we use only 10% of our brains.'],
+['gregarious', 'adjective', 'enjoying the company of others', 'Meerkats are gregarious animals that live in groups.'],
+['hypothetical', 'adjective', 'imagined for the sake of argument, not real', 'In a hypothetical world without gravity, how would you eat?'],
+['inevitable', 'adjective', 'certain to happen', 'Change is inevitable.'],
+['juxtapose', 'verb', 'to place side by side to compare', 'The photographer juxtaposed old and new buildings.'],
+['lucid', 'adjective', 'clear and easy to understand', 'He gave a lucid explanation of photosynthesis.'],
+['mitigate', 'verb', 'to make something less severe', 'Planting trees can help to mitigate climate change.'],
+['nuance', 'noun', 'a subtle difference in meaning', 'Good translators notice every nuance of a sentence.'],
+['obsolete', 'adjective', 'no longer used because something newer exists', 'Floppy disks are now obsolete.'],
+['paradox', 'noun', 'a statement that seems to contradict itself but may be true', '"Less is more" is a paradox.'],
+['quintessential', 'adjective', 'the most perfect example of something', 'A braai is the quintessential South African weekend meal.'],
+['resilience', 'noun', 'the ability to recover from difficulties', 'Resilience helps you learn from failure.'],
+['scrutinise', 'verb', 'to examine very closely', 'The editor scrutinised every sentence.'],
+['tenacious', 'adjective', 'not giving up easily', 'The tenacious team trained through the rain.'],
+['unprecedented', 'adjective', 'never having happened before', 'The flood was unprecedented in the town\'s history.'],
+['verify', 'verb', 'to check that something is true', 'Always verify facts before you share them online.'],
+['whimsical', 'adjective', 'playful and unusual', 'The book has whimsical drawings of flying fish.'],
+['zenith', 'noun', 'the highest point', 'The singer was at the zenith of her career.'],
+['benevolent', 'adjective', 'kind and wanting to help', 'A benevolent donor paid for the new library.'],
+['catalyst', 'noun', 'something that causes a change; in chemistry, a substance that speeds up a reaction', 'Enzymes act as catalysts in your body.'],
+['dichotomy', 'noun', 'a division into two opposite parts', 'There is a dichotomy between wants and needs.'],
+['eradicate', 'verb', 'to get rid of completely', 'Vaccination helped to eradicate smallpox.'],
+['facilitate', 'verb', 'to make something easier', 'The new bridge will facilitate trade between the towns.'],
+['holistic', 'adjective', 'looking at the whole thing, not just its parts', 'A holistic approach to health includes sleep, food and exercise.'],
+['indigenous', 'adjective', 'originally from a particular place', 'Fynbos is full of indigenous plants.'],
+['jargon', 'noun', 'special words used by a particular group', 'Doctors often use medical jargon.'],
+['kinetic', 'adjective', 'related to movement', 'A moving car has kinetic energy.'],
+['lethargic', 'adjective', 'sleepy and lacking energy', 'The heat made everyone lethargic.'],
+['mundane', 'adjective', 'ordinary and dull', 'Washing dishes is a mundane task.'],
+['novice', 'noun', 'a beginner', 'As a novice coder, she started with simple programs.'],
+['ominous', 'adjective', 'suggesting that something bad will happen', 'Ominous dark clouds gathered over the hills.'],
+['perseverance', 'noun', 'continuing to try despite difficulty', 'Perseverance is the key to learning an instrument.'],
+['quandary', 'noun', 'a state of not knowing what to do', 'I was in a quandary about which subjects to choose.'],
+['rhetoric', 'noun', 'language used to persuade people', 'Politicians often use powerful rhetoric.'],
+['sustainable', 'adjective', 'able to continue without damaging the environment', 'Solar power is a sustainable energy source.'],
+['tangible', 'adjective', 'able to be touched; real', 'The new park was a tangible result of the fundraising.'],
+['undermine', 'verb', 'to weaken gradually', 'Rumours can undermine trust.'],
+['vindicate', 'verb', 'to prove someone right', 'The results vindicated her theory.'],
+['wane', 'verb', 'to decrease gradually', 'After a week, interest in the game began to wane.'],
+['xenophobia', 'noun', 'fear or dislike of people from other countries', 'The class discussed how to stand up against xenophobia.'],
+['zealous', 'adjective', 'very enthusiastic and committed', 'Zealous fans painted their faces in team colours.'],
+['anomaly', 'noun', 'something different from what is normal', 'One result was an anomaly, so we repeated the experiment.'],
+['bias', 'noun', 'an unfair preference for or against something', 'A fair survey avoids bias.'],
+['coherent', 'adjective', 'logical and well organised', 'Write a coherent paragraph with a clear topic sentence.'],
+['diverse', 'adjective', 'showing a lot of variety', 'South Africa has a diverse population with many languages.'],
+['elaborate', 'verb', 'to explain in more detail', 'Could you elaborate on your answer?'],
+['feasible', 'adjective', 'possible and practical to do', 'Is it feasible to finish the project by Friday?'],
+['inference', 'noun', 'a conclusion reached from evidence', 'From her muddy boots, I made the inference that she had been hiking.'],
+['integrity', 'noun', 'being honest and having strong moral principles', 'A person of integrity tells the truth even when it is hard.'],
+['lucrative', 'adjective', 'making a lot of money', 'Tourism can be a lucrative industry.'],
+['metamorphosis', 'noun', 'a complete change of form', 'A tadpole goes through metamorphosis to become a frog.'],
+['negligible', 'adjective', 'so small that it is not worth considering', 'The difference in price was negligible.'],
+['objective', 'adjective', 'based on facts, not feelings', 'A good scientist tries to be objective.'],
+['proliferate', 'verb', 'to increase rapidly in number', 'Weeds proliferate after the rains.'],
+['reciprocate', 'verb', 'to respond with a similar action', 'When someone smiles at you, reciprocate!'],
+['symbiosis', 'noun', 'a close relationship between two different living things that helps them both', 'Oxpeckers and buffalo live in symbiosis: the birds eat ticks off the buffalo.'],
+['tentative', 'adjective', 'not certain; done carefully as a trial', 'We made a tentative plan for the holidays.'],
+['unanimous', 'adjective', 'agreed by everyone', 'The vote to go on the outing was unanimous.'],
+['volatile', 'adjective', 'likely to change suddenly', 'The weather in the mountains is volatile.'],
+['adversity', 'noun', 'difficulty or misfortune', 'She showed courage in the face of adversity.'],
+['articulate', 'adjective', 'able to express ideas clearly', 'He is an articulate speaker.'],
+['collaborate', 'verb', 'to work together on something', 'The two schools collaborated on a science project.'],
+['conundrum', 'noun', 'a confusing and difficult problem', 'Fitting all the furniture into the small room was a conundrum.'],
+['discern', 'verb', 'to notice something that is not obvious', 'It was hard to discern the path in the fog.'],
+['enigma', 'noun', 'a person or thing that is mysterious', 'The purpose of the old stone circle remains an enigma.'],
+['frugal', 'adjective', 'careful with money; not wasteful', 'Being frugal helped them save for a holiday.'],
+['idiosyncrasy', 'noun', 'an unusual habit that belongs to one person', 'One of his idiosyncrasies is wearing odd socks.'],
+['innovate', 'verb', 'to introduce new ideas or methods', 'Engineers innovate to solve problems.'],
+['mediate', 'verb', 'to help two sides reach an agreement', 'The teacher mediated between the two groups.'],
+['nostalgia', 'noun', 'a fond longing for the past', 'Old photos fill Gran with nostalgia.'],
+['oblivious', 'adjective', 'not aware of what is happening', 'He was oblivious to the noise around him.'],
+['plausible', 'adjective', 'seeming reasonable or likely', 'Her explanation was plausible.'],
+['redundant', 'adjective', 'no longer needed', 'Remove redundant words from your essay.'],
+['sceptical', 'adjective', 'doubting that something is true', 'Scientists stay sceptical until there is evidence.'],
+['trivial', 'adjective', 'of little importance', 'Don\'t argue over trivial things.'],
+['venerable', 'adjective', 'respected because of age or wisdom', 'The venerable baobab tree is over a thousand years old.'],
+['alleviate', 'verb', 'to make pain or a problem less severe', 'Shade can alleviate the effects of the heat.'],
+['ambivalent', 'adjective', 'having mixed feelings', 'I feel ambivalent about moving to a new school.'],
+['cognitive', 'adjective', 'connected with thinking and learning', 'Puzzles build cognitive skills.'],
+['deteriorate', 'verb', 'to become worse', 'The old bridge deteriorated over the years.'],
+['empirical', 'adjective', 'based on observation or experiment', 'Science relies on empirical evidence.'],
+['equitable', 'adjective', 'fair and equal', 'We need an equitable way to share the work.'],
+['explicit', 'adjective', 'stated clearly', 'The rules were explicit: no phones in class.'],
+['implicit', 'adjective', 'suggested but not stated directly', 'There was an implicit agreement to keep the secret.'],
+['quantify', 'verb', 'to measure or express as a number', 'Can you quantify how much water you use in a day?'],
+['resolute', 'adjective', 'determined and firm', 'She was resolute in her decision to study medicine.'],
+['serendipity', 'noun', 'finding something good by chance', 'It was pure serendipity that we met at the museum.'],
+['cacophony', 'noun', 'a mix of loud, unpleasant sounds', 'A cacophony of hooters filled the street.'],
+['infrastructure', 'noun', 'the basic systems a country needs, like roads, power and water', 'Good infrastructure helps the economy grow.']]
+};
+/* fact of the day: [subject, fact] */
+TD.facts = [
+['maths', 'A googol is the number 1 followed by 100 zeros.'],
+['maths', 'Zero as a number was developed in India. The mathematician Brahmagupta wrote rules for using it around the year 628.'],
+['maths', 'If you shuffle a pack of 52 cards well, the order you get has almost certainly never happened before in history.'],
+['maths', 'Bees build their honeycomb from hexagons. Hexagons fit together with no gaps and use the least wax for the space they hold.'],
+['maths', 'The digits of pi go on forever and never fall into a repeating pattern.'],
+['maths', 'There are 1 440 minutes in a day.'],
+['maths', 'A palindrome number reads the same forwards and backwards, like 12 321.'],
+['maths', 'The equals sign (=) was invented by Robert Recorde in 1557, because he was tired of writing "is equal to".'],
+['maths', 'In a group of just 23 people, there is a better than even chance that two of them share a birthday.'],
+['maths', 'The Lebombo bone, found in the Lebombo Mountains near the border of South Africa and Eswatini, has 29 notches and is over 40 000 years old. It may be one of the oldest counting tools ever found.'],
+['maths', 'The Ishango bone from central Africa is about 20 000 years old and has groups of tally marks carved into it.'],
+['maths', 'Every odd number has the letter e in its English name: one, three, five, seven, nine...'],
+['maths', '111 111 111 × 111 111 111 = 12 345 678 987 654 321.'],
+['maths', 'The angles inside any triangle drawn on a flat page always add up to 180°.'],
+['maths', 'Four is the only number whose English name has the same number of letters as its value.'],
+['maths', 'Roman numerals have no symbol for zero.'],
+['maths', 'A baker\'s dozen is 13, not 12.'],
+['maths', 'Many sunflower heads have seeds arranged in spirals, and the numbers of spirals are often Fibonacci numbers like 34 and 55.'],
+['maths', 'The add-up-the-digits trick: if the digits of a number add up to a multiple of 3, the number can be divided by 3.'],
+['maths', 'A circle has 360 degrees. This may come from the ancient Babylonians, who counted in groups of 60.'],
+['sci', 'Water expands when it freezes. That is why ice floats and frozen bottles can crack.'],
+['sci', 'A lightning bolt is about five times hotter than the surface of the Sun.'],
+['sci', 'Babies are born with about 300 bones. Some join together as they grow, so adults have 206.'],
+['sci', 'Sound travels about 343 metres per second in air, and more than four times faster in water.'],
+['sci', 'Light from the Sun takes about 8 minutes to reach Earth.'],
+['sci', 'Diamonds and pencil "lead" (graphite) are both made only of carbon.'],
+['sci', 'An octopus has three hearts and blue blood.'],
+['sci', 'Bananas are very slightly radioactive because they contain potassium. It is completely safe!'],
+['sci', 'Hot air rises because it is less dense than the cooler air around it. That is how hot-air balloons fly.'],
+['sci', 'Your heart beats roughly 100 000 times every day.'],
+['sci', 'Plants take in carbon dioxide and give out oxygen when they make food from sunlight. This is called photosynthesis.'],
+['sci', 'Sharks have been around for more than 400 million years, which is longer than trees have existed.'],
+['sci', 'The Vredefort crater near Parys in South Africa is the largest confirmed meteorite impact structure on Earth.'],
+['sci', 'The coelacanth, a fish people thought had died out with the dinosaurs, was found alive off East London in South Africa in 1938.'],
+['sci', 'The rocks of Table Mountain are hundreds of millions of years old, much older than the Himalayas.'],
+['sci', 'Fossils at the Cradle of Humankind near Johannesburg, like "Mrs Ples", are more than 2 million years old.'],
+['sci', 'Scientists working with the University of the Witwatersrand showed that dung beetles use the Milky Way to steer at night.'],
+['sci', 'Magnets have two poles. Like poles push apart and opposite poles pull together.'],
+['sci', 'Salt water freezes at a lower temperature than fresh water.'],
+['sci', 'The tallest trees take in water through their roots and lift it all the way to leaves more than 100 metres up.'],
+['space', 'Venus is the hottest planet, even though Mercury is closer to the Sun. Its thick clouds trap the heat.'],
+['space', 'A day on Venus (one full spin) is longer than its year (one trip around the Sun).'],
+['space', 'More than 1 000 Earths could fit inside Jupiter.'],
+['space', 'Saturn is less dense than water. In a big enough bath, it would float!'],
+['space', 'The Moon is slowly moving away from Earth, by about 3.8 centimetres every year.'],
+['space', 'The astronauts\' footprints on the Moon could last for millions of years, because there is no wind or rain to wipe them away.'],
+['space', 'The International Space Station goes around Earth about every 90 minutes, so the crew can see about 16 sunrises a day.'],
+['space', 'The International Space Station travels at about 28 000 kilometres per hour.'],
+['space', 'Olympus Mons on Mars is the tallest known volcano in the solar system, about two and a half times as high as Mount Everest.'],
+['space', 'Neptune has the fastest winds in the solar system.'],
+['space', 'The Sun holds about 99.8% of all the mass in our solar system.'],
+['space', 'A year on Mercury lasts only 88 Earth days.'],
+['space', 'Uranus spins on its side, like a ball rolling along.'],
+['space', 'Pluto was renamed a dwarf planet in 2006.'],
+['space', 'Our galaxy, the Milky Way, is about 100 000 light-years across.'],
+['space', 'Astronauts grow a little taller in space, because their spines are not squashed by gravity.'],
+['space', 'The Sun is about 400 times wider than the Moon, but also about 400 times farther away. That is why they look the same size in the sky.'],
+['space', 'South Africa\'s MeerKAT radio telescope in the Northern Cape has 64 dishes that work together.'],
+['space', 'The Southern African Large Telescope (SALT) near Sutherland is the largest single optical telescope in the southern hemisphere.'],
+['space', 'Mark Shuttleworth became the first African in space in 2002.'],
+['space', 'A shooting star is not a star. It is a tiny piece of space dust burning up as it rushes into our air.'],
+['nature', 'A group of flamingos is called a flamboyance.'],
+['nature', 'Cheetahs can sprint at about 100 kilometres per hour, but only for short bursts.'],
+['nature', 'A giraffe has seven bones in its neck, the same number as you.'],
+['nature', 'Dolphins sleep with one half of their brain at a time.'],
+['nature', 'Hummingbirds can fly backwards.'],
+['nature', 'The blue whale is the largest animal known ever to have lived.'],
+['nature', 'Ostriches lay the biggest eggs of any living bird.'],
+['nature', 'The Cape Floral Kingdom is the smallest of the world\'s six plant kingdoms, but it has about 9 000 kinds of plants, and most grow nowhere else.'],
+['nature', 'Welwitschia plants in the Namib Desert can live for more than 1 000 years.'],
+['nature', 'Baobab trees can store thousands of litres of water in their trunks.'],
+['nature', 'Honeybees do a "waggle dance" to tell other bees where to find flowers.'],
+['nature', 'Termite mounds have tunnels that let air flow through and keep the nest cool.'],
+['nature', 'A Namib desert beetle collects drinking water from fog on its bumpy back.'],
+['nature', 'Velcro was invented after an engineer noticed burrs sticking to his dog\'s fur.'],
+['nature', 'Weight for weight, spider silk is stronger than steel.'],
+['nature', 'Chameleons change colour mainly to send signals and to control their temperature.'],
+['nature', 'Owls cannot move their eyes, so they turn their whole heads instead.'],
+['nature', 'Sea stars (starfish) do not have a brain.'],
+['nature', 'African penguins live on the coast of South Africa and Namibia, including at Boulders Beach.'],
+['nature', 'Elephants can recognise themselves in a mirror.'],
+['nature', 'The kingfisher\'s beak inspired the shape of the nose of a Japanese bullet train, making it quieter.'],
+['geo', 'The Nile and the Amazon are the two longest rivers in the world. Scientists still argue about which one is longer.'],
+['geo', 'Africa has 54 countries.'],
+['geo', 'Lesotho is the only country in the world where all the land is more than 1 000 metres above sea level.'],
+['geo', 'South Africa has 12 official languages, including South African Sign Language.'],
+['geo', 'Russia is the largest country in the world by area.'],
+['geo', 'Mount Everest is the highest mountain above sea level, at about 8 849 metres.'],
+['geo', 'The Sahara is the largest hot desert in the world.'],
+['geo', 'Antarctica is the largest desert of all, because it gets very little rain or snow.'],
+['geo', 'Lake Baikal in Russia is the deepest lake in the world.'],
+['geo', 'The local name for Victoria Falls is Mosi-oa-Tunya, "the smoke that thunders".'],
+['geo', 'The Pacific Ocean is bigger than all the land on Earth put together.'],
+['geo', 'Cape Agulhas is the southernmost point of Africa.'],
+['geo', 'Kilimanjaro in Tanzania is Africa\'s highest mountain, at about 5 895 metres.'],
+['geo', 'About 71% of Earth\'s surface is covered by water.'],
+['geo', 'The Okavango Delta in Botswana is a river delta that never reaches the sea. Its water spreads into the Kalahari.'],
+['geo', 'You cannot really see the Great Wall of China from the Moon with your eyes alone.'],
+['geo', 'Tugela Falls in the Drakensberg is one of the tallest waterfalls in the world.'],
+['hist', 'The Great Pyramid of Giza was built about 4 500 years ago.'],
+['hist', 'Mapungubwe, in Limpopo, was a powerful kingdom about 800 years ago. It is famous for a small golden rhino.'],
+['hist', 'The stone walls of Great Zimbabwe were built without any cement to hold the stones together.'],
+['hist', 'Johannesburg grew very quickly after gold was found on the Witwatersrand in 1886.'],
+['hist', 'Nelson Mandela spent 27 years in prison. In 1994 he became South Africa\'s first democratically elected president.'],
+['hist', 'South Africa\'s first democratic election was held on 27 April 1994.'],
+['hist', 'Timbuktu in Mali was once a great centre of learning, with libraries of handwritten books.'],
+['hist', 'The Wright brothers\' first powered aeroplane flight, in 1903, lasted just 12 seconds.'],
+['hist', 'The world\'s first human heart transplant was done in Cape Town in 1967.'],
+['hist', 'The Rosetta Stone helped experts learn to read ancient Egyptian hieroglyphs.'],
+['hist', 'Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.'],
+['hist', 'Pieces of ochre with patterns carved into them, found in Blombos Cave in the Western Cape, are about 75 000 years old.'],
+['hist', 'The ancient Olympic Games began in Greece nearly 2 800 years ago.'],
+['hist', 'The first email was sent in 1971.'],
+['hist', 'Johannes Gutenberg\'s printing press, made around 1440, made books much cheaper and faster to produce.'],
+['lang', 'The word "safari" comes from Swahili, where it means a journey.'],
+['lang', 'English borrowed words like "trek", "veld" and "aardvark" from Afrikaans and Dutch. Aardvark means "earth pig".'],
+['lang', 'More than 7 000 languages are spoken in the world today.'],
+['lang', 'Mandarin Chinese has more native speakers than any other language.'],
+['lang', 'The word "alphabet" comes from alpha and beta, the first two letters of the Greek alphabet.'],
+['lang', '"The quick brown fox jumps over the lazy dog" uses every letter of the English alphabet.'],
+['lang', 'The small dot above the letters i and j is called a tittle.'],
+['lang', 'Sign languages are full languages with their own grammar, not just gestures.'],
+['lang', 'Words like "buzz", "sizzle" and "splash" sound like what they mean. This is called onomatopoeia.'],
+['lang', 'Portuguese is spoken in Mozambique and Angola, as well as in Portugal and Brazil.'],
+['lang', 'French is an official language in more than 25 countries.'],
+['lang', 'In Mandarin, the tone changes the meaning: "mā" can mean mother, while "mǎ" means horse.'],
+['lang', 'isiXhosa has three main click sounds, written with the letters c, q and x.'],
+['lang', 'Ubuntu is a Nguni word about our shared humanity, often explained as "I am because we are".'],
+['code', 'In 1947, a real moth got stuck in a computer at Harvard. The team taped it into their logbook as the first actual "bug".'],
+['code', 'Ada Lovelace wrote what many call the first computer program, in 1843.'],
+['code', 'The word "robot" comes from a Czech word meaning forced work. It was first used in a play in 1920.'],
+['code', 'Computers store everything, from photos to music, as patterns of 0s and 1s.'],
+['code', 'The Python programming language is named after a comedy show, not the snake.'],
+['code', 'The world\'s first website went online in 1991.'],
+['code', 'A QR code can still be read even when part of it is damaged, because it stores extra backup information.'],
+['code', 'A byte is made of 8 bits.'],
+['code', 'The word emoji comes from Japanese: "e" means picture and "moji" means character.'],
+['code', 'Wi-Fi sends information using radio waves.'],
+['code', 'The computer that guided Apollo 11 to the Moon had far less memory than a modern phone.'],
+['art', 'Paint mixing uses the primary colours red, yellow and blue. Screens mix light using red, green and blue.'],
+['art', 'The San painted thousands of rock paintings in the Drakensberg, some of them thousands of years old.'],
+['art', 'Ndebele house painting uses bold, colourful geometric patterns.'],
+['art', 'Pencil letters mean something: H pencils are hard and light, B pencils are soft and black.'],
+['art', 'Origami is the Japanese art of folding paper into shapes without cutting it.'],
+['art', 'Colours opposite each other on the colour wheel, like blue and orange, are called complementary colours.'],
+['art', 'Michelangelo spent about four years painting the ceiling of the Sistine Chapel, from 1508 to 1512.'],
+['art', 'The artist Georges Seurat painted whole pictures out of tiny dots of colour. This is called pointillism.'],
+['art', 'Artists use perspective: things far away are drawn smaller and higher up the page.'],
+['music', 'A standard piano has 88 keys.'],
+['music', 'All sound is made by vibrations travelling through the air.'],
+['music', 'The mbira, or thumb piano, has metal keys and is played in Zimbabwe and nearby countries.'],
+['music', 'Beethoven wrote some of his greatest music after he had become deaf.'],
+['music', 'An orchestra has four families of instruments: strings, woodwind, brass and percussion.'],
+['music', '"Nkosi Sikelel\' iAfrika" was composed by Enoch Sontonga in 1897.'],
+['music', 'The vuvuzela became famous around the world during the 2010 FIFA World Cup in South Africa.'],
+['music', 'Shorter strings vibrate faster and make higher notes.'],
+['body', 'Your skin is your largest organ.'],
+['body', 'You blink about 15 to 20 times every minute.'],
+['body', 'Your stomach makes a new layer of lining every few days so its own acid does not digest it.'],
+['body', 'Sleep helps your brain store what you learnt during the day.'],
+['body', 'No two people have the same fingerprints, not even identical twins.'],
+['body', 'Your brain uses about a fifth of your body\'s energy.'],
+['body', 'Your small intestine is about 6 metres long, folded up inside you.'],
+['pe', 'The first modern Olympic Games were held in Athens in 1896.'],
+['pe', 'Wayde van Niekerk of South Africa set the 400 m world record at the Rio Olympics in 2016.'],
+['pe', 'Stretching after exercise helps your muscles to cool down.'],
+['life', 'Saying thank you and noticing good things each day can help you feel happier.'],
+['life', 'Drinking water through the day helps your brain to concentrate.'],
+['life', 'Learning something new, like juggling or a language, builds new connections in your brain.']
+];
+/* born on this day: [MM-DD, year, name, subject, why they matter] */
+TD.born = [
+['01-03', 1892, 'J. R. R. Tolkien', 'eng', 'wrote The Hobbit and The Lord of the Rings. He was born in Bloemfontein, South Africa.'],
+['01-04', 1809, 'Louis Braille', 'lang', 'invented the Braille alphabet of raised dots so that blind people can read and write.'],
+['01-04', 1643, 'Isaac Newton', 'sci', 'explained gravity and the laws of motion. (On the old calendar used in England then, his birthday was 25 December 1642.)'],
+['01-05', 1938, 'Ngũgĩ wa Thiong\'o', 'eng', 'was a Kenyan writer who argued for writing books in African languages.'],
+['01-08', 1942, 'Stephen Hawking', 'space', 'studied black holes and wrote A Brief History of Time.'],
+['01-13', 1927, 'Sydney Brenner', 'sci', 'was a South African biologist who won a Nobel Prize for discoveries about genes and cells.'],
+['01-15', 1929, 'Martin Luther King Jr.', 'hist', 'led the American civil rights movement with peaceful protest.'],
+['01-17', 1706, 'Benjamin Franklin', 'sci', 'experimented with electricity and invented the lightning rod.'],
+['01-17', 1942, 'Muhammad Ali', 'pe', 'was a world champion boxer who called himself "the greatest".'],
+['01-18', 1882, 'A. A. Milne', 'eng', 'wrote the Winnie-the-Pooh stories.'],
+['01-19', 1736, 'James Watt', 'sci', 'improved the steam engine. The unit of power, the watt, is named after him.'],
+['01-20', 1930, 'Buzz Aldrin', 'space', 'was the second person to walk on the Moon, in 1969.'],
+['01-27', 1756, 'Wolfgang Amadeus Mozart', 'music', 'composed more than 600 pieces of music and started composing as a small child.'],
+['01-27', 1832, 'Lewis Carroll', 'eng', 'wrote Alice\'s Adventures in Wonderland and was also a mathematician.'],
+['01-30', 1899, 'Max Theiler', 'sci', 'was born in Pretoria and developed a vaccine against yellow fever, winning a Nobel Prize.'],
+['01-31', 1956, 'Guido van Rossum', 'code', 'created the Python programming language.'],
+['02-03', 1821, 'Elizabeth Blackwell', 'body', 'became the first woman to earn a medical degree in the United States.'],
+['02-04', 1893, 'Raymond Dart', 'sci', 'identified the Taung Child fossil from South Africa as an early human relative.'],
+['02-04', 1906, 'Clyde Tombaugh', 'space', 'discovered Pluto in 1930.'],
+['02-04', 1913, 'Rosa Parks', 'hist', 'refused to give up her bus seat and became a hero of the civil rights movement.'],
+['02-07', 1812, 'Charles Dickens', 'eng', 'wrote Oliver Twist and A Christmas Carol.'],
+['02-08', 1828, 'Jules Verne', 'eng', 'wrote adventure stories about travelling to the Moon and under the sea.'],
+['02-08', 1834, 'Dmitri Mendeleev', 'sci', 'arranged the chemical elements into the periodic table.'],
+['02-09', 1940, 'J. M. Coetzee', 'eng', 'is a South African novelist who won the Nobel Prize in Literature.'],
+['02-11', 1847, 'Thomas Edison', 'sci', 'invented the phonograph and helped make electric light bulbs practical.'],
+['02-12', 1809, 'Charles Darwin', 'sci', 'explained how living things change over time through natural selection.'],
+['02-12', 1809, 'Abraham Lincoln', 'hist', 'was president of the United States and ended slavery there. He was born on the same day as Charles Darwin!'],
+['02-15', 1564, 'Galileo Galilei', 'space', 'used a telescope to discover the four biggest moons of Jupiter.'],
+['02-15', 1874, 'Ernest Shackleton', 'geo', 'led expeditions to Antarctica and saved his whole crew after their ship was crushed by ice.'],
+['02-19', 1473, 'Nicolaus Copernicus', 'space', 'said that Earth goes around the Sun, not the other way round.'],
+['02-23', 1685, 'George Frideric Handel', 'music', 'composed the Messiah and the Water Music.'],
+['02-23', 1924, 'Allan Cormack', 'sci', 'was a South African physicist who helped invent the CT scanner and won a Nobel Prize.'],
+['02-24', 1304, 'Ibn Battuta', 'geo', 'travelled about 120 000 km across Africa and Asia and wrote about his journeys.'],
+['02-24', 1955, 'Steve Jobs', 'code', 'co-founded Apple and helped create the iPhone.'],
+['02-26', 1802, 'Victor Hugo', 'eng', 'wrote Les Misérables.'],
+['02-29', 1928, 'Seymour Papert', 'code', 'helped create the Logo language, where children program a turtle to draw.'],
+['03-02', 1904, 'Dr. Seuss', 'eng', 'wrote fun rhyming books like The Cat in the Hat.'],
+['03-03', 1847, 'Alexander Graham Bell', 'sci', 'invented the telephone.'],
+['03-04', 1678, 'Antonio Vivaldi', 'music', 'composed The Four Seasons.'],
+['03-04', 1932, 'Miriam Makeba', 'music', 'was a South African singer known as "Mama Africa" who sang against apartheid.'],
+['03-06', 1475, 'Michelangelo', 'art', 'painted the ceiling of the Sistine Chapel and carved the statue of David.'],
+['03-06', 1937, 'Valentina Tereshkova', 'space', 'became the first woman in space in 1963.'],
+['03-09', 1934, 'Yuri Gagarin', 'space', 'became the first person in space in 1961.'],
+['03-14', 1879, 'Albert Einstein', 'sci', 'came up with the theory of relativity and E = mc². His birthday is also Pi Day!'],
+['03-14', 1997, 'Simone Biles', 'pe', 'is a gymnast with more world championship medals than any other gymnast.'],
+['03-16', 1750, 'Caroline Herschel', 'space', 'discovered several comets and was the first woman paid as a scientist in England.'],
+['03-23', 1882, 'Emmy Noether', 'maths', 'was a brilliant mathematician whose ideas are used in physics and algebra.'],
+['03-24', 1855, 'Olive Schreiner', 'eng', 'was a South African writer who wrote The Story of an African Farm.'],
+['03-30', 1853, 'Vincent van Gogh', 'art', 'painted The Starry Night and Sunflowers using bold colours and swirling brushstrokes.'],
+['03-31', 1596, 'René Descartes', 'maths', 'invented the coordinate grid, with x and y axes, that we use for graphs.'],
+['03-31', 1685, 'Johann Sebastian Bach', 'music', 'was a composer and organist whose music is still played all over the world.'],
+['04-01', 1776, 'Sophie Germain', 'maths', 'taught herself mathematics from books and made discoveries about prime numbers.'],
+['04-01', 1940, 'Wangari Maathai', 'nature', 'started a movement that planted millions of trees in Kenya and won the Nobel Peace Prize.'],
+['04-02', 1805, 'Hans Christian Andersen', 'eng', 'wrote fairy tales like The Ugly Duckling.'],
+['04-03', 1934, 'Jane Goodall', 'nature', 'studied wild chimpanzees in Tanzania for decades.'],
+['04-04', 1928, 'Maya Angelou', 'eng', 'was a poet and author who wrote I Know Why the Caged Bird Sings.'],
+['04-04', 1939, 'Hugh Masekela', 'music', 'was a South African trumpeter and singer who wrote songs about freedom.'],
+['04-08', 1938, 'Kofi Annan', 'hist', 'from Ghana led the United Nations and won the Nobel Peace Prize.'],
+['04-09', 1921, 'Mary Jackson', 'maths', 'was a NASA mathematician and became NASA\'s first Black female engineer.'],
+['04-11', 1953, 'Andrew Wiles', 'maths', 'proved Fermat\'s Last Theorem, a puzzle that had stumped mathematicians for over 350 years.'],
+['04-15', 1452, 'Leonardo da Vinci', 'art', 'painted the Mona Lisa and filled notebooks with inventions.'],
+['04-15', 1707, 'Leonhard Euler', 'maths', 'wrote more mathematics than almost anyone in history and made the symbol π popular.'],
+['04-16', 1867, 'Wilbur Wright', 'sci', 'and his brother Orville built and flew the first powered aeroplane.'],
+['04-21', 1816, 'Charlotte Brontë', 'eng', 'wrote the novel Jane Eyre.'],
+['04-23', 1858, 'Max Planck', 'sci', 'started quantum physics, the science of the very small.'],
+['04-23', 1933, 'Annie Easley', 'code', 'wrote computer code for NASA rockets.'],
+['04-25', 1917, 'Ella Fitzgerald', 'music', 'was called the "First Lady of Song" for her amazing jazz singing.'],
+['04-30', 1777, 'Carl Friedrich Gauss', 'maths', 'was a maths genius who, as a schoolboy, quickly added up all the numbers from 1 to 100.'],
+['04-30', 1916, 'Claude Shannon', 'code', 'invented information theory, the maths behind digital communication.'],
+['05-07', 1840, 'Pyotr Ilyich Tchaikovsky', 'music', 'composed The Nutcracker and Swan Lake.'],
+['05-08', 1926, 'David Attenborough', 'nature', 'has made nature documentaries for more than 70 years.'],
+['05-11', 1904, 'Salvador Dalí', 'art', 'painted dreamlike pictures, like melting clocks.'],
+['05-11', 1918, 'Richard Feynman', 'sci', 'was a physicist famous for explaining hard ideas simply.'],
+['05-12', 1820, 'Florence Nightingale', 'body', 'started modern nursing and used charts to show how cleanliness saves lives.'],
+['05-12', 1910, 'Dorothy Hodgkin', 'sci', 'worked out the shapes of molecules like penicillin and won a Nobel Prize.'],
+['05-12', 1977, 'Maryam Mirzakhani', 'maths', 'was the first woman to win the Fields Medal, the top prize in mathematics.'],
+['05-15', 1859, 'Pierre Curie', 'sci', 'studied radioactivity with his wife, Marie Curie.'],
+['05-17', 1749, 'Edward Jenner', 'body', 'created the first vaccine, against smallpox.'],
+['05-18', 1912, 'Walter Sisulu', 'hist', 'was a leader in the struggle against apartheid in South Africa.'],
+['05-21', 1799, 'Mary Anning', 'sci', 'found famous fossils on the beaches of England as a young woman.'],
+['05-23', 1707, 'Carl Linnaeus', 'nature', 'created the system of naming plants and animals with two names, like Homo sapiens.'],
+['05-26', 1951, 'Sally Ride', 'space', 'was the first American woman in space.'],
+['05-27', 1907, 'Rachel Carson', 'nature', 'wrote Silent Spring and helped start the environmental movement.'],
+['05-31', 1912, 'Chien-Shiung Wu', 'sci', 'was a physicist whose experiments changed what scientists knew about atoms.'],
+['06-07', 1953, 'Johnny Clegg', 'music', 'mixed Zulu music with rock and pop and sang against apartheid.'],
+['06-08', 1955, 'Tim Berners-Lee', 'code', 'invented the World Wide Web.'],
+['06-11', 1910, 'Jacques Cousteau', 'nature', 'helped invent the aqualung and explored the oceans.'],
+['06-11', 1932, 'Athol Fugard', 'eng', 'was a South African playwright who wrote powerful plays about life under apartheid.'],
+['06-12', 1929, 'Anne Frank', 'hist', 'wrote a famous diary while hiding during the Second World War.'],
+['06-13', 1831, 'James Clerk Maxwell', 'sci', 'showed that light is made of electric and magnetic waves.'],
+['06-16', 1991, 'Siya Kolisi', 'pe', 'was the first Black captain of the Springboks and led them to Rugby World Cup wins.'],
+['06-19', 1623, 'Blaise Pascal', 'maths', 'built an early calculating machine as a teenager.'],
+['06-23', 1912, 'Alan Turing', 'code', 'is called the father of computer science and helped crack secret codes in the Second World War.'],
+['06-25', 1929, 'Eric Carle', 'art', 'made picture books with bright painted-paper collages.'],
+['06-27', 1880, 'Helen Keller', 'life', 'was deaf and blind, learnt to communicate, and became a famous author and speaker.'],
+['06-29', 1900, 'Antoine de Saint-Exupéry', 'eng', 'was a pilot and wrote The Little Prince.'],
+['07-01', 1646, 'Gottfried Wilhelm Leibniz', 'maths', 'helped invent calculus and worked with binary numbers, the 0s and 1s computers use.'],
+['07-04', 1868, 'Henrietta Swan Leavitt', 'space', 'found a way to measure how far away stars are.'],
+['07-06', 1907, 'Frida Kahlo', 'art', 'was a Mexican painter famous for her colourful self-portraits.'],
+['07-10', 1856, 'Nikola Tesla', 'sci', 'invented the AC motor and helped bring electricity to homes.'],
+['07-12', 1997, 'Malala Yousafzai', 'life', 'stood up for girls\' education and became the youngest Nobel Peace Prize winner.'],
+['07-13', 1934, 'Wole Soyinka', 'eng', 'from Nigeria became the first African to win the Nobel Prize in Literature.'],
+['07-15', 1606, 'Rembrandt', 'art', 'was a Dutch painter famous for his use of light and shadow.'],
+['07-15', 1858, 'Emmeline Pankhurst', 'hist', 'led the fight for women\'s right to vote in Britain.'],
+['07-15', 1943, 'Jocelyn Bell Burnell', 'space', 'discovered pulsars, spinning stars that send out regular pulses.'],
+['07-15', 1992, 'Wayde van Niekerk', 'pe', 'is a South African sprinter who set the 400 m world record in 2016.'],
+['07-16', 1872, 'Roald Amundsen', 'geo', 'led the first expedition to reach the South Pole, in 1911.'],
+['07-17', 1975, 'Terence Tao', 'maths', 'was a maths prodigy and won the Fields Medal.'],
+['07-18', 1918, 'Nelson Mandela', 'hist', 'fought apartheid, spent 27 years in prison and became South Africa\'s first democratically elected president. 18 July is Mandela Day.'],
+['07-20', 1822, 'Gregor Mendel', 'sci', 'discovered how features are passed from parents to offspring by growing pea plants.'],
+['07-23', 1928, 'Vera Rubin', 'space', 'found evidence for dark matter by studying how galaxies spin.'],
+['07-24', 1897, 'Amelia Earhart', 'geo', 'was the first woman to fly alone across the Atlantic Ocean.'],
+['07-25', 1920, 'Rosalind Franklin', 'sci', 'took the X-ray photo that helped reveal the shape of DNA.'],
+['07-28', 1866, 'Beatrix Potter', 'art', 'wrote and illustrated The Tale of Peter Rabbit.'],
+['07-30', 1818, 'Emily Brontë', 'eng', 'wrote the novel Wuthering Heights.'],
+['07-30', 1863, 'Henry Ford', 'sci', 'used the assembly line to make cars cheaper for ordinary families.'],
+['07-31', 1965, 'J. K. Rowling', 'eng', 'wrote the Harry Potter books.'],
+['08-04', 1901, 'Louis Armstrong', 'music', 'was a jazz trumpeter and singer.'],
+['08-05', 1930, 'Neil Armstrong', 'space', 'was the first person to walk on the Moon, on 20 July 1969.'],
+['08-06', 1881, 'Alexander Fleming', 'body', 'discovered penicillin, the first antibiotic.'],
+['08-06', 1928, 'Andy Warhol', 'art', 'made pop art from everyday things like soup cans.'],
+['08-11', 1897, 'Enid Blyton', 'eng', 'wrote the Famous Five and many other children\'s books.'],
+['08-11', 1950, 'Steve Wozniak', 'code', 'designed the first Apple computers.'],
+['08-17', 1936, 'Margaret Hamilton', 'code', 'led the team that wrote the software for the Apollo Moon landings.'],
+['08-19', 1871, 'Orville Wright', 'sci', 'and his brother Wilbur made the first powered aeroplane flight in 1903.'],
+['08-21', 1986, 'Usain Bolt', 'pe', 'holds the world records for the 100 m and 200 m sprints.'],
+['08-26', 1918, 'Katherine Johnson', 'maths', 'calculated the flight paths for NASA\'s first American space flights by hand.'],
+['08-29', 1947, 'Temple Grandin', 'nature', 'is an autistic scientist who designed kinder ways to care for farm animals.'],
+['08-30', 1871, 'Ernest Rutherford', 'sci', 'discovered that atoms have a tiny nucleus in the middle.'],
+['08-30', 1935, 'Sylvia Earle', 'nature', 'is an ocean explorer who has led many deep-sea expeditions.'],
+['09-12', 1913, 'Jesse Owens', 'pe', 'won four gold medals at the 1936 Olympic Games.'],
+['09-13', 1916, 'Roald Dahl', 'eng', 'wrote Charlie and the Chocolate Factory and Matilda.'],
+['09-14', 1769, 'Alexander von Humboldt', 'nature', 'explored South America and showed how all of nature is connected.'],
+['09-15', 1890, 'Agatha Christie', 'eng', 'wrote more than 60 detective novels.'],
+['09-18', 1709, 'Samuel Johnson', 'lang', 'wrote one of the first great English dictionaries.'],
+['09-18', 1973, 'Mark Shuttleworth', 'space', 'became the first African in space in 2002.'],
+['09-20', 1910, 'Dorothy Vaughan', 'code', 'was a NASA mathematician who taught herself and her team to program computers.'],
+['09-21', 1866, 'H. G. Wells', 'eng', 'wrote The Time Machine and The War of the Worlds.'],
+['09-22', 1791, 'Michael Faraday', 'sci', 'discovered how to make electricity with magnets.'],
+['09-25', 1911, 'Lilian Ngoyi', 'hist', 'helped lead the 1956 Women\'s March to the Union Buildings in Pretoria.'],
+['09-26', 1981, 'Serena Williams', 'pe', 'won 23 Grand Slam singles titles in tennis.'],
+['10-02', 1869, 'Mahatma Gandhi', 'hist', 'led India\'s peaceful struggle for independence. He lived and worked in South Africa for over 20 years.'],
+['10-02', 1894, 'Irma Stern', 'art', 'was a South African painter famous for bold, colourful portraits.'],
+['10-07', 1885, 'Niels Bohr', 'sci', 'described how electrons move around the nucleus of an atom.'],
+['10-07', 1931, 'Desmond Tutu', 'hist', 'was a South African archbishop who worked for peace and won the Nobel Peace Prize.'],
+['10-09', 1876, 'Sol Plaatje', 'lang', 'was a South African writer and translator who spoke many languages and wrote the novel Mhudi.'],
+['10-14', 1925, 'Phillip Tobias', 'sci', 'was a South African scientist who studied human fossils at the Cradle of Humankind.'],
+['10-16', 1758, 'Noah Webster', 'lang', 'wrote the first big American dictionary.'],
+['10-17', 1956, 'Mae Jemison', 'space', 'was the first African-American woman in space.'],
+['10-21', 1833, 'Alfred Nobel', 'sci', 'invented dynamite and left his money to create the Nobel Prizes.'],
+['10-21', 1918, 'Albertina Sisulu', 'hist', 'was a nurse and a leader in the struggle against apartheid.'],
+['10-23', 1940, 'Pelé', 'pe', 'from Brazil won three football World Cups.'],
+['10-24', 1632, 'Antonie van Leeuwenhoek', 'sci', 'made microscopes and was the first person to see bacteria.'],
+['10-25', 1881, 'Pablo Picasso', 'art', 'helped invent cubism, painting things from many angles at once.'],
+['10-27', 1917, 'Oliver Tambo', 'hist', 'led the ANC from exile during the struggle against apartheid.'],
+['10-28', 1914, 'Jonas Salk', 'body', 'developed one of the first vaccines against polio.'],
+['10-28', 1955, 'Bill Gates', 'code', 'co-founded Microsoft.'],
+['11-01', 1880, 'Alfred Wegener', 'geo', 'suggested that the continents slowly drift across Earth.'],
+['11-02', 1815, 'George Boole', 'code', 'invented Boolean logic (AND, OR, NOT), which every computer uses.'],
+['11-03', 1964, 'Brenda Fassie', 'music', 'was a South African pop star.'],
+['11-04', 1929, 'Shakuntala Devi', 'maths', 'was known as the "human computer" for doing huge sums in her head.'],
+['11-07', 1867, 'Marie Curie', 'sci', 'discovered the elements polonium and radium, and was the first person to win two Nobel Prizes.'],
+['11-07', 1878, 'Lise Meitner', 'sci', 'helped discover nuclear fission.'],
+['11-08', 1656, 'Edmond Halley', 'space', 'predicted when the comet now called Halley\'s Comet would return.'],
+['11-08', 1922, 'Christiaan Barnard', 'body', 'performed the world\'s first human heart transplant in Cape Town in 1967.'],
+['11-09', 1914, 'Hedy Lamarr', 'code', 'was a film star who co-invented a radio idea used in Wi-Fi and Bluetooth today.'],
+['11-09', 1934, 'Carl Sagan', 'space', 'made the TV series Cosmos and helped send messages into space on the Voyager probes.'],
+['11-11', 1935, 'Esther Mahlangu', 'art', 'is a South African artist famous for her bold Ndebele patterns.'],
+['11-13', 1850, 'Robert Louis Stevenson', 'eng', 'wrote Treasure Island.'],
+['11-14', 1840, 'Claude Monet', 'art', 'painted water lilies and helped start Impressionism.'],
+['11-14', 1907, 'Astrid Lindgren', 'eng', 'wrote Pippi Longstocking.'],
+['11-15', 1738, 'William Herschel', 'space', 'discovered the planet Uranus in 1781.'],
+['11-15', 1887, 'Georgia O\'Keeffe', 'art', 'painted giant close-up flowers.'],
+['11-16', 1930, 'Chinua Achebe', 'eng', 'from Nigeria wrote Things Fall Apart.'],
+['11-20', 1889, 'Edwin Hubble', 'space', 'showed that the universe is expanding. The Hubble Space Telescope is named after him.'],
+['11-20', 1923, 'Nadine Gordimer', 'eng', 'was a South African writer who won the Nobel Prize in Literature.'],
+['11-29', 1898, 'C. S. Lewis', 'eng', 'wrote The Chronicles of Narnia.'],
+['11-30', 1835, 'Mark Twain', 'eng', 'wrote The Adventures of Tom Sawyer.'],
+['11-30', 1866, 'Robert Broom', 'sci', 'found the fossil skull "Mrs Ples" at Sterkfontein near Johannesburg.'],
+['12-09', 1906, 'Grace Hopper', 'code', 'was a computer pioneer who helped create programming languages that use English words.'],
+['12-09', 1913, 'Gerard Sekoto', 'art', 'was a South African painter of township life.'],
+['12-10', 1815, 'Ada Lovelace', 'code', 'wrote what many call the first computer program, for a machine that was never finished.'],
+['12-11', 1863, 'Annie Jump Cannon', 'space', 'sorted hundreds of thousands of stars by their light.'],
+['12-14', 1546, 'Tycho Brahe', 'space', 'measured the positions of stars and planets very accurately without a telescope.'],
+['12-15', 1859, 'L. L. Zamenhof', 'lang', 'created Esperanto, a language designed to be easy to learn for everyone.'],
+['12-16', 1775, 'Jane Austen', 'eng', 'wrote Pride and Prejudice.'],
+['12-16', 1866, 'Wassily Kandinsky', 'art', 'was one of the first artists to paint pictures made only of shapes and colours.'],
+['12-18', 1946, 'Steve Biko', 'hist', 'led the Black Consciousness Movement in South Africa.'],
+['12-22', 1887, 'Srinivasa Ramanujan', 'maths', 'was a self-taught Indian mathematician who discovered amazing patterns in numbers.'],
+['12-23', 1790, 'Jean-François Champollion', 'lang', 'was the first to read Egyptian hieroglyphs, using the Rosetta Stone.'],
+['12-26', 1791, 'Charles Babbage', 'code', 'designed the first mechanical computers.'],
+['12-26', 1780, 'Mary Somerville', 'sci', 'wrote science books so clear that they were used in universities.'],
+['12-27', 1571, 'Johannes Kepler', 'space', 'discovered the laws of how planets move around the Sun.'],
+['12-27', 1822, 'Louis Pasteur', 'sci', 'showed that germs cause disease and invented pasteurisation.'],
+['12-28', 1903, 'John von Neumann', 'code', 'designed the way most computers store programs in memory.'],
+['12-28', 1969, 'Linus Torvalds', 'code', 'created Linux, which runs most of the world\'s servers and Android phones.'],
+['12-30', 1865, 'Rudyard Kipling', 'eng', 'wrote The Jungle Book and the Just So Stories.'],
+['12-31', 1869, 'Henri Matisse', 'art', 'made bright paintings and paper cut-outs.']
+];
+/* riddle of the day: [riddle, answer] */
+TD.riddles = [
+['What has keys but can\'t open locks?', 'A piano.'], ['What has hands but can\'t clap?', 'A clock.'], ['What gets wetter the more it dries?', 'A towel.'],
+['What has a neck but no head?', 'A bottle.'], ['What can you catch but not throw?', 'A cold.'], ['What has many teeth but can\'t bite?', 'A comb.'],
+['What goes up but never comes down?', 'Your age.'], ['What has one eye but can\'t see?', 'A needle.'], ['I\'m tall when I\'m young and short when I\'m old. What am I?', 'A candle.'],
+['What has legs but doesn\'t walk?', 'A table.'], ['What can travel around the world while staying in a corner?', 'A stamp.'], ['What has words but never speaks?', 'A book.'],
+['The more you take, the more you leave behind. What are they?', 'Footsteps.'], ['What is full of holes but still holds water?', 'A sponge.'], ['What runs but never walks, and has a mouth but never talks?', 'A river.'],
+['What belongs to you, but other people use it more than you do?', 'Your name.'], ['What has a thumb and four fingers but is not alive?', 'A glove.'], ['What kind of band never plays music?', 'A rubber band.'],
+['Which month has 28 days?', 'All of them!'], ['What can you break without touching it?', 'A promise.'], ['What goes through towns and fields but never moves?', 'A road.'],
+['What has a head and a tail but no body?', 'A coin.'], ['What has to be broken before you can use it?', 'An egg.'], ['Which building has the most stories?', 'A library.'],
+['If you drop me I\'m sure to crack, but give me a smile and I\'ll always smile back. What am I?', 'A mirror.'], ['What can fill a room but takes up no space?', 'Light.'], ['Where does today come before yesterday?', 'In the dictionary.'],
+['What has 13 hearts but no other organs?', 'A pack of cards.'], ['What invention lets you look right through a wall?', 'A window.'], ['What gets bigger the more you take away from it?', 'A hole.'],
+['What word becomes shorter when you add two letters to it?', 'Short (shorter).'], ['What starts with T, ends with T and has T in it?', 'A teapot.'], ['What is black when you buy it, red when you use it and grey when you throw it away?', 'Charcoal.'],
+['What comes once in a minute, twice in a moment, but never in a thousand years?', 'The letter M.'], ['What has branches but no leaves, trunk or fruit?', 'A bank.'], ['What runs all the way around a garden without moving?', 'A fence.'],
+['I have cities but no houses, forests but no trees, and water but no fish. What am I?', 'A map.'], ['What can you keep after giving it to someone?', 'Your word.'], ['What is always in front of you but can\'t be seen?', 'The future.'],
+['What two things can you never eat for breakfast?', 'Lunch and supper.'], ['What kind of room has no doors or windows?', 'A mushroom.'], ['I go up and down but never move. What am I?', 'A staircase.'],
+['What is easy to get into but hard to get out of?', 'Trouble.'], ['What has a spine but no bones?', 'A book.'], ['What flies without wings?', 'Time.'],
+['I am an odd number. Take away one letter and I become even. What number am I?', 'Seven (take away the s and you get "even").'], ['Which three whole numbers give the same answer when you add them and when you multiply them?', '1, 2 and 3 (1 + 2 + 3 = 6 and 1 × 2 × 3 = 6).'], ['How many months have 31 days?', 'Seven.'],
+['There are three apples and you take away two. How many apples do you have?', 'Two, the ones you took!'], ['A farmer has 17 sheep, and all but 9 run away. How many are left?', 'Nine.'], ['Which is heavier: a kilogram of feathers or a kilogram of bricks?', 'Neither. They both weigh one kilogram.'],
+['If you multiply all the numbers on a phone keypad together, what do you get?', 'Zero, because 0 is one of the numbers.'], ['I am a three-digit number. My tens digit is 5 more than my ones digit, and my hundreds digit is 8 less than my tens digit. What am I?', '194.'], ['How can you add eight 8s to get 1 000?', '888 + 88 + 8 + 8 + 8 = 1 000.'],
+['What do you call a bear with no teeth?', 'A gummy bear.'], ['Why did the maths book look sad?', 'It had too many problems.'], ['What is at the end of a rainbow?', 'The letter W.'],
+['Which travels faster, hot or cold?', 'Hot, because you can catch a cold!'], ['What has ears but can\'t hear?', 'A mielie (a cob of corn).'], ['What has a tongue but can\'t talk?', 'A shoe.'],
+['What goes up when the rain comes down?', 'An umbrella.'], ['What gets sharper the more you use it?', 'Your brain.'], ['What do you call a sleeping dinosaur?', 'A dino-snore.'],
+['What can you hear but not touch or see?', 'Your voice.'], ['What has a bark but no bite?', 'A tree.'], ['What kind of tree fits in your hand?', 'A palm.'],
+['What can you make that nobody can see?', 'A noise.'], ['What has lots of eyes but can\'t see?', 'A potato.'], ['What has a bed but never sleeps?', 'A river.'],
+['What is orange and sounds like a parrot?', 'A carrot.'], ['What has four wheels and flies?', 'A rubbish truck.'], ['What has a bottom at the top?', 'Your legs.'],
+['What is so fragile that saying its name breaks it?', 'Silence.'], ['What has a ring but no finger?', 'A telephone.'], ['Forward I am heavy, but backward I am not. What am I?', 'A ton (backwards it is "not").'],
+['What has many needles but doesn\'t sew?', 'A pine tree, or a porcupine.'], ['Which letter of the alphabet holds the most water?', 'The C (sea).'], ['What can you hold in your right hand but never in your left hand?', 'Your left elbow.'],
+['What is the next number: 1, 1, 2, 3, 5, 8, ...?', '13. Each number is the sum of the two before it.'], ['What is the next number: 2, 4, 8, 16, ...?', '32. Each number doubles.'], ['What is the next letter: O, T, T, F, F, S, S, E, ...?', 'N. They are the first letters of one, two, three ... nine.']
+];
+/* place of the day: [place, capital, continent, fact] */
+TD.places = [
+['South Africa', 'Pretoria, Cape Town and Bloemfontein', 'Africa', 'South Africa has three capital cities: one for the government, one for Parliament and one for the top courts.'],
+['Kenya', 'Nairobi', 'Africa', 'Nairobi has a national park, with lions and giraffes, right next to the city.'],
+['Egypt', 'Cairo', 'Africa', 'The Great Pyramid of Giza is the only one of the Seven Wonders of the Ancient World still standing.'],
+['Nigeria', 'Abuja', 'Africa', 'Nigeria has more people than any other country in Africa.'],
+['Ethiopia', 'Addis Ababa', 'Africa', 'Ethiopia has its own calendar, which is about seven to eight years behind the calendar most countries use.'],
+['Morocco', 'Rabat', 'Africa', 'The University of al-Qarawiyyin in Fez was founded in 859 and is one of the oldest universities in the world.'],
+['Ghana', 'Accra', 'Africa', 'Ghana is one of the world\'s biggest growers of cocoa beans, which are used to make chocolate.'],
+['Botswana', 'Gaborone', 'Africa', 'The Okavango Delta floods every year with water that never reaches the sea.'],
+['Namibia', 'Windhoek', 'Africa', 'The Namib is thought to be one of the oldest deserts in the world, with giant red sand dunes.'],
+['Zimbabwe', 'Harare', 'Africa', 'The country is named after Great Zimbabwe, an ancient city of stone walls.'],
+['Mozambique', 'Maputo', 'Africa', 'Mozambique has a coastline about 2 500 km long on the Indian Ocean.'],
+['Lesotho', 'Maseru', 'Africa', 'Lesotho is completely surrounded by South Africa and all of it lies more than 1 000 m above sea level.'],
+['Eswatini', 'Mbabane', 'Africa', 'Eswatini is one of the smallest countries in Africa and is ruled by a king.'],
+['Madagascar', 'Antananarivo', 'Africa', 'Most of Madagascar\'s animals, including lemurs, are found nowhere else in the wild.'],
+['Tanzania', 'Dodoma', 'Africa', 'Tanzania is home to Kilimanjaro, Africa\'s highest mountain.'],
+['Rwanda', 'Kigali', 'Africa', 'Rwanda is called the "land of a thousand hills" and banned plastic bags in 2008.'],
+['Uganda', 'Kampala', 'Africa', 'Uganda borders Lake Victoria, the largest lake in Africa.'],
+['Zambia', 'Lusaka', 'Africa', 'Zambia shares Victoria Falls with Zimbabwe.'],
+['Senegal', 'Dakar', 'Africa', 'Dakar is the westernmost city on mainland Africa.'],
+['Mauritius', 'Port Louis', 'Africa', 'Mauritius was the only home of the dodo, a bird that died out in the 1600s.'],
+['Angola', 'Luanda', 'Africa', 'Portuguese is the official language of Angola.'],
+['Democratic Republic of the Congo', 'Kinshasa', 'Africa', 'The Congo River is the deepest river in the world, more than 200 m deep in places.'],
+['Cameroon', 'Yaoundé', 'Africa', 'Cameroon is called "Africa in miniature" because it has deserts, rainforests, mountains and beaches.'],
+['Tunisia', 'Tunis', 'Africa', 'The ruins of ancient Carthage lie just outside Tunis.'],
+['Malawi', 'Lilongwe', 'Africa', 'Lake Malawi has more kinds of fish than any other lake in the world.'],
+['Seychelles', 'Victoria', 'Africa', 'Giant tortoises live on the islands of the Seychelles.'],
+['United Kingdom', 'London', 'Europe', 'Big Ben is really the name of the huge bell inside the famous clock tower.'],
+['France', 'Paris', 'Europe', 'The Eiffel Tower was built for a world fair in 1889.'],
+['Germany', 'Berlin', 'Europe', 'Germany has thousands of castles.'],
+['Italy', 'Rome', 'Europe', 'Vatican City, the smallest country in the world, is inside Rome.'],
+['Spain', 'Madrid', 'Europe', 'Spanish is spoken by more than 500 million people around the world.'],
+['Portugal', 'Lisbon', 'Europe', 'The Portuguese explorer Bartolomeu Dias sailed around the southern tip of Africa in 1488.'],
+['Netherlands', 'Amsterdam', 'Europe', 'About a quarter of the Netherlands lies below sea level, protected by dykes.'],
+['Norway', 'Oslo', 'Europe', 'In the far north of Norway, the Sun does not set for weeks in summer.'],
+['Sweden', 'Stockholm', 'Europe', 'Stockholm is built on 14 islands.'],
+['Finland', 'Helsinki', 'Europe', 'Finland has about 188 000 lakes.'],
+['Iceland', 'Reykjavík', 'Europe', 'Iceland sits on a ridge where two of Earth\'s plates are slowly pulling apart.'],
+['Greece', 'Athens', 'Europe', 'The ancient Olympic Games began in Olympia, Greece.'],
+['Switzerland', 'Bern', 'Europe', 'Switzerland has four national languages: German, French, Italian and Romansh.'],
+['Poland', 'Warsaw', 'Europe', 'The scientist Marie Curie was born in Warsaw.'],
+['Russia', 'Moscow', 'Europe and Asia', 'Russia is so wide that it has 11 time zones.'],
+['Turkey', 'Ankara', 'Europe and Asia', 'Istanbul, Turkey\'s biggest city, is built on two continents.'],
+['United States of America', 'Washington, D.C.', 'North America', 'The USA has 50 states.'],
+['Canada', 'Ottawa', 'North America', 'Canada has the longest coastline of any country.'],
+['Mexico', 'Mexico City', 'North America', 'Mexico City was built on top of an old lake city called Tenochtitlan.'],
+['Cuba', 'Havana', 'North America', 'Cuba is the largest island in the Caribbean.'],
+['Jamaica', 'Kingston', 'North America', 'The sprinter Usain Bolt comes from Jamaica.'],
+['Brazil', 'Brasília', 'South America', 'Most of the Amazon rainforest is in Brazil.'],
+['Argentina', 'Buenos Aires', 'South America', 'Aconcagua, the highest mountain outside Asia, is in Argentina.'],
+['Chile', 'Santiago', 'South America', 'Chile is long and thin, and the Atacama Desert there is one of the driest places on Earth.'],
+['Peru', 'Lima', 'South America', 'The ancient Inca city of Machu Picchu is high in the Andes mountains of Peru.'],
+['Ecuador', 'Quito', 'South America', 'Ecuador owns the Galápagos Islands, where Charles Darwin studied finches and tortoises.'],
+['China', 'Beijing', 'Asia', 'China and India each have more than 1.4 billion people.'],
+['India', 'New Delhi', 'Asia', 'India has more people than any other country.'],
+['Japan', 'Tokyo', 'Asia', 'Japan is made up of thousands of islands.'],
+['South Korea', 'Seoul', 'Asia', 'The Korean alphabet, Hangul, was created in the 1440s to be easy for everyone to learn.'],
+['Nepal', 'Kathmandu', 'Asia', 'Nepal\'s flag is the only national flag that is not a rectangle, and Mount Everest is on its border.'],
+['Thailand', 'Bangkok', 'Asia', 'The full ceremonial name of Bangkok is one of the longest place names in the world.'],
+['Vietnam', 'Hanoi', 'Asia', 'Son Doong in Vietnam is the largest known cave in the world.'],
+['Mongolia', 'Ulaanbaatar', 'Asia', 'Ulaanbaatar is the coldest capital city in the world.'],
+['Saudi Arabia', 'Riyadh', 'Asia', 'The Rub\' al Khali, or Empty Quarter, is the largest continuous sand desert in the world.'],
+['United Arab Emirates', 'Abu Dhabi', 'Asia', 'The Burj Khalifa in Dubai is the tallest building in the world, at 828 m.'],
+['Philippines', 'Manila', 'Asia', 'The Philippines is made up of more than 7 000 islands.'],
+['Malaysia', 'Kuala Lumpur', 'Asia', 'The Petronas Twin Towers in Kuala Lumpur are joined by a sky bridge.'],
+['Singapore', 'Singapore', 'Asia', 'Singapore is a city and a country at the same time.'],
+['Pakistan', 'Islamabad', 'Asia', 'K2, the second-highest mountain in the world, is on the border of Pakistan.'],
+['Bangladesh', 'Dhaka', 'Asia', 'The Sundarbans, the largest mangrove forest in the world, is home to Bengal tigers.'],
+['Australia', 'Canberra', 'Oceania', 'The Great Barrier Reef is the largest coral reef system in the world.'],
+['New Zealand', 'Wellington', 'Oceania', 'In 1893 New Zealand became the first country where women could vote in national elections.'],
+['Fiji', 'Suva', 'Oceania', 'Fiji is made up of about 330 islands.'],
+['Papua New Guinea', 'Port Moresby', 'Oceania', 'More than 800 languages are spoken in Papua New Guinea.'],
+['Antarctica', 'none: no country owns it', 'Antarctica', 'Antarctica has no country of its own. Scientists from many countries live at research stations there, including South Africa\'s SANAE IV base.']
+];
+/* today's mini mission: [type, task] */
+TD.missions = {
+move: ['Do 10 star jumps, then 10 more while counting backwards.', 'Walk like a crab across the room and back.', 'Balance on one leg while you count to 20. Now try the other leg!', 'Do an animal walk: a bear crawl, three frog jumps, then a flamingo stand.', 'Dance to your favourite song from start to finish.', 'Touch your toes, then reach for the sky, 10 times.', 'Hop on one foot 10 times, then on the other foot.', 'Do 5 push-ups against a wall.', 'Pretend to skip with a rope for 30 seconds.', 'Play freeze: move until someone says "Freeze!", then stand like a statue.', 'March on the spot for one minute with your knees high.', 'Throw and catch a pair of rolled-up socks 20 times.', 'Walk heel-to-toe along a straight line, like a tightrope walker.', 'Do 10 squats, as if you are sitting on an invisible chair.', 'Stretch like a cat, then like a giraffe reaching for leaves.', 'Run on the spot as fast as you can for 20 seconds, then rest.', 'Use your body to make the shapes of the letters of your name.', 'Have a slow-motion race across the room.', 'Do 10 arm circles forwards and 10 backwards.', 'Skip around the garden or along the passage.', 'Copy a sport in slow motion: kick a ball, bowl a cricket ball, swim, then shoot a goal.', 'Hold a plank for as long as you can, up to 30 seconds.', 'Breathe in for 4 counts, hold for 4, and breathe out for 4. Do it 5 times.'],
+draw: ['Draw your dream treehouse.', 'Draw an animal that is half lion and half bird. Give it a name.', 'Draw what you can see from the nearest window.', 'Draw a robot that does chores. What does it do?', 'Trace around your hand, then turn it into an animal.', 'Draw a map of your bedroom as if you were looking down from the ceiling.', 'Draw a planet nobody has discovered, and the creatures that live there.', 'Draw your favourite food with a face.', 'Draw a shoe using only 3 lines, then draw it again with lots of detail.', 'Make a pattern using only circles and triangles.', 'Draw the view from the top of a mountain.', 'Draw a self-portrait using only one colour.', 'Draw an invention that solves a problem at home.', 'Draw something you are thankful for.', 'Find a leaf and draw it as carefully as a scientist would.', 'Design a new stamp for your country.', 'Draw a city under the sea.', 'Draw a bug with 6 legs that looks friendly.', 'Draw a cloud and turn it into a creature.', 'Draw your family as superheroes.', 'Draw a three-box comic about a lost sock.', 'Draw a sunset using only warm colours.', 'Write your name in bubble letters and decorate it.', 'Design a book cover for a story you would like to write.'],
+talk: ['If you could have any superpower for one day, what would you pick and why?', 'What was the best part of your day?', 'If animals could talk, which one would be the funniest?', 'What is something new you learnt today?', 'If you could visit any country, where would you go?', 'What would you invent to make the world better?', 'Who is someone who makes you laugh? Why?', 'What is one thing you want to get better at this year?', 'If you were in charge of school for a day, what would you change?', 'What job would you like to try for one day?', 'What is the bravest thing you have ever done?', 'Would you rather live on the Moon or under the sea? Why?', 'What makes a good friend?', 'What is your favourite smell, and why?', 'If you could talk to anyone from history, who would it be?', 'What would you do with a free afternoon and no screens?', 'Which is better: sunrise or sunset? Why?', 'What is something that was hard at first but is easy now?', 'If you wrote a book, what would it be about?', 'What would you put in a time capsule for children to open in 50 years?', 'If you could be any animal for a day, which would you be?', 'What is a question you have always wondered about?', 'Which three things would you take to a desert island?', 'What made you proud this week?'],
+kind: ['Say thank you to someone who helps you, and tell them why.', 'Make a card for someone in your family.', 'Help to set the table or wash up without being asked.', 'Give someone a compliment about something they did.', 'Share a toy or a snack with someone.', 'Write a kind note and hide it where someone will find it.', 'Ask someone how their day was, and really listen.', 'Pick up three pieces of litter, then wash your hands.', 'Teach someone something you know how to do.', 'Phone or send a voice note to a grandparent or relative.', 'Fill up the pet\'s water bowl or the bird bath.', 'Smile and greet everyone you see today.', 'Let someone else choose the game today.', 'Tidy a space that isn\'t yours as a surprise.', 'Draw a picture for someone who is sick or lonely.', 'Water a plant that looks thirsty.', 'Read a story to a younger child, or even to a pet.', 'Thank a teacher, a cleaner or a shop worker.', 'Make someone laugh today.'],
+explore: ['Find 5 different leaves and sort them by shape.', 'Test 5 objects with a magnet. Which ones stick?', 'Watch the clouds for 5 minutes. What shapes can you see?', 'Put one glass of water in the sun and one in the shade. Feel them after an hour.', 'Count how many birds you can see or hear in 5 minutes.', 'Find something that floats and something that sinks.', 'Look at your shadow in the morning and again in the afternoon. What changes?', 'Find 3 rectangles, 3 circles and 3 triangles in your home.', 'Plant a bean on damp cotton wool and check on it every day.', 'Close your eyes and listen for one minute. How many different sounds can you hear?', 'Mix two paint colours, but predict what you will get first.', 'Find a spider web without touching it, and look closely at its pattern.', 'Estimate how many stairs or steps there are at home, then count them.', 'Find the oldest object in your home and ask how old it is.', 'Smell 5 herbs or spices. Can someone guess them with their eyes closed?', 'Look for animal tracks in sand or mud.', 'Collect some stones and sort them by colour or texture.', 'Time how long an ice cube takes to melt in your hand compared with on a plate.', 'Find something in nature that is symmetrical.', 'Look at the Moon tonight and draw its shape.', 'Tap glasses holding different amounts of water. Which makes the highest sound?', 'Find out what your name means, or where it comes from.']
+};
+TD.mtypes = [['move', '🏃', 'Move break'], ['draw', '✏️', 'Draw this'], ['talk', '💬', 'Talk about it at supper'], ['kind', '💛', 'Kindness mission'], ['explore', '🔎', 'Explorer mission']];
+/* special days: MM-DD: [icon, name, line] */
+TD.days = {
+'01-01': ['🎆', 'New Year\'s Day', 'A brand-new year! What is one thing you want to learn this year?'],
+'01-04': ['👆', 'World Braille Day', 'Today celebrates Braille, the reading system of raised dots invented by Louis Braille, who was born on this day.'],
+'01-24': ['🏫', 'International Day of Education', 'Today celebrates the right of every child to go to school and learn.'],
+'02-02': ['🦆', 'World Wetlands Day', 'Wetlands clean water and give homes to frogs, fish and birds.'],
+'02-11': ['🔬', 'International Day of Women and Girls in Science', 'Today celebrates women and girls who explore, invent and discover.'],
+'02-21': ['🗣️', 'International Mother Language Day', 'What is your home language? Teach someone a word in it today.'],
+'03-03': ['🦏', 'World Wildlife Day', 'Today is about protecting wild animals and plants.'],
+'03-08': ['💜', 'International Women\'s Day', 'Today celebrates women and their achievements around the world.'],
+'03-14': ['🥧', 'Pi Day', '14 March is written 3/14 in some countries, like the start of π = 3.14... It is also Albert Einstein\'s birthday.'],
+'03-20': ['😊', 'International Day of Happiness', 'What made you smile today?'],
+'03-21': ['⚖️', 'Human Rights Day in South Africa', 'South Africa remembers the people who stood up for equal rights for everyone. It is also World Poetry Day.'],
+'03-22': ['💧', 'World Water Day', 'Every drop counts. How can your family save water today?'],
+'03-23': ['🌦️', 'World Meteorological Day', 'Today celebrates the scientists who study and forecast the weather.'],
+'04-02': ['📚', 'International Children\'s Book Day', 'It is Hans Christian Andersen\'s birthday. Read a story today!'],
+'04-07': ['🩺', 'World Health Day', 'Move, sleep, drink water and eat well to keep your body healthy.'],
+'04-12': ['🚀', 'International Day of Human Space Flight', 'On 12 April 1961, Yuri Gagarin became the first person to fly into space.'],
+'04-22': ['🌍', 'Earth Day', 'What can you do today to look after our planet?'],
+'04-23': ['📖', 'World Book Day', 'A day to celebrate books and reading.'],
+'04-27': ['🗳️', 'Freedom Day in South Africa', 'On 27 April 1994, South Africans of all races voted together for the first time.'],
+'05-01': ['🛠️', 'Workers\' Day', 'Today we thank the people whose work keeps our country running.'],
+'05-20': ['🐝', 'World Bee Day', 'Bees pollinate many of the plants we eat. Thank you, bees!'],
+'05-22': ['🌿', 'International Day for Biological Diversity', 'Biodiversity means the huge variety of living things on Earth.'],
+'05-25': ['🌍', 'Africa Day', 'Today celebrates the countries, cultures and people of Africa.'],
+'06-05': ['🌱', 'World Environment Day', 'A day to take action to protect nature.'],
+'06-08': ['🌊', 'World Oceans Day', 'Oceans cover most of our planet. Keep them clean!'],
+'06-16': ['✊', 'Youth Day in South Africa', 'On 16 June 1976, students in Soweto marched for the right to a fair education.'],
+'06-20': ['🤝', 'World Refugee Day', 'Today we think about people who have had to leave their homes to be safe.'],
+'06-21': ['🎵', 'World Music Day', 'Make some music today: sing, clap or play an instrument.'],
+'07-11': ['👥', 'World Population Day', 'More than 8 billion people live on Earth.'],
+'07-18': ['💛', 'Nelson Mandela International Day', 'Mandela Day: people spend 67 minutes helping others, one minute for each year Mandela served the public.'],
+'07-20': ['🌕', 'International Moon Day', 'On 20 July 1969, Neil Armstrong and Buzz Aldrin became the first people to walk on the Moon.'],
+'07-29': ['🐅', 'International Tiger Day', 'Tigers are the largest wild cats in the world.'],
+'08-09': ['👩', 'National Women\'s Day in South Africa', 'In 1956, about 20 000 women marched to the Union Buildings in Pretoria against unfair pass laws.'],
+'08-10': ['🦁', 'World Lion Day', 'Lions are the only cats that live in groups, called prides.'],
+'08-12': ['🧑', 'International Youth Day', 'A day to celebrate young people and their ideas.'],
+'08-19': ['📷', 'World Photography Day', 'Take a photo of something beautiful you notice today.'],
+'09-08': ['📖', 'International Literacy Day', 'Reading and writing open doors. Read something new today.'],
+'09-16': ['☀️', 'World Ozone Day', 'The ozone layer protects us from the Sun\'s harmful rays, and it is slowly healing.'],
+'09-21': ['🕊️', 'International Day of Peace', 'How can you make peace with someone today?'],
+'09-22': ['🦏', 'World Rhino Day', 'South Africa is home to most of the world\'s rhinos.'],
+'09-24': ['🎉', 'Heritage Day in South Africa', 'Celebrate your culture, your family\'s traditions and your favourite food.'],
+'10-04': ['🛰️', 'World Space Week begins', 'On 4 October 1957, Sputnik 1 became the first satellite in space. It is also World Animal Day.'],
+'10-05': ['🍎', 'World Teachers\' Day', 'Say thank you to a teacher today!'],
+'10-11': ['👧', 'International Day of the Girl', 'Every girl has the right to learn and to be heard.'],
+'10-16': ['🍲', 'World Food Day', 'How can we make sure nobody goes hungry?'],
+'10-24': ['🌐', 'United Nations Day', 'The United Nations was founded on 24 October 1945 to help keep peace in the world.'],
+'11-13': ['😊', 'World Kindness Day', 'Do something kind for someone today.'],
+'11-20': ['🧒', 'World Children\'s Day', 'A day to celebrate children\'s rights all around the world.'],
+'12-03': ['♿', 'International Day of Persons with Disabilities', 'A day to make sure everyone is included.'],
+'12-10': ['⚖️', 'Human Rights Day', 'On 10 December 1948, the world agreed on the Universal Declaration of Human Rights.'],
+'12-11': ['⛰️', 'International Mountain Day', 'Mountains give us fresh water and are home to many plants and animals.'],
+'12-16': ['🤝', 'Day of Reconciliation in South Africa', 'A day about bringing people together and healing the past.'],
+'12-25': ['🎄', 'Christmas Day', 'A day for family, friends and giving.'],
+'12-26': ['🎁', 'Day of Goodwill', 'A day for being kind and sharing with others.'],
+'12-31': ['🎇', 'New Year\'s Eve', 'The last day of the year! What was your favourite thing you learnt this year?']
+};
+/* sky tips: [text, southern hemisphere only] */
+TD.sky = [
+['Planets usually shine with a steady light, while stars twinkle. See if you can spot the difference tonight.', 0],
+['The space station looks like a bright star gliding smoothly across the sky. It has no flashing lights, unlike an aeroplane.', 0],
+['Give your eyes 15 to 20 minutes in the dark, and you will see many more stars.', 0],
+['Use a red torch, or cover a torch with red cellophane, to keep your night vision.', 0],
+['Far from city lights, the Milky Way looks like a misty band stretching across the sky.', 0],
+['You can often see the Moon in the daytime too. Look for it in the morning or afternoon sky.', 0],
+['A very bright "star" low in the sky just after sunset or before sunrise is often the planet Venus.', 0],
+['Never look straight at the Sun, not even with sunglasses or binoculars.', 0],
+['Shooting stars are tiny bits of space dust burning up in our air, about 100 km above you.', 0],
+['From the southern hemisphere you can see the Southern Cross. Two bright stars, called the Pointers, point towards it.', 1],
+['On dark nights in the southern hemisphere you can see the Magellanic Clouds, two small galaxies next to ours.', 1],
+['On summer evenings in South Africa, look for three bright stars in a row. They are the belt of Orion, also called the Three Kings.', 1]
+];
+/* v253: Today in the Cove: a new page every day with the sky tonight (Moon phase, the space station live, NASA's Spot the Station),
+   NASA's picture of the day, word of the day with a mini quiz, fact of the day, born on this day, number of the day, riddle,
+   place of the day, a mini mission and special days. Content changes at midnight on the child's device. */
+const TD_SUBJ = { maths: ['🔢', 'Maths'], sci: ['🔬', 'Science'], space: ['🚀', 'Space'], nature: ['🦁', 'Nature'], geo: ['🌍', 'Geography'], hist: ['🏛️', 'History'], lang: ['🗣️', 'Languages'], eng: ['📖', 'English'], code: ['💻', 'Coding'], art: ['🎨', 'Art'], music: ['🎵', 'Music'], body: ['🫀', 'Your body'], pe: ['🏃', 'Sport'], life: ['🌱', 'Life skills'] };
+const TDX = { iss: null, issT: 0, issErr: false, apod: null, apodErr: false, busy: {}, say: {}, widget: false, reveal: false };
+const tdYMD = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const tdMD = d => String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const tdDay = d => Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+const tdAt = (arr, salt) => arr[(((tdDay(new Date()) + salt) % arr.length) + arr.length) % arr.length];
+const tdTier = p => (p.grade || 0) <= 2 ? 'y' : p.grade <= 6 ? 'm' : 'o';
+const TD_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const TD_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const tdDateText = d => `${TD_DAYS[d.getDay()]} ${d.getDate()} ${TD_MONTHS[d.getMonth()]}`;
+/* which half of the world the child is in, from the device's time zone (South Africa if it cannot tell and the child follows CAPS) */
+const tdSouth = () => { let z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { }
+  if (!z) return !P() || P().cur === 'caps';
+  return /^(Australia|Antarctica)\//.test(z) || /^Pacific\/(Auckland|Chatham|Fiji|Tongatapu|Apia|Noumea|Efate|Port_Moresby|Tahiti)$/.test(z) || /^Indian\/(Antananarivo|Mauritius|Reunion|Mayotte|Comoro)$/.test(z)
+    || /^Africa\/(Johannesburg|Maputo|Harare|Lusaka|Windhoek|Gaborone|Maseru|Mbabane|Blantyre|Lubumbashi|Luanda|Kinshasa|Brazzaville|Dar_es_Salaam|Nairobi|Kigali|Bujumbura)$/.test(z)
+    || /^America\/(Argentina\/.*|Buenos_Aires|Sao_Paulo|Santiago|Montevideo|Asuncion|Lima|La_Paz|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Rio_Branco|Maceio|Araguaina|Noronha|Guayaquil|Punta_Arenas)$/.test(z); };
+const tdSeason = d => { const m = d.getMonth(), s = tdSouth(), n = ['winter', 'winter', 'spring', 'spring', 'spring', 'summer', 'summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter'], so = ['summer', 'summer', 'autumn', 'autumn', 'autumn', 'winter', 'winter', 'winter', 'spring', 'spring', 'spring', 'summer']; return (s ? so : n)[m]; };
+/* the Moon: age in days since the last new moon (mean synodic month), share of the face that is lit, phase name */
+const tdMoon = d => { const syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14), age = ((((+d - ref) / 864e5) % syn) + syn) % syn, frac = (1 - Math.cos(2 * Math.PI * age / syn)) / 2;
+  const names = [[1, 'New Moon'], [6.4, 'Waxing crescent'], [8.4, 'First quarter'], [13.8, 'Waxing gibbous'], [15.8, 'Full Moon'], [21.1, 'Waning gibbous'], [23.1, 'Last quarter'], [28.5, 'Waning crescent'], [99, 'New Moon']];
+  return { age, frac, name: names.find(x => age < x[0])[1], waxing: age < syn / 2, toFull: (((syn / 2 - age) % syn) + syn) % syn, toNew: syn - age }; };
+const tdMoonSVG = (m, south, size = 92) => { const r = 44, c = 50, k = m.frac, rx = Math.abs(1 - 2 * k) * r;
+  const lit = k < 0.02 ? '' : k > 0.98 ? `<circle cx="${c}" cy="${c}" r="${r}" fill="#F6EFC9"/>` : `<path d="M${c} ${c - r}A${r} ${r} 0 0 1 ${c} ${c + r}A${rx.toFixed(2)} ${r} 0 0 ${k > 0.5 ? 1 : 0} ${c} ${c - r}Z" fill="#F6EFC9"/>`;
+  const flip = (!m.waxing) !== !!south;
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${m.name}"><circle cx="50" cy="50" r="${r}" fill="#3B3F55"/><g${flip ? ' transform="translate(100 0) scale(-1 1)"' : ''}>${lit}</g><circle cx="50" cy="50" r="${r}" fill="none" stroke="#C9C2A0" stroke-width="1.5"/></svg>`; };
+const tdMoonWhy = (m, south) => m.name === 'New Moon' ? 'The Moon is between Earth and the Sun, so the side facing us is dark.' : m.name === 'Full Moon' ? 'Earth is between the Sun and the Moon, so we see the whole sunlit side.'
+  : `The Moon is ${m.waxing ? 'waxing: the lit part grows a little each night' : 'waning: the lit part shrinks a little each night'}. From ${south ? 'the southern' : 'the northern'} half of the world, the lit side is on the ${(m.waxing !== !!south) ? 'right' : 'left'}.`;
+/* the space station, live: where it is now (wheretheiss.at) */
+const tdN = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const tdOcean = (lat, lon) => lat < -60 ? 'the Southern Ocean' : lat > 66 ? 'the Arctic Ocean' : (lon > 20 && lon < 120 && lat < 25) ? 'the Indian Ocean' : (lon > (lat > 10 ? -100 : -70) && lon <= 20) ? 'the Atlantic Ocean' : 'the Pacific Ocean';
+const tdCountry = cc => { try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(cc.toUpperCase()); } catch (e) { return cc; } };
+async function tdIss(force) {
+  if (TDX.busy.iss || (!force && TDX.iss && Date.now() - TDX.issT < 60000)) return;
+  TDX.busy.iss = 1;
+  try { const r = await fetch('https://api.wheretheiss.at/v1/satellites/25544'); if (!r.ok) throw 0; const j = await r.json(); let cc = '??';
+    try { const r2 = await fetch(`https://api.wheretheiss.at/v1/coordinates/${j.latitude.toFixed(3)},${j.longitude.toFixed(3)}`); if (r2.ok) cc = (await r2.json()).country_code || '??'; } catch (e) { }
+    TDX.iss = { lat: j.latitude, lon: j.longitude, alt: j.altitude, v: j.velocity, vis: j.visibility, cc }; TDX.issT = Date.now(); TDX.issErr = false; }
+  catch (e) { TDX.issErr = true; }
+  TDX.busy.iss = 0; tdPaint();
+}
+/* NASA's Astronomy Picture of the Day, fetched once a day and kept on the device */
+async function tdApod() {
+  const k = 'cc_apod_' + tdYMD(new Date()); if (TDX.apod || TDX.busy.apod || TDX.apodErr) return;
+  try { const c = localStorage.getItem(k); if (c) { TDX.apod = JSON.parse(c); return; } } catch (e) { }
+  TDX.busy.apod = 1;
+  try { const r = await fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY&thumbs=true'); if (!r.ok) throw 0; const j = await r.json(); const img = j.media_type === 'image' ? j.url : (j.thumbnail_url || '');
+    if (!img) throw 0; TDX.apod = { t: j.title || '', u: img, c: (j.copyright || '').replace(/\s+/g, ' ').trim(), ex: j.explanation || '' }; try { localStorage.setItem(k, JSON.stringify(TDX.apod)); } catch (e) { } }
+  catch (e) { TDX.apodErr = true; }
+  TDX.busy.apod = 0; tdPaint();
+}
+const tdIssHTML = () => { const x = TDX.iss;
+  if (!x) return `<p class="small mut" style="margin:6px 0 0">${TDX.issErr ? 'Connect to the internet to see where the space station is right now.' : 'Finding the space station…'}</p>`;
+  const where = /^[A-Za-z]{2}$/.test(x.cc) ? tdCountry(x.cc) : tdOcean(x.lat, x.lon), ns = x.lat >= 0 ? 'north' : 'south', ago = Math.max(0, Math.round((Date.now() - TDX.issT) / 60000));
+  const t = `Right now the space station is about ${Math.round(x.alt)} km above ${where}, ${ns} of the equator, flying at about ${tdN(Math.round(x.v / 100) * 100)} km per hour. The crew is in ${x.vis === 'eclipsed' ? 'darkness, on the night side of Earth' : 'sunlight'}.`;
+  TDX.say.iss = t;
+  return `<p style="margin:8px 0 0">🛰️ ${esc(t)}</p><div class="row" style="gap:8px;margin-top:6px;flex-wrap:wrap"><span class="small mut">${ago ? 'Checked ' + ago + ' min ago' : 'Just checked'}</span><button class="tdmini" data-act="td-iss">Check again</button><button class="tdmini" data-act="td-say" data-k="iss" aria-label="Read aloud">🔊</button></div>`; };
+const tdApodHTML = () => { const a = TDX.apod; if (!a) return '';
+  return `<div class="card"><h3>🔭 NASA's picture of the day</h3><a href="https://apod.nasa.gov/apod/astropix.html" target="_blank" rel="noopener"><img src="${esc(a.u)}" alt="${esc(a.t)}" style="width:100%;border-radius:14px;margin-top:8px;display:block;background:#1d2033;min-height:120px" loading="lazy"></a><p style="margin:8px 0 0;font-weight:800">${esc(a.t)}</p><p class="small mut" style="margin:2px 0 0">From NASA's Astronomy Picture of the Day${a.c ? ' · Image: ' + esc(a.c) : ''}</p>${a.ex ? `<details style="margin-top:6px"><summary class="small" style="font-weight:800;cursor:pointer">What is it? (written for grown-ups)</summary><p class="small" style="margin:6px 0 0">${esc(a.ex)}</p></details>` : ''}</div>`; };
+function tdPaint() { if (screen !== 'today') return; const i = document.getElementById('td-iss'); if (i) i.innerHTML = tdIssHTML(); const a = document.getElementById('td-apod'); if (a) a.innerHTML = tdApodHTML(); }
+/* today's content for a child */
+const tdBorn = d => { const md = tdMD(d), today = TD.born.filter(b => b[0] === md); if (today.length) return { when: 0, list: today, date: d };
+  for (let k = 1; k <= 31; k++) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + k), l = TD.born.filter(b => b[0] === tdMD(x)); if (l.length) return { when: k, list: l, date: x }; } return null; };
+const tdWord = p => { const L = TD.words[tdTier(p)], i = ((tdDay(new Date()) % L.length) + L.length) % L.length, w = L[i];
+  const others = [L[(i + 7) % L.length][2], L[(i + 19) % L.length][2]], opts = [w[2], ...others], rot = tdDay(new Date()) % 3; return { w, opts: opts.slice(rot).concat(opts.slice(0, rot)) }; };
+const tdFact = p => tdAt(TD.facts, 3);
+const tdMission = () => { const t = TD.mtypes[((tdDay(new Date()) % 5) + 5) % 5], L = TD.missions[t[0]]; return { t, m: L[((Math.floor(tdDay(new Date()) / 5) % L.length) + L.length) % L.length] }; };
+const tdRoman = n => { let s = ''; for (const [v, r] of [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { s += r; n -= v; } return s; };
+const tdNumber = (p, d) => { const young = tdTier(p) === 'y', doy = tdDay(d) - tdDay(new Date(d.getFullYear(), 0, 1)) + 1, n = young ? d.getDate() : doy, out = [];
+  const f = []; for (let i = 1; i <= n; i++) if (n % i === 0) f.push(i);
+  if (young) { out.push(`${n} is ${n % 2 ? 'odd' : 'even'}.`); if (n >= 10) out.push(`${n} is ${Math.floor(n / 10)} ten${n >= 20 ? 's' : ''} and ${n % 10} one${n % 10 === 1 ? '' : 's'}.`); out.push(`One more is ${n + 1}. One less is ${n - 1}.`); out.push(`Double ${n} is ${2 * n}.`); if (n % 5 === 0) out.push(`${n} is in the 5 times table.`); }
+  else { out.push(`${n} is ${n % 2 ? 'odd' : 'even'}${n > 1 && f.length === 2 ? ' and a prime number: only 1 and ' + n + ' divide into it' : ''}.`);
+    if (f.length > 2) out.push(`Its factors are ${f.join(', ')}.`);
+    const sq = Math.round(Math.sqrt(n)); if (sq * sq === n) out.push(`${n} is a square number: ${sq} × ${sq}.`);
+    const cb = Math.round(Math.cbrt(n)); if (cb ** 3 === n) out.push(`${n} is a cube number: ${cb} × ${cb} × ${cb}.`);
+    const tr = (Math.sqrt(8 * n + 1) - 1) / 2; if (Number.isInteger(tr)) out.push(`${n} is a triangular number: 1 + 2 + … + ${tr}.`);
+    out.push(`In Roman numerals it is ${tdRoman(n)}.`); if (tdTier(p) === 'o') out.push(`In binary it is ${n.toString(2)}.`);
+    const ds = String(n).split('').reduce((a, b) => a + +b, 0); if (n >= 10) out.push(`Its digits add up to ${ds}.`); }
+  return { n, young, doy, lines: out }; };
+const tdState = p => { const k = tdYMD(new Date()); if (!p.td || p.td.d !== k) p.td = { d: k }; return p.td; };
+const tdVisit = p => { const k = tdYMD(new Date()), s = p.tdStreak || { last: '', n: 0, best: 0 }; if (s.last !== k) { const y = new Date(); y.setDate(y.getDate() - 1); s.n = s.last === tdYMD(y) ? s.n + 1 : 1; s.last = k; s.best = Math.max(s.best || 0, s.n); p.tdStreak = s; save(); } return s; };
+const tdStar = (p, n, msg) => { p.stars = (p.stars || 0) + n; ding(); if (msg) say(msg); save(); };
+const tdSayBtn = k => `<button class="tdmini" data-act="td-say" data-k="${k}" aria-label="Read aloud">🔊</button>`;
+const tdSubj = s => { const x = TD_SUBJ[s] || ['✨', 'Fun']; return `<span class="tdtag">${x[0]} ${x[1]}</span>`; };
+/* what Miss Emma reads aloud; tdAllLines lists every fixed line so the recorded voice can be made for them */
+const TDS = { word: w => `Today's word is ${w[0]}. It is ${/^[aeiou]/.test(w[1]) ? 'an' : 'a'} ${w[1]}. It means ${w[2]}. For example: ${w[3]}`, fact: f => `Did you know? ${f[1]}`,
+  born: b => { const [mm, dd] = b[0].split('-'); return `${b[2]}, born on ${+dd} ${TD_MONTHS[+mm - 1]} ${b[1]}, ${b[4]}`; }, moon: (m, south) => `Tonight's Moon: ${m.name}. ${tdMoonWhy(m, south)}`,
+  riddle: r => `Riddle of the day: ${r[0]}`, ans: r => `The answer is: ${r[1]}`, place: x => `Place of the day: ${x[0]}. ${x[1].startsWith('none') ? 'It has no capital city.' : 'The capital is ' + x[1] + '.'} ${x[3]}`,
+  mission: (t, m) => `${t[2]}: ${m}`, day: x => `Today is ${x[1]}. ${x[2]}`, wrong: w => `Not quite. ${w[0]} means ${w[2]}.` };
+const TD_FIXED = ['Correct! You earned a star.', 'Well done! You earned a star.', 'Amazing! You spotted the International Space Station. You earned two stars.'];
+const tdAllLines = () => { const out = [...TD_FIXED];
+  Object.values(TD.words).forEach(L => L.forEach(w => out.push(TDS.word(w), TDS.wrong(w)))); TD.facts.forEach(f => out.push(TDS.fact(f))); TD.born.forEach(b => out.push(TDS.born(b)));
+  ['New Moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full Moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'].forEach((name, i) => [true, false].forEach(south => out.push(TDS.moon({ name, waxing: i > 0 && i < 4 || i === 4 }, south))));
+  TD.riddles.forEach(r => out.push(TDS.riddle(r), TDS.ans(r))); TD.places.forEach(x => out.push(TDS.place(x))); TD.mtypes.forEach(t => TD.missions[t[0]].forEach(m => out.push(TDS.mission(t, m))));
+  Object.values(TD.days).forEach(x => out.push(TDS.day(x))); TD.sky.forEach(x => out.push(x[0])); return out; };
+XVIEWS.today = () => {
+  const p = P(), d = new Date(), st = tdState(p), streak = tdVisit(p), south = tdSouth(), moon = tdMoon(d), md = tdMD(d), sp = TD.days[md];
+  const { w, opts } = tdWord(p), fact = tdFact(p), born = tdBorn(d), num = tdNumber(p, d), rid = tdAt(TD.riddles, 11), place = tdAt(TD.places, 5), mis = tdMission();
+  const sky = TD.sky.filter(x => !x[1] || south), tip = sky[((tdDay(d) % sky.length) + sky.length) % sky.length][0];
+  const leap = new Date(d.getFullYear(), 1, 29).getMonth() === 1, left = (leap ? 366 : 365) - num.doy;
+  TDX.say = {
+    word: TDS.word(w), fact: TDS.fact(fact), born: born ? born.list.slice(0, 3).map(TDS.born).join(' ') : '', moon: TDS.moon(moon, south),
+    sky: tip, num: `Number of the day: ${num.n}. ${num.lines.join(' ')}`, riddle: TDS.riddle(rid), ans: TDS.ans(rid), place: TDS.place(place), mission: TDS.mission(mis.t, mis.m), day: sp ? TDS.day(sp) : ''
+  };
+  setTimeout(() => { tdIss(); tdApod(); }, 0);
+  const wq = st.wq != null ? `<p style="margin:10px 0 0;font-weight:800;color:${st.wqOk ? 'var(--ok)' : 'var(--bad)'}">${st.wqOk ? '✅ Correct! You earned a star.' : '❌ Not quite. ' + esc(w[0]) + ' means ' + esc(w[2]) + '.'}</p>`
+    : `<p class="small" style="margin:12px 0 4px;font-weight:800">Quick check: what does <i>${esc(w[0])}</i> mean?</p>${opts.map((o, i) => `<button class="choice" data-act="td-wq" data-i="${i}" style="min-height:52px;margin-top:6px;font-weight:700">${esc(o)}</button>`).join('')}`;
+  const bornHTML = !born ? '' : `<div class="card"><h3>🎂 ${born.when ? 'Coming up: a famous birthday' : 'Born on this day'}</h3>${born.list.slice(0, 3).map(b => `<div style="margin-top:10px"><div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><b style="font-size:18px">${esc(b[2])}</b>${tdSubj(b[3])}</div><p class="small mut" style="margin:2px 0 0">Born ${born.date.getDate()} ${TD_MONTHS[born.date.getMonth()]} ${b[1]}${born.when ? ' · in ' + born.when + ' day' + (born.when > 1 ? 's' : '') : ' · ' + (d.getFullYear() - b[1]) + ' years ago today'}</p><p style="margin:4px 0 0">${esc(b[2])} ${esc(b[4])}</p></div>`).join('')}<div style="margin-top:8px">${tdSayBtn('born')}</div></div>`;
+  return top('☀️ Today', 'home') + `
+  <div class="card tdhero"><div class="row" style="gap:12px;align-items:center"><div style="flex:1"><h2 style="margin:0">${tdDateText(d)} ${d.getFullYear()}</h2><p class="small mut" style="margin:4px 0 0">Day ${num.doy} of the year · ${left ? left + ' day' + (left > 1 ? 's' : '') + ' left' : 'the last day!'} · ${tdSeason(d)}${south ? ' in the southern half of the world' : ''}</p></div><div class="tdstreak" aria-label="${streak.n}-day streak"><b>🔥 ${streak.n}</b><span>day${streak.n > 1 ? 's' : ''} in a row</span></div></div>
+  ${sp ? `<div class="tdspecial"><span style="font-size:28px">${sp[0]}</span><div style="flex:1"><b>${esc(sp[1])}</b><div class="small">${esc(sp[2])}</div></div>${tdSayBtn('day')}</div>` : ''}</div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>📖 Word of the day</h3>${tdSayBtn('word')}</div><p style="margin:8px 0 0;font-size:30px;font-weight:900;color:var(--sea)">${esc(w[0])}</p><p class="small mut" style="margin:0"><i>${esc(w[1])}</i></p><p style="margin:6px 0 0"><b>Meaning:</b> ${esc(w[2])}</p><p style="margin:4px 0 0"><b>Example:</b> ${esc(w[3])}</p><p class="small mut" style="margin:6px 0 0">Challenge: use <b>${esc(w[0])}</b> in a sentence of your own today.</p>${wq}</div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>💡 Fact of the day</h3>${tdSayBtn('fact')}</div><div style="margin-top:6px">${tdSubj(fact[0])}</div><p style="margin:8px 0 0;font-size:18px">${esc(fact[1])}</p></div>
+  ${bornHTML}
+  <div class="card tdsky"><div class="row" style="justify-content:space-between;align-items:center"><h3>🌌 The sky tonight</h3>${tdSayBtn('moon')}</div>
+   <div class="row" style="gap:14px;align-items:center;margin-top:8px">${tdMoonSVG(moon, south)}<div style="flex:1"><b style="font-size:18px">${moon.name}</b><p class="small" style="margin:2px 0 0">About ${Math.round(moon.frac * 100)}% lit · ${moon.name === 'Full Moon' ? 'full tonight' : 'full Moon in ' + Math.max(1, Math.round(moon.toFull)) + ' day' + (Math.round(moon.toFull) > 1 ? 's' : '')}</p><p class="small mut" style="margin:4px 0 0">${esc(tdMoonWhy(moon, south))}</p></div></div>
+   <h3 style="margin-top:14px">🛰️ Spot the Station</h3><p class="small" style="margin:4px 0 0">The International Space Station circles Earth about every 90 minutes with astronauts on board. You can see it with your own eyes: it looks like a bright star moving steadily across the sky, just after sunset or before sunrise.</p>
+   <div id="td-iss">${tdIssHTML()}</div>
+   ${TDX.widget ? `<div style="margin-top:10px;display:flex;justify-content:center"><iframe src="https://spotthestation.nasa.gov/widget/widget2.cfm?theme=2" width="310" height="450" style="border:0;border-radius:12px;max-width:100%" title="NASA Spot the Station: sightings for your town"></iframe></div><p class="small mut" style="margin:6px 0 0;text-align:center">From NASA's Spot the Station. Pick your country and nearest town.</p>`
+     : `<button class="btn alt" data-act="td-widget" style="margin-top:10px">🔭 When can I see it from my town?</button>`}
+   <p class="small" style="margin:8px 0 0"><a href="https://spotthestation.nasa.gov/" target="_blank" rel="noopener" style="color:var(--sea);font-weight:800">Open NASA's Spot the Station website</a></p>
+   ${st.spot ? `<p style="margin:10px 0 0;font-weight:800;color:var(--ok)">✅ You spotted the space station today! Sightings so far: ${p.issSpots || 1}</p>` : `<button class="btn" data-act="td-spot" style="margin-top:10px">⭐ I spotted the space station!</button>`}
+   <p class="small mut" style="margin:10px 0 0">✨ Sky tip: ${esc(tip)} ${tdSayBtn('sky')}</p></div>
+  <div id="td-apod">${tdApodHTML()}</div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>🔢 Number of the day</h3>${tdSayBtn('num')}</div><div class="row" style="gap:14px;align-items:center;margin-top:6px"><span class="tdbig">${num.n}</span><p class="small mut" style="margin:0;flex:1">${num.young ? 'Today\'s date.' : 'Today is day ' + num.n + ' of the year.'}</p></div>${num.young ? `<div class="tddots" aria-hidden="true">${Array.from({ length: num.n }, (_, i) => `<i${i % 10 === 9 ? ' class="e"' : ''}></i>`).join('')}</div>` : ''}<ul style="margin:8px 0 0;padding-left:20px">${num.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>🧩 Riddle of the day</h3>${tdSayBtn('riddle')}</div><p style="margin:8px 0 0;font-size:18px">${esc(rid[0])}</p>${st.rid ? `<p style="margin:8px 0 0;font-weight:800;color:var(--sea)">${esc(rid[1])}</p>${tdSayBtn('ans')}` : '<button class="btn alt" data-act="td-rid" style="margin-top:10px">Show the answer</button>'}</div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>🌍 Place of the day</h3>${tdSayBtn('place')}</div><p style="margin:8px 0 0;font-size:22px;font-weight:900">${esc(place[0])}</p><p class="small mut" style="margin:0">${esc(place[2])}${place[1].startsWith('none') ? '' : ' · Capital: ' + esc(place[1])}</p><p style="margin:6px 0 0">${esc(place[3])}</p><p class="small mut" style="margin:6px 0 0">Can you find it on a map or globe?</p></div>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3>${mis.t[1]} ${mis.t[2]}</h3>${tdSayBtn('mission')}</div><p style="margin:8px 0 0;font-size:18px">${esc(mis.m)}</p>${st.mis ? '<p style="margin:8px 0 0;font-weight:800;color:var(--ok)">✅ Done! Well done.</p>' : '<button class="btn" data-act="td-mis" style="margin-top:10px">I did it! ⭐</button>'}</div>
+  <p class="small mut" style="text-align:center;margin:16px 0 24px">Come back tomorrow for a new word, fact, riddle and sky. Your best streak: ${streak.best || streak.n} day${(streak.best || streak.n) > 1 ? 's' : ''}.</p>`;
+};
+EXT['td-say'] = b => { const t = TDX.say[b.dataset.k]; if (t) say(t); };
+EXT['td-wq'] = b => { const p = P(), st = tdState(p); if (st.wq != null) return; const { w, opts } = tdWord(p), i = +b.dataset.i; st.wq = i; st.wqOk = opts[i] === w[2]; if (st.wqOk) tdStar(p, 1, TD_FIXED[0]); else { say(TDS.wrong(w)); save(); } render(); };
+EXT['td-rid'] = () => { const p = P(), st = tdState(p); st.rid = 1; save(); render(); say(TDX.say.ans); };
+EXT['td-mis'] = () => { const p = P(), st = tdState(p); if (st.mis) return; st.mis = 1; tdStar(p, 1, TD_FIXED[1]); render(); };
+EXT['td-spot'] = () => { const p = P(), st = tdState(p); if (st.spot) return; st.spot = 1; p.issSpots = (p.issSpots || 0) + 1; tdStar(p, 2, TD_FIXED[2]); render(); };
+EXT['td-widget'] = () => { TDX.widget = true; render(); };
+EXT['td-iss'] = () => { tdIss(true); const i = document.getElementById('td-iss'); if (i) i.innerHTML = '<p class="small mut" style="margin:6px 0 0">Finding the space station…</p>'; };
+/* menu, tabs and the card on the home page */
+NAV_SCREENS.push('today'); NAV_ACTIVE.today = 'today';
+{ const ni0 = navItems; navItems = function (p) { const it = ni0(p); it.splice(1, 0, ['today', '☀️', 'Today']); return it; }; }
+{ const nh0 = navHTML; navHTML = function () { const h = nh0(), k = h.indexOf('<nav class="cctabs"'); if (k < 0) return h; const e = h.indexOf('</button>', k); if (e < 0) return h;
+  const on = screen === 'today'; return h.slice(0, e + 9) + `<button class="${on ? 'on' : ''}" data-go="today"${on ? ' aria-current="page"' : ''}><span class="ni" aria-hidden="true">☀️</span>Today</button>` + h.slice(e + 9); }; }
+const tdHomeCard = p => { const d = new Date(), { w } = tdWord(p), m = tdMoon(d), b = tdBorn(d), sp = TD.days[tdMD(d)], seen = p.tdStreak && p.tdStreak.last === tdYMD(d), mo = { 'New Moon': '🌑', 'Waxing crescent': '🌒', 'First quarter': '🌓', 'Waxing gibbous': '🌔', 'Full Moon': '🌕', 'Waning gibbous': '🌖', 'Last quarter': '🌗', 'Waning crescent': '🌘' }[m.name];
+  return `<button class="card tdhome" data-go="today" aria-label="Open today's page"><div class="row" style="gap:12px;align-items:center"><span style="font-size:34px" aria-hidden="true">☀️</span><div style="flex:1"><h3 style="margin:0">Today: ${tdDateText(d)}</h3><span class="small mut">${sp ? esc(sp[1]) : 'Word, fact, birthday, sky and a mini mission'}</span></div>${seen ? '' : '<span class="tdnew">New</span>'}</div>
+  <div class="tdchips"><span>📖 ${esc(w[0])}</span><span>${mo} ${m.name}</span>${b ? `<span>🎂 ${esc(b.list[0][2])}${b.when ? ' (soon)' : ''}</span>` : ''}<span>🛰️ Spot the Station</span></div></button>`; };
+{ const vh0 = viewHome; viewHome = function () { const html = vh0(), p = P(); if (!p) return html; let card = ''; try { card = tdHomeCard(p); } catch (e) { return html; }
+  const t = document.createElement('template'); t.innerHTML = html; const d = t.content, at = d.querySelector('.cchd') || d.querySelector('.tiles');
+  const tp = document.createElement('template'); tp.innerHTML = card; if (at) at.before(tp.content); else d.appendChild(tp.content);
+  const x = document.createElement('div'); x.appendChild(d); return x.innerHTML; }; }
+(() => { const s = document.createElement('style'); s.textContent = `
+button.card.tdhome{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:linear-gradient(135deg,#FFF4D6,#FFFFFF 60%)}
+button.card.tdhome:active{transform:translateY(2px)}
+.tdchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tdchips span{background:var(--sand);border-radius:99px;padding:4px 10px;font-size:14px;font-weight:700}
+.tdnew{background:#E4572E;color:#fff;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800}
+.tdmini{background:var(--sea2);color:var(--ink);border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px;min-height:36px}
+.tdtag{display:inline-block;background:var(--sea2);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800}
+.tdhero{background:linear-gradient(135deg,#FFF4D6,#FFFFFF 70%)}
+.tdstreak{display:flex;flex-direction:column;align-items:center;background:#FFE3D3;border-radius:16px;padding:8px 12px;min-width:76px}.tdstreak b{font-size:20px}.tdstreak span{font-size:12px;font-weight:700}
+.tdspecial{display:flex;gap:10px;align-items:center;background:var(--sea2);border-radius:16px;padding:10px 12px;margin-top:12px}
+.tdsky{background:linear-gradient(180deg,#EEF0FA,#FFFFFF 45%)}
+.tdbig{font-size:54px;font-weight:900;color:var(--sea);line-height:1}
+.tddots{display:grid;grid-template-columns:repeat(10,18px);gap:5px;margin-top:10px}.tddots i{width:18px;height:18px;border-radius:50%;background:var(--sun);display:block}.tddots i.e{background:#F2A65A}
+`; document.head.appendChild(s); })();
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
