@@ -324,3 +324,4 @@ v284 — CAPS Grade 8 EMS expanded (CRJ, CPJ, national budget, payslips, busines
 v285 — CAPS Grade 9 EMS expanded (DJ, CJ, GJ, companies and JSE, labour laws, unemployment, compound interest, competition, ethics and CSR, scams)
 v286 — CAPS Grade 5 NS&Tech expanded (vertebrates, teeth, biomes, metals and rust, springs, cells and mains, fuel safety, Earth's spheres, SA fossils)
 v287 — CAPS Grade 6 NS&Tech expanded (food preservation, decomposers, particle model, dissolving, SA water, circuit diagrams, electricity use, telescopes, Moon and Mars)
+v288 — CAPS Grade 8 NS expanded (energy pyramids, immunity, density, expansion and pressure, formulas, conservation of mass, lenses and the eye, gravity)
