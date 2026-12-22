@@ -327,3 +327,4 @@ v287 — CAPS Grade 6 NS&Tech expanded (food preservation, decomposers, particle
 v288 — CAPS Grade 8 NS expanded (energy pyramids, immunity, density, expansion and pressure, formulas, conservation of mass, lenses and the eye, gravity)
 v289 — CAPS Grade 7 NS expanded (pollination, seeds, biodiversity, distillation, periodic patterns, efficiency, renewables, eclipses, tides)
 v290 — CAPS Grade 4 NS&Tech expanded (fair test, raw materials, recycling, strengthening, energy in/out, pitch and volume, the Sun)
+v291 — CAPS Grade 9 NS expanded (excretion, nervous system, hormones, neutralisation, resistance factors, non-contact forces, climate change)
