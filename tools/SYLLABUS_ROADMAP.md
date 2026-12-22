@@ -346,3 +346,4 @@ v304 — Monthly supply list in the Parents corner
 v305 — CAPS Grade 10 Mathematics and Geography: 16 new lessons
 v306 — CAPS Grade 10 English: 9 new lessons (13 to 22)
 v307 — CAPS Grade 10 History and Life Orientation: 16 new lessons
+v308 — Reading Library: 37 new books
