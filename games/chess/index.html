@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chess · Curiosity Cove</title><meta name="description" content="Learn chess, solve checkmate-in-one puzzles and play the computer at four levels. Free, no sign-up."><meta name="theme-color" content="#1F4D3A"><link rel="icon" href="../../brand/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="../../brand/brand.css">
+<style>
+body{margin:0;font:17px/1.55 Nunito,system-ui,sans-serif;background:#F3F5F8;color:#1C2433}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.15;margin:0}
+.wrap{max-width:560px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:12px}.bar a{color:#3D7A5E;font-weight:700;text-decoration:none;font-size:15px}.bar .mode{margin-left:auto;font-size:14px;color:#5B6578}
+.hero{background:#1F4D3A;color:#fff;border-radius:18px;padding:20px;display:flex;gap:16px;align-items:center}.hero p{margin:6px 0 0;color:#C9D3E6}.hero.slim{display:block}
+.heroboard{flex:none;width:84px;height:84px;border-radius:14px;background:conic-gradient(#EAF3EC 25%,#8EB599 0 50%,#EAF3EC 0 75%,#8EB599 0) 0 0/42px 42px;display:flex;align-items:center;justify-content:center;font-size:38px;line-height:1}
+.heroboard .pc{width:40px;height:42px}
+.sec{font-size:21px;margin:22px 0 0;color:#1F4D3A}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.lv{background:#fff;border:1px solid #DCE2EC;border-radius:14px;padding:14px;text-align:left;font:inherit;cursor:pointer;color:inherit}.lv:hover{border-color:#3D7A5E}.lv b{font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;display:block}.lv small{color:#5B6578;display:block}.lv .rec{color:#3D7A5E;font-weight:700;margin-top:6px}
+.you{display:flex;gap:8px;align-items:center;margin-top:10px;font-weight:700;color:#5B6578;font-size:15px}.you button{font:600 16px Fredoka,sans-serif;display:flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;border:1px solid #CBD3E1;background:#fff;color:#1F4D3A;cursor:pointer}.you button.on{background:#1F4D3A;color:#fff;border-color:#1F4D3A}.you .pc{width:22px;height:24px;font-size:22px}
+.btn{display:block;width:100%;font:600 19px Fredoka,sans-serif;padding:12px;border-radius:12px;border:0;background:#1F4D3A;color:#fff;margin-top:12px;cursor:pointer}
+.tip{font-size:15px;color:#5B6578;margin-top:10px}.tip a{color:#3D7A5E;font-weight:700}
+.foot{font-size:13px;color:#7A8496;margin-top:24px}.foot a{color:#3D7A5E}
+.status{font:600 18px Fredoka,sans-serif;color:#1F4D3A;background:#fff;border:1px solid #DCE2EC;border-radius:12px;padding:10px 14px;margin-bottom:8px}.status.chk{background:#FBEAE6;color:#8A3B2B;border-color:#F2C9BF}.status.end{background:#E5F3EC;border-color:#BFE0CF}.status.think{color:#5B6578}
+.status.think:after{content:'';display:inline-block;width:10px;height:10px;margin-left:8px;border-radius:50%;background:#8EB599;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.2}}
+.player{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:30px;font-size:15px;color:#1C2433}.player b{font-weight:800}
+.caps{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end}.caps .pc{width:16px;height:22px;font-size:20px}.adv{font-weight:800;color:#3D7A5E;margin-left:6px;font-size:14px}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;width:100%;border-radius:10px;overflow:hidden;box-shadow:0 0 0 3px #1F4D3A;margin:6px 0;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.sq{position:relative;border:0;padding:0;margin:0;min-width:0;min-height:0;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:min(10vw,54px);line-height:1;-webkit-tap-highlight-color:transparent}
+.sq.l{background:#EAF3EC}.sq.d{background:#8EB599}
+.sq.last.l{background:#F6E7B4}.sq.last.d{background:#D4C27A}
+.sq.sel{box-shadow:inset 0 0 0 4px #1F4D3A}.sq.hint{box-shadow:inset 0 0 0 4px #D89B2B}
+.sq.chk{background:radial-gradient(circle,#F58E7C 30%,#E25D47 75%)!important}
+.sq:focus-visible{outline:3px solid #D89B2B;outline-offset:-3px;z-index:2}
+.dot{position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(31,77,58,.38);pointer-events:none}
+.ring{position:absolute;inset:4%;border-radius:50%;border:5px solid rgba(31,77,58,.42);pointer-events:none}
+.cf,.cr{position:absolute;font:700 11px Nunito,sans-serif;text-decoration:none;pointer-events:none;opacity:.75}.cf{right:3px;bottom:1px}.cr{left:3px;top:2px}.sq.l .cf,.sq.l .cr{color:#4A7A5E}.sq.d .cf,.sq.d .cr{color:#EAF3EC}
+.pc{position:relative;display:inline-block;width:1em;height:1.08em;font-family:"Segoe UI Symbol","Apple Symbols","DejaVu Sans","Noto Sans Symbols2","Arial Unicode MS",serif;pointer-events:none}
+.pc i,.pc b{position:absolute;left:0;top:0;width:100%;text-align:center;font-style:normal;font-weight:400;line-height:1.08}
+.pc.w i{color:#fff}.pc.w b{color:#1C2433}
+.pc.b i{color:#1C2433;text-shadow:0 0 1px #000}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.tools button{font:600 15px Fredoka,sans-serif;padding:10px 4px;border-radius:12px;border:1px solid #CBD3E1;background:#fff;color:#1F4D3A;cursor:pointer}.tools button:disabled{opacity:.45;cursor:default}.tools.one{grid-template-columns:1fr}.tools .go{background:#1F4D3A;color:#fff;border-color:#1F4D3A;grid-column:span 3}
+.auto{display:flex;align-items:center;gap:8px;font-size:15px;color:#5B6578;margin-top:10px}
+.moves{list-style:none;padding:12px 14px;margin:12px 0 0;background:#fff;border:1px solid #DCE2EC;border-radius:12px;display:flex;flex-wrap:wrap;gap:4px 14px;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:150px;overflow:auto}.moves span{color:#7A8496;margin-right:4px}.moves .mut{font-family:Nunito,sans-serif;color:#7A8496}
+.card{background:#fff;border:1px solid #DCE2EC;border-radius:16px;padding:16px 18px;margin-top:12px}.card p{margin:8px 0 0}.card.end{border-color:#BFE0CF;background:#F4FBF7}
+.card.learn h2{display:flex;align-items:center;gap:8px}.card.learn h2 .pc{font-size:30px}
+.fb{border-radius:12px;padding:12px 14px;margin-top:10px}.ok{background:#E5F3EC;color:#1F5C43}.no{background:#FBEAE6;color:#8A3B2B}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{font:600 15px Fredoka,sans-serif;display:flex;align-items:center;gap:4px;padding:6px 12px;border-radius:999px;border:1px solid #CBD3E1;background:#fff;color:#1F4D3A;cursor:pointer}.chips button.on{background:#1F4D3A;color:#fff;border-color:#1F4D3A}.chips .pc{width:20px;height:22px;font-size:20px}
+.chips button.on .pc.b i{color:#fff}
+.modal{position:fixed;inset:0;background:rgba(20,30,25,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.modal .card{max-width:380px;width:100%}
+.promo{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.promo button{border:1px solid #CBD3E1;border-radius:12px;background:#EAF3EC;padding:8px 0;cursor:pointer;font-size:44px;line-height:1;display:flex;flex-direction:column;align-items:center;color:#1F4D3A}.promo small{font:600 13px Nunito,sans-serif;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.status.think:after{animation:none}}
+</style></head><body><div class="wrap" id="app"></div>
+<script id="eng">
+/* Curiosity Cove chess engine: legal moves, SAN, game end, and a small alpha-beta AI */
+const CE = (() => {
+  const FILES = 'abcdefgh';
+  const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+  const sqIdx = s => (8 - +s[1]) * 8 + FILES.indexOf(s[0]);
+  const sqName = i => FILES[i & 7] + (8 - (i >> 3));
+  const colorOf = p => p ? (p === p.toUpperCase() ? 'w' : 'b') : null;
+  const opp = c => c === 'w' ? 'b' : 'w';
+  const parse = f => { const [b, t, c, e, h, fm] = f.trim().split(/\s+/); const B = [];
+    for (const ch of b) { if (ch === '/') continue; if (/\d/.test(ch)) for (let i = 0; i < +ch; i++) B.push(''); else B.push(ch); }
+    return { b: B, t: t || 'w', c: !c || c === '-' ? '' : c, ep: !e || e === '-' ? -1 : sqIdx(e), h: +h || 0, f: +fm || 1 }; };
+  const fen = S => { let out = ''; for (let r = 0; r < 8; r++) { let n = 0; for (let f = 0; f < 8; f++) { const p = S.b[r * 8 + f]; if (!p) n++; else { if (n) out += n; n = 0; out += p; } } if (n) out += n; if (r < 7) out += '/'; }
+    return `${out} ${S.t} ${S.c || '-'} ${S.ep < 0 ? '-' : sqName(S.ep)} ${S.h} ${S.f}`; };
+  const key = S => S.b.map(p => p || '.').join('') + S.t + S.c + S.ep;
+  const KN = [[-2, -1], [-2, 1], [-1, -2], [-1, 2], [1, -2], [1, 2], [2, -1], [2, 1]], KG = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+  const DI = [[-1, -1], [-1, 1], [1, -1], [1, 1]], OR = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+  const on = (r, c) => r >= 0 && r < 8 && c >= 0 && c < 8;
+  function attacked(b, sq, by) {
+    const r = sq >> 3, c = sq & 7, W = by === 'w';
+    const pr = W ? r + 1 : r - 1, P = W ? 'P' : 'p';
+    for (const dc of [-1, 1]) if (on(pr, c + dc) && b[pr * 8 + c + dc] === P) return true;
+    const N = W ? 'N' : 'n', K = W ? 'K' : 'k', B = W ? 'B' : 'b', R = W ? 'R' : 'r', Q = W ? 'Q' : 'q';
+    for (const [dr, dc] of KN) if (on(r + dr, c + dc) && b[(r + dr) * 8 + c + dc] === N) return true;
+    for (const [dr, dc] of KG) if (on(r + dr, c + dc) && b[(r + dr) * 8 + c + dc] === K) return true;
+    for (const [dr, dc] of DI) { let rr = r + dr, cc = c + dc; while (on(rr, cc)) { const p = b[rr * 8 + cc]; if (p) { if (p === B || p === Q) return true; break; } rr += dr; cc += dc; } }
+    for (const [dr, dc] of OR) { let rr = r + dr, cc = c + dc; while (on(rr, cc)) { const p = b[rr * 8 + cc]; if (p) { if (p === R || p === Q) return true; break; } rr += dr; cc += dc; } }
+    return false;
+  }
+  const kingSq = (b, side) => b.indexOf(side === 'w' ? 'K' : 'k');
+  const inCheck = (S, side) => { const k = kingSq(S.b, side); return k >= 0 && attacked(S.b, k, opp(side)); };
+  function pseudo(S) {
+    const b = S.b, me = S.t, out = [];
+    for (let i = 0; i < 64; i++) { const p = b[i]; if (!p || colorOf(p) !== me) continue; const r = i >> 3, c = i & 7, t = p.toLowerCase();
+      const add = (to, extra) => out.push(Object.assign({ from: i, to, p, cap: b[to] || '' }, extra || {}));
+      if (t === 'p') { const d = me === 'w' ? -1 : 1, startR = me === 'w' ? 6 : 1, lastR = me === 'w' ? 0 : 7;
+        const push = (to, ex) => { if ((to >> 3) === lastR) for (const pr of ['q', 'r', 'b', 'n']) add(to, Object.assign({ promo: pr }, ex)); else add(to, ex); };
+        if (on(r + d, c) && !b[(r + d) * 8 + c]) { push((r + d) * 8 + c); if (r === startR && !b[(r + 2 * d) * 8 + c]) add((r + 2 * d) * 8 + c, { dbl: true }); }
+        for (const dc of [-1, 1]) { if (!on(r + d, c + dc)) continue; const to = (r + d) * 8 + c + dc;
+          if (b[to] && colorOf(b[to]) !== me) push(to); else if (to === S.ep) add(to, { ep: true, cap: me === 'w' ? 'p' : 'P' }); } }
+      else if (t === 'n' || t === 'k') { for (const [dr, dc] of (t === 'n' ? KN : KG)) { if (!on(r + dr, c + dc)) continue; const to = (r + dr) * 8 + c + dc; if (!b[to] || colorOf(b[to]) !== me) add(to); }
+        if (t === 'k') { const W = me === 'w', home = W ? 60 : 4, them = opp(me);
+          if (i === home && !attacked(b, home, them)) {
+            if (S.c.includes(W ? 'K' : 'k') && !b[home + 1] && !b[home + 2] && b[home + 3] === (W ? 'R' : 'r') && !attacked(b, home + 1, them) && !attacked(b, home + 2, them)) add(home + 2, { castle: 'K' });
+            if (S.c.includes(W ? 'Q' : 'q') && !b[home - 1] && !b[home - 2] && !b[home - 3] && b[home - 4] === (W ? 'R' : 'r') && !attacked(b, home - 1, them) && !attacked(b, home - 2, them)) add(home - 2, { castle: 'Q' }); } } }
+      else { const dirs = t === 'b' ? DI : t === 'r' ? OR : DI.concat(OR);
+        for (const [dr, dc] of dirs) { let rr = r + dr, cc = c + dc; while (on(rr, cc)) { const to = rr * 8 + cc; if (b[to]) { if (colorOf(b[to]) !== me) add(to); break; } add(to); rr += dr; cc += dc; } } } }
+    return out;
+  }
+  function make(S, m) {
+    const b = S.b.slice(), me = S.t, W = me === 'w';
+    b[m.to] = m.promo ? (W ? m.promo.toUpperCase() : m.promo) : m.p; b[m.from] = '';
+    if (m.ep) b[m.to + (W ? 8 : -8)] = '';
+    if (m.castle) { const home = W ? 60 : 4; if (m.castle === 'K') { b[home + 1] = b[home + 3]; b[home + 3] = ''; } else { b[home - 1] = b[home - 4]; b[home - 4] = ''; } }
+    let c = S.c; const strip = s => { for (const ch of s) c = c.replace(ch, ''); };
+    if (m.p === 'K') strip('KQ'); if (m.p === 'k') strip('kq');
+    for (const sq of [m.from, m.to]) { if (sq === 63) strip('K'); if (sq === 56) strip('Q'); if (sq === 7) strip('k'); if (sq === 0) strip('q'); }
+    return { b, t: opp(me), c, ep: m.dbl ? (m.from + m.to) >> 1 : -1, h: (m.p.toLowerCase() === 'p' || m.cap) ? 0 : S.h + 1, f: S.f + (W ? 0 : 1) };
+  }
+  const legal = S => pseudo(S).filter(m => !inCheck(make(S, m), S.t));
+  function san(S, m, all) {
+    all = all || legal(S); let s;
+    if (m.castle) s = m.castle === 'K' ? 'O-O' : 'O-O-O';
+    else { const t = m.p.toUpperCase(), x = m.cap ? 'x' : '';
+      if (t === 'P') s = (x ? FILES[m.from & 7] + 'x' : '') + sqName(m.to) + (m.promo ? '=' + m.promo.toUpperCase() : '');
+      else { const amb = all.filter(o => o !== m && o.p === m.p && o.to === m.to && o.from !== m.from); let d = '';
+        if (amb.length) { const sameF = amb.some(o => (o.from & 7) === (m.from & 7)), sameR = amb.some(o => (o.from >> 3) === (m.from >> 3));
+          d = !sameF ? FILES[m.from & 7] : !sameR ? String(8 - (m.from >> 3)) : sqName(m.from); }
+        s = t + d + x + sqName(m.to); } }
+    const N = make(S, m); if (inCheck(N, N.t)) s += legal(N).length ? '+' : '#';
+    return s;
+  }
+  function insufficient(b) { const p = b.filter(x => x && x.toLowerCase() !== 'k'); if (!p.length) return true; if (p.length === 1 && /[nbNB]/.test(p[0])) return true; return false; }
+  function status(S, reps) { const ms = legal(S); const chk = inCheck(S, S.t);
+    if (!ms.length) return chk ? { over: true, result: 'mate', winner: opp(S.t) } : { over: true, result: 'stalemate' };
+    if (S.h >= 100) return { over: true, result: 'fifty' }; if (insufficient(S.b)) return { over: true, result: 'material' };
+    if (reps && reps[key(S)] >= 3) return { over: true, result: 'repetition' };
+    return { over: false, check: chk, moves: ms }; }
+  /* evaluation, from White's point of view */
+  const V = { p: 100, n: 320, b: 330, r: 500, q: 900, k: 0 };
+  const PST = {
+    p: [0, 0, 0, 0, 0, 0, 0, 0, 50, 50, 50, 50, 50, 50, 50, 50, 10, 10, 20, 30, 30, 20, 10, 10, 5, 5, 10, 25, 25, 10, 5, 5, 0, 0, 0, 20, 20, 0, 0, 0, 5, -5, -10, 0, 0, -10, -5, 5, 5, 10, 10, -20, -20, 10, 10, 5, 0, 0, 0, 0, 0, 0, 0, 0],
+    n: [-50, -40, -30, -30, -30, -30, -40, -50, -40, -20, 0, 0, 0, 0, -20, -40, -30, 0, 10, 15, 15, 10, 0, -30, -30, 5, 15, 20, 20, 15, 5, -30, -30, 0, 15, 20, 20, 15, 0, -30, -30, 5, 10, 15, 15, 10, 5, -30, -40, -20, 0, 5, 5, 0, -20, -40, -50, -40, -30, -30, -30, -30, -40, -50],
+    b: [-20, -10, -10, -10, -10, -10, -10, -20, -10, 0, 0, 0, 0, 0, 0, -10, -10, 0, 5, 10, 10, 5, 0, -10, -10, 5, 5, 10, 10, 5, 5, -10, -10, 0, 10, 10, 10, 10, 0, -10, -10, 10, 10, 10, 10, 10, 10, -10, -10, 5, 0, 0, 0, 0, 5, -10, -20, -10, -10, -10, -10, -10, -10, -20],
+    r: [0, 0, 0, 0, 0, 0, 0, 0, 5, 10, 10, 10, 10, 10, 10, 5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, -5, 0, 0, 0, 0, 0, 0, -5, 0, 0, 0, 5, 5, 0, 0, 0],
+    q: [-20, -10, -10, -5, -5, -10, -10, -20, -10, 0, 0, 0, 0, 0, 0, -10, -10, 0, 5, 5, 5, 5, 0, -10, -5, 0, 5, 5, 5, 5, 0, -5, 0, 0, 5, 5, 5, 5, 0, -5, -10, 5, 5, 5, 5, 5, 0, -10, -10, 0, 5, 0, 0, 0, 0, -10, -20, -10, -10, -5, -5, -10, -10, -20],
+    k: [-30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30, -30, -40, -40, -50, -50, -40, -40, -30, -20, -30, -30, -40, -40, -30, -30, -20, -10, -20, -20, -20, -20, -20, -20, -10, 20, 20, 0, 0, 0, 0, 20, 20, 20, 30, 10, 0, 0, 10, 30, 20],
+    ke: [-50, -40, -30, -20, -20, -30, -40, -50, -30, -20, -10, 0, 0, -10, -20, -30, -30, -10, 20, 30, 30, 20, -10, -30, -30, -10, 30, 40, 40, 30, -10, -30, -30, -10, 30, 40, 40, 30, -10, -30, -30, -10, 20, 30, 30, 20, -10, -30, -30, -30, 0, 0, 0, 0, -30, -30, -50, -30, -30, -30, -30, -30, -30, -50]
+  };
+  function evaluate(b) { let s = 0, mat = 0; for (let i = 0; i < 64; i++) { const p = b[i]; if (p && p.toLowerCase() !== 'k' && p.toLowerCase() !== 'p') mat += V[p.toLowerCase()]; }
+    const end = mat <= 2600;
+    for (let i = 0; i < 64; i++) { const p = b[i]; if (!p) continue; const t = p.toLowerCase(), W = p !== t, idx = W ? i : (i ^ 56), tab = t === 'k' && end ? PST.ke : PST[t];
+      const v = V[t] + tab[idx]; s += W ? v : -v; }
+    return s; }
+  const MATE = 100000;
+  function order(ms) { return ms.map(m => [m, (m.cap ? 10 * V[m.cap.toLowerCase()] - V[m.p.toLowerCase()] / 10 + 1000 : 0) + (m.promo ? 900 : 0)]).sort((a, b) => b[1] - a[1]).map(x => x[0]); }
+  let nodes = 0, deadline = 0;
+  function quies(S, alpha, beta, depth) { nodes++; const stand = (S.t === 'w' ? 1 : -1) * evaluate(S.b); if (stand >= beta) return beta; if (alpha < stand) alpha = stand; if (depth <= 0) return alpha;
+    for (const m of order(pseudo(S).filter(m => m.cap || m.promo))) { const N = make(S, m); if (inCheck(N, S.t)) continue; const sc = -quies(N, -beta, -alpha, depth - 1); if (sc >= beta) return beta; if (sc > alpha) alpha = sc; }
+    return alpha; }
+  function search(S, depth, alpha, beta, ply) { nodes++;
+    if (depth <= 0) return quies(S, alpha, beta, 4);
+    let any = false, best = -Infinity;
+    for (const m of order(pseudo(S))) { const N = make(S, m); if (inCheck(N, S.t)) continue; any = true;
+      const sc = -search(N, depth - 1, -beta, -alpha, ply + 1); if (sc > best) best = sc; if (sc > alpha) alpha = sc; if (alpha >= beta) break;
+      if (Date.now() > deadline) break; }
+    if (!any) return inCheck(S, S.t) ? -MATE + ply : 0;
+    return best; }
+  /* level: 0 easy, 1 medium, 2 hard */
+  function bestMove(S, level) {
+    const ms = legal(S); if (!ms.length) return null; nodes = 0; deadline = Date.now() + (level >= 3 ? 4000 : 2500);
+    if (level === 0) { const scored = ms.map(m => { const N = make(S, m); const st = legal(N).length === 0 && inCheck(N, N.t); return [m, st ? MATE : -quies(N, -Infinity, Infinity, 1) + Math.random() * 220]; }); scored.sort((a, b) => b[1] - a[1]); return scored[0][0]; }
+    const depth = level === 1 ? 2 : level === 2 ? 3 : 4, margin = level === 1 ? 40 : 8; let best = null, bestSc = -Infinity, alpha = -Infinity;
+    for (const m of order(ms)) { const N = make(S, m); const raw = -search(N, depth - 1, -Infinity, -(alpha - margin), 1);
+      const sc = raw + Math.random() * margin; if (sc > bestSc) { bestSc = sc; best = m; } if (raw > alpha) alpha = raw; }
+    return best; }
+  return { START, parse, fen, key, legal, make, san, status, inCheck, sqName, sqIdx, colorOf, opp, bestMove, evaluate, pseudo, nodes: () => nodes };
+})();
+if (typeof module !== 'undefined') module.exports = CE;
+</script>
+<script>
+(function(){
+const KEY='cc_chess_v1', app=document.getElementById('app');
+let st={}; try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+st.pz=st.pz||{}; st.rec=st.rec||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const VS='\uFE0E', FILL={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}, LINE={k:'♔',q:'♕',r:'♖',b:'♗',n:'♘',p:'♙'};
+const NAME={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
+const LEVELS=[['Beginner','Makes friendly mistakes. Good for your first games.'],['Learner','Looks one move ahead and grabs loose pieces.'],['Club','Thinks a few moves ahead. Protect your pieces!'],['Champion','Plays its best. Can you beat it?']];
+const pieceHTML=p=>{if(!p)return'';const t=p.toLowerCase(),w=p!==t;return `<span class="pc ${w?'w':'b'}" aria-hidden="true"><i>${FILL[t]+VS}</i>${w?`<b>${LINE[t]+VS}</b>`:''}</span>`;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uci=m=>CE.sqName(m.from)+CE.sqName(m.to)+(m.promo||'');
+
+/* ---------- worker for the computer's moves ---------- */
+let worker=null;
+try{const src=document.getElementById('eng').textContent+'\nonmessage=function(e){var m=CE.bestMove(e.data.S,e.data.lv);postMessage(m?{from:m.from,to:m.to,promo:m.promo||"",id:e.data.id}:{id:e.data.id});};';
+ worker=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));}catch(e){worker=null}
+let jobId=0;
+function think(S,lv,cb){const id=++jobId;
+ if(worker){worker.onmessage=e=>{if(e.data.id!==id)return;const d=e.data;cb(d.from==null?null:CE.legal(S).find(m=>m.from===d.from&&m.to===d.to&&(m.promo||'')===d.promo));};worker.postMessage({S,lv,id});}
+ else setTimeout(()=>{if(id!==jobId)return;cb(CE.bestMove(S,lv));},30);}
+const cancelThink=()=>{jobId++;};
+
+/* ---------- game state ---------- */
+let G=null; // {mode:'ai'|'two'|'pz'|'learn', lv, you, start, moves:[uci], flip, sel, ...}
+function positions(g){const out=[CE.parse(g.start)];for(const u of g.moves){const S=out[out.length-1];const m=CE.legal(S).find(x=>uci(x)===u);if(!m)break;out.push(CE.make(S,m));}return out;}
+function current(){return G.pos[G.pos.length-1];}
+function reps(){const r={};for(const S of G.pos){const k=CE.key(S);r[k]=(r[k]||0)+1;}return r;}
+function rebuild(){G.pos=positions(G);G.sans=[];for(let i=0;i<G.moves.length&&i+1<G.pos.length;i++){const S=G.pos[i];const m=CE.legal(S).find(x=>uci(x)===G.moves[i]);G.sans.push(CE.san(S,m));}}
+function persist(){if(G&&(G.mode==='ai'||G.mode==='two')){st.game={mode:G.mode,lv:G.lv,you:G.you,start:G.start,moves:G.moves,flip:G.flip,auto:G.auto};}save();}
+
+function newGame(mode,lv,you){cancelThink();G={mode,lv:lv||0,you:you||'w',start:CE.START,moves:[],flip:you==='b',auto:false,sel:-1,hint:null};rebuild();persist();render();maybeAI();}
+function resume(){const s=st.game;cancelThink();G=Object.assign({sel:-1,hint:null},s);rebuild();render();maybeAI();}
+
+/* ---------- screens ---------- */
+function home(){cancelThink();G=null;
+ const s=st.game, solved=Object.keys(st.pz).length;
+ const rec=i=>{const r=st.rec[i];return r?`<small class="rec">Won ${r.w||0} · Lost ${r.l||0} · Drawn ${r.d||0}</small>`:'';};
+ app.innerHTML=`<div class="bar"><a href="../">◀ All games</a></div>
+ <div class="hero"><div class="heroboard" aria-hidden="true">${pieceHTML('N')}${pieceHTML('k')}</div><div><h1>Chess</h1><p>The game of kings, played for 1 500 years. Learn the moves, solve checkmate puzzles, and take on the computer.</p></div></div>
+ ${s&&s.moves&&s.moves.length?`<button class="btn" data-x="resume">▶ Continue your game (${s.mode==='two'?'two players':LEVELS[s.lv][0]}, move ${Math.ceil((s.moves.length+1)/2)})</button>`:''}
+ <h2 class="sec">Play the computer</h2>
+ <div class="you"><span>You play</span><button data-you="w" class="${(st.you||'w')==='w'?'on':''}">${pieceHTML('K')} White</button><button data-you="b" class="${st.you==='b'?'on':''}">${pieceHTML('k')} Black</button></div>
+ <div class="grid">${LEVELS.map((L,i)=>`<button class="lv" data-lv="${i}"><b>${L[0]}</b><small>${L[1]}</small>${rec(i)}</button>`).join('')}</div>
+ <h2 class="sec">More ways to play</h2>
+ <div class="grid">
+  <button class="lv" data-x="two"><b>👫 Two players</b><small>Take turns on one device with a friend or family member.</small></button>
+  <button class="lv" data-x="puzzles"><b>🧩 Checkmate puzzles</b><small>Find the move that wins in one. ${solved} of ${PZ.length} solved.</small></button>
+  <button class="lv" data-x="learn"><b>📖 Learn the pieces</b><small>See how each piece moves, plus castling, check and checkmate.</small></button>
+ </div>
+ <p class="tip">Your game saves on this device, so you can stop and carry on later.</p>
+ <p class="foot"><a href="../privacy.html">Games privacy</a> · No sign-up, no ads. Progress stays on this device.</p>`;}
+
+function statusText(){const S=current(),s=CE.status(S,reps());G.over=s.over?s:null;
+ const who=c=>c==='w'?'White':'Black';
+ if(s.over){if(s.result==='mate')return{t:`Checkmate! ${who(s.winner)} wins.`,c:'end'};
+  return{t:{stalemate:'Stalemate: no legal moves but not in check, so it is a draw.',fifty:'Draw by the 50-move rule.',material:'Draw: neither side has enough pieces left to checkmate.',repetition:'Draw: the same position came up three times.'}[s.result],c:'end'};}
+ if(G.mode==='ai'&&S.t!==G.you)return{t:'The computer is thinking…',c:'think'};
+ return{t:(G.mode==='ai'?'Your move':who(S.t)+' to move')+(s.check?' — you are in check!':''),c:s.check?'chk':''};}
+
+function boardHTML(S,opts){opts=opts||{};const fl=!!opts.flip,dots=opts.dots||[],caps=opts.caps||[],mark=opts.mark||[],kchk=opts.kchk,sel=opts.sel;let h='';
+ for(let r=0;r<8;r++)for(let f=0;f<8;f++){const i=fl?(7-r)*8+(7-f):r*8+f,p=S.b[i],light=((i>>3)+(i&7))%2===0;
+  const cls=['sq',light?'l':'d'];if(mark.includes(i))cls.push('last');if(i===sel)cls.push('sel');if(i===kchk)cls.push('chk');if(opts.hint&&opts.hint.includes(i))cls.push('hint');
+  const dot=dots.includes(i)?(p||caps.includes(i)?'<em class="ring"></em>':'<em class="dot"></em>'):'';
+  const fileL=r===7?`<u class="cf">${'abcdefgh'[i&7]}</u>`:'',rankL=f===0?`<u class="cr">${8-(i>>3)}</u>`:'';
+  h+=`<button class="${cls.join(' ')}" data-sq="${i}" aria-label="${CE.sqName(i)}${p?' '+(p===p.toUpperCase()?'white ':'black ')+NAME[p.toLowerCase()]:''}">${pieceHTML(p)}${dot}${fileL}${rankL}</button>`;}
+ return `<div class="board${fl?' fl':''}">${h}</div>`;}
+
+function material(S){const V={p:1,n:3,b:3,r:5,q:9,k:0},start={p:8,n:2,b:2,r:2,q:1};const cnt={};for(const p of S.b)if(p)cnt[p]=(cnt[p]||0)+1;
+ const lost=c=>Object.keys(start).flatMap(t=>{const P=c==='w'?t.toUpperCase():t;const n=Math.max(0,start[t]-(cnt[P]||0));return Array(n).fill(P);});
+ const lw=lost('w'),lb=lost('b'),sc=a=>a.reduce((s,p)=>s+V[p.toLowerCase()],0),d=sc(lb)-sc(lw);
+ return{w:lb,b:lw,adv:d};}
+
+function render(){if(!G)return home();if(G.mode==='pz')return renderPz();if(G.mode==='learn')return renderLearn();
+ const S=current(),s=statusText(),last=G.pos.length>1?(()=>{const u=G.moves[G.moves.length-1];return[CE.sqIdx(u.slice(0,2)),CE.sqIdx(u.slice(2,4))];})():[];
+ const ms=G.over?[]:CE.legal(S),mine=G.sel>=0?ms.filter(m=>m.from===G.sel):[];
+ const kchk=!G.over||G.over.result==='mate'?(CE.inCheck(S,S.t)?S.b.indexOf(S.t==='w'?'K':'k'):-1):-1;
+ const mat=material(S),top=G.flip?'w':'b',bot=G.flip?'b':'w';
+ const capRow=c=>{const arr=mat[c];const adv=c==='w'?mat.adv:-mat.adv;return `<div class="caps">${arr.map(p=>pieceHTML(p)).join('')}${adv>0?`<span class="adv">+${adv}</span>`:''}</div>`;};
+ const label=c=>G.mode==='ai'?(c===G.you?'You':'Computer · '+LEVELS[G.lv][0]):(c==='w'?'White':'Black');
+ let pairs='';for(let i=0;i<G.sans.length;i+=2)pairs+=`<li><span>${i/2+1}.</span>${esc(G.sans[i])}${G.sans[i+1]?' '+esc(G.sans[i+1]):''}</li>`;
+ app.innerHTML=`<div class="bar"><a href="#" data-x="home">◀ Chess menu</a><span class="mode">${G.mode==='ai'?'vs computer':'Two players'}</span></div>
+ <div class="status ${s.c}" role="status">${esc(s.t)}</div>
+ <div class="player"><b>${label(top)}</b>${capRow(top)}</div>
+ ${boardHTML(S,{flip:G.flip,dots:mine.map(m=>m.to),caps:mine.filter(m=>m.ep).map(m=>m.to),mark:last,kchk,sel:G.sel,hint:G.hint})}
+ <div class="player"><b>${label(bot)}</b>${capRow(bot)}</div>
+ ${G.over?endCard():''}
+ <div class="tools">
+  <button data-x="undo" ${G.moves.length?'':'disabled'}>↩️ Undo</button>
+  <button data-x="hint" ${G.over||(G.mode==='ai'&&S.t!==G.you)?'disabled':''}>💡 Hint</button>
+  <button data-x="flip">🔄 Flip</button>
+  <button data-x="new">♟️ New</button>
+ </div>
+ ${G.mode==='two'?`<label class="auto"><input type="checkbox" data-x="auto" ${G.auto?'checked':''}> Turn the board after each move</label>`:''}
+ ${G.hintText?`<p class="tip">${esc(G.hintText)}</p>`:''}
+ <ol class="moves">${pairs||'<li class="mut">Moves will appear here.</li>'}</ol>`;
+}
+function endCard(){const r=G.over;let msg='',emoji='🤝';
+ if(r.result==='mate'){const youWon=G.mode==='ai'&&r.winner===G.you;emoji=G.mode==='ai'?(youWon?'🏆':'💪'):'🏆';
+  msg=G.mode==='ai'?(youWon?'You checkmated the computer! Try the next level up when you are ready.':'The computer won this time. Use Undo to go back and find a better move, or start again.'):`${r.winner==='w'?'White':'Black'} wins by checkmate.`;}
+ else msg={stalemate:'The player to move is not in check but has no legal move. That is stalemate, and it counts as a draw. If you were winning, give the king a square to move to next time!',fifty:'Fifty moves each went by with no capture and no pawn move.',material:'With only kings (or a king and one minor piece) left, checkmate is impossible.',repetition:'When the same position happens three times, either player can claim a draw.'}[r.result];
+ return `<div class="card end"><h2>${emoji} ${r.result==='mate'?'Checkmate':'Draw'}</h2><p>${msg}</p><button class="btn" data-x="again">Play again</button></div>`;}
+
+function record(){if(G.mode!=='ai'||!G.over||G.recorded)return;G.recorded=true;const r=st.rec[G.lv]=st.rec[G.lv]||{};
+ if(G.over.result==='mate')r[G.over.winner===G.you?'w':'l']=(r[G.over.winner===G.you?'w':'l']||0)+1;else r.d=(r.d||0)+1;delete st.game;save();}
+
+function play(m){G.moves.push(uci(m));G.sel=-1;G.hint=null;G.hintText='';rebuild();
+ if(G.mode==='two'&&G.auto)G.flip=current().t==='b';
+ statusText();if(G.over){if(G.mode==='ai')record();else{delete st.game;save();}}else persist();render();maybeAI();}
+function maybeAI(){if(!G||G.mode!=='ai'||G.over)return;const S=current();if(S.t===G.you)return;
+ const n=G.moves.length;think(S,G.lv,m=>{if(!G||G.moves.length!==n||!m)return;play(m);});}
+
+function promoAsk(moves){const S=current(),W=S.t==='w';
+ const d=document.createElement('div');d.className='modal';d.innerHTML=`<div class="card"><h2>Promote your pawn</h2><p>Your pawn reached the end of the board. Choose what it becomes:</p><div class="promo">${['q','r','b','n'].map(t=>`<button data-pr="${t}">${pieceHTML(W?t.toUpperCase():t)}<small>${NAME[t]}</small></button>`).join('')}</div></div>`;
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-pr]');if(!b)return;d.remove();onPromo(moves.find(m=>m.promo===b.dataset.pr));});
+ document.body.appendChild(d);d.querySelector('button').focus();}
+let onPromo=()=>{};
+
+function tapSquare(i){const S=current();if(G.over)return;if(G.mode==='ai'&&S.t!==G.you)return;
+ const ms=CE.legal(S),p=S.b[i];
+ if(G.sel>=0){const opts=ms.filter(m=>m.from===G.sel&&m.to===i);
+  if(opts.length){if(opts.length>1){onPromo=m=>{if(G.mode==='pz')pzMove(m);else play(m);};return promoAsk(opts);}return G.mode==='pz'?pzMove(opts[0]):play(opts[0]);}}
+ G.sel=(p&&CE.colorOf(p)===S.t&&i!==G.sel)?i:-1;render();}
+
+function hint(){const S=current();G.hintText='Thinking of a good move…';render();
+ const n=G.moves.length;think(S,2,m=>{if(!G||G.moves.length!==n||!m)return;G.hint=[m.from,m.to];G.sel=m.from;
+  const p=NAME[m.p.toLowerCase()];G.hintText=`Idea: move your ${p} from ${CE.sqName(m.from)} to ${CE.sqName(m.to)}${m.cap?' and capture':''}. Ask yourself why it is a good move.`;render();});}
+
+/* ---------- puzzles ---------- */
+const PZ=[
+ ['6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1','Back-rank mate','Black\'s king is trapped behind its own pawns. Which square on the back rank can your rook reach?'],
+ ['r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR w KQkq - 0 1','Scholar\'s mate','The f7 pawn is only guarded by the king. Your queen and bishop both aim at it.'],
+ ['rnbqkbnr/ppppp2p/5p2/6p1/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1','Fool\'s mate','Black opened up the diagonal to the king. Find the queen move along it.'],
+ ['k7/8/1K6/8/8/8/8/7R w - - 0 1','Rook and king','Your king already guards a7 and b7. Check the king along the back rank.'],
+ ['6k1/8/6K1/8/8/8/8/R7 w - - 0 1','King opposite king','The kings face each other, so the black king cannot step forward. Use the rook on the back rank.'],
+ ['3r2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1','Black strikes back','Now you play Black. White\'s king has the same weakness as before.'],
+ ['k7/2Q5/1K6/8/8/8/8/8 w - - 0 1','Queen and king team-up','There is more than one way here. The queen just needs a square the king protects, or one the black king cannot reach.'],
+ ['6rk/6pp/8/6N1/8/8/8/K7 w - - 0 1','Smothered mate','The black king is boxed in by its own pieces. Which piece can jump in and give check?'],
+ ['k7/pp6/8/8/8/8/8/K2R4 w - - 0 1','Rook to the edge','Black\'s own pawns block the king. Get your rook to the 8th rank.'],
+ ['4k3/8/4K3/8/8/8/8/Q7 w - - 0 1','King helps the queen','Your king covers d7, e7 and f7. Where can the queen check along the 8th rank?'],
+ ['5rk1/5ppp/8/8/8/8/1B6/K5Q1 w - - 0 1','Queen and bishop','Your bishop on b2 is pointing straight at g7.'],
+ ['r1b1k1nr/pppp1ppp/2n5/2b1p3/2B1P2q/5N2/PPPP1PPP/RNBQK2R b KQkq - 0 1','Black pounces','Play Black. f2 is guarded only by White\'s king, and two black pieces aim at it.'],
+ ['3qk3/8/8/8/8/8/5PPP/6K1 b - - 0 1','Not every check is mate','Play Black. Find the check that leaves White\'s king nowhere to go.'],
+];
+function puzzles(){cancelThink();G=null;
+ app.innerHTML=`<div class="bar"><a href="#" data-x="home">◀ Chess menu</a></div><div class="hero slim"><div><h1>Checkmate puzzles</h1><p>Each puzzle has a checkmate in one move. Look for checks first, then ask: can the king escape, block or capture?</p></div></div>
+ <div class="grid">${PZ.map((p,i)=>`<button class="lv" data-pz="${i}"><b>${st.pz[i]?'⭐':'🧩'} ${i+1}. ${esc(p[1])}</b><small>${CE.parse(p[0]).t==='w'?'White':'Black'} to move</small></button>`).join('')}</div>`;}
+function startPz(i){cancelThink();const S=CE.parse(PZ[i][0]);G={mode:'pz',i,start:PZ[i][0],moves:[],flip:S.t==='b',sel:-1,msg:'',tries:0};rebuild();render();}
+function pzMove(m){const S=current();const N=CE.make(S,m);const s=CE.status(N);G.sel=-1;
+ if(s.result==='mate'){G.moves.push(uci(m));rebuild();G.solved=true;st.pz[G.i]=1;save();G.msg=`✅ ${CE.san(S,m)} is checkmate! The king is in check and has no escape.`;}
+ else{G.tries++;G.wrong=[m.from,m.to];G.msg=`❌ ${CE.san(S,m)} is not checkmate${s.check?': the king can still escape, block or capture':''}. Try again!`;}
+ render();}
+function renderPz(){const S=current(),P=PZ[G.i],last=G.solved?[CE.sqIdx(G.moves[0].slice(0,2)),CE.sqIdx(G.moves[0].slice(2,4))]:[];
+ const ms=G.solved?[]:CE.legal(S),mine=G.sel>=0?ms.filter(m=>m.from===G.sel):[];
+ const kchk=G.solved?S.b.indexOf(S.t==='w'?'K':'k'):-1;
+ app.innerHTML=`<div class="bar"><a href="#" data-x="puzzles">◀ All puzzles</a><span class="mode">Puzzle ${G.i+1} of ${PZ.length}</span></div>
+ <div class="status${G.solved?' end':''}" role="status">${esc(P[1])}: ${CE.parse(P[0]).t==='w'?'White':'Black'} to move and checkmate in one.</div>
+ ${boardHTML(S,{flip:G.flip,dots:mine.map(m=>m.to),mark:last,kchk,sel:G.sel})}
+ ${G.msg?`<div class="fb ${G.solved?'ok':'no'}">${esc(G.msg)}</div>`:''}
+ ${!G.solved&&G.tries>=1?`<p class="tip">💡 ${esc(P[2])}</p>`:''}
+ <div class="tools">${G.solved?(G.i+1<PZ.length?`<button data-pz="${G.i+1}" class="go">Next puzzle ▶</button>`:`<button data-x="puzzles" class="go">All puzzles</button>`):`<button data-x="pzhint">💡 Hint</button>`}<button data-pz="${G.i}">🔁 Reset</button></div>`;}
+
+/* ---------- learn ---------- */
+const LEARN=[
+ ['k','King','Moves one square in any direction. The most important piece: if your king is trapped (checkmate), you lose. A king may never move onto a square where it could be captured.','4'],
+ ['q','Queen','The strongest piece. Moves any number of squares in a straight line: up, down, sideways or diagonally. Worth about 9 points.','9'],
+ ['r','Rook','Moves any number of squares up, down or sideways, but never diagonally. Worth about 5 points. Rooks love open files with no pawns on them.','5'],
+ ['b','Bishop','Moves any number of squares diagonally. Each bishop stays on one colour for the whole game. Worth about 3 points.','3'],
+ ['n','Knight','Moves in an L: two squares one way, then one square to the side. It is the only piece that can jump over others. Worth about 3 points.','3'],
+ ['p','Pawn','Moves one square forward, or two on its very first move. It captures one square diagonally forward. A pawn that reaches the far side is promoted, usually to a queen! Worth 1 point.','1'],
+];
+const RULES=[
+ ['Check','When a king is under attack, it is in check. The player must get out of check straight away: move the king, block the attack, or capture the attacking piece.'],
+ ['Checkmate','Check with no way out. The game ends and the side that gave checkmate wins.'],
+ ['Stalemate','The player to move has no legal move but is NOT in check. The game is a draw, so be careful when you are winning!'],
+ ['Castling','Once per game, the king moves two squares towards a rook and the rook jumps to the other side of the king. Allowed only if neither piece has moved, the squares between are empty, and the king is not in check and does not pass through an attacked square. Tap the king and try it below.'],
+ ['En passant','If a pawn moves two squares and lands right beside an enemy pawn, that enemy pawn may capture it as if it had moved only one square. This must be done on the very next move. Try it below with the white pawn.'],
+ ['Promotion','A pawn that reaches the last rank becomes a queen, rook, bishop or knight. Most players choose a queen.'],
+];
+const LFEN={k:'8/8/8/8/3K4/8/8/8 w - - 0 1',q:'8/8/8/8/3Q4/8/8/8 w - - 0 1',r:'8/8/8/8/3R4/8/8/8 w - - 0 1',b:'8/8/8/8/3B4/8/8/8 w - - 0 1',n:'8/8/8/8/3N4/8/8/8 w - - 0 1',p:'8/8/2p5/8/8/8/3P4/8 w - - 0 1',
+ Castling:'4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1','En passant':'4k3/8/8/3Pp3/8/8/8/4K3 w - e6 0 1',Promotion:'4k3/1P6/8/8/8/8/8/4K3 w - - 0 1'};
+function learn(sel){cancelThink();sel=sel||'n';const fen=LFEN[sel];
+ G={mode:'learn',key:sel,start:fen,moves:[],flip:false,sel:-1};rebuild();
+ const S=current();
+ if('kqrbnp'.includes(sel))G.sel=S.b.findIndex(p=>p===sel.toUpperCase());else if(sel==='Castling')G.sel=60;else G.sel=S.b.findIndex(p=>p==='P');
+ render();}
+function renderLearn(){const S=current(),k=G.key,isP='kqrbnp'.includes(k),info=isP?LEARN.find(x=>x[0]===k):null,rule=!isP?RULES.find(x=>x[0]===k):null;
+ const ms=CE.pseudo(S).filter(m=>!CE.inCheck(CE.make(S,m),S.t)),mine=G.sel>=0?ms.filter(m=>m.from===G.sel):[];
+ app.innerHTML=`<div class="bar"><a href="#" data-x="home">◀ Chess menu</a><span class="mode">Learn the pieces</span></div>
+ <div class="chips">${LEARN.map(x=>`<button data-learn="${x[0]}" class="${k===x[0]?'on':''}">${pieceHTML(x[0].toUpperCase())} ${x[1]}</button>`).join('')}</div>
+ <div class="chips">${RULES.map(x=>`<button data-rule="${x[0]}" class="${k===x[0]?'on':''}">${x[0]}</button>`).join('')}</div>
+ <div class="card learn"><h2>${isP?pieceHTML(k.toUpperCase())+' '+info[1]:rule[0]}</h2><p>${esc(isP?info[2]:rule[1])}</p>${LFEN[k]?'<p class="tip">The dots show where it can go. Tap a dot to move there and see the moves from the new square.</p>':''}</div>
+ ${LFEN[k]?boardHTML(S,{dots:mine.map(m=>m.to),caps:mine.filter(m=>m.ep).map(m=>m.to),sel:G.sel})+`<div class="tools one"><button data-${isP?'learn':'rule'}="${k}">🔁 Start again</button></div>`:''}
+ ${k==='Check'||k==='Checkmate'||k==='Stalemate'?`<p class="tip">Try the <a href="#" data-x="puzzles">checkmate puzzles</a> to practise spotting these.</p>`:''}`;}
+function learnTap(i){const S=current();const ms=CE.pseudo(S).filter(m=>!CE.inCheck(CE.make(S,m),S.t));
+ if(G.sel>=0){const opts=ms.filter(m=>m.from===G.sel&&m.to===i);if(opts.length){const m=opts.find(o=>o.promo==='q')||opts[0];
+   let N=CE.make(S,m);N.t='w';N.ep=-1;G.start=CE.fen(N);G.moves=[];rebuild();G.sel=m.to;
+   render();return;}}
+ const p=S.b[i];G.sel=p&&p===p.toUpperCase()?i:-1;render();}
+
+/* ---------- events ---------- */
+app.addEventListener('click',e=>{const b=e.target.closest('button,a,input');if(!b)return;
+ if(b.tagName==='A'&&b.dataset.x)e.preventDefault();const d=b.dataset;
+ if(d.sq!=null){const i=+d.sq;if(!G)return;if(G.mode==='learn')return learnTap(i);if(G.mode==='pz'&&G.solved)return;return tapSquare(i);}
+ if(d.you){st.you=d.you;save();return home();}
+ if(d.lv!=null)return newGame('ai',+d.lv,st.you||'w');
+ if(d.pz!=null)return startPz(+d.pz);
+ if(d.learn)return learn(d.learn);
+ if(d.rule)return learn(d.rule);
+ const x=d.x;
+ if(x==='home')return home();if(x==='resume')return resume();if(x==='two')return newGame('two');if(x==='puzzles')return puzzles();if(x==='learn')return learn('n');
+ if(!G)return;
+ if(x==='flip'){G.flip=!G.flip;persist();return render();}
+ if(x==='auto'){G.auto=b.checked;if(G.auto)G.flip=current().t==='b';persist();return render();}
+ if(x==='hint')return hint();
+ if(x==='pzhint'){G.tries=Math.max(1,G.tries);return render();}
+ if(x==='undo'){cancelThink();let n=1;if(G.mode==='ai'){const S=current();n=S.t===G.you?2:1;if(G.over&&G.over.result==='mate'&&G.over.winner===G.you)n=1;}
+  G.moves.splice(Math.max(0,G.moves.length-n));G.sel=-1;G.hint=null;G.hintText='';G.over=null;G.recorded=false;rebuild();persist();render();return maybeAI();}
+ if(x==='new'||x==='again'){if(x==='new'&&G.moves.length&&!G.over&&!confirmNew())return;return G.mode==='ai'?newGame('ai',G.lv,G.you):newGame('two');}
+});
+function confirmNew(){const el=document.querySelector('.tools [data-x="new"]');if(el.dataset.sure){return true;}el.dataset.sure='1';el.textContent='Tap again to restart';setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent='♟️ New';}},3000);return false;}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.querySelector('.modal');if(m)m.remove();}});
+home();
+})();
+</script></body></html>

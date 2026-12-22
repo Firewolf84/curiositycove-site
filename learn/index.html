@@ -7319,6 +7319,7 @@ SC('c9x_power', 7, 'Physics', 'Electrical power and the cost of electricity', '�
   ['Why heaters use so much', 'Appliances that heat things (kettles, geysers, heaters, irons) need lots of power, so they use the most energy. Devices like phone chargers and LED lights use little. That is why turning down the geyser saves more than switching off one light.', 'Which usually uses the most electricity at home?|a geyser|a phone charger|an LED light']],
   ['Power is measured in…|watts|joules|volts', '1 kW = … W|1 000|100|10', 'A 3 kW geyser runs for 2 hours. Energy used:|6 kWh|1.5 kWh|5 kWh', '5 kWh at $0.20 per kWh costs…|$1|$5.20|$25', '30 minutes is … hours.|0.5|0.3|30', 'A 0.5 kW microwave runs for 6 minutes (0.1 h). Energy:|0.05 kWh|3 kWh|0.6 kWh', 'Which saves the most electricity?|turning the geyser temperature down|unplugging one LED|closing a window in summer', 'Electricity meters measure energy in…|kWh|W|A'],
   'Convert to kW and hours first: energy (kWh) = kW × h, cost = kWh × price.', 'Using minutes instead of hours in the kWh formula.');
+/* no new lessons */
 /* ===== Grade 6 (index 5) ===== */
 LC('p3_g6_pattern', 'maths', 5, 'Patterns', 'Numeric and geometric patterns', '🔢', [
   ['Finding the rule', 'A **number pattern** follows a rule. In 4, 7, 10, 13 … each term is **3 more** than the one before, so the rule is "add 3".', 'What is the next term in 5, 9, 13, 17, …?|21|20|22', ['Find the next two terms: 2, 6, 18, 54, …', ['Each term is multiplied by 3.', '54 × 3 = 162, 162 × 3 = 486.'], '162; 486']],
@@ -31941,6 +31942,28 @@ Object.assign(QX, {
   'A 0.5 kW microwave runs for 6 minutes (0.1 h). Energy:': ['kWh = kW × hours.', '0.5 × 0.1 = 0.05 kWh.'],
   '5 kWh at $0.20 per kWh costs…': ['Cost = kWh × price.', '5 × $0.20 = $1.']
 });
+/* v262: Games screen in the menu (after Career Compass) */
+const GAMES_LIST = [
+  ['Strategy', [['chess', '♟️', 'Chess', 6, 18, 'Learn the moves, solve checkmate puzzles and play the computer or a friend.']]],
+  ['For little ones', [['count', '🍎', 'Counting Garden', 3, 5, 'Count apples, ladybirds and ducks to 10.'], ['colours', '🌈', 'Rainbow Shapes', 3, 5, 'Colours, shapes, big and small.'], ['letters', '🦁', 'ABC Safari', 3, 5, 'Meet the letters and their sounds.'], ['memory', '🧩', 'Puzzle Pals', 3, 5, 'Pairs, shadows, odd one out and patterns.']]],
+  ['Maths, words, languages and science', [['tables', '✖️', 'Times Table Tide', 7, 12, 'Times tables and division facts.'], ['shop', '🛒', 'Spaza Shop', 6, 11, 'Count rands and cents and give change.'], ['spell', '💧', 'Spelling Splash', 5, 10, 'Hear a word, then build it from tiles.'], ['lingo', '🗣️', 'Lingo Lagoon', 5, 12, 'Picture words in five languages.'], ['clock', '🕒', 'Clock Cove', 6, 10, 'Tell the time, from o\'clock to every minute.'], ['fractions', '🍕', 'Fraction Feast', 6, 12, 'Share pizzas and learn fractions.'], ['sort', '🔬', 'Science Sort', 6, 12, 'Sort living things, habitats and materials.']]],
+  ['For older learners', [['algebra', '🔐', 'Equation Escape', 12, 16, 'Solve for x across 8 levels.'], ['money', '💰', 'Money Masters', 13, 18, 'VAT, interest, budgets and credit.'], ['words', '📚', 'Word Power', 12, 18, 'Vocabulary, punctuation and style.']]],
+  ['Typing and coding', [['keys', '🐟', 'Fish Keys', 6, 12, 'Learn touch typing by catching fish.'], ['../play', '🤖', 'Robot Lab Breakout', 9, 12, 'Code-breaking escape game with 104 levels.'], ['../junior', '🔋', 'BOLT\'s Little Lab', 5, 8, 'Tap-to-play coding puzzles.']]]
+];
+const gamesURL = k => { const rel = '../games/' + k + '/';
+  try { if (/github\.io$/.test(location.hostname) && /\/learn\//.test(location.pathname)) return rel.replace('../games/../', '../'); } catch (e) {}
+  return 'https://firewolf84.github.io/curiositycove-site/' + (k.indexOf('../') === 0 ? k.slice(3) : 'games/' + k) + '/'; };
+const gamesAge = p => { try { const g = +p.grade; if (isFinite(g)) return g + 7; } catch (e) {} return null; };
+XVIEWS.games = () => {
+  const p = P(), age = gamesAge(p);
+  const card = ([k, em, name, a, b, d]) => { const fit = age != null && age >= a && age <= b;
+    return `<a href="${gamesURL(k)}" target="_blank" rel="noopener" class="card" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin:0;${fit ? 'border-color:var(--sea)' : ''}"><span style="font-size:34px;line-height:1;flex:none">${em}</span><div style="flex:1;min-width:0"><b style="font-size:17px">${esc(name)}</b><div class="small mut">Ages ${a} to ${b}${fit ? ' · <b style="color:var(--sea)">good for you</b>' : ''}</div><div class="small" style="margin-top:2px">${esc(d)}</div></div></a>`; };
+  return top('🎮 Games', 'home') + `<div class="card"><p style="margin:0">Free practice games from Curiosity Cove. Each one opens in a new tab, so you can come straight back here when you are done.</p></div>` +
+    GAMES_LIST.map(([h, list]) => `<h3 style="margin:18px 0 8px">${esc(h)}</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">${list.map(card).join('')}</div>`).join('') +
+    `<p class="small mut" style="text-align:center;margin:18px 0 24px">Games are a treat after lessons, not instead of them!</p>`;
+};
+NAV_SCREENS.push('games'); NAV_ACTIVE.games = 'games';
+{ const ni1 = navItems; navItems = function (p) { const it = ni1(p); const i = it.findIndex(x => x[0] === 'compass'); it.splice(i < 0 ? it.length : i + 1, 0, ['games', '🎮', 'Games']); return it; }; }
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
