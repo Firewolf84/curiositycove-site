@@ -318,3 +318,4 @@ v278 — CAPS Grade 9 Social Sciences expanded to 21 lessons (WW2 causes, aparth
 v279 — CAPS Grade 9 Life Orientation expanded to 20 lessons (goals, stress, conflict, online safety, diversity, decisions, FITT, study funding, work ethic, environmental health)
 v280 — CAPS Grade 7 Technology expanded (design process, levers and MA, five forces, stability, electromagnets, perspective, scale drawing, indigenous technology and bias, processing)
 v281 — CAPS Grade 8 Technology expanded (ACCESS FM, exploded views, resistor code, motion and gears, hydraulic calculations, electricity generation, electrical safety, plastics, beams)
+v282 — CAPS Grade 9 Technology expanded (projection, series/parallel, semiconductors, power and cost, bicycle, metals, moments, life cycles, control, careers)
