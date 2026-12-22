@@ -89,7 +89,7 @@ section h2{font-size:clamp(32px,3.6vw,44px)}
 .games-top{display:flex;align-items:end;gap:24px;flex-wrap:wrap}
 .games-top .btn{margin-left:auto}
 .minis{display:grid;grid-template-columns:repeat(7,1fr);gap:22px 12px;margin-top:32px}
-.minis a{display:block;text-align:center;font-size:14px;line-height:1.25;color:var(--cc-plum);font-weight:700;text-decoration:none}
+.minis a,.minis span{display:block;text-align:center;font-size:14px;line-height:1.25;color:var(--cc-plum);font-weight:700;text-decoration:none}
 .minis img{width:72px;height:72px;border-radius:18px;display:block;margin:0 auto 8px;transition:transform .12s}
 .minis a:hover img{transform:translateY(-3px) rotate(-3deg)}
 .minis small{display:block;font-weight:600;color:#76687A;font-size:12px}
@@ -124,15 +124,15 @@ footer nav{display:flex;gap:18px;margin-left:auto}
 <div class="wrap">
 <header class="nav"><a class="brand" href="./"><img src="brand/mark.webp" alt="" width="46" height="46">Curiosity Cove</a>
 <nav class="links" aria-label="On this page"><a href="#lessons">Lessons</a><a href="#parents">For parents</a><a href="#games">Games</a><a href="#plans">Demo and full version</a></nav>
-<a class="btn go" href="learn/#signin">Sign in</a></header>
+<a class="btn soft" href="learn/#signin">Owner sign in</a></header>
 
 <main>
 <div class="hero">
  <div>
   <h1>Home-schooling, <span>one clear step at a time.</span></h1>
-  <p class="lede">Curiosity Cove teaches every CAPS grade from Grade 1 to Grade 12, plus Cambridge Primary and Lower Secondary. Miss Emma reads each lesson aloud, explains it with pictures, and checks your child understands before moving on.</p>
-  <div class="cta"><a class="btn go" href="learn/#signup">Create a parent account</a><a class="btn soft" href="#plans">See what's in the demo</a></div>
-  <ul class="facts"><li>Demo lessons in every subject</li><li>One account for all your children</li><li>No ads</li><li>Works on iPad, phone and computer</li></ul>
+  <p class="lede"><b>Opening soon.</b> Curiosity Cove teaches every CAPS grade from Grade 1 to Grade 12, plus Cambridge Primary and Lower Secondary. Miss Emma reads each lesson aloud, explains it with pictures, and checks your child understands before moving on.</p>
+  <div class="cta"><a class="btn go" href="#plans">See what's coming</a><a class="btn soft" href="#lessons">Look at the lessons</a></div>
+  <ul class="facts"><li>Not open yet</li><li>One account for all your children</li><li>No ads</li><li>Works on iPad, phone and computer</li></ul>
  </div>
  <div class="stage" aria-hidden="true">
   <div class="sun"></div>
@@ -204,18 +204,16 @@ footer nav{display:flex;gap:18px;margin-left:auto}
   <div><h3>Choose the subjects</h3><p>Pick the curriculum, grade, electives and languages that suit your family.</p></div>
   <div><h3>One account, any device</h3><p>Sign in on a phone, tablet or computer and your children's progress is there. No ads, and you can delete the account and everything in it at any time.</p></div>
  </div>
- <div class="cta"><a class="btn soft" href="learn/#signin">Sign in</a></div>
 </div>
 </section>
 
 <section class="band" id="plans">
 <div class="wrap">
  <h2>Try the demo, then open everything.</h2>
- <p class="sub">A parent account is needed to use Curiosity Cove. It takes an email address and a password, and it covers the whole family.</p>
+ <p class="sub">Curiosity Cove is closed while we finish it. When it opens, a parent account takes an email address and a password, and it covers the whole family.</p>
  <div class="plans">
-  <div class="plan"><h3>Demo</h3><p>Included with every account</p>
-   <ul><li>Two full lessons in every subject, for any grade</li><li>Miss Emma reading aloud, practice questions and hints</li><li>The Today page and Calm Corner</li></ul>
-   <a class="btn soft" href="learn/#signup">Create a parent account</a></div>
+  <div class="plan"><h3>Demo</h3><p>Opening soon, with every account</p>
+   <ul><li>Two full lessons in every subject, for any grade</li><li>Miss Emma reading aloud, practice questions and hints</li><li>The Today page and Calm Corner</li></ul></div>
   <div class="plan full"><h3>Full version</h3><p>By subscription, opening soon</p>
    <ul><li>Every lesson in every subject, Grade 1 to Grade 12, CAPS and Cambridge</li><li>Practice papers with memos, and printable worksheets</li><li>Weekly plans, term calendar and progress reports</li><li>The whole Reading Library and all the project missions</li><li>All your children on one account</li></ul></div>
  </div>
@@ -224,23 +222,23 @@ footer nav{display:flex;gap:18px;margin-left:auto}
 
 <section class="band" id="games" style="background:#fff">
 <div class="wrap">
- <div class="games-top"><div><h2>Learning games</h2><p class="sub">For ages 3 to 18: counting, letters, maths, money, spelling, languages, time, science, typing and coding.</p></div><a class="btn go" href="games/">See all games</a></div>
+ <div class="games-top"><div><h2>Learning games</h2><p class="sub">For ages 3 to 18: counting, letters, maths, money, spelling, languages, time, science, typing and coding. The games open together with the lessons.</p></div></div>
  <div class="minis">
-  <a href="games/count/"><img src="games/count/icons/icon-192.png" alt="" loading="lazy">Counting Garden<small>ages 3 to 5</small></a>
-  <a href="games/colours/"><img src="games/colours/icons/icon-192.png" alt="" loading="lazy">Rainbow Shapes<small>ages 3 to 5</small></a>
-  <a href="games/letters/"><img src="games/letters/icons/icon-192.png" alt="" loading="lazy">ABC Safari<small>ages 3 to 5</small></a>
-  <a href="games/memory/"><img src="games/memory/icons/icon-192.png" alt="" loading="lazy">Puzzle Pals<small>ages 3 to 5</small></a>
-  <a href="junior/"><img src="junior/icons/icon-192.png" alt="" loading="lazy">BOLT's Little Lab<small>ages 5 to 8</small></a>
-  <a href="games/tables/"><img src="games/tables/icons/icon-192.png" alt="" loading="lazy">Times Table Tide</a>
-  <a href="games/shop/"><img src="games/shop/icons/icon-192.png" alt="" loading="lazy">Spaza Shop</a>
-  <a href="games/spell/"><img src="games/spell/icons/icon-192.png" alt="" loading="lazy">Spelling Splash</a>
-  <a href="games/lingo/"><img src="games/lingo/icons/icon-192.png" alt="" loading="lazy">Lingo Lagoon</a>
-  <a href="games/clock/"><img src="games/clock/icons/icon-192.png" alt="" loading="lazy">Clock Cove</a>
-  <a href="games/fractions/"><img src="games/fractions/icons/icon-192.png" alt="" loading="lazy">Fraction Feast</a>
-  <a href="games/sort/"><img src="games/sort/icons/icon-192.png" alt="" loading="lazy">Science Sort</a>
-  <a href="games/keys/"><img src="games/keys/icons/icon-192.png" alt="" loading="lazy">Fish Keys</a>
-  <a href="games/chess/"><img src="games/chess/icons/icon-192.png" alt="" loading="lazy">Chess</a>
-  <a href="play/"><img src="play/icons/icon-192.png" alt="" loading="lazy">Robot Lab Breakout<small>ages 9 to 12</small></a>
+  <span><img src="games/count/icons/icon-192.png" alt="" loading="lazy">Counting Garden<small>ages 3 to 5</small></span>
+  <span><img src="games/colours/icons/icon-192.png" alt="" loading="lazy">Rainbow Shapes<small>ages 3 to 5</small></span>
+  <span><img src="games/letters/icons/icon-192.png" alt="" loading="lazy">ABC Safari<small>ages 3 to 5</small></span>
+  <span><img src="games/memory/icons/icon-192.png" alt="" loading="lazy">Puzzle Pals<small>ages 3 to 5</small></span>
+  <span><img src="junior/icons/icon-192.png" alt="" loading="lazy">BOLT's Little Lab<small>ages 5 to 8</small></span>
+  <span><img src="games/tables/icons/icon-192.png" alt="" loading="lazy">Times Table Tide</span>
+  <span><img src="games/shop/icons/icon-192.png" alt="" loading="lazy">Spaza Shop</span>
+  <span><img src="games/spell/icons/icon-192.png" alt="" loading="lazy">Spelling Splash</span>
+  <span><img src="games/lingo/icons/icon-192.png" alt="" loading="lazy">Lingo Lagoon</span>
+  <span><img src="games/clock/icons/icon-192.png" alt="" loading="lazy">Clock Cove</span>
+  <span><img src="games/fractions/icons/icon-192.png" alt="" loading="lazy">Fraction Feast</span>
+  <span><img src="games/sort/icons/icon-192.png" alt="" loading="lazy">Science Sort</span>
+  <span><img src="games/keys/icons/icon-192.png" alt="" loading="lazy">Fish Keys</span>
+  <span><img src="games/chess/icons/icon-192.png" alt="" loading="lazy">Chess</span>
+  <span><img src="play/icons/icon-192.png" alt="" loading="lazy">Robot Lab Breakout<small>ages 9 to 12</small></span>
  </div>
 </div>
 </section>
