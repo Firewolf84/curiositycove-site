@@ -7773,6 +7773,7 @@ LC('g8x_edit', 'eng', 7, 'Language structures', 'Editing for clarity: ambiguity,
   ['Clichés and wordiness', '**Clichés** are overused phrases: "at the end of the day", "as cold as ice". **Wordiness** uses many words for a simple idea: "due to the fact that" → **because**; "at this point in time" → **now**. Clear writing is **concise**.', 'A concise way to write "in the event that" is…|if|in the case of the event that|eventually', ['Edit for clarity: "At this point in time, due to the fact that it was raining, each and every learner returned back to class."', ['"At this point in time" → now (or remove it).', '"due to the fact that" → because.', '"each and every learner returned back" → every learner returned.'], 'Because it was raining, every learner returned to class.']]],
   ['"Free gift" is an example of…|redundancy|ambiguity|a pun', 'A cliché is…|an overused phrase|a new word|a type of poem', 'Which is the clearest?|I used the binoculars to watch the bird.|I watched the bird with the binoculars.|With the binoculars, the bird was watched.', '"Due to the fact that" can be replaced with…|because|although|unless', '"A new innovation" is a…|tautology|metaphor|simile', 'Concise writing…|uses only the words that are needed|repeats ideas|is always very short', 'Which is a cliché?|at the end of the day|on Tuesday afternoon|under the old bridge', '"Walking home, the rain started." The problem is that…|the rain seems to be walking|the tense is wrong|there is no subject'],
   'Editors, copywriters and journalists cut unnecessary words so that every sentence is clear.', 'Leaving in phrases like "each and every" and "return back" that repeat the same idea.');
+/* no new lessons */
 /* ===== Grade 6 (index 5) ===== */
 LC('p3_g6_pattern', 'maths', 5, 'Patterns', 'Numeric and geometric patterns', '🔢', [
   ['Finding the rule', 'A **number pattern** follows a rule. In 4, 7, 10, 13 … each term is **3 more** than the one before, so the rule is "add 3".', 'What is the next term in 5, 9, 13, 17, …?|21|20|22', ['Find the next two terms: 2, 6, 18, 54, …', ['Each term is multiplied by 3.', '54 × 3 = 162, 162 × 3 = 486.'], '162; 486']],
@@ -32823,6 +32824,15 @@ Object.assign(QX, {
   '"Aardvark" originally meant…': ['It comes from Afrikaans: aarde + vark.', 'Earth pig.'],
   '"Walking home, the rain started." The problem is that…': ['Who or what is walking home in this sentence?', 'The modifier is attached to "the rain", so the rain seems to walk.']
 });
+/* v268: Cambridge Lower Secondary English Stages 7–9: add matching new lessons to each stage's plan */
+(function () { const P = CUR_PLAN.cam && CUR_PLAN.cam.eng; if (!P) return;
+  const add = (g, pairs) => { const L = P[g]; if (!Array.isArray(L)) return; pairs.forEach(([after, id]) => { if (L.indexOf(id) >= 0) return; const i = L.indexOf(after); if (i < 0) L.push(id); else L.splice(i + 1, 0, id); }); };
+  add(5, [['s7_eng_skim', 'g6x_infotext'], ['g6_figures', 'g7x_connotation'], ['g6_poetry', 'g6x_poemforms'], ['s7_eng_myth', 'g7x_plot'], ['g7x_plot', 'g7x_character'], ['g7x_character', 'g7x_theme'], ['g6_story18', 'g6x_drama'],
+    ['cam7_e_persuade', 'g6x_formal'], ['g5_voice', 'g6x_concord'], ['v14_g6_eng_rev', 'g7x_thesaurus'], ['cam7_e_speak', 'g7x_notes']]);
+  add(6, [['cam8_e_wordchoice', 'g8x_figures'], ['cam8_e_sentences', 'g8x_complex'], ['cam8_e_formality', 'g8x_reported'], ['cam8_e_bias', 'g8x_headlines'], ['cam8_e_compare', 'g8x_peel'], ['g7_lit', 'g8x_narrtech'], ['g8x_narrtech', 'g8x_drama'],
+    ['p3_en8_narr', 'g7x_argue'], ['v14_g7_eng_trans', 'g8x_feature'], ['cam8_e_edit', 'g8x_research']]);
+  add(7, [['cam9_e_rhetoric', 'g8x_passive'], ['v14_g8_eng_grammar', 'g8x_conditionals'], ['cam9_e_viewpoints', 'g8x_edit'], ['s9_eng_arg', 'g8x_editor'], ['p3_en9_discursive', 'g8x_reflect'], ['cam9_e_discussion', 'g8x_present']]);
+})();
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
