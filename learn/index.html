@@ -7320,6 +7320,7 @@ SC('c9x_power', 7, 'Physics', 'Electrical power and the cost of electricity', '�
   ['Power is measured in…|watts|joules|volts', '1 kW = … W|1 000|100|10', 'A 3 kW geyser runs for 2 hours. Energy used:|6 kWh|1.5 kWh|5 kWh', '5 kWh at $0.20 per kWh costs…|$1|$5.20|$25', '30 minutes is … hours.|0.5|0.3|30', 'A 0.5 kW microwave runs for 6 minutes (0.1 h). Energy:|0.05 kWh|3 kWh|0.6 kWh', 'Which saves the most electricity?|turning the geyser temperature down|unplugging one LED|closing a window in summer', 'Electricity meters measure energy in…|kWh|W|A'],
   'Convert to kW and hours first: energy (kWh) = kW × h, cost = kWh × price.', 'Using minutes instead of hours in the kWh formula.');
 /* no new lessons */
+/* no new lessons */
 /* ===== Grade 6 (index 5) ===== */
 LC('p3_g6_pattern', 'maths', 5, 'Patterns', 'Numeric and geometric patterns', '🔢', [
   ['Finding the rule', 'A **number pattern** follows a rule. In 4, 7, 10, 13 … each term is **3 more** than the one before, so the rule is "add 3".', 'What is the next term in 5, 9, 13, 17, …?|21|20|22', ['Find the next two terms: 2, 6, 18, 54, …', ['Each term is multiplied by 3.', '54 × 3 = 162, 162 × 3 = 486.'], '162; 486']],
@@ -11281,7 +11282,7 @@ function viewParent() {
 function render() {
   if (screen === 'home') pAuth = false;
   if (PARENT_SCREENS.indexOf(screen) >= 0 && !pAuth) { ctx = { to: screen }; screen = 'plogin'; }
-  if (screen !== 'start' && screen !== 'onboard' && screen !== 'gate' && screen !== 'plogin' && screen !== 'parents' && screen !== 'family' && screen !== 'kidReport' && screen !== 'linkConsent' && screen !== 'linkShow' && screen !== 'linkEnter' && screen !== 'profiles' && screen !== 'profRemove' && !P()) screen = 'start';
+  if (screen !== 'start' && screen !== 'acct' && screen !== 'onboard' && screen !== 'gate' && screen !== 'plogin' && screen !== 'parents' && screen !== 'family' && screen !== 'kidReport' && screen !== 'linkConsent' && screen !== 'linkShow' && screen !== 'linkEnter' && screen !== 'profiles' && screen !== 'profRemove' && !P()) screen = 'start';
   const V = { start: viewStart, onboard: viewOnboard, home: viewHome, subject: viewSubject, quiz: viewQuiz, result: viewResult, assess: viewAssessIntro, assessResult: viewAssessResult, trace: viewTrace, learn: viewLearn, order: viewOrder, pixel: viewPixel, draw: viewDraw, rhythm: viewRhythm, move: viewMove, robot: viewRobot, compass: viewCompass, gate: viewGate, parent: viewParent };
   { const kp = P(); document.documentElement.dataset.ph = kp && PARENT_SCREENS.indexOf(screen) < 0 && screen !== 'start' && screen !== 'plogin' ? avPhase(kp.grade) : 'ip'; }
   app.innerHTML = (V[screen] || XVIEWS[screen] || viewHome)() + (typeof SCRATCH_ON !== 'undefined' && SCRATCH_ON.indexOf(screen) >= 0 ? scratchBtn() : '');
@@ -16272,7 +16273,7 @@ const afvWarm = () => { if (afvOn() && AFV.st !== 'ready') setTimeout(afvEnsure,
    families/{fid}/children/{childId} {name, av, cur, grade, note, noteT, dev, devLabel, updated},
    families/{fid}/children/{childId}/progress/{uid} {data: JSON of that device's progress, updated},
    linkCodes/{code} {fid, by, byLabel, exp, claim, claimLabel, ok}. Security rules: tools/firestore.rules. */
-const FB = null; // e.g. { apiKey: '…', authDomain: '…', projectId: 'curiosity-cove', … } from the Firebase console
+const FB = { apiKey: 'AIzaSyDtk8FEvwMo8xjieuy-VL2gLFZ68MF_ruM', authDomain: 'curiosity-cove-1bd6b.firebaseapp.com', projectId: 'curiosity-cove-1bd6b', storageBucket: 'curiosity-cove-1bd6b.firebasestorage.app', messagingSenderId: '226777849239', appId: '1:226777849239:web:53d53b9809062fc34fb8d2' }; // e.g. { apiKey: '…', authDomain: '…', projectId: 'curiosity-cove', … } from the Firebase console
 const FB_URL = { id: 'https://identitytoolkit.googleapis.com/v1', tok: 'https://securetoken.googleapis.com/v1', fs: 'https://firestore.googleapis.com/v1' };
 const SY_KEY = 'curiositycove_sync', SY_FIELDS = ['skills', 'history', 'assess', 'minutes', 'stars', 'written', 'papers', 'taught', 'days'];
 let SY = null;
@@ -16490,7 +16491,7 @@ EXT['sy-wipe'] = b => { if (!b.dataset.sure) { b.dataset.sure = '1'; b.textConte
     await fsDel('families/' + fid).catch(() => { }); await fsDel('families/' + fid + '/members/' + SY.uid).catch(() => { }); })()
     .then(() => { syForget(); toast('Your family\'s online information was deleted'); }, e => toast('Could not delete everything: ' + (e.message || e))).then(() => render()); };
 /* family progress page: the linking card */
-const syCard = () => { if (!syOn()) return '';
+let syCard = () => { if (!syOn()) return '';
   if (!SY.fid) return `<div class="card"><h3>📱 See progress on your phone</h3><p class="small mut" style="margin:4px 0 0">Link this device with your other devices using a 6-digit code. Each device then shows every child's progress.</p>
     <button class="btn" data-act="sy-start-show">Show a link code on this device</button><button class="btn alt" data-act="sy-start-enter">Enter a link code</button></div>`;
   const mem = SY.members || [];
@@ -31964,6 +31965,239 @@ XVIEWS.games = () => {
 };
 NAV_SCREENS.push('games'); NAV_ACTIVE.games = 'games';
 { const ni1 = navItems; navItems = function (p) { const it = ni1(p); const i = it.findIndex(x => x[0] === 'compass'); it.splice(i < 0 ? it.length : i + 1, 0, ['games', '🎮', 'Games']); return it; }; }
+/* v263: Family account. A parent signs in with email and password on any device; the children's
+   profiles and progress come with them. Firestore: accounts/{uid} {email, created, consent, seen},
+   accounts/{uid}/children/{childId} {name, av, data (JSON of the profile), h (hash), mt, by, updated, deleted?}.
+   Merging is order-independent: lesson records keep the fullest copy, lists are joined, totals take the
+   larger number, and everything else comes from the copy changed most recently. Replaces the device link codes. */
+const AC_KEY = 'curiositycove_acct';
+let ACC = null;
+try { ACC = JSON.parse(localStorage.getItem(AC_KEY)); } catch (e) { }
+if (!ACC || typeof ACC !== 'object') ACC = {};
+const acSave = () => { try { localStorage.setItem(AC_KEY, JSON.stringify(ACC)); } catch (e) { } };
+const acIn = () => syOn() && !!(ACC.uid && ACC.rt);
+const acErrTxt = e => { const c = String((e && e.message) || e || '');
+  if (/EMAIL_EXISTS/.test(c)) return 'There is already an account with this email. Sign in instead.';
+  if (/EMAIL_NOT_FOUND|INVALID_PASSWORD|INVALID_LOGIN_CREDENTIALS|USER_NOT_FOUND/.test(c)) return 'That email and password don\'t match an account. Check them, or tap "Forgot your password?".';
+  if (/WEAK_PASSWORD/.test(c)) return 'Use a password of at least 8 characters.';
+  if (/INVALID_EMAIL|MISSING_EMAIL/.test(c)) return 'That email address doesn\'t look right.';
+  if (/MISSING_PASSWORD/.test(c)) return 'Type your password.';
+  if (/TOO_MANY_ATTEMPTS/.test(c)) return 'Too many tries. Wait a few minutes, then try again.';
+  if (/USER_DISABLED/.test(c)) return 'This account has been switched off.';
+  if (/OPERATION_NOT_ALLOWED|PASSWORD_LOGIN_DISABLED/.test(c)) return 'Email sign-in is not switched on yet (Firebase: Authentication → Sign-in method → Email/Password).';
+  if (/CREDENTIAL_TOO_OLD|TOKEN_EXPIRED/.test(c)) return 'Please type your password again.';
+  if (/online saving 403/.test(c)) return 'The online database refused to save. The Firestore rules may not be published yet.';
+  if (/database missing|online saving 404/.test(c)) return 'The online database is not set up yet (Firebase: Firestore Database → Create database).';
+  if (/Failed to fetch|NetworkError|Load failed|network/i.test(c)) return 'No internet connection. Try again when you are online.';
+  if (/Not signed in/.test(c)) return 'You are signed out. Sign in again to keep saving online.';
+  return 'Something went wrong (' + c.slice(0, 70) + '). Try again.'; };
+async function acCall(ep, body) {
+  const r = await fetch(FB_URL.id + '/accounts:' + ep + '?key=' + encodeURIComponent(FB.apiKey), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  let j = {}; try { j = await r.json(); } catch (e) { }
+  if (!r.ok) throw new Error((j.error && j.error.message) || ('sign-in error ' + r.status));
+  return j; }
+const acTake = (j, email) => { const same = ACC.uid === j.localId; ACC.uid = j.localId; ACC.email = j.email || email; ACC.tok = j.idToken; ACC.rt = j.refreshToken;
+  ACC.exp = Date.now() + (+j.expiresIn || 3600) * 1000; ACC.err = ''; if (!same) { ACC.sig = {}; ACC.known = []; } acSave(); };
+/* every online request now uses the parent's account (the old anonymous device sign-in is retired) */
+syAuth = async function () {
+  if (!ACC.rt) throw new Error('Not signed in');
+  if (ACC.tok && ACC.exp > Date.now() + 60000) return ACC.tok;
+  const r = await fetch(FB_URL.tok + '/token?key=' + encodeURIComponent(FB.apiKey), { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(ACC.rt) });
+  if (r.ok) { const j = await r.json(); ACC.tok = j.id_token; ACC.rt = j.refresh_token; ACC.uid = j.user_id; ACC.exp = Date.now() + (+j.expires_in || 3600) * 1000; acSave(); return ACC.tok; }
+  if (r.status === 400) { const email = ACC.email; ACC = { email, err: 'Your sign-in ended (the password may have changed). Sign in again.' }; acSave(); throw new Error('Not signed in'); }
+  throw new Error('sign-in ' + r.status); };
+
+/* ---------- merging two copies of a child ---------- */
+const AC_SKIP = { id: 1, mt: 1, remote: 1, rid: 1, devLabel: 1, updated: 1 };
+const acCanon = v => Array.isArray(v) ? '[' + v.map(acCanon).join(',') + ']'
+  : v && typeof v === 'object' ? '{' + Object.keys(v).filter(k => v[k] !== undefined && typeof v[k] !== 'function').sort().map(k => JSON.stringify(k) + ':' + acCanon(v[k])).join(',') + '}'
+  : JSON.stringify(v === undefined ? null : v);
+const acStrip = p => { const o = {}; for (const k in p) if (!AC_SKIP[k] && p[k] !== undefined) o[k] = p[k]; return o; };
+const acHash = p => vhash(acCanon(acStrip(p)));
+const acPick = (a, b, ka, kb) => { for (let i = 0; i < ka.length; i++) { if (ka[i] > kb[i]) return a; if (kb[i] > ka[i]) return b; } return acCanon(a) >= acCanon(b) ? a : b; };
+const acUnion = (a, b, key, cmp) => { const seen = {}, out = [];
+  for (const x of [].concat(Array.isArray(a) ? a : [], Array.isArray(b) ? b : [])) { if (x == null) continue; const k = key(x); if (seen[k]) continue; seen[k] = 1; out.push(x); }
+  return out.sort(cmp); };
+function acMerge(L, R) {
+  const ta = L.mt || 0, tb = R.mt || 0, newer = ta > tb ? L : tb > ta ? R : (acCanon(acStrip(L)) >= acCanon(acStrip(R)) ? L : R), older = newer === L ? R : L;
+  const o = Object.assign({}, older, newer);
+  const sa = L.skills || {}, sb = R.skills || {}, sk = {};
+  for (const id of Object.keys(Object.assign({}, sa, sb))) { const a = sa[id], b = sb[id];
+    if (!a || !b) { sk[id] = Object.assign({}, a || b); continue; }
+    const w = acPick(a, b, [a.plays || 0, a.a || 0, a.c || 0], [b.plays || 0, b.a || 0, b.c || 0]);
+    sk[id] = Object.assign({}, w, { best: Math.max(a.best || 0, b.best || 0) }); }
+  o.skills = sk;
+  const wa = L.written || {}, wb = R.written || {}, wr = {};
+  for (const id of Object.keys(Object.assign({}, wa, wb))) { const a = wa[id], b = wb[id];
+    if (!a || !b) { wr[id] = Object.assign({}, a || b); continue; }
+    const w = acPick(a, b, [a.t || 0], [b.t || 0]); wr[id] = Object.assign({}, w, { best: Math.max(a.best || 0, b.best || 0) }); }
+  o.written = wr;
+  const da = L.days || {}, db = R.days || {}, dy = {};
+  for (const k of Object.keys(Object.assign({}, da, db))) { const a = da[k] || {}, b = db[k] || {}; dy[k] = Object.assign({}, a, b, { m: Math.max(a.m || 0, b.m || 0), n: Math.max(a.n || 0, b.n || 0) }); }
+  o.days = dy;
+  const ga = L.taught || {}, gb = R.taught || {}, tg = {};
+  for (const k of Object.keys(Object.assign({}, ga, gb))) { const a = ga[k], b = gb[k]; tg[k] = typeof a === 'number' && typeof b === 'number' ? Math.max(a, b) : (a || b); }
+  o.taught = tg;
+  const hk = h => (h && typeof h === 'object') ? (h.t || 0) + '|' + (h.id || h.name || '') : acCanon(h);
+  o.history = acUnion(L.history, R.history, hk, (x, y) => ((y && y.t) || 0) - ((x && x.t) || 0) || (acCanon(x) < acCanon(y) ? -1 : 1)).slice(0, 200);
+  const byT = (x, y) => ((x && x.t) || 0) - ((y && y.t) || 0) || (acCanon(x) < acCanon(y) ? -1 : acCanon(x) > acCanon(y) ? 1 : 0);
+  o.assess = acUnion(L.assess, R.assess, acCanon, byT);
+  o.papers = acUnion(L.papers, R.papers, acCanon, byT);
+  o.minutes = Math.max(+L.minutes || 0, +R.minutes || 0);
+  o.stars = Math.max(+L.stars || 0, +R.stars || 0);
+  if ((R.noteT || 0) !== (L.noteT || 0)) { const n = (R.noteT || 0) > (L.noteT || 0) ? R : L; o.note = n.note || ''; o.noteT = n.noteT || 0; }
+  o.mt = Math.max(ta, tb);
+  return o; }
+const acFix = p => { p.name = String(p.name || 'Child'); p.av = p.av || '🙂'; if (!CUR[p.cur]) p.cur = 'caps'; p.grade = Math.max(0, Math.min(11, +p.grade || 0));
+  p.skills = p.skills || {}; p.history = Array.isArray(p.history) ? p.history : []; p.assess = Array.isArray(p.assess) ? p.assess : []; p.stars = +p.stars || 0; p.minutes = +p.minutes || 0; return p; };
+const acDev = () => { try { const ua = navigator.userAgent || ''; return /iPad/.test(ua) ? 'iPad' : /iPhone/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : /Mac/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'Browser'; } catch (e) { return 'Browser'; } };
+const AC_BUSY_SCREENS = ['quiz', 'learn', 'assess', 'trace', 'order', 'pixel', 'draw', 'rhythm', 'move', 'robot'];
+
+/* ---------- sync ---------- */
+let acBusy = null, acTimer = null;
+async function acSyncNow() {
+  const uid = ACC.uid, base = 'accounts/' + uid + '/children';
+  const put = async (path, obj, o) => { const r = await fsSet(path, obj, o); if (!r) throw new Error('database missing'); return r; };
+  if (!ACC.made) { await put('accounts/' + uid, { email: ACC.email || '', seen: new Date() }, { mask: true }); ACC.made = 1; acSave(); }
+  const rem = {}; (await fsList(base)).forEach(d => { rem[d._id] = d; });
+  ACC.sig = ACC.sig || {}; ACC.known = ACC.known || [];
+  let changed = false, added = 0;
+  const now = Date.now();
+  for (const p of S.profiles) if (ACC.sig[p.id] !== acHash(p)) p.mt = now; // changed on this device since the last sync
+  for (const id of ACC.known) if (!S.profiles.some(p => p.id === id) && rem[id] && !rem[id].deleted) { // removed on this device
+    await put(base + '/' + id, { deleted: true, name: rem[id].name || '', updated: new Date() }); rem[id] = { _id: id, deleted: true }; delete ACC.sig[id]; }
+  for (const id of Object.keys(rem)) { const d = rem[id], i = S.profiles.findIndex(p => p.id === id);
+    if (d.deleted) { if (i >= 0 && ACC.known.indexOf(id) >= 0) { S.profiles.splice(i, 1); if (S.active === id) S.active = null; delete ACC.sig[id]; changed = true; } continue; }
+    let R; try { R = JSON.parse(d.data || '{}'); } catch (e) { continue; }
+    if (!R || typeof R !== 'object' || !R.name) continue;
+    R.id = id;
+    if (i < 0) { S.profiles.push(acFix(R)); added++; changed = true; continue; }
+    const cur = S.profiles[i], M = acMerge(cur, R);
+    if (acCanon(acStrip(M)) !== acCanon(acStrip(cur))) { Object.keys(cur).forEach(k => { delete cur[k]; }); Object.assign(cur, M, { id }); changed = true; } else cur.mt = M.mt; }
+  for (const p of S.profiles) { const h = acHash(p), d = rem[p.id];
+    if (!d || d.deleted || d.h !== h) await put(base + '/' + p.id, { name: p.name || '', av: p.av || '', data: JSON.stringify(Object.assign(acStrip(p), { mt: p.mt || now })), h, mt: p.mt || now, by: acDev(), updated: new Date() });
+    ACC.sig[p.id] = h; }
+  ACC.known = S.profiles.map(p => p.id); ACC.last = Date.now(); ACC.err = ''; acSave();
+  if (changed) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+  return { changed, added }; }
+function acSync(force) {
+  if (!acIn()) return Promise.resolve(null);
+  if (acBusy) return acBusy;
+  if (!force && AC_BUSY_SCREENS.indexOf(screen) >= 0) { acSoon(); return Promise.resolve(null); } // never change a child's record in the middle of a lesson
+  acBusy = acSyncNow().then(r => { if (r && r.changed && ['start', 'parents', 'family', 'acct', 'profiles'].indexOf(screen) >= 0) render(); return r; },
+    e => { if (acIn() || /Not signed in/.test(String(e && e.message))) { ACC.err = acErrTxt(e); acSave(); } if (screen === 'acct') render(); return null; })
+    .then(r => { acBusy = null; return r; });
+  return acBusy; }
+function acSoon() { try { if (!acIn()) return; clearTimeout(acTimer); acTimer = setTimeout(() => acSync(false), 15000); } catch (e) { } }
+{ const s0 = sySoon; sySoon = function () { try { s0(); } catch (e) { } acSoon(); }; }
+try { document.addEventListener('visibilitychange', () => { if (!acIn()) return; if (document.visibilityState === 'hidden') acSync(false); else if (Date.now() - (ACC.last || 0) > 60000) acSync(false); }); } catch (e) { }
+setInterval(() => { if (acIn() && document.visibilityState !== 'hidden' && Date.now() - (ACC.last || 0) > 170000) acSync(false); }, 60000);
+if (acIn()) setTimeout(() => acSync(false), 2500);
+
+/* ---------- screens ---------- */
+const acAgo = t => { try { const d = new Date(t), hm = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  return new Date().toDateString() === d.toDateString() ? 'today at ' + hm : d.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' }) + ' at ' + hm; } catch (e) { return ''; } };
+const acMask = e => { const m = String(e || '').split('@'); return m.length === 2 ? m[0].slice(0, 2) + '•••@' + m[1] : String(e || ''); };
+const acField = (id, label, type, val, ac) => `<label class="small mut" style="display:block;margin-top:12px" for="${id}">${label}</label><input id="${id}" type="${type === 'email' ? 'text' : type}" autocomplete="${ac}" value="${esc(val || '')}" ${type === 'email' ? 'inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false"' : ''}>`;
+const acConsent = `<p class="small" style="margin:10px 0 0">Your family account saves this information online in Google Firebase (Cloud Firestore, in Johannesburg) so it shows on every device where you sign in:</p>
+  <ul class="small" style="margin:6px 0 0;padding-left:20px"><li>your email address</li><li>each child's first name (or nickname), picture, curriculum and grade</li><li>their learning progress: lessons done, scores, written answers, time spent and your notes</li></ul>
+  <p class="small" style="margin:6px 0 0">Drawings and sound settings stay on each device. Only someone who signs in with your email and password can see it. You can delete the account and everything saved online at any time in the Parents area.</p>`;
+XVIEWS.acct = () => {
+  const back = pAuth ? 'parents' : 'start', head = top('🔐 Family account', back);
+  if (!syOn()) return head + '<div class="card"><p>Online saving is not available in this copy of the app.</p></div>';
+  const busy = ctx.busy ? ' disabled' : '', err = ctx.err ? `<p class="small" role="alert" style="color:var(--bad);margin:10px 0 0">${esc(ctx.err)}</p>` : '', ok = ctx.ok ? `<p class="small" role="status" style="color:var(--sea);margin:10px 0 0">${esc(ctx.ok)}</p>` : '';
+  if (acIn()) {
+    if (!pAuth) return head + `<div class="card"><h3>✅ This device is signed in</h3><p class="small" style="margin:6px 0 0">Progress saves online for ${esc(acMask(ACC.email))}. Grown-ups can manage the account in the 👪 Parents area.</p><button class="btn" data-act="area-parents">👪 Parents area</button></div>`;
+    const kids = S.profiles.map(p => `${p.av} ${esc(p.name)}`).join(' · ') || 'no children yet';
+    return head + `<div class="card"><h3>✅ Signed in as ${esc(ACC.email || '')}</h3>
+      <p class="small" style="margin:6px 0 0">On this account: ${kids}</p>
+      <p class="small mut" style="margin:6px 0 0">${ACC.err ? `<span style="color:var(--bad)">${esc(ACC.err)}</span>` : ACC.last ? 'Last saved online ' + acAgo(ACC.last) + '.' : 'Not saved online yet.'} Progress saves by itself a few seconds after each lesson while there is internet.</p>
+      ${ok}<button class="btn"${busy} data-act="ac-sync">${ctx.busy ? 'Saving…' : '🔄 Save and update now'}</button></div>
+      <div class="card"><h3>📱 Use it on another device</h3><p class="small" style="margin:6px 0 0">Open Curiosity Cove on the other phone, tablet or computer. On the first screen tap <b>🔐 Sign in to your family account</b> (or go to 👪 Parents → 🔐 Family account) and use the same email and password. The children and their progress appear there.</p></div>
+      <div class="card"><h3>Sign out of this device</h3><p class="small mut" style="margin:6px 0 0">Saves the latest progress online first, then removes the children from this device. Sign in again any time to bring them back.</p>
+      ${ctx.outErr ? `<p class="small" role="alert" style="color:var(--bad);margin:8px 0 0">${esc(ctx.outErr)}</p><button class="btn alt" data-act="ac-out" data-force="1">Sign out anyway (lose progress since the last save)</button>` : `<button class="btn alt"${busy} data-act="ac-out">🚪 Sign out</button>`}</div>
+      <details class="card"${ctx.del ? ' open' : ''}><summary style="cursor:pointer;font-weight:800">Delete the account</summary><p class="small" style="margin:8px 0 0">This deletes the account and everything saved online. Children on this device stay here, saved on this device only.</p>
+      ${acField('ac-dpw', 'Type your password to confirm', 'password', '', 'current-password')}${ctx.del ? err : ''}<button class="btn alt"${busy} data-act="ac-del" style="color:var(--bad)">Delete the account and online data</button></details>`; }
+  const m = ctx.mode || 'in', tab = (k, t) => `<button role="tab" aria-selected="${m === k}" class="${m === k ? 'on' : ''}" data-act="ac-mode" data-m="${k}">${t}</button>`;
+  let body;
+  if (m === 'reset') body = `<h3>Reset your password</h3><p class="small mut" style="margin:6px 0 0">We will email you a link to choose a new password.</p>${acField('ac-em', 'Email', 'email', ctx.email, 'email')}${err}${ok}
+    <button class="btn"${busy} data-act="ac-reset">${ctx.busy ? 'Sending…' : 'Email me a reset link'}</button><button class="btn alt" data-act="ac-mode" data-m="in">Back to sign in</button>`;
+  else if (m === 'up') body = `<p class="small" style="margin:0">Save your children's progress online and sign in on any phone, tablet or computer.</p>${acField('ac-em', 'Email', 'email', ctx.email, 'email')}${acField('ac-pw', 'Choose a password (at least 8 characters)', 'password', '', 'new-password')}
+    ${acConsent}<label class="row small" style="margin-top:12px;align-items:flex-start"><input type="checkbox" id="ac-ok" style="width:24px;height:24px;flex:none"${ctx.agree ? ' checked' : ''}> <span>I am the parent or legal guardian of these children and I agree to their information being saved online as described.</span></label>
+    ${S.profiles.length ? `<p class="small mut" style="margin:8px 0 0">The ${S.profiles.length === 1 ? 'child' : S.profiles.length + ' children'} on this device (${S.profiles.map(p => esc(p.name)).join(', ')}) will be saved to the account.</p>` : ''}${err}
+    <button class="btn"${busy} data-act="ac-up">${ctx.busy ? 'Creating…' : 'Create the account'}</button>`;
+  else body = `${acField('ac-em', 'Email', 'email', ctx.email, 'username')}${acField('ac-pw', 'Password', 'password', '', 'current-password')}
+    ${S.profiles.length ? `<p class="small mut" style="margin:8px 0 0">Children already on this device will be added to the account.</p>` : ''}${err}${ok}
+    <button class="btn"${busy} data-act="ac-in">${ctx.busy ? 'Signing in…' : 'Sign in'}</button>
+    <button data-act="ac-mode" data-m="reset" style="background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;font-size:14px;padding:8px;cursor:pointer;display:block;margin:4px auto 0;box-shadow:none">Forgot your password?</button>`;
+  return head + (ACC.err && !acIn() ? `<div class="card" style="border-color:var(--bad)"><p class="small" style="margin:0">${esc(ACC.err)}</p></div>` : '') +
+    `<div class="card">${m === 'reset' ? '' : `<div class="tabs" role="tablist" style="margin:0 0 6px">${tab('in', 'Sign in')}${tab('up', 'Create an account')}</div>`}${body}</div>`; };
+const acRead = () => ({ email: ((($('#ac-em') || {}).value) || '').trim(), pw: (($('#ac-pw') || {}).value) || '' });
+const acBusyGo = c => { ctx = Object.assign(ctx, c); render(); };
+const acAfterIn = async (msg) => {
+  const r = await acSync(true);
+  const n = S.profiles.length;
+  toast(msg + (n ? ' ' + n + (n === 1 ? ' child' : ' children') + ' on this account.' : ''));
+  go(pAuth ? 'acct' : 'start'); return r; };
+EXT['ac-open'] = b => go('acct', { mode: (b && b.dataset.m) || (S.profiles.length ? 'up' : 'in') });
+EXT['ac-mode'] = b => { const v = acRead(); go('acct', { mode: b.dataset.m, email: v.email || ctx.email }); };
+const acHold = (b, t) => { try { b.disabled = true; b.textContent = t; } catch (e) { } };
+EXT['ac-in'] = b => { const v = acRead();
+  if (!v.email || !v.pw) return acBusyGo({ email: v.email, err: 'Type your email and password.' });
+  ctx.email = v.email; acHold(b, 'Signing in…');
+  acCall('signInWithPassword', { email: v.email, password: v.pw, returnSecureToken: true })
+    .then(j => { acTake(j, v.email); return acAfterIn('Signed in.'); })
+    .catch(e => { if (screen === 'acct') acBusyGo({ busy: 0, err: acErrTxt(e) }); }); };
+EXT['ac-up'] = b => { const v = acRead(), agree = !!($('#ac-ok') || {}).checked;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email)) return acBusyGo({ email: v.email, agree, err: 'That email address doesn\'t look right.' });
+  if (v.pw.length < 8) return acBusyGo({ email: v.email, agree, err: 'Use a password of at least 8 characters.' });
+  if (!agree) return acBusyGo({ email: v.email, err: 'Tick the box to agree first.' });
+  Object.assign(ctx, { email: v.email, agree }); acHold(b, 'Creating your account…');
+  acCall('signUp', { email: v.email, password: v.pw, returnSecureToken: true })
+    .then(async j => { acTake(j, v.email); await fsSet('accounts/' + ACC.uid, { email: v.email, created: new Date(), consent: new Date(), seen: new Date() }); ACC.made = 1; acSave(); return acAfterIn('Your family account is ready.'); })
+    .catch(e => { if (screen === 'acct') acBusyGo({ busy: 0, err: acErrTxt(e) }); }); };
+EXT['ac-reset'] = () => { const v = acRead();
+  if (!v.email) return acBusyGo({ err: 'Type your email address.' });
+  acBusyGo({ email: v.email, busy: 1, err: '', ok: '' });
+  acCall('sendOobCode', { requestType: 'PASSWORD_RESET', email: v.email })
+    .then(() => screen === 'acct' && acBusyGo({ busy: 0, mode: 'in', ok: 'If there is an account for ' + v.email + ', a reset link is on its way. Check your inbox (and spam), then sign in with the new password.' }))
+    .catch(e => screen === 'acct' && acBusyGo({ busy: 0, err: /EMAIL_NOT_FOUND/.test(String(e.message)) ? 'If there is an account for that email, a reset link is on its way.' : acErrTxt(e) })); };
+EXT['ac-sync'] = () => { acBusyGo({ busy: 1, ok: '' }); acSync(true).then(r => { if (screen === 'acct') acBusyGo({ busy: 0, ok: r ? 'Everything is saved and up to date.' : '' }); }); };
+const acClearDevice = () => { S.profiles = []; S.active = null; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } };
+EXT['ac-out'] = b => {
+  const done = () => { const email = ACC.email; ACC = { lastEmail: email }; acSave(); acClearDevice(); pAuth = false; toast('Signed out. The children\'s progress is saved online.'); go('start'); };
+  if (b.dataset.force) return done();
+  if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to sign out'; return; }
+  acBusyGo({ busy: 1, outErr: '' });
+  acSync(true).then(r => { if (r) return done(); acBusyGo({ busy: 0, outErr: 'Could not save the latest progress online: ' + (ACC.err || 'no internet') }); }); };
+EXT['ac-del'] = () => { const pw = (($('#ac-dpw') || {}).value) || '';
+  if (!pw) return acBusyGo({ del: 1, err: 'Type your password to confirm.' });
+  acBusyGo({ del: 1, busy: 1, err: '' });
+  (async () => {
+    const j = await acCall('signInWithPassword', { email: ACC.email, password: pw, returnSecureToken: true }); acTake(j, ACC.email);
+    for (const d of await fsList('accounts/' + ACC.uid + '/children')) await fsDel('accounts/' + ACC.uid + '/children/' + d._id);
+    await fsDel('accounts/' + ACC.uid);
+    await acCall('delete', { idToken: ACC.tok });
+    ACC = {}; acSave(); toast('The account and everything saved online were deleted. The children stay on this device.'); go(pAuth ? 'parents' : 'start');
+  })().catch(e => { if (screen === 'acct') acBusyGo({ del: 1, busy: 0, err: acErrTxt(e) }); }); };
+
+/* ---------- ways in ---------- */
+{ const vs0 = viewStart; viewStart = function () { let h = vs0();
+    if (!syOn()) return h;
+    if (!S.profiles.length) {
+      const b = '<button class="btn alt" data-act="area-parents">Parents: log in</button>';
+      if (!acIn()) h = h.replace(b, b + '<button class="btn alt" data-act="ac-open" data-m="in">🔐 Sign in to your family account</button>');
+    } else {
+      const add = acIn() ? `<p class="small mut" style="text-align:center;margin:6px 0 0">✅ Progress is saved online${ACC.err ? ' (not saved lately)' : ''}.</p>` : '<button data-act="ac-open" data-m="in" style="background:none;border:0;color:var(--sea);text-decoration:underline;font:inherit;font-size:15px;padding:8px;cursor:pointer;display:block;margin:6px auto 0;box-shadow:none">🔐 Sign in to your family account</button>';
+      const k = h.lastIndexOf('</div>'); if (k > 0) h = h.slice(0, k) + add + h.slice(k);
+    }
+    return h; }; }
+syCard = () => { if (!syOn()) return '';
+  return acIn() ? `<div class="card"><h3>✅ Saved online</h3><p class="small mut" style="margin:4px 0 0">Signed in as ${esc(ACC.email || '')}. ${ACC.err ? esc(ACC.err) : ACC.last ? 'Last saved ' + acAgo(ACC.last) + '.' : ''}</p><button class="btn alt" data-act="ac-open">🔐 Family account</button></div>`
+    : `<div class="card"><h3>🔐 Use it on any device</h3><p class="small mut" style="margin:4px 0 0">Create a free family account to save progress online. Then sign in on any phone, tablet or computer and the children come with you.</p><button class="btn" data-act="ac-open">🔐 Family account</button></div>`; };
+{ const vp0 = XVIEWS.parents; XVIEWS.parents = () => { let h = vp0();
+    h = h.replace(/<button class="btn alt" data-act="fam-open2">[^<]*<\/button>/, `<button class="btn alt" data-act="ac-open">🔐 Family account: ${acIn() ? 'signed in as ' + esc(ACC.email || '') : 'sign in on any device'}</button>`);
+    return h.replace('or link this phone to your child\'s device.', 'or sign in to your 🔐 family account.'); }; }
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
