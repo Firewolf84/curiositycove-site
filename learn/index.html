@@ -9511,7 +9511,6 @@ LC('g7a_spel', 'afr', 6, 'Taal', 'Deelteken, kappie en afkappingsteken', '✒️
   ['Capital after ’n', 'When a sentence begins with **’n**, the **next** word gets the capital letter: **’n Hond blaf.** (A dog barks.)', 'Which is correct at the start of a sentence?|’n Hond blaf.|’N hond blaf.|N Hond blaf.']],
   ['"Knieë" uses a…|deelteken|kappie|afkappingsteken', '"Wêreld" uses a…|kappie|deelteken|afkappingsteken', 'The past tense of "eet" is spelt…|geëet|geeet|geët', '"Sê" means…|say|sea|see', 'The plural of "voël" (bird) is spelt…|voëls|voels|vôels', 'The correct way to write "a dog" is…|’n hond|n hond|"n" hond', 'In "’n Kat slaap", the capital is on…|Kat|n|slaap', '"Brûe" means…|bridges|brides|brushes'],
   'Copy an Afrikaans paragraph and circle every deelteken, kappie and afkappingsteken.', 'Leaving out the deelteken: write "reën", not "reen".');
-/* no new lessons */
 /* ===== Grade 6 (index 5) ===== */
 LC('p3_g6_pattern', 'maths', 5, 'Patterns', 'Numeric and geometric patterns', '🔢', [
   ['Finding the rule', 'A **number pattern** follows a rule. In 4, 7, 10, 13 … each term is **3 more** than the one before, so the rule is "add 3".', 'What is the next term in 5, 9, 13, 17, …?|21|20|22', ['Find the next two terms: 2, 6, 18, 54, …', ['Each term is multiplied by 3.', '54 × 3 = 162, 162 × 3 = 486.'], '162; 486']],
@@ -35277,7 +35276,8 @@ const PAYCFG = { api: '', month: 0, year: 0, keepOld: true };   // api: address 
 const DEMO_N = 2, SUB_GRACE = 3 * 864e5, SUB_OFFLINE = 14 * 864e5;
 const axQ = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
 const AX_PREVIEW = axQ.get('preview') === 'demo';
-const AX_ON = AX_PREVIEW || (/^https?:$/.test(location.protocol) && !!location.hostname && !/(^|\.)(localhost|127\.0\.0\.1|claude\.ai|claudeusercontent\.com|anthropic\.com)$/.test(location.hostname));
+const AX_SITES = ['firewolf84.github.io', 'cove.test'];   // the live website; add the new domain here (cove.test is for testing)
+const AX_ON = AX_PREVIEW || AX_SITES.indexOf(location.hostname) >= 0;
 const AX_KEY = 'curiositycove_access';
 let AX = null; try { AX = JSON.parse(localStorage.getItem(AX_KEY)); } catch (e) { }
 if (!AX || typeof AX !== 'object') AX = { old: S.profiles.length ? 1 : 0, t: Date.now() };
@@ -35357,7 +35357,7 @@ const axGate = () => { if (!AX_ON) return;
     if (!limited() || !P()) return;
     app.querySelectorAll('button[data-act="start"][data-id]').forEach(b => { const a = actBy(b.dataset.id); if (!actLocked(a) || b.querySelector('.axl')) return;
       b.insertAdjacentHTML('beforeend', '<span class="axl" role="img" aria-label="Full version only" style="flex:none;margin-left:6px">🔒</span>'); b.style.opacity = '.72'; }); }; }
-const axBanner = () => limited() && P() ? `<div class="banner axb" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:180px"><b>Demo:</b> ${DEMO_N} lessons are open in every subject.</span><button data-act="ax-join" style="font:inherit;font-weight:800;color:var(--sea);background:#fff;border:2px solid currentColor;border-radius:12px;min-height:44px;padding:6px 14px;box-shadow:none;cursor:pointer">Get the full version</button></div>` : '';
+const axBanner = () => limited() && P() ? `<div class="banner axb" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:180px"><b>Demo:</b> ${DEMO_N} lessons are open in every subject.</span><button data-act="ax-join" style="font:inherit;font-weight:800;color:#2F5440;background:#fff;border:2px solid currentColor;border-radius:12px;min-height:44px;padding:6px 14px;box-shadow:none;cursor:pointer">Get the full version</button></div>` : '';
 { const va0 = XVIEWS.acct; XVIEWS.acct = () => { if (AX_ON && !acIn() && AX.auth === 0) return top('🔐 Family account', pAuth ? 'parents' : 'start') + '<div class="card"><h3>Accounts open soon</h3><p class="small" style="margin:6px 0 0">Sign-up is being switched on. You can try the demo lessons now, and make your account as soon as it opens. Nothing you do gets lost.</p><button class="btn" data-go="start">Try the demo</button></div>';
   const h = va0(); return acIn() && pAuth ? h.replace('<div class="card"><h3>📱 Use it on another device', `<div class="card"><h3>${isOwner() ? '👑 Owner account' : 'Account ID'}</h3><p class="small" style="margin:6px 0 0;user-select:all;-webkit-user-select:all;word-break:break-all">${esc(ACC.uid)}</p></div><div class="card"><h3>📱 Use it on another device`) : h; }; }
 { const vs1 = viewStart; viewStart = function () { return needSignup() ? XVIEWS.welcome() : vs1.apply(this, arguments); }; }
@@ -35382,7 +35382,150 @@ XVIEWS.games = () => {
     `<p class="small mut" style="text-align:center;margin:18px 0 24px">Each game opens in a new tab, so you can come straight back here.</p>`;
 };
 EXT['gm-age'] = b => { ctx = { ga: b.dataset.v }; render(); };
-(() => { const st = document.createElement('style'); st.textContent = '.gms{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.gmc{font:inherit;font-weight:800;font-size:16px;min-height:44px;padding:8px 14px;border-radius:14px;border:2px solid var(--line,#E3D3CC);background:#fff;color:inherit;box-shadow:none;cursor:pointer}.gmc[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}'; document.head.appendChild(st); })();
+(() => { const st = document.createElement('style'); st.textContent = '.gms{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.gmc{font:inherit;font-weight:800;font-size:16px;min-height:44px;padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:inherit;box-shadow:none;cursor:pointer}.gmc[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}'; document.head.appendChild(st); })();
+/* v296: Trophy room, goals and rewards.
+   Trophies are worked out from the child's own record: p.trophies {id: time}. Goals are set by a parent:
+   p.goals [{id, k, s, n, base, t0, due, r, top, done, given, del, u}]. A removed goal stays as {del: 1} so it is also removed on other devices. */
+const TR_LV = [['Bronze', '#C98A57', '#8A5427'], ['Silver', '#B9C2CC', '#6D7885'], ['Gold', '#F0BE3C', '#A87708'], ['Platinum', '#8FD0CF', '#2F7F86']];
+const trDone = (p, min = 1) => Object.keys(p.skills || {}).filter(id => ((p.skills[id] || {}).best || 0) >= min).length;
+const trRun = p => { const ks = Object.keys(p.days || {}).filter(k => (p.days[k].n || 0) > 0).sort(); let best = 0, n = 0, last = 0; for (const k of ks) { const t = Date.parse(k + 'T12:00:00Z') / 864e5; n = t - last === 1 ? n + 1 : 1; last = t; if (n > best) best = n; } return best; };
+const trDays = p => Object.keys(p.days || {}).filter(k => (p.days[k].n || 0) > 0).length;
+const trSubjPct = (p, sid) => { let ids = []; try { ids = actsFor(sid, p.grade).map(a => a.id).filter(id => !/^(mix|chal)_/.test(id)); } catch (e) { } return ids.length ? Math.floor(100 * ids.filter(id => ((p.skills || {})[id] || {}).best > 0).length / ids.length) : 0; };
+const trSubs = p => SUBJ.filter(x => { try { return subjShown(x, p); } catch (e) { return false; } });
+const trSubjTried = p => trSubs(p).filter(x => { try { return actsFor(x.id, p.grade).some(a => ((p.skills || {})[a.id] || {}).best > 0); } catch (e) { return false; } }).length;
+/* family: [id, icon, name, what it counts, count(p), [bronze, silver, gold, platinum]] */
+const TR_FAM = [
+  ['less', '📘', 'Lesson Explorer', n => `Finish ${n} lesson${n === 1 ? '' : 's'}`, p => trDone(p), [1, 25, 75, 200]],
+  ['ace', '🎯', 'Sharp Shooter', n => `Get 3 stars in ${n} lessons`, p => trDone(p, 3), [5, 25, 75, 150]],
+  ['star', '⭐', 'Star Collector', n => `Collect ${n} stars`, p => p.stars || 0, [50, 300, 1000, 3000]],
+  ['run', '🔥', 'Keep Going', n => `Learn ${n} days in a row`, trRun, [3, 5, 10, 20]],
+  ['days', '🌱', 'Steady Grower', n => `Learn on ${n} different days`, trDays, [5, 30, 80, 160]],
+  ['subj', '🧭', 'All-Rounder', n => `Finish a lesson in ${n} different subjects`, trSubjTried, [2, 4, 6, 8]],
+  ['read', '📚', 'Bookworm', n => `Read ${n} librar${n === 1 ? 'y story' : 'y stories'}`, p => Object.keys(p.read || {}).length, [1, 8, 20, 40]],
+  ['write', '✍️', 'Wordsmith', n => `Finish ${n} writing task${n === 1 ? '' : 's'}`, p => Object.keys(p.written || {}).length, [1, 10, 30, 75]],
+  ['paper', '📝', 'Exam Ready', n => `Complete ${n} practice paper${n === 1 ? '' : 's'}`, p => (p.papers || []).length, [1, 5, 12, 25]],
+  ['miss', '🚀', 'Mission Hero', n => `Complete ${n} project mission${n === 1 ? '' : 's'}`, p => Object.values(p.missions || {}).filter(m => m && m.done).length, [1, 2, 3, 4]],
+  ['day', '☀️', 'Curious Every Day', n => `Open the Today page ${n} days in a row`, p => (p.tdStreak || {}).best || 0, [3, 7, 14, 30]],
+  ['sky', '🛰️', 'Sky Watcher', n => `Spot the space station ${n} time${n === 1 ? '' : 's'}`, p => p.issSpots || 0, [1, 3, 6, 10]]
+];
+const TR_SUBJ_AT = [25, 50, 75, 100];
+const trList = p => { const out = TR_FAM.map(([id, ic, name, txt, f, at]) => { let v = 0; try { v = f(p) || 0; } catch (e) { } return { id, ic, name, txt, v, at }; });
+  for (const s of trSubs(p)) out.push({ id: 'cup-' + s.id + '-' + p.grade, ic: s.icon, name: sName(s.id) + ' Cup', subj: 1, txt: n => `Finish ${n === 100 ? 'the whole year' : n + '% of the year'} in ${sName(s.id)}`, v: trSubjPct(p, s.id), at: TR_SUBJ_AT, pct: 1 });
+  return out; };
+/* gives new trophies; the first time (a child with earlier work) it gives them quietly */
+const trCheck = p => { if (!p) return []; const first = !p.trophies, got = p.trophies = p.trophies || {}, fresh = [];
+  for (const f of trList(p)) f.at.forEach((n, i) => { const id = f.id + '-' + i; if (f.v >= n && !got[id]) { got[id] = Date.now(); fresh.push({ f, i, n }); } });
+  if (fresh.length || first) save(); return first && fresh.length > 1 ? [] : fresh; };
+const trCount = p => Object.keys(p.trophies || {}).length;
+const trCup = (i, ic, size = 72, on = true) => { const [, a, b] = TR_LV[Math.max(0, i)], c1 = on ? a : 'var(--line)', c2 = on ? b : 'var(--mut)';
+  return `<span class="trcup" style="width:${size}px;height:${size}px"><svg viewBox="0 0 80 80" width="${size}" height="${size}" aria-hidden="true"><path d="M20 16H9c0 15 5 23 15 25M60 16h11c0 15-5 23-15 25" fill="none" stroke="${c2}" stroke-width="5" stroke-linecap="round"/><path d="M18 9h44v20c0 15-9 25-22 25S18 44 18 29z" fill="${c1}"/><path d="M36 53h8v9h-8z" fill="${c2}"/><path d="M25 62h30l3 10H22z" fill="${c2}"/></svg><span style="font-size:${Math.round(size * .3)}px;top:${Math.round(size * .17)}px;${on ? '' : 'filter:grayscale(1);opacity:.55'}">${ic}</span></span>`; };
+
+/* ---------- goals ---------- */
+const GL_KIND = {
+  less: ['📘', n => `Finish ${n} new lesson${n === 1 ? '' : 's'}`, p => trDone(p), 'New lessons finished', 40],
+  subj: ['🏅', (n, s) => `Finish ${n}% of ${sName(s)}`, (p, s) => trSubjPct(p, s), 'Part of one subject finished (%)', 50],
+  days: ['🌱', n => `Learn on ${n} day${n === 1 ? '' : 's'}`, trDays, 'Days of learning', 60],
+  star: ['⭐', n => `Earn ${n} new stars`, p => p.stars || 0, 'New stars earned', 300],
+  read: ['📚', n => `Read ${n} new librar${n === 1 ? 'y story' : 'y stories'}`, p => Object.keys(p.read || {}).length, 'New library stories read', 10],
+  paper: ['📝', n => `Complete ${n} new practice paper${n === 1 ? '' : 's'}`, p => (p.papers || []).length, 'New practice papers done', 6],
+  tro: ['🏆', n => `Win ${n} new trophies`, trCount, 'New trophies won', 10]
+};
+const glLive = p => (p.goals || []).filter(g => g && !g.del && GL_KIND[g.k]);
+const glNow = (p, g) => { let v = 0; try { v = GL_KIND[g.k][2](p, g.s) || 0; } catch (e) { } return g.done ? g.n : Math.max(0, Math.min(g.n, v - (g.base || 0))); };
+const glText = g => GL_KIND[g.k][1](g.n, g.s);
+const glDate = t => new Date(t).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' });
+const glCheck = p => { const hit = []; for (const g of glLive(p)) if (!g.done && glNow(p, g) >= g.n) { g.done = Date.now(); g.u = Date.now(); hit.push(g); } if (hit.length) save(); return hit; };
+const glBar = (p, g) => { const v = glNow(p, g), pc = Math.round(100 * v / g.n); return `<div class="glbar" role="progressbar" aria-valuemin="0" aria-valuemax="${g.n}" aria-valuenow="${v}" aria-label="${esc(glText(g))}"><i style="width:${pc}%"></i></div><div class="small mut" style="display:flex;justify-content:space-between;gap:8px;margin-top:4px"><span>${v} of ${g.n}${g.k === 'subj' ? '%' : ''}</span>${g.due && !g.done ? `<span>by ${glDate(g.due)}</span>` : ''}</div>`; };
+const glSort = l => l.slice().sort((a, b) => (b.top || 0) - (a.top || 0) || (a.done ? 1 : 0) - (b.done ? 1 : 0) || (a.due || 9e15) - (b.due || 9e15));
+const glCard = (p, g) => `<div class="card${g.top ? ' gltop' : ''}">${g.top ? '<div class="small" style="font-weight:800">🌟 My super goal</div>' : ''}<h3 style="margin:${g.top ? '4px' : '0'} 0 8px">${GL_KIND[g.k][0]} ${esc(glText(g))}</h3>${glBar(p, g)}
+  ${g.r ? `<p class="glrew">${g.given ? '✅ Reward enjoyed: ' : g.done ? '🎁 You earned it: ' : '🎁 Reward: '}<b>${esc(g.r)}</b></p>` : ''}${g.done && !g.given ? '<p class="small" style="margin:6px 0 0">Goal reached! Show a grown-up.</p>' : ''}</div>`;
+
+XVIEWS.trophies = () => { const p = P(); trCheck(p); const L = trList(p), got = p.trophies || {}, goals = glSort(glLive(p));
+  const lvl = f => f.at.reduce((m, _, i) => got[f.id + '-' + i] ? i : m, -1);
+  const cell = f => { const i = lvl(f), nx = f.at.findIndex((_, k) => !got[f.id + '-' + k]), n = nx < 0 ? 0 : f.at[nx];
+    return `<div class="trcell">${trCup(Math.max(0, i), f.ic, 76, i >= 0)}<b>${esc(f.name)}</b><span class="small mut">${i >= 0 ? TR_LV[i][0] : 'Not won yet'}</span>${nx < 0 ? '<span class="small" style="font-weight:800;color:var(--sea)">All four won!</span>' : `<span class="small">${esc(f.txt(n))}</span><span class="glbar sm"><i style="width:${Math.min(100, Math.round(100 * f.v / n))}%"></i></span><span class="small mut">${Math.min(f.v, n)} of ${n}${f.pct ? '%' : ''}</span>`}</div>`; };
+  const won = trCount(p);
+  return top('🏆 Trophy room', 'home') + `<p class="mut" style="margin:2px 0 10px">${won ? `You have won ${won} troph${won === 1 ? 'y' : 'ies'}. Each one can grow from bronze to silver, gold and platinum.` : 'Finish your first lesson to win your first trophy. Each one can grow from bronze to silver, gold and platinum.'}</p>
+    ${goals.length ? `<h3 style="margin:14px 0 8px">My goals and rewards</h3>${goals.map(g => glCard(p, g)).join('')}` : '<div class="card"><h3>My goals and rewards</h3><p class="small" style="margin:6px 0 0">No goals yet. Ask a grown-up to choose a goal and a reward with you in the Parents area.</p></div>'}
+    <h3 style="margin:20px 0 8px">My trophies</h3><div class="trgrid">${L.filter(f => !f.subj).map(cell).join('')}</div>
+    <h3 style="margin:20px 0 8px">Subject cups</h3><div class="trgrid">${L.filter(f => f.subj).map(cell).join('')}</div>`; };
+
+/* ---------- parents: choose goals and rewards ---------- */
+const GL_IDEAS = ['A day out together', 'Choose the family movie', 'A new book', 'A friend to sleep over', 'Bake something together', 'A trip to the beach or park', 'Extra story at bedtime', 'Choose dinner'];
+const glYearEnd = () => { const d = new Date(), y = d.getFullYear() + (d.getMonth() >= 10 ? 1 : 0); return y + '-12-10'; };
+XVIEWS.goals = () => { const p = P(), L = glSort(glLive(p)), f = ctx.f || (ctx.f = { k: 'less', n: GL_KIND.less[4], s: 'maths', due: glYearEnd(), r: '', top: L.some(g => g.top && !g.given) ? 0 : 1 });
+  const row = g => `<div class="card">${g.top ? '<div class="small" style="font-weight:800">🌟 Super goal</div>' : ''}<h3 style="margin:0 0 8px">${GL_KIND[g.k][0]} ${esc(glText(g))}</h3>${glBar(p, g)}<p class="glrew">🎁 ${g.r ? '<b>' + esc(g.r) + '</b>' : '<span class="mut">No reward chosen</span>'}</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">${g.done && !g.given ? `<button class="btn" style="flex:1;margin:0;min-width:150px" data-act="gl-given" data-id="${g.id}">Reward given</button>` : ''}${g.given ? '<span class="small" style="flex:1;font-weight:800;color:var(--sea)">✅ Reached, reward given</span>' : ''}<button class="btn alt" style="flex:1;margin:0;min-width:120px" data-act="gl-del" data-id="${g.id}">Remove</button></div></div>`;
+  const lab = (id, t) => `<label class="small mut" style="display:block;margin-top:12px" for="${id}">${t}</label>`;
+  return top('🏆 Goals and rewards', 'parents') + `<p class="mut" style="margin:2px 0 10px">For ${p.av} ${esc(p.name)}. Choose goals and rewards together at the start of the year, and add more whenever you like. ${esc(p.name)} sees them in the Trophy room.</p>
+    ${L.map(row).join('')}
+    <div class="card"><h3>${L.length ? 'Add another goal' : 'Set the first goal'}</h3>
+      ${lab('gl-k', 'What to do')}<select id="gl-k">${Object.keys(GL_KIND).map(k => `<option value="${k}"${f.k === k ? ' selected' : ''}>${GL_KIND[k][3]}</option>`).join('')}</select>
+      ${f.k === 'subj' ? lab('gl-s', 'Subject') + `<select id="gl-s">${trSubs(p).map(s => `<option value="${s.id}"${f.s === s.id ? ' selected' : ''}>${esc(sName(s.id))} (now ${trSubjPct(p, s.id)}%)</option>`).join('')}</select>` : ''}
+      ${lab('gl-n', f.k === 'subj' ? 'How much of the year, from 1 to 100%' : 'How many')}<input id="gl-n" type="text" inputmode="numeric" value="${esc(String(f.n))}">
+      ${lab('gl-d', 'Finish by (leave empty for no date)')}<input id="gl-d" type="date" value="${esc(f.due)}">
+      ${lab('gl-r', 'Reward')}<input id="gl-r" type="text" maxlength="80" value="${esc(f.r)}" placeholder="Something to look forward to">
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${GL_IDEAS.map(x => `<button class="gmc" style="font-size:14px" data-act="gl-idea" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <label class="row small" style="margin-top:14px;gap:10px"><input type="checkbox" id="gl-t" style="width:24px;height:24px;flex:none"${f.top ? ' checked' : ''}> <span>Make this the <b>super goal</b>: the big one, shown on the home page.</span></label>
+      ${ctx.err ? `<p class="small" role="alert" style="color:var(--bad);margin:10px 0 0">${esc(ctx.err)}</p>` : ''}
+      <button class="btn" data-act="gl-add">Save this goal</button></div>`; };
+const glRead = () => { const f = ctx.f || {}, v = id => { const e = document.getElementById(id); return e ? e.value : null; };
+  ctx.f = Object.assign(f, { k: v('gl-k') || f.k, s: v('gl-s') || f.s, n: v('gl-n') != null ? v('gl-n') : f.n, due: v('gl-d') != null ? v('gl-d') : f.due, r: v('gl-r') != null ? v('gl-r') : f.r, top: (document.getElementById('gl-t') || {}).checked ? 1 : 0 }); return ctx.f; };
+app.addEventListener('change', e => { if (screen !== 'goals' || e.target.id !== 'gl-k') return; const f = glRead(); f.n = GL_KIND[f.k][4]; ctx.err = ''; render(); });
+EXT['gl-open'] = b => { if (b.dataset.id) { S.active = b.dataset.id; save(); } go('goals', {}); };
+EXT['gl-idea'] = b => { glRead().r = b.dataset.v; const i = document.getElementById('gl-r'); if (i) i.value = b.dataset.v; };
+EXT['gl-add'] = () => { const p = P(), f = glRead(), n = Math.round(+String(f.n).replace(/\s/g, '')), fail = m => { ctx.err = m; render(); };
+  if (!(n > 0)) return fail('Type how many, as a number.'); if (f.k === 'subj' && n > 100) return fail('Use a number from 1 to 100.');
+  const due = f.due ? +new Date(f.due + 'T23:59:00') : 0; if (due && due < Date.now()) return fail('That date has already passed.');
+  const base = f.k === 'subj' ? 0 : GL_KIND[f.k][2](p); if (f.k === 'subj' && trSubjPct(p, f.s) >= n) return fail(`${p.name} has already done ${trSubjPct(p, f.s)}%. Choose a higher number.`);
+  p.goals = p.goals || []; if (f.top) p.goals.forEach(g => { if (g.top && !g.given) { g.top = 0; g.u = Date.now(); } });
+  p.goals.push({ id: 'g' + Date.now(), k: f.k, s: f.k === 'subj' ? f.s : '', n, base, t0: Date.now(), due, r: String(f.r || '').trim().slice(0, 80), top: f.top ? 1 : 0, u: Date.now() });
+  save(); go('goals', {}); toast('Goal saved'); };
+const glEdit = (id, fn) => { const g = (P().goals || []).find(x => x.id === id); if (g) { fn(g); g.u = Date.now(); save(); } go('goals', {}); };
+EXT['gl-given'] = b => glEdit(b.dataset.id, g => { g.given = Date.now(); });
+EXT['gl-del'] = b => { if (!b.dataset.sure) { b.dataset.sure = '1'; b.textContent = 'Tap again to remove'; return; } glEdit(b.dataset.id, g => { g.del = 1; g.r = ''; }); };
+
+/* ---------- the moment a trophy or goal is reached ---------- */
+const trParty = (tr, gl) => { if (document.querySelector('.trpop')) return; const d = document.createElement('div'); d.className = 'trpop'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', gl.length ? 'Goal reached' : 'New trophy');
+  const one = tr[0], nm = x => `${TR_LV[x.i][0]} ${x.f.name}`;
+  d.innerHTML = `<div class="trbox">${gl.length ? `<div style="font-size:64px;line-height:1.1" aria-hidden="true">🎁</div><h2>Goal reached!</h2><p>${esc(glText(gl[0]))}</p>${gl[0].r ? `<p class="glrew">Your reward: <b>${esc(gl[0].r)}</b></p>` : ''}<p class="small mut">Show a grown-up.</p>` : ''}
+    ${one ? `<div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px">${tr.slice(0, 3).map(x => trCup(x.i, x.f.ic, tr.length > 1 ? 84 : 120)).join('')}</div>${gl.length ? '' : `<h2>${tr.length > 1 ? tr.length + ' new trophies!' : 'New trophy!'}</h2>`}<p><b>${tr.slice(0, 3).map(x => esc(nm(x))).join(', ')}</b></p>${tr.length === 1 ? `<p class="small mut">${esc(one.f.txt(one.n))}: done!</p>` : ''}` : ''}
+    <button class="btn" data-k="ok">Keep learning</button><button class="btn alt" data-k="room">Open the Trophy room</button></div>`;
+  const shut = () => { d.remove(); document.removeEventListener('keydown', key); }, key = e => { if (e.key === 'Escape') shut(); };
+  d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b && e.target !== d) return; shut(); if (b && b.dataset.k === 'room') go('trophies'); });
+  document.addEventListener('keydown', key); document.body.appendChild(d); const b = d.querySelector('button'); if (b) b.focus(); ding(); say(gl.length ? 'Goal reached! Well done.' : tr.length > 1 ? 'You won new trophies!' : 'You won a new trophy!'); };
+const TR_SCREENS = new Set(['home', 'result', 'subject', 'today', 'library', 'mission', 'missions', 'paperResult', 'exResult']); let trLast = '';
+{ const r1 = render; render = function () { trLook(); r1.apply(this, arguments); };
+  const trLook = () => { const p = P(); if (!p || !TR_SCREENS.has(screen)) return;
+    const sig = [p.id, p.stars, (p.history || []).length ? p.history[0].t : 0, (p.papers || []).length, Object.keys(p.read || {}).length, p.issSpots, (p.tdStreak || {}).best].join('|'); if (sig === trLast) return; trLast = sig;
+    let tr = [], gl = []; try { tr = trCheck(p); gl = glCheck(p); } catch (e) { return; } tr = tr.filter(x => !tr.some(y => y.f.id === x.f.id && y.i > x.i)); if (tr.length || gl.length) setTimeout(() => trParty(tr, gl), 500); }; }
+
+/* ---------- ways in ---------- */
+NAV_SCREENS.push('trophies'); NAV_ACTIVE.trophies = 'trophies'; PARENT_SCREENS.push('goals'); if (typeof AX_FREE !== 'undefined') { AX_FREE.add('trophies'); AX_FREE.add('goals'); }
+{ const ni2 = navItems; navItems = function (p) { const it = ni2(p), i = it.findIndex(x => x[0] === 'today'); it.splice(i + 1, 0, ['trophies', '🏆', 'Trophy room']); return it; }; }
+const trHomeCard = p => { const g = glSort(glLive(p)).filter(x => !x.given)[0], won = trCount(p), top3 = trList(p).map(f => ({ f, i: f.at.reduce((m, _, k) => (p.trophies || {})[f.id + '-' + k] ? k : m, -1) })).filter(x => x.i >= 0).sort((a, b) => b.i - a.i).slice(0, 3);
+  return `<button class="card trhome" data-go="trophies" aria-label="Open the Trophy room"><div class="row" style="gap:10px;align-items:center"><div style="flex:1;min-width:0"><h3 style="margin:0">Trophy room</h3><span class="small mut">${won ? won + ' troph' + (won === 1 ? 'y' : 'ies') + ' won' : 'Win your first trophy today'}</span></div>${(top3.length ? top3 : [{ f: { ic: '⭐' }, i: -1 }]).map(x => trCup(x.i, x.f.ic, 46, x.i >= 0)).join('')}</div>
+    ${g ? `<div style="margin-top:10px"><div style="font-weight:800;margin-bottom:6px">${g.top ? '🌟 ' : '🎯 '}${esc(glText(g))}</div>${glBar(p, g)}${g.r ? `<div class="small" style="margin-top:4px">🎁 ${g.done ? 'You earned: ' : ''}${esc(g.r)}</div>` : ''}</div>` : ''}</button>`; };
+{ const vh2 = viewHome; viewHome = function () { const html = vh2.apply(this, arguments), p = P(); if (!p) return html; let card = ''; try { card = trHomeCard(p); } catch (e) { return html; }
+    const t = document.createElement('template'); t.innerHTML = html; const at = t.content.querySelector('.tdhome'); if (!at) return html; const c = document.createElement('template'); c.innerHTML = card; at.after(c.content); const x = document.createElement('div'); x.appendChild(t.content); return x.innerHTML; }; }
+{ const vp2 = XVIEWS.parents; XVIEWS.parents = () => vp2().replace(/(<button class="btn alt"[^>]*data-act="pa-report" data-id="([^"]*)">[^<]*<\/button>)/g, (m, b, id) => b + `<button class="btn alt" style="flex:1;margin:0;min-width:150px" data-act="gl-open" data-id="${id}">🏆 Goals and rewards</button>`); }
+/* two copies of a child: keep every trophy, and the latest version of every goal */
+{ const mg0 = acMerge; acMerge = function (L, R) { const o = mg0(L, R), a = L.trophies || {}, b = R.trophies || {};
+    if (L.trophies || R.trophies) { o.trophies = {}; for (const k of Object.keys(Object.assign({}, a, b)).sort()) o.trophies[k] = Math.min(a[k] || Infinity, b[k] || Infinity); }
+    if (L.goals || R.goals) { const m = {}; for (const g of [].concat(L.goals || [], R.goals || [])) { const q = m[g.id]; if (!q || (g.u || 0) > (q.u || 0) || ((g.u || 0) === (q.u || 0) && acCanon(g) > acCanon(q))) m[g.id] = g; } o.goals = Object.keys(m).sort().map(k => Object.assign({}, m[k])); }
+    return o; }; }
+(() => { const s = document.createElement('style'); s.textContent = `
+.trcup{position:relative;display:inline-block;flex:none}.trcup>span{position:absolute;left:0;right:0;text-align:center;line-height:1.15}
+.trgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.trcell{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.glbar{height:12px;border-radius:8px;background:var(--sea2);overflow:hidden}.glbar i{display:block;height:100%;background:var(--sea);border-radius:8px}.glbar.sm{height:8px;width:86%;margin-top:6px;display:block}
+.glrew{margin:10px 0 0;background:var(--sand);border-radius:12px;padding:8px 12px}
+.gltop{border:2px solid #E2B33B}
+button.card.trhome{display:block;width:100%;text-align:left;font:inherit;color:inherit}
+.trpop{position:fixed;inset:0;z-index:90;background:rgba(40,26,46,.55);display:grid;place-items:center;padding:20px;overflow:auto}
+.trbox{background:var(--card);color:var(--ink);border-radius:26px;padding:26px 22px 20px;max-width:400px;width:100%;text-align:center;animation:trin .35s ease-out}.trbox h2{margin:10px 0 4px}.trbox p{margin:4px 0}
+@keyframes trin{from{transform:scale(.85);opacity:0}}@media (prefers-reduced-motion:reduce){.trbox{animation:none}}
+#gl-k,#gl-s,#gl-d{box-sizing:border-box;width:100%;font:inherit;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}`; document.head.appendChild(s); })();
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
