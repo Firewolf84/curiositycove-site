@@ -332,3 +332,4 @@ v292 — CAPS Grade 5 Afrikaans FAL expanded (vraagwoorde, voorsetsels, adjectiv
 v293 — CAPS Grade 6 Afrikaans FAL expanded (numbers, STOMPI, compounds, helping verbs, idioms, shopping, friendly letter, adverts, story writing)
 v294 — CAPS Grade 7 Afrikaans FAL expanded (adverbs, possession, beeldspraak, phone, directions, gender, abbreviations, diacritics)
 v295 — Parent account needed on the website (switches on once Firebase email sign-in works), demo (2 lessons per subject), paywall, owner account, subscription backend for Paystack, Games by age group, website copy rewritten
+v296 — Trophy room, goals and rewards
