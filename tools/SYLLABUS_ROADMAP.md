@@ -302,3 +302,4 @@ v261: Cambridge Stage 9 science 21 → 30 lessons (c9x_*)
 - v263 (2026-12-22): Family account (email + password sign-in, progress follows the parent to any device); Firebase project curiosity-cove-1bd6b.
 - v264 (2026-12-22): CAPS Grade 5 English HL 10 → 26 lessons (g5x_*), term plan set.
 - v265 (2026-12-22): CAPS Grade 6 English HL 11 → 27 lessons (g6x_*), term plan set.
+- v266 (2026-12-22): CAPS Grade 7 English HL 11 → 27 lessons (g7x_*), term plan set.
