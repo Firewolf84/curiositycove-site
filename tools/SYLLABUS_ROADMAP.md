@@ -33,11 +33,13 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
   - Circular S13 of 2025: compulsory inclusion of Mathematics as a core subject. Confirm what it means for Mathematical Literacy before building Maths Lit.
   - Circular S9 of 2025: updated CAT and IT CAPS.
   - General Education Certificate (Grade 9): phased in from 2025, full rollout expected by 2027.
+  - Checked 22 Dec 2026: no new CAPS, ATP, circular or exam change found. DBE briefing to the Portfolio Committee on sector performance (8 Dec 2026, https://www.education.gov.za/ArchivedDocuments/ArchivedArticles/SectorDeliveryandAccountability.aspx): focus on readiness for 2027; Three Stream Model vocational-pathway curriculum work with DHET continues; a numeracy strategy is being started. Revised History CAPS still not gazetted.
   - Checked 15 Dec 2026: no new CAPS, ATP, circular or exam change found. DBE school-readiness briefing to the Portfolio Committee (Nov 2026, https://www.education.gov.za/ArchivedDocuments/ArchivedArticles/2027SchoolReadiness.aspx): schools reopen 13 January 2027; Foundation Phase textbook delivery expected January to February 2027. Revised History CAPS still not gazetted.
 - Cambridge: https://www.cambridgeinternational.org (Primary and Lower Secondary "What's new").
   - Digital Literacy curricula updated February 2026 (AI and media literacy).
   - From 2026: fixed Checkpoint test dates, no retakes or carry-forward, a new March series for Primary and Lower Secondary (checked 8 Dec 2026, https://www.cambridgeinternational.org/checkpoint-changes-2026). No new Primary or Lower Secondary curriculum change found.
   - Checked 15 Dec 2026 (https://www.cambridgeinternational.org/programmes-and-qualifications/primary-lower-secondary-changes/): no new Primary or Lower Secondary curriculum or test change.
+  - Checked 22 Dec 2026 (same page and https://www.cambridgeinternational.org/news/whats-new/cambridge-lower-secondary/): no new curriculum or test change; notices only of a Digital Mocks Service from January 2027 and Lower Secondary Digital Literacy exploration resources.
   - Checkpoint March and May series; Primary Checkpoint Maths 2 x 45 min, Science 2 x 35 min, English 2 x 1 hour; Lower Secondary Maths 2 x 1 hour (March 2027 timetable).
 
 ## Current focus (user, 3 Dec)
@@ -335,3 +337,4 @@ v295 — Parent account needed on the website (switches on once Firebase email s
 v296 — Trophy room, goals and rewards
 v297 — More in Today: daily five, big questions, reads, history, talk
 v298 — International lessons for the eight other curricula
+- v299 (2026-12-22): CAPS Grade 8 Afrikaans FAL 10 → 18 lessons (g8a_*): betreklike voornaamwoorde, skeibare werkwoorde, intensiewe vorme, spreekwoorde, instruksies en resepte, opsomming, die onderhoud, voor- en agtervoegsels; openings, hints and written answers (loose marking). Regulation check: no changes. Next: CAPS Grade 9 Afrikaans FAL (10 lessons), then Creative Arts Grade 8.
