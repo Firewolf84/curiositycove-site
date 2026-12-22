@@ -304,3 +304,4 @@ v261: Cambridge Stage 9 science 21 → 30 lessons (c9x_*)
 - v265 (2026-12-22): CAPS Grade 6 English HL 11 → 27 lessons (g6x_*), term plan set.
 - v266 (2026-12-22): CAPS Grade 7 English HL 11 → 27 lessons (g7x_*), term plan set.
 - v267 (2026-12-22): CAPS Grade 8 English HL 11 → 27 lessons (g8x_*), term plan set.
+- v268 (2026-12-22): Cambridge English Stage 7 16 → 27, Stage 8 18 → 28, Stage 9 18 → 24 (reusing the new CAPS lessons).
