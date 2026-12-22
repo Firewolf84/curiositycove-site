@@ -322,3 +322,4 @@ v282 — CAPS Grade 9 Technology expanded (projection, series/parallel, semicond
 v283 — CAPS Grade 7 EMS expanded (scarcity, entrepreneurship, pricing, profit and break-even, marketing, saving and interest, consumer rights, cash book, VAT)
 v284 — CAPS Grade 8 EMS expanded (CRJ, CPJ, national budget, payslips, business functions, living standards, insurance, exchange rates, informal sector)
 v285 — CAPS Grade 9 EMS expanded (DJ, CJ, GJ, companies and JSE, labour laws, unemployment, compound interest, competition, ethics and CSR, scams)
+v286 — CAPS Grade 5 NS&Tech expanded (vertebrates, teeth, biomes, metals and rust, springs, cells and mains, fuel safety, Earth's spheres, SA fossils)
