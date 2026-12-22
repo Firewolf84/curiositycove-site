@@ -326,3 +326,4 @@ v286 — CAPS Grade 5 NS&Tech expanded (vertebrates, teeth, biomes, metals and r
 v287 — CAPS Grade 6 NS&Tech expanded (food preservation, decomposers, particle model, dissolving, SA water, circuit diagrams, electricity use, telescopes, Moon and Mars)
 v288 — CAPS Grade 8 NS expanded (energy pyramids, immunity, density, expansion and pressure, formulas, conservation of mass, lenses and the eye, gravity)
 v289 — CAPS Grade 7 NS expanded (pollination, seeds, biodiversity, distillation, periodic patterns, efficiency, renewables, eclipses, tides)
+v290 — CAPS Grade 4 NS&Tech expanded (fair test, raw materials, recycling, strengthening, energy in/out, pitch and volume, the Sun)
