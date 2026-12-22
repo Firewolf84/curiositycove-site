@@ -313,3 +313,4 @@ v261: Cambridge Stage 9 science 21 → 30 lessons (c9x_*)
 - v274 (2026-12-22): CAPS Grade 6 Life Skills 10 → 20 lessons (g6l_*), term plan set.
 - v275 (2026-12-22): CAPS Grade 7 Life Orientation 10 → 20 lessons (g7l_*), term plan set.
 - v276 (2026-12-22): CAPS Grade 8 Life Orientation 10 → 20 lessons (g8l_*), term plan set.
+- v277 (2026-12-22): CAPS Grade 9 English HL 10 → 21 lessons (g9x_*), term plan set.
