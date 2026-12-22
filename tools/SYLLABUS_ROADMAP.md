@@ -343,3 +343,4 @@ v301 — CAPS Grade 9 Afrikaans FAL: 9 new lessons (12 to 21)
 v302 — Coding and Robotics Grades 8 and 9: 16 new lessons, with code boxes
 v303 — CAPS Grade 10 Life Sciences: 11 new lessons (12 to 23)
 v304 — Monthly supply list in the Parents corner
+v305 — CAPS Grade 10 Mathematics and Geography: 16 new lessons
