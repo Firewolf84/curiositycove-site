@@ -1,7 +1,7 @@
 {
  "name": "Fish Keys",
  "short_name": "Fish Keys",
- "description": "Fish Keys: a free touch-typing game for ages 6 to 12. Learn where every finger goes, then catch fish by pressing the key each one carries, from the home row to numbers and punctuation. No ads, no sign-up.",
+ "description": "Fish Keys: a touch-typing game for ages 6 to 12. Learn where every finger goes, then catch fish by pressing the key each one carries, from the home row to numbers and punctuation. No ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

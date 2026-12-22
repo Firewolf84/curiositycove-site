@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Curiosity Cove: lessons and games for curious kids</title>
-<meta name="description" content="Step-by-step lessons for every CAPS grade from Grade 1 to Grade 12, Cambridge Primary and Lower Secondary, and free learning games. Miss Emma reads every lesson aloud.">
+<meta name="description" content="Step-by-step lessons for every CAPS grade from Grade 1 to Grade 12, Cambridge Primary and Lower Secondary, and learning games. Create a parent account and try the demo lessons in every subject.">
 <meta name="theme-color" content="#FCF9F4">
 <link rel="icon" href="brand/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="brand/icon-192.png"><link rel="apple-touch-icon" href="brand/icon-180.png">
-<meta property="og:title" content="Curiosity Cove"><meta property="og:description" content="Step-by-step lessons for Grades 1 to 12 and free learning games for curious kids."><meta property="og:image" content="https://firewolf84.github.io/curiositycove-site/brand/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Curiosity Cove"><meta property="og:description" content="Step-by-step lessons for Grades 1 to 12, and learning games for curious kids."><meta property="og:image" content="https://firewolf84.github.io/curiositycove-site/brand/og.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="brand/brand.css">
 <style>
 *{box-sizing:border-box}
@@ -75,6 +75,16 @@ section h2{font-size:clamp(32px,3.6vw,44px)}
 .parents h3{font-size:20px;color:var(--cc-butter);margin-bottom:4px}
 .parents p{font-size:16px}
 .parents .btn.soft{border-color:#fff}
+/* plans */
+.plans{display:grid;grid-template-columns:5fr 7fr;gap:24px;margin-top:36px;align-items:start}
+.plan{border:2px solid #EBDDD6;background:#fff;border-radius:24px;padding:28px}
+.plan.full{background:var(--cc-mint);border-color:var(--cc-sage-d)}
+.plan h3{font-size:28px}
+.plan>p{font-size:16px;font-weight:700;color:var(--cc-sage-d);margin-top:4px}
+.plan ul{margin:18px 0 0;padding:0;list-style:none}
+.plan li{padding:7px 0 7px 30px;position:relative;font-size:17px;line-height:1.45}
+.plan li::before{content:"✓";position:absolute;left:2px;font-weight:800;color:var(--cc-sage-d)}
+.plan .btn{margin-top:22px}
 /* games */
 .games-top{display:flex;align-items:end;gap:24px;flex-wrap:wrap}
 .games-top .btn{margin-left:auto}
@@ -92,6 +102,7 @@ footer nav{display:flex;gap:18px;margin-left:auto}
  .hero,.lesson{grid-template-columns:1fr;gap:36px}
  .stage{max-width:620px}
  .grades{grid-template-columns:repeat(2,1fr)}
+ .plans{grid-template-columns:1fr}
  .more,.parents .grid{grid-template-columns:repeat(2,1fr)}
  .minis{grid-template-columns:repeat(4,1fr)}
 }
@@ -112,16 +123,16 @@ footer nav{display:flex;gap:18px;margin-left:auto}
 <body>
 <div class="wrap">
 <header class="nav"><a class="brand" href="./"><img src="brand/mark.webp" alt="" width="46" height="46">Curiosity Cove</a>
-<nav class="links" aria-label="On this page"><a href="#lessons">Lessons</a><a href="#parents">For parents</a><a href="#games">Games</a></nav>
-<a class="btn go" href="learn/">Open the app</a></header>
+<nav class="links" aria-label="On this page"><a href="#lessons">Lessons</a><a href="#parents">For parents</a><a href="#games">Games</a><a href="#plans">Demo and full version</a></nav>
+<a class="btn go" href="learn/#signin">Sign in</a></header>
 
 <main>
 <div class="hero">
  <div>
   <h1>Home-schooling, <span>one clear step at a time.</span></h1>
   <p class="lede">Curiosity Cove teaches every CAPS grade from Grade 1 to Grade 12, plus Cambridge Primary and Lower Secondary. Miss Emma reads each lesson aloud, explains it with pictures, and checks your child understands before moving on.</p>
-  <div class="cta"><a class="btn go" href="learn/">Start learning</a><a class="btn soft" href="learn/#parents">Parents log in</a></div>
-  <ul class="facts"><li>Free</li><li>No sign-up</li><li>No ads</li><li>Works on iPad, phone and computer</li></ul>
+  <div class="cta"><a class="btn go" href="learn/#signup">Create a parent account</a><a class="btn soft" href="#plans">See what's in the demo</a></div>
+  <ul class="facts"><li>Demo lessons in every subject</li><li>One account for all your children</li><li>No ads</li><li>Works on iPad, phone and computer</li></ul>
  </div>
  <div class="stage" aria-hidden="true">
   <div class="sun"></div>
@@ -191,15 +202,29 @@ footer nav{display:flex;gap:18px;margin-left:auto}
   <div><h3>Practice papers and memos</h3><p>Full exam-style papers with study guides for Grades 3 to 6 and Cambridge Stages 4 to 7. Memos open only in the Parents corner.</p></div>
   <div><h3>Printable worksheets</h3><p>Worksheets for any lesson, ready to print on A4, with a separate memo for you.</p></div>
   <div><h3>Choose the subjects</h3><p>Pick the curriculum, grade, electives and languages that suit your family.</p></div>
-  <div><h3>Private by design</h3><p>No accounts and no ads. Progress is saved on your own device.</p></div>
+  <div><h3>One account, any device</h3><p>Sign in on a phone, tablet or computer and your children's progress is there. No ads, and you can delete the account and everything in it at any time.</p></div>
  </div>
- <div class="cta"><a class="btn soft" href="learn/#parents">Parents log in</a></div>
+ <div class="cta"><a class="btn soft" href="learn/#signin">Sign in</a></div>
 </div>
 </section>
 
-<section class="band" id="games">
+<section class="band" id="plans">
 <div class="wrap">
- <div class="games-top"><div><h2>Free learning games</h2><p class="sub">For ages 3 to 18: counting, letters, maths, money, spelling, languages, time, science, typing and coding.</p></div><a class="btn go" href="games/">See all games</a></div>
+ <h2>Try the demo, then open everything.</h2>
+ <p class="sub">A parent account is needed to use Curiosity Cove. It takes an email address and a password, and it covers the whole family.</p>
+ <div class="plans">
+  <div class="plan"><h3>Demo</h3><p>Included with every account</p>
+   <ul><li>Two full lessons in every subject, for any grade</li><li>Miss Emma reading aloud, practice questions and hints</li><li>The Today page and Calm Corner</li></ul>
+   <a class="btn soft" href="learn/#signup">Create a parent account</a></div>
+  <div class="plan full"><h3>Full version</h3><p>By subscription, opening soon</p>
+   <ul><li>Every lesson in every subject, Grade 1 to Grade 12, CAPS and Cambridge</li><li>Practice papers with memos, and printable worksheets</li><li>Weekly plans, term calendar and progress reports</li><li>The whole Reading Library and all the project missions</li><li>All your children on one account</li></ul></div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="games" style="background:#fff">
+<div class="wrap">
+ <div class="games-top"><div><h2>Learning games</h2><p class="sub">For ages 3 to 18: counting, letters, maths, money, spelling, languages, time, science, typing and coding.</p></div><a class="btn go" href="games/">See all games</a></div>
  <div class="minis">
   <a href="games/count/"><img src="games/count/icons/icon-192.png" alt="" loading="lazy">Counting Garden<small>ages 3 to 5</small></a>
   <a href="games/colours/"><img src="games/colours/icons/icon-192.png" alt="" loading="lazy">Rainbow Shapes<small>ages 3 to 5</small></a>

@@ -1,7 +1,7 @@
 {
  "name": "Spelling Splash",
  "short_name": "Spelling",
- "description": "Spelling Splash: a free spelling game for ages 5 to 10. Listen to a word, build it from letter tiles and learn the spelling patterns, from cat to beautiful. No ads, no sign-up.",
+ "description": "Spelling Splash: a spelling game for ages 5 to 10. Listen to a word, build it from letter tiles and learn the spelling patterns, from cat to beautiful. No ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

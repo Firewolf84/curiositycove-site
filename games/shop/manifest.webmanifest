@@ -1,7 +1,7 @@
 {
  "name": "Spaza Shop",
  "short_name": "Spaza Shop",
- "description": "Spaza Shop: a free money game for ages 6 to 11. Count coins, pay and give change in rand and cents with pretend South African money. No ads, no sign-up.",
+ "description": "Spaza Shop: a money game for ages 6 to 11. Count coins, pay and give change in rand and cents with pretend South African money. No ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

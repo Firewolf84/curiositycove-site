@@ -1,7 +1,7 @@
 {
  "name": "Fraction Feast",
  "short_name": "Fractions",
- "description": "Fraction Feast: a free fractions game for ages 6 to 12. Share pizzas, chocolate and sweets fairly, from halves to adding fractions with different denominators, taught step by step by Miss Emma. No ads, no sign-up.",
+ "description": "Fraction Feast: a fractions game for ages 6 to 12. Share pizzas, chocolate and sweets fairly, from halves to adding fractions with different denominators, taught step by step by Miss Emma. No ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

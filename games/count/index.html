@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Counting Garden</title>
-<meta name="description" content="Counting Garden: a free counting game for ages 3 to 5. Tap and count, how many, find the number, more and fewer, with every instruction read aloud by Miss Emma. No reading needed, no ads, no sign-up.">
+<meta name="description" content="Counting Garden: a counting game for ages 3 to 5. Tap and count, how many, find the number, more and fewer, with every instruction read aloud by Miss Emma. No reading needed, no ads.">
 <meta name="theme-color" content="#5E9C4C">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Counting">
-<meta property="og:title" content="Counting Garden"><meta property="og:description" content="Counting Garden: a free counting game for ages 3 to 5. Tap and count, how many, find the number, more and fewer, with every instruction read aloud by Miss Emma. No reading needed, no ads, no sign-up."><meta property="og:image" content="https://firewolf84.github.io/curiositycove-site/games/count/icons/og.png"><meta property="og:url" content="https://firewolf84.github.io/curiositycove-site/games/count/">
+<meta property="og:title" content="Counting Garden"><meta property="og:description" content="Counting Garden: a counting game for ages 3 to 5. Tap and count, how many, find the number, more and fewer, with every instruction read aloud by Miss Emma. No reading needed, no ads."><meta property="og:image" content="https://firewolf84.github.io/curiositycove-site/games/count/icons/og.png"><meta property="og:url" content="https://firewolf84.github.io/curiositycove-site/games/count/">
 <script>window.onerror=function(m,s,l){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff3cd;color:#1d1a2e;border:3px solid #1d1a2e;border-radius:12px;padding:10px;font:14px/1.4 sans-serif';(document.body||document.documentElement).appendChild(d)}d.textContent='Oops, the game hit a problem on this device. Please send a screenshot of this message to Curiosity Cove: '+m+' (line '+l+')'}catch(x){}};</script>
 <style>
 /* Curiosity Cove brand: Fredoka headings, Nunito text (site brand/fonts) */
@@ -221,7 +221,7 @@ function bar(title, back, extra, backCtx) {
     '<button data-act="sound" aria-label="Sound on or off">' + (DB.sound ? '🔊' : '🔇') + '</button>' +
     (p && !back ? '<button data-go="players" aria-label="Change player">' + p.av + '</button>' : '') + '</div>';
 }
-function foot() { return screen === 'home' ? '<div class="foot"><a href="../../" aria-label="Curiosity Cove home"><img class="ccbrand" src="../../brand/wordmark.webp" alt="Curiosity Cove" width="640" height="192"></a>Free, no ads, no sign-up · progress is saved on this device only · <a href="../privacy.html">privacy</a></div>' : ''; }
+function foot() { return screen === 'home' ? '<div class="foot"><a href="../../" aria-label="Curiosity Cove home"><img class="ccbrand" src="../../brand/wordmark.webp" alt="Curiosity Cove" width="640" height="192"></a>No ads · progress is saved on this device only · <a href="../privacy.html">privacy</a></div>' : ''; }
 var toastT = 0;
 function toast(msg, ms) { var t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); } t.textContent = msg; t.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { t.style.display = 'none'; }, ms || 2200); }
 function confetti(n, chars) {

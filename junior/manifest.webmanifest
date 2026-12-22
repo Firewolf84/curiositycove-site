@@ -1,7 +1,7 @@
 {
  "name": "BOLT's Little Lab",
  "short_name": "Little Lab",
- "description": "BOLT's Little Lab: free coding puzzles for children aged 5 to 8. Tap-to-play, read-aloud instructions, 50 levels, stickers. No ads, no sign-up.",
+ "description": "BOLT's Little Lab: coding puzzles for children aged 5 to 8. Tap-to-play, read-aloud instructions, 50 levels, stickers. No ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

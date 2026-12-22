@@ -1,7 +1,7 @@
 {
  "name": "Lingo Lagoon",
  "short_name": "Lingo Lagoon",
- "description": "Lingo Lagoon: a free picture-word game for ages 5 to 12 in Afrikaans, Spanish, French, Portuguese and Mandarin, with every word read by a free native voice. No ads, no sign-up.",
+ "description": "Lingo Lagoon: a picture-word game for ages 5 to 12 in Afrikaans, Spanish, French, Portuguese and Mandarin, with every word read by a native voice. No ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
