@@ -339,3 +339,4 @@ v297 — More in Today: daily five, big questions, reads, history, talk
 v298 — International lessons for the eight other curricula
 - v299 (2026-12-22): CAPS Grade 8 Afrikaans FAL 10 → 18 lessons (g8a_*): betreklike voornaamwoorde, skeibare werkwoorde, intensiewe vorme, spreekwoorde, instruksies en resepte, opsomming, die onderhoud, voor- en agtervoegsels; openings, hints and written answers (loose marking). Regulation check: no changes. Next: CAPS Grade 9 Afrikaans FAL (10 lessons), then Creative Arts Grade 8.
 v300: site closed to everyone except the owner (lock.js, tools/lock_pages.py)
+v301 — CAPS Grade 9 Afrikaans FAL: 9 new lessons (12 to 21)
