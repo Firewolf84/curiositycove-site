@@ -310,3 +310,4 @@ v261: Cambridge Stage 9 science 21 → 30 lessons (c9x_*)
 - v271 (2026-12-22): CAPS Grade 7 Social Sciences 10 → 20 lessons (g7s_*), term plan updated.
 - v272 (2026-12-22): CAPS Grade 8 Social Sciences 9 → 19 lessons (g8s_*), term plan updated.
 - v273 (2026-12-22): CAPS Grade 5 Life Skills 12 → 22 lessons (g5l_*), term plan set.
+- v274 (2026-12-22): CAPS Grade 6 Life Skills 10 → 20 lessons (g6l_*), term plan set.
