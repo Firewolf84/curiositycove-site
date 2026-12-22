@@ -329,3 +329,4 @@ v289 — CAPS Grade 7 NS expanded (pollination, seeds, biodiversity, distillatio
 v290 — CAPS Grade 4 NS&Tech expanded (fair test, raw materials, recycling, strengthening, energy in/out, pitch and volume, the Sun)
 v291 — CAPS Grade 9 NS expanded (excretion, nervous system, hormones, neutralisation, resistance factors, non-contact forces, climate change)
 v292 — CAPS Grade 5 Afrikaans FAL expanded (vraagwoorde, voorsetsels, adjectives, comparisons, diminutives, future tense, time, opposites, e-pos)
+v293 — CAPS Grade 6 Afrikaans FAL expanded (numbers, STOMPI, compounds, helping verbs, idioms, shopping, friendly letter, adverts, story writing)
