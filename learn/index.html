@@ -36085,6 +36085,154 @@ Object.assign(QX, {
   'After three half-lives, what fraction of the radioactive atoms is left?': ['Halve three times: 1/2, 1/4, …', '1/8.'],
   'Which vessel carries oxygen-rich blood from the lungs to the heart?': ['Veins carry blood to the heart. Pulmonary means "of the lungs".', 'The pulmonary vein.']
 });
+/* v304: monthly supply list in the Parents corner. It reads the "Have ready" line of every lesson planned for the month (the same plan
+   as the Parent planner), adds the weekly theme activities, the basics for the phase and any project mission the parent picks,
+   and joins everything into one list for all the children. Ticks and own items are kept per child (p.sup), so they sync to other devices. */
+const SUP_CATS = [['stat', '✏️', 'Stationery'], ['tool', '📐', 'Maths and desk tools'], ['art', '🎨', 'Art and craft'], ['food', '🧂', 'Kitchen and pharmacy'], ['save', '♻️', 'Save from the recycling'], ['find', '🏠', 'Find or borrow']];
+const SUP_PL = { 'box of 12': 'boxes of 12', 'glue stick': 'glue sticks' }, supN = (a, b) => k => a * k + ' ' + (a * k === 1 ? b : SUP_PL[b] || b + 's');
+/* key, name, group, words that mean this item in a "Have ready" line, amount for k children (text or function), 1 = lasts for years */
+const SUP = [
+  ['paper', 'A4 paper', 'stat', /\bpaper\b(?! (plate|cup|towel|clip|strip))|\bposter\b|\bsheet/i, ''],
+  ['exbook', 'A4 exercise book', 'stat', /exercise book/i, supN(1, 'book')],
+  ['note', 'Notebook', 'stat', /notebook|diary\b|journal/i, supN(1, 'notebook')],
+  ['pencil', 'HB pencils and an eraser', 'stat', /(?<!coloured |colouring |colou?r )pencils?\b|eraser/i, supN(2, 'pencil')],
+  ['pen', 'Pens (blue and red)', 'stat', /(?<!coloured |colou?r |felt-tip |highlighter )\bpens?\b(?! pal)/i, supN(2, 'pen')],
+  ['colpen', 'Coloured pencils or felt-tip pens', 'stat', /colou?r(ed|ing)? (pencils?|pens?)|felt-tip/i, supN(1, 'set'), 1],
+  ['crayon', 'Wax crayons or oil pastels', 'stat', /crayon|pastel/i, supN(1, 'box of 12')],
+  ['high', 'Highlighter', 'stat', /highlighter/i, supN(1, 'highlighter')],
+  ['squared', 'Squared or graph paper', 'stat', /squared|graph paper|dotted|100[- ]square|10 by 10 grid|\bgrid paper|paper grid/i, supN(1, 'pad')],
+  ['lined', 'Lined writing paper', 'stat', /lined paper|writing paper|envelope/i, 'a few sheets and an envelope'],
+  ['card', 'Card, for word and number cards', 'stat', /\bcards\b|flashcard|\bcard\b(?!board)|sentence strips|thick paper/i, k => 10 * k + ' sheets'],
+  ['sticky', 'Sticky notes', 'stat', /sticky notes/i, '1 pack'],
+  ['glue', 'Glue stick', 'stat', /\bglue\b/i, supN(1, 'glue stick')],
+  ['tape', 'Sticky tape or masking tape', 'stat', /(sticky|masking|clear) tape|\btape\b(?! measure)(?<!measuring tape)/i, '1 roll'],
+  ['ruler', '30 cm ruler', 'tool', /\bruler\b/i, supN(1, 'ruler'), 1],
+  ['scissors', 'Scissors', 'tool', /scissors/i, supN(1, 'pair'), 1],
+  ['mathset', 'Maths set: protractor, compass and set square', 'tool', /protractor|set square|compasses|a compass, a (ruler|protractor)|pair of compass|mathematical set|compass, protractor/i, supN(1, 'set'), 1],
+  ['calc', 'Calculator', 'tool', /calculator/i, supN(1, 'calculator'), 1],
+  ['count', 'Counters, buttons or dried beans', 'tool', /counters|buttons|\bbeads\b|dried beans|\bbeans\b(?! seeds)|cubes/i, k => 50 * k + ' pieces', 1],
+  ['dice', 'Dice', 'tool', /\bdice\b|\bdie\b/i, '2 dice', 1],
+  ['money', 'Coins or play money', 'tool', /coins?\b|play money/i, 'a small handful', 1],
+  ['tapem', 'Tape measure', 'tool', /tape measure|measuring tape|metre stick/i, '1 tape measure', 1],
+  ['timer', 'Timer or stopwatch (a phone works)', 'tool', /timer|stopwatch|\bwatch\b/i, '', 1],
+  ['clock', 'Clock with hands', 'tool', /clock/i, '', 1],
+  ['charts', 'Number line, place-value chart or fraction strips', 'tool', /number line|place[- ]value chart|fraction (wall|strips)|times-table chart|number chart/i, 'draw them on paper', 1],
+  ['ptable', 'Periodic table', 'tool', /periodic table/i, 'print one', 1],
+  ['keyb', 'Keyboard for typing lessons', 'tool', /keyboard/i, '', 1],
+  ['paint', 'Paint: red, yellow, blue, white and black', 'art', /\bpaints?\b(?!-along)(?! brush)/i, 'small tubes or pots'],
+  ['brush', 'Paintbrushes, one big and one small', 'art', /(?<!tooth)\bbrush(es)?\b|paintbrush/i, supN(1, 'pair'), 1],
+  ['sponge', 'Sponge and cotton buds', 'art', /sponge|cotton bud|roller/i, '1 sponge and a few buds'],
+  ['clay', 'Air-dry clay or play dough', 'art', /\bclay\b|play dough|playdough|modelling dough/i, supN(1, 'packet')],
+  ['wool', 'String, wool or ribbon', 'art', /\bstring\b|\bwool\b|ribbon|yarn/i, '1 ball'],
+  ['colpap', 'Coloured paper', 'art', /coloured paper|sheets of coloured/i, k => 5 * k + ' sheets'],
+  ['shirt', 'Old shirt to protect clothes', 'art', /old shirt|apron/i, supN(1, 'shirt'), 1],
+  ['flour', 'Flour', 'food', /\bflour\b/i, '1 kg'],
+  ['salt', 'Salt', 'food', /\bsalt\b/i, 'from the kitchen'],
+  ['sugar', 'Sugar', 'food', /\bsugar\b/i, 'from the kitchen'],
+  ['soda', 'Baking soda (bicarbonate of soda)', 'food', /baking soda|bicarb/i, '1 small packet'],
+  ['vinegar', 'White vinegar', 'food', /vinegar/i, '1 bottle'],
+  ['oil', 'Cooking oil', 'food', /cooking oil|\boil\b(?!( or| pastel| paint))/i, 'from the kitchen'],
+  ['foodcol', 'Food colouring', 'food', /food colou?ring/i, '1 small bottle'],
+  ['cabbage', 'Red cabbage', 'food', /cabbage/i, '1 small cabbage'],
+  ['ice', 'Ice cubes', 'food', /\bice\b/i, 'from the freezer'],
+  ['fruit', 'A piece of fruit or a vegetable', 'food', /\bfruit\b|(?<!size of )\ban? (potato|onion|apple|orange|carrot|lemon)\b|\bor orange\b|celery/i, '1 or 2'],
+  ['egg', 'Eggs', 'food', /\beggs?\b(?! ?(box|carton))/i, '1 or 2'],
+  ['soap', 'Soap or washing-up liquid', 'food', /\bsoap\b|washing-up|dishwashing/i, 'from the kitchen'],
+  ['plaster', 'Plasters and a clean bandage', 'food', /\bplaster\b|bandage|first[- ]aid/i, '1 small pack'],
+  ['seeds', 'Bean seeds and a little potting soil', 'food', /\bseeds?\b|\bsoil\b/i, '1 packet'],
+  ['foil', 'Foil, cling wrap or a paper towel', 'food', /\bfoil\b|cling wrap|paper towel/i, 'from the kitchen'],
+  ['straw', 'Straws, toothpicks or matchsticks', 'food', /straws?\b|toothpick|matchstick|craft sticks/i, '1 pack'],
+  ['balloon', 'Balloons', 'food', /balloon/i, '1 small pack'],
+  ['band', 'Elastic bands', 'food', /elastic band|rubber band/i, 'a few'],
+  ['circuit', 'Battery, small bulb and wires', 'find', /circuit kit|\bbatter(y|ies)\b|\bbulb\b|\bwires?\b/i, '1 set', 1],
+  ['magnet', 'Magnet', 'find', /magnet/i, '1', 1],
+  ['meal', 'Ingredients for a family recipe', 'food', /ingredients/i, 'choose the recipe together'],
+  ['plates', 'Paper plates and cups', 'save', /paper plate|paper cup|\bcups\b/i, 'a few'],
+  ['boxes', 'Boxes, tubes and egg boxes', 'save', /\bbox(es)?\b(?! of| kit)|cardboard|\btubes?\b|egg box|recycl|empty containers|food packets|cereal box/i, 'start a collection'],
+  ['tins', 'Clean tins, jars and bottles', 'save', /\btins?\b|\bjars?\b|\bbottles?\b(?! caps)|clean containers|\bcontainer\b/i, 'a few'],
+  ['news', 'Newspapers and magazines', 'save', /newspaper|magazine|flyer|\badverts?\b/i, 'a small pile'],
+  ['story', 'Storybook or library book', 'find', /storybook|picture book|fairy tale|library|\bnovel\b|(favourite|reading|a) book\b/i, 'visit the library'],
+  ['poem', 'Poetry book', 'find', /poetry|\bpoems?\b|sonnet/i, 'library or online'],
+  ['dict', 'Dictionary', 'find', /dictionar/i, '', 1],
+  ['atlas', 'Atlas, map or globe', 'find', /atlas|\bmaps?\b(?! of the)|globe/i, '', 1],
+  ['scale', 'Kitchen scale', 'find', /(kitchen|bathroom|balance) (or kitchen )?scale/i, '', 1],
+  ['jug', 'Measuring jug and cups', 'find', /measuring jug|measuring cup|\bjug\b/i, '', 1],
+  ['thermo', 'Thermometer', 'find', /thermometer/i, '', 1],
+  ['torch', 'Torch', 'find', /\btorch\b|\blamp\b/i, '', 1],
+  ['mirror', 'Small mirror', 'find', /mirror/i, '', 1],
+  ['magni', 'Magnifying glass', 'find', /magnif/i, '', 1],
+  ['ball', 'Ball or skipping rope', 'find', /\bball\b(?! of)|skipping rope/i, '', 1],
+  ['ncomp', 'Compass for directions (a phone has one)', 'find', /compass \(or|phone compass|compass app|compass and space/i, '', 1],
+  ['spoon', 'Spoons, one metal and one wooden', 'find', /\bspoons?\b/i, '', 1],
+  ['photo', 'Family photos', 'find', /\bphotos?\b/i, 'a few'],
+  ['toy', 'Small toys or objects to sort', 'find', /\btoys?\b|small objects|real objects|household items|kitchen items/i, 'from around the house', 1]
+];
+const SUP_BY = {}; SUP.forEach(x => { SUP_BY[x[0]] = x; });
+const SUP_BASE = { fp: ['pencil', 'crayon', 'glue', 'scissors', 'exbook', 'count', 'story'], ip: ['pencil', 'pen', 'colpen', 'glue', 'exbook', 'ruler', 'story'], sp: ['pencil', 'pen', 'high', 'exbook', 'mathset', 'calc'], fet: ['pencil', 'pen', 'high', 'exbook', 'mathset', 'calc'] };
+/* what the 40 weekly theme activities need */
+const SUP_WEEK = ['poster paper, coloured pens, photo', 'sticky notes', 'poster paper, coloured pens', 'paper plate, coloured pens', 'card, coloured pens', 'notebook', 'paper, pencil', 'measuring jug', 'poster paper, coloured pens', '', 'container, boxes', 'notebook', 'seeds, paper cup, ruler', 'notebook', 'flyer, play money', 'recycled boxes, sticky tape, glue', 'paper', 'notebook', 'thermometer, squared paper', '',
+  'torch, paper', '', 'storybook, library', 'ball, timer', 'paper, coloured pens', 'baking soda, vinegar', 'ingredients', '', 'coloured pencils, paper', '', 'paper, coloured pens', 'atlas', 'bottle, ruler', 'bread', 'ingredients', 'timer', 'poster paper, coloured pens', 'cards', 'photo, glue, scissors', 'storybook, library'];
+const SUP_ODD = /optional|online|if (available|you)|some space|to move|partner|friends|family|article|news|poster|video|writing to|own writing|checklist|ruled page|photograph|belongings|radio|browser/i;
+const SUP_SKIP = /^(none needed|just your brain|a (partner|computer|device|friend|quiet)|your |space |access|internet)/i;
+const supMonths = m => { const t = Math.floor(m / 3) + 1, w = []; for (let i = 1; i <= 10; i++) if (termWeekMonth(t, i) === m) w.push(i); return { t, w }; };
+const supKey = (y, m) => y + '-' + ('0' + (m + 1)).slice(-2);
+const supNow = () => { const d = new Date(), a = new Date(d.getFullYear(), d.getMonth() + (d.getDate() > 20 ? 1 : 0), 1); return { y: a.getFullYear(), m: a.getMonth() }; };
+/* all the things this child needs in month m: {key: {w: first week, s: {subject: 1}}}, plus odd items no group knows */
+const supFor = (p, m, mis) => { const { t, w } = supMonths(m), out = {}, odd = [], ph = wsPhase(p.grade); let sheets = 0;
+  const hit = (txt, wk, why) => { let n = 0; for (const x of SUP) if (x[3].test(txt)) { n++; const o = out[x[0]] || (out[x[0]] = { w: wk, s: {} }); o.w = Math.min(o.w, wk); if (why) o.s[why] = 1; } return n; };
+  SUBJ.filter(s => actsFor(s.id, p.grade).length && subjShown(s, p)).forEach(s => planFor(p, s.id).forEach(x => { if (x.term !== t || x.rev) return; const [a, b] = plWeeks(x); if (b < w[0] || a > w[w.length - 1]) return;
+    sheets += 2; const own = (CX[x.a.id] || {}).res || '', txt = own || (p.grade <= 8 ? (x.N && x.N.res) || '' : ''), wk = Math.max(a, w[0]);
+    if (!txt || SUP_SKIP.test(txt) && txt.length < 60) return; if (!hit(txt, wk, sName(s.id)) && own && !SUP_ODD.test(own)) odd.push({ n: own.replace(/\.$/, ''), w: wk, f: x.a.t }); }));
+  w.forEach(i => { const q = SUP_WEEK[(t - 1) * 10 + i - 1]; if (q) hit(q, i, 'theme'); });
+  SUP_BASE[ph].forEach(k => { if (!out[k]) out[k] = { w: w[0], s: {} }; });
+  out.paper = out.paper || { w: w[0], s: {} }; out.paper.n = Math.max(10, Math.ceil(sheets / 10) * 10);
+  if (mis) mis.ops.forEach(o => (o.toolbox || []).forEach(q => { if (/mission file/i.test(q)) return; if (!hit(q, w[0], 'mission')) if (!odd.some(z => z.n === q)) odd.push({ n: q, w: w[0], f: mis.title }); }));
+  return { out, odd }; };
+const supSt = (p, k) => { p.sup = p.sup || {}; if (!p.sup[k]) { p.sup[k] = { t: {}, x: [], m: '' }; Object.keys(p.sup).sort().slice(0, -4).forEach(o => { delete p.sup[o]; }); } return p.sup[k]; };
+const supPeek = (p, k) => (p.sup || {})[k] || { t: {}, x: [], m: '' };
+const supData = () => { const kids = S.profiles.filter(p => !ctx.kid || p.id === ctx.kid), k = supKey(ctx.y, ctx.m), all = {}, odd = {};
+  kids.forEach(p => { const st = supPeek(p, k), r = supFor(p, ctx.m, st.m ? msFor(p).find(q => q.id === st.m) : null);
+    for (const i in r.out) { const o = all[i] || (all[i] = { k: i, kids: [], w: 99, n: 0, on: true, why: [] }); o.kids.push(p); o.w = Math.min(o.w, r.out[i].w); o.n += r.out[i].n || 0; if (!st.t[i]) o.on = false;
+      const s = Object.keys(r.out[i].s).map(z => z === 'theme' ? 'weekly theme' : z === 'mission' ? 'project mission' : z.split(',')[0].replace(/ \(extra\)/, '')); o.why.push((kids.length > 1 ? p.name + ': ' : '') + (s.length > 4 ? 'most subjects' : s.length ? s.join(', ') : 'every day')); }
+    r.odd.forEach(q => { const i = 'o' + vhash(q.n), o = odd[i] || (odd[i] = { k: i, name: q.n, kids: [], w: q.w, on: true, why: [q.f] }); o.kids.push(p); if (!st.t[i]) o.on = false; });
+    (st.x || []).forEach(q => { const i = 'x' + q.id, o = odd[i] || (odd[i] = { k: i, name: q.n, kids: [], w: 0, on: true, own: 1, why: [] }); o.kids.push(p); if (!st.t[i]) o.on = false; }); });
+  return { kids, key: k, all, odd: Object.values(odd) }; };
+const supAmt = o => { const x = SUP_BY[o.k]; if (!x) return ''; if (o.k === 'paper') return 'about ' + o.n + ' sheets'; return typeof x[4] === 'function' ? x[4](o.kids.length) : x[4]; };
+const supRow = o => { const x = SUP_BY[o.k], am = supAmt(o), nm = x ? x[1] : o.name;
+  return `<label class="suprow${o.on ? ' on' : ''}"><input type="checkbox" data-sup="${o.k}"${o.on ? ' checked' : ''}><span class="supt"><b>${esc(nm)}</b>${am ? ` <span class="supa">${esc(am)}</span>` : ''}${o.why.length ? `<small>${esc(o.why.join(' · '))}${o.w > 1 && o.w < 99 ? ' · from week ' + o.w : ''}</small>` : ''}</span>${o.own ? `<button class="supx noprint" data-act="sup-del" data-id="${o.k.slice(1)}" aria-label="Remove ${esc(nm)}">✕</button>` : ''}</label>`; };
+const supText = () => { const d = supData(), m = MONTH_THEMES[ctx.m][0] + ' ' + ctx.y, L = ['Supply list for ' + m, d.kids.map(p => p.name).join(' and '), ''];
+  SUP_CATS.forEach(([c, , n]) => { const r = SUP.filter(x => x[2] === c && d.all[x[0]] && !d.all[x[0]].on).map(x => d.all[x[0]]); if (r.length) { L.push(n.toUpperCase()); r.forEach(o => { const a = supAmt(o); L.push('☐ ' + SUP_BY[o.k][1] + (a ? ' (' + a + ')' : '')); }); L.push(''); } });
+  const r = d.odd.filter(o => !o.on); if (r.length) { L.push('ALSO'); r.forEach(o => L.push('☐ ' + o.name)); } return L.join('\n').trim(); };
+XVIEWS.supplies = () => { if (ctx.m === undefined) Object.assign(ctx, supNow());
+  if (!S.profiles.length) return top('🛒 Monthly supply list', 'parents') + '<div class="card"><p>Add a child first. The list is made from the lessons they will do that month.</p><button class="btn" data-act="pa-add">+ Add a child</button></div>';
+  const d = supData(), { t, w } = supMonths(ctx.m), th = MONTH_THEMES[ctx.m], rows = Object.values(d.all).concat(d.odd), done = rows.filter(o => o.on).length;
+  const sec = ([c, ic, n]) => { const r = SUP.filter(x => x[2] === c && d.all[x[0]]).map(x => d.all[x[0]]), a = r.filter(o => !SUP_BY[o.k][5]), b = r.filter(o => SUP_BY[o.k][5]); return r.length ? `<div class="card supc"><h3>${ic} ${n}</h3>${a.concat(b).map(supRow).join('')}</div>` : ''; };
+  const mis = d.kids.map(p => { const M = msFor(p); if (!M.length) return ''; const on = supPeek(p, d.key).m; return `<div style="margin-top:8px"><b>${esc(p.name)}</b><div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px">${M.map(q => `<button class="supm${on === q.id ? ' on' : ''}" aria-pressed="${on === q.id}" data-act="sup-mis" data-p="${esc(p.id)}" data-id="${esc(q.id)}">${q.ic} ${esc(q.title)}</button>`).join('')}</div></div>`; }).join('');
+  return top('🛒 Monthly supply list', 'parents') + `<div class="supm-nav"><button class="noprint" data-act="sup-mon" data-d="-1" aria-label="Month before">‹</button><div><h2>${th[0]} ${ctx.y}</h2><span class="small mut">Term ${t}, weeks ${w[0]} to ${w[w.length - 1]} · ${th[2]} ${esc(th[1])}</span></div><button class="noprint" data-act="sup-mon" data-d="1" aria-label="Month after">›</button></div>
+    ${S.profiles.length > 1 ? `<div class="tabs noprint"><button class="${ctx.kid ? '' : 'on'}" data-act="sup-kid" data-id="">Everyone</button>${S.profiles.map(p => `<button class="${ctx.kid === p.id ? 'on' : ''}" data-act="sup-kid" data-id="${esc(p.id)}">${p.av} ${esc(p.name)}</button>`).join('')}</div>` : ''}
+    <p style="margin:10px 0 0"><b>${done} of ${rows.length} ready.</b> <span class="mut">Tick what you already have, then share what is left.</span></p>
+    <div class="row noprint" style="gap:8px;margin:10px 0 4px"><button class="btn" style="flex:1;margin:0" data-act="sup-share">Share the list</button><button class="btn alt" style="flex:1;margin:0" data-act="ln-print">🖨️ Print</button></div>
+    <div class="supg">${SUP_CATS.map(sec).join('')}${d.odd.length ? `<div class="card supc"><h3>➕ Also for this month</h3>${d.odd.map(supRow).join('')}</div>` : ''}</div>
+    <div class="card noprint"><h3>Add your own item</h3><div class="row" style="gap:8px"><input id="sup-new" type="text" maxlength="60" aria-label="Item to add" placeholder="For example: swimming goggles" style="flex:1;min-width:0;margin:0"><button class="btn alt" style="width:auto;margin:0;padding:8px 18px" data-act="sup-add">Add</button></div></div>
+    ${mis ? `<div class="card noprint"><h3>🚀 Doing a project mission this month?</h3><p class="small mut" style="margin:4px 0 0">Tap it to add its tools and materials to the list.</p>${mis}</div>` : ''}
+    <p class="small mut">Made from the lessons in the Parent planner for this month. The amounts are a guide. Anything with a household swap will do.</p>`; };
+PARENT_SCREENS.push('supplies');
+const supMut = f => { const k = supKey(ctx.y, ctx.m); S.profiles.filter(p => !ctx.kid || p.id === ctx.kid).forEach(p => f(supSt(p, k), p)); save(); };
+EXT['supplies'] = () => go('supplies', Object.assign({ kid: '' }, supNow()));
+EXT['sup-mon'] = b => { const a = new Date(ctx.y, ctx.m + +b.dataset.d, 1); ctx.y = a.getFullYear(); ctx.m = a.getMonth(); render(); };
+EXT['sup-kid'] = b => { ctx.kid = b.dataset.id; render(); };
+EXT['sup-mis'] = b => { const p = S.profiles.find(x => x.id === b.dataset.p); if (!p) return; const st = supSt(p, supKey(ctx.y, ctx.m)); st.m = st.m === b.dataset.id ? '' : b.dataset.id; save(); render(); };
+EXT['sup-add'] = () => { const v = (($('#sup-new') || {}).value || '').trim(); if (!v) return; const id = Date.now().toString(36); supMut(st => { st.x = (st.x || []).concat({ id, n: v }); }); render(); };
+EXT['sup-del'] = b => { supMut(st => { st.x = (st.x || []).filter(q => q.id !== b.dataset.id); delete st.t['x' + b.dataset.id]; }); render(); };
+EXT['sup-share'] = async () => { const t = supText(); try { if (navigator.share) { await navigator.share({ title: 'Supply list', text: t }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(t); toast('The list is copied. Paste it into a message or note.'); } catch (e) { toast('Sharing is not available here. Use Print instead.'); } };
+document.addEventListener('change', e => { const el = e.target; if (!el || !el.matches || !el.matches('input[data-sup]')) return; const k = el.dataset.sup; supMut(st => { if (el.checked) st.t[k] = 1; else delete st.t[k]; }); const y = scrollY; render(); scrollTo(0, y); const n = app.querySelector(`input[data-sup="${k}"]`); if (n) n.focus({ preventScroll: true }); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target && e.target.id === 'sup-new') { e.preventDefault(); EXT['sup-add'](); } });
+{ const vp = XVIEWS.parents; XVIEWS.parents = () => vp().replace('<p class="sec">Family</p>', '<p class="sec">Family</p><button class="btn coral" data-act="supplies">🛒 Monthly supply list</button>'); }
+{ const st = document.createElement('style'); st.textContent = `.supm-nav{display:flex;align-items:center;gap:10px;text-align:center;margin:4px 0 8px}.supm-nav>div{flex:1}.supm-nav h2{margin:0}.supm-nav button{width:48px;height:48px;border-radius:14px;border:2px solid var(--line,#E3CFCB);background:var(--card,#fff);font-size:26px;line-height:1;color:inherit;cursor:pointer;box-shadow:none;margin:0;padding:0}
+.suprow{display:flex;align-items:flex-start;gap:12px;padding:9px 0;border-top:1px solid rgba(120,95,110,.16);cursor:pointer;min-height:44px}.supc h3+.suprow{border-top:0}.suprow input{width:24px;height:24px;flex:none;margin:1px 0 0;accent-color:#3F6B53}.supt{flex:1;min-width:0;line-height:1.35}.supt small{display:block;color:var(--mut);font-size:13px;margin-top:1px}.supa{color:var(--mut)}.suprow.on .supt b{text-decoration:line-through;font-weight:600;opacity:.6}
+.supx{width:44px;height:44px;margin:-8px 0;border:0;background:none;box-shadow:none;color:var(--mut);font-size:16px;cursor:pointer;padding:0;flex:none}.supm{border:2px solid rgba(120,95,110,.3);background:none;color:inherit;border-radius:12px;min-height:44px;padding:6px 14px;font:inherit;font-weight:700;box-shadow:none;cursor:pointer;margin:0;width:auto}.supm.on{background:#3F6B53;color:#fff;border-color:#3F6B53}
+@media(min-width:900px){.supg{columns:2;column-gap:16px}.supg .card{break-inside:avoid;margin:0 0 14px}}@media print{.supg{columns:2;column-gap:14px}.suprow{padding:3px 0;min-height:0}.suprow input{width:14px;height:14px}.supt small{font-size:9pt}}`; document.head.appendChild(st); }
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
