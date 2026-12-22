@@ -1,7 +1,7 @@
 {
  "name": "Robot Lab Breakout",
  "short_name": "Robot Lab",
- "description": "Robot Lab Breakout: a free code-breaking escape game for kids aged 9 to 12. 104 levels, 37 kinds of coding puzzle and a new daily challenge. No ads, no sign-up.",
+ "description": "Robot Lab Breakout: a code-breaking escape game for kids aged 9 to 12. 104 levels, 37 kinds of coding puzzle and a new daily challenge. No ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

@@ -5,6 +5,13 @@ rules_version = '2';
 // device-link rules (families, linkCodes) are kept for any data saved before v263.
 service cloud.firestore {
   match /databases/{database}/documents {
+    // v295 subscriptions: a parent can read their own status. Nobody can write it from the app:
+    // only the payment server (backend/) or the owner in the Firebase console can.
+    match /subs/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
     // v263 family accounts: a parent signs in with email and password; only that account can read or write its own data.
     match /accounts/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;

@@ -1,7 +1,7 @@
 {
  "name": "Clock Cove",
  "short_name": "Clock Cove",
- "description": "Clock Cove: a free telling-the-time game for ages 6 to 10, from o'clock to 24-hour time and how long things take, taught step by step by Miss Emma. No ads, no sign-up.",
+ "description": "Clock Cove: a telling-the-time game for ages 6 to 10, from o'clock to 24-hour time and how long things take, taught step by step by Miss Emma. No ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

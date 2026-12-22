@@ -1,7 +1,7 @@
 {
  "name": "Puzzle Pals",
  "short_name": "Puzzle Pals",
- "description": "Puzzle Pals: free memory and puzzle games for ages 3 to 5. Find the pairs, shadow match, odd one out and what comes next, read aloud by Miss Emma. No reading needed, no ads, no sign-up.",
+ "description": "Puzzle Pals: memory and puzzle games for ages 3 to 5. Find the pairs, shadow match, odd one out and what comes next, read aloud by Miss Emma. No reading needed, no ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

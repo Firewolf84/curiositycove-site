@@ -9511,6 +9511,7 @@ LC('g7a_spel', 'afr', 6, 'Taal', 'Deelteken, kappie en afkappingsteken', '✒️
   ['Capital after ’n', 'When a sentence begins with **’n**, the **next** word gets the capital letter: **’n Hond blaf.** (A dog barks.)', 'Which is correct at the start of a sentence?|’n Hond blaf.|’N hond blaf.|N Hond blaf.']],
   ['"Knieë" uses a…|deelteken|kappie|afkappingsteken', '"Wêreld" uses a…|kappie|deelteken|afkappingsteken', 'The past tense of "eet" is spelt…|geëet|geeet|geët', '"Sê" means…|say|sea|see', 'The plural of "voël" (bird) is spelt…|voëls|voels|vôels', 'The correct way to write "a dog" is…|’n hond|n hond|"n" hond', 'In "’n Kat slaap", the capital is on…|Kat|n|slaap', '"Brûe" means…|bridges|brides|brushes'],
   'Copy an Afrikaans paragraph and circle every deelteken, kappie and afkappingsteken.', 'Leaving out the deelteken: write "reën", not "reen".');
+/* no new lessons */
 /* ===== Grade 6 (index 5) ===== */
 LC('p3_g6_pattern', 'maths', 5, 'Patterns', 'Numeric and geometric patterns', '🔢', [
   ['Finding the rule', 'A **number pattern** follows a rule. In 4, 7, 10, 13 … each term is **3 more** than the one before, so the rule is "add 3".', 'What is the next term in 5, 9, 13, 17, …?|21|20|22', ['Find the next two terms: 2, 6, 18, 54, …', ['Each term is multiplied by 3.', '54 × 3 = 162, 162 × 3 = 486.'], '162; 486']],
@@ -13472,7 +13473,7 @@ function viewParent() {
 function render() {
   if (screen === 'home') pAuth = false;
   if (PARENT_SCREENS.indexOf(screen) >= 0 && !pAuth) { ctx = { to: screen }; screen = 'plogin'; }
-  if (screen !== 'start' && screen !== 'acct' && screen !== 'onboard' && screen !== 'gate' && screen !== 'plogin' && screen !== 'parents' && screen !== 'family' && screen !== 'kidReport' && screen !== 'linkConsent' && screen !== 'linkShow' && screen !== 'linkEnter' && screen !== 'profiles' && screen !== 'profRemove' && !P()) screen = 'start';
+  if (screen !== 'start' && screen !== 'acct' && screen !== 'join' && screen !== 'onboard' && screen !== 'gate' && screen !== 'plogin' && screen !== 'parents' && screen !== 'family' && screen !== 'kidReport' && screen !== 'linkConsent' && screen !== 'linkShow' && screen !== 'linkEnter' && screen !== 'profiles' && screen !== 'profRemove' && !P()) screen = 'start';
   const V = { start: viewStart, onboard: viewOnboard, home: viewHome, subject: viewSubject, quiz: viewQuiz, result: viewResult, assess: viewAssessIntro, assessResult: viewAssessResult, trace: viewTrace, learn: viewLearn, order: viewOrder, pixel: viewPixel, draw: viewDraw, rhythm: viewRhythm, move: viewMove, robot: viewRobot, compass: viewCompass, gate: viewGate, parent: viewParent };
   { const kp = P(); document.documentElement.dataset.ph = kp && PARENT_SCREENS.indexOf(screen) < 0 && screen !== 'start' && screen !== 'plogin' ? avPhase(kp.grade) : 'ip'; }
   app.innerHTML = (V[screen] || XVIEWS[screen] || viewHome)() + (typeof SCRATCH_ON !== 'undefined' && SCRATCH_ON.indexOf(screen) >= 0 ? scratchBtn() : '');
@@ -35265,6 +35266,123 @@ Object.assign(QX, {
   '"Die wind fluister" is an example of…': ['Wind cannot really whisper.', 'Personifikasie.'],
   'Which is correct at the start of a sentence?': ['’n is never capitalised.', 'The next word gets the capital: ’n Hond blaf.']
 });
+/* v295: sign-up, demo and subscription.
+   - Sign-up: on the live website a parent account is needed. It switches itself on only after this device has checked
+     that email sign-in really works in Firebase, so nobody is locked out before it is set up.
+   - Demo: without a subscription, the first DEMO_N lessons of every subject and grade are open. The rest shows a lock page.
+   - Subscription: Firestore subs/{uid} {status, until, plan}. Only the server can write it (tools/firestore.rules, backend/).
+   - Children who were already on a device before v295 keep full access on that device until payments open (PAYCFG.keepOld).
+   Try it with ?preview=demo (demo and sign-up as a new visitor sees them, nothing is saved to the account). */
+const PAYCFG = { api: '', month: 0, year: 0, keepOld: true };   // api: address of the payment server; month/year: price in rand
+const DEMO_N = 2, SUB_GRACE = 3 * 864e5, SUB_OFFLINE = 14 * 864e5;
+const axQ = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
+const AX_PREVIEW = axQ.get('preview') === 'demo';
+const AX_ON = AX_PREVIEW || (/^https?:$/.test(location.protocol) && !!location.hostname && !/(^|\.)(localhost|127\.0\.0\.1|claude\.ai|claudeusercontent\.com|anthropic\.com)$/.test(location.hostname));
+const AX_KEY = 'curiositycove_access';
+let AX = null; try { AX = JSON.parse(localStorage.getItem(AX_KEY)); } catch (e) { }
+if (!AX || typeof AX !== 'object') AX = { old: S.profiles.length ? 1 : 0, t: Date.now() };
+const axSave = () => { try { localStorage.setItem(AX_KEY, JSON.stringify(AX)); } catch (e) { } };
+if (AX_ON && !AX_PREVIEW) axSave();
+/* does email sign-in work yet? asks with an address that cannot exist; only the kind of error matters */
+const axProbe = () => { if (!AX_ON || !syOn() || acIn() || (AX.auth && Date.now() - AX.authT < 6 * 36e5)) return;
+  acCall('signInWithPassword', { email: 'check@example.invalid', password: 'not-an-account', returnSecureToken: true }).then(() => 1, e => {
+    const m = String((e && e.message) || ''); if (/Failed to fetch|NetworkError|Load failed|network/i.test(m)) return;
+    const ok = /EMAIL_NOT_FOUND|INVALID_LOGIN_CREDENTIALS|INVALID_PASSWORD|INVALID_EMAIL|TOO_MANY_ATTEMPTS/.test(m) ? 1 : 0, was = AX.auth;
+    AX.auth = ok; AX.authT = Date.now(); axSave(); if (ok && !was) render(); }); };
+const needSignup = () => AX_ON && syOn() && !acIn() && !!AX.auth;
+/* the owner's own account: subs/{uid} {plan: 'owner'}, typed in by hand in the Firebase console. No end date, no locks. */
+const isOwner = () => !!(acIn() && ACC.sub && ACC.sub.plan === 'owner');
+const subOk = () => { const s = ACC.sub; return isOwner() || !!(acIn() && s && s.until && s.until + SUB_GRACE > Date.now() && Date.now() - (s.chk || 0) < SUB_OFFLINE); };
+const limited = () => AX_ON && (AX_PREVIEW || (!subOk() && !(PAYCFG.keepOld && AX.old)));
+let subBusy = null, subTried = 0;
+const subCheck = force => { if (!AX_ON || !acIn()) return Promise.resolve(false); if (subBusy) return subBusy;
+  if (!force && Date.now() - subTried < 6e5) return Promise.resolve(subOk()); subTried = Date.now(); const uid = ACC.uid;
+  return subBusy = fsRead('subs/' + uid).then(d => { if (ACC.uid !== uid) return false; const was = subOk();
+      const ms = v => v instanceof Date ? +v : typeof v === 'string' ? (Date.parse(v) || 0) : +v || 0;
+      ACC.sub = d ? { st: String(d.status || ''), until: ms(d.until), plan: String(d.plan || ''), chk: Date.now() } : { st: '', until: 0, chk: Date.now() };
+      acSave(); if (subOk() !== was && AC_BUSY_SCREENS.indexOf(screen) < 0) render(); return subOk(); }, () => subOk())
+    .then(r => { subBusy = null; return r; }); };
+const demoMemo = {};
+const demoIds = (p, sid) => { const k = p.cur + ':' + p.grade + ':' + sid + ':' + JSON.stringify(p.electives || p.subjects || ''); if (demoMemo[k]) return demoMemo[k];
+  let l = []; try { l = planFor(p, sid).map(x => x.a && x.a.id).filter(Boolean); } catch (e) { } if (!l.length) try { l = actsFor(sid, p.grade).map(a => a.id); } catch (e) { }
+  return demoMemo[k] = new Set(l.slice(0, DEMO_N)); };
+const actLocked = a => { if (!a || !limited()) return false; const p = P(); return !p || !demoIds(p, a.s).has(a.id); };
+const AX_FREE = new Set(['start', 'onboard', 'home', 'subject', 'today', 'compass', 'games', 'calm', 'theme', 'year', 'library', 'missions', 'assess', 'acct', 'plogin', 'parents', 'parent', 'profiles', 'profRemove', 'subjPick', 'gate', 'family', 'kidReport', 'linkConsent', 'linkShow', 'linkEnter', 'locked', 'join', 'welcome']);
+const axPrice = n => 'R' + String(n);
+const axFull = ['Every lesson in every subject, Grade 1 to Grade 12, CAPS and Cambridge', 'Practice papers with memos, and printable worksheets', 'Weekly plans, the term calendar and progress reports', 'The whole Reading Library and all the project missions', 'All your children on one account, on any device'];
+
+XVIEWS.welcome = () => `<div class="sitecorner"><a class="back sitehome" href="../" aria-label="Curiosity Cove home page">${ico('home', 22)}</a></div><h1 class="brandh"><img class="brandlogo" src="${CC_LOGO}" alt="Curiosity Cove"></h1>
+  <h2 style="margin-top:20px">Create a parent account to start</h2>
+  <p class="mut">One account for the whole family. Your children's progress is saved online and comes with you to any phone, tablet or computer.</p>
+  ${S.profiles.length ? `<div class="banner">${S.profiles.map(p => p.av + ' ' + esc(p.name)).join(' · ')}: everything done so far is safe on this device. It joins your account when you sign up or sign in.</div>` : ''}
+  <button class="btn" data-act="ac-open" data-m="up">Create a parent account</button><button class="btn alt" data-act="ac-open" data-m="in">I have an account: sign in</button>
+  <p class="small mut" style="text-align:center">After signing up you can try the demo: ${DEMO_N} full lessons in every subject.</p>`;
+XVIEWS.locked = () => { const a = ctx.act, p = P(), sid = a && a.s;
+  return top('🔒 Full version', p ? (sid ? 'subject" data-s="' + sid : 'home') : 'start') + `<div class="card" style="text-align:center"><div style="font-size:54px;line-height:1.1" aria-hidden="true">🔒</div>
+    <h2 style="margin-top:6px">This ${a ? 'lesson' : 'page'} is in the full version</h2>${a ? `<p class="mut" style="margin:6px 0 0">${a.ic || ''} ${esc(a.t)}</p>` : ''}<p style="margin:10px 0 0">You are using the demo. In the demo, the first ${DEMO_N} lessons of every subject are open.</p></div>
+    ${sid ? `<button class="btn" data-go="subject" data-s="${esc(sid)}">Back to my demo lessons</button>` : '<button class="btn" data-go="home">Back to my demo lessons</button>'}
+    <button class="btn alt" data-act="ax-join">For grown-ups: get the full version</button>`; };
+XVIEWS.join = () => { const back = 'parents', open = !!(PAYCFG.api && PAYCFG.month), s = ACC.sub || {}, until = s.until ? new Date(s.until).toLocaleDateString('en-ZA', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const busy = ctx.busy ? ' disabled' : '', msg = ctx.err ? `<p class="small" role="alert" style="color:var(--bad);margin:10px 0 0">${esc(ctx.err)}</p>` : '';
+  if (ctx.wait) return top('Subscription', back) + `<div class="card" role="status"><h3>${ctx.wait === 2 ? 'Your payment is still being confirmed' : 'Thank you. Checking your payment…'}</h3><p class="small" style="margin:6px 0 0">${ctx.wait === 2 ? 'It can take a few minutes. The full version opens by itself when it is confirmed.' : 'This usually takes a few seconds.'}</p>${ctx.wait === 2 ? '<button class="btn" data-act="ax-recheck">Check again</button>' : ''}</div>`;
+  if (subOk() && !AX_PREVIEW) return top('Subscription', back) + `<div class="card"><h3>✅ You have the full version</h3><p class="small" style="margin:6px 0 0">${isOwner() ? '👑 Owner account: everything is open, always.' : s.plan === 'comp' ? 'This account has full access.' : s.st === 'cancelled' ? 'Cancelled. Everything stays open until ' + until + '.' : 'Paid until ' + until + '. It renews by itself.'}</p>${s.plan !== 'comp' && !isOwner() && PAYCFG.api && s.st !== 'cancelled' ? `<button class="btn alt"${busy} data-act="ax-manage">Change card or cancel</button>` : ''}${msg}</div>`;
+  return top('Get the full version', back) + `<div class="card"><h3>What you get</h3><ul style="margin:8px 0 0;padding-left:22px">${axFull.map(x => `<li style="margin:6px 0">${x}</li>`).join('')}</ul></div>` +
+    (open ? `<div class="card"><h3>Choose a plan</h3><button class="btn"${busy} data-act="ax-pay" data-plan="month">${axPrice(PAYCFG.month)} a month</button>${PAYCFG.year ? `<button class="btn alt"${busy} data-act="ax-pay" data-plan="year">${axPrice(PAYCFG.year)} a year</button>` : ''}<p class="small mut" style="margin:10px 0 0">Renews by itself until you cancel. Cancel any time here; it stays open until the end of the time you paid for. Card details are handled by Paystack, never by us.</p>${msg}</div>`
+      : `<div class="card"><h3>Subscriptions open soon</h3><p class="small" style="margin:6px 0 0">Payment is not switched on yet. Until then, enjoy the demo lessons in every subject.</p>${msg}</div>`) +
+    (acIn() ? `<button class="btn alt"${busy} data-act="ax-recheck">I have already paid: check again</button>` : syOn() ? '<button class="btn alt" data-act="ac-open" data-m="in">I already subscribe: sign in</button>' : ''); };
+PARENT_SCREENS.push('join');
+EXT['ax-join'] = () => go('join', {});
+const axApi = async (path, body) => { const r = await fetch(PAYCFG.api + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await syAuth() }, body: JSON.stringify(body || {}) });
+  let j = {}; try { j = await r.json(); } catch (e) { } if (!r.ok || !/^https:\/\//.test(j.url || '')) throw new Error(j.error || 'pay ' + r.status); return j.url; };
+const axGoPay = (path, body) => { ctx = Object.assign(ctx, { busy: 1, err: '' }); render();
+  axApi(path, body).then(u => { location.href = u; }, () => { if (screen === 'join') { ctx = Object.assign(ctx, { busy: 0, err: 'The payment page could not be opened. Check the internet and try again. Nothing was charged.' }); render(); } }); };
+EXT['ax-pay'] = b => { if (!acIn()) return go('acct', { mode: 'up' }); axGoPay('/checkout', { plan: b.dataset.plan === 'year' ? 'year' : 'month' }); };
+EXT['ax-manage'] = () => axGoPay('/manage');
+const axWait = n => subCheck(true).then(ok => { if (ok) { toast('The full version is open. Enjoy!'); if (screen === 'join') go('join', {}); return; }
+  if (n > 0) return setTimeout(() => axWait(n - 1), 3000); if (screen === 'join') go('join', { wait: 2 }); });
+EXT['ax-recheck'] = () => { go('join', { wait: 1 }); axWait(2); };
+
+/* every way into a lesson, and every page, passes here */
+{ const sa0 = startAct; startAct = function (a) { return actLocked(a) ? go('locked', { act: a }) : sa0.apply(this, arguments); };
+  const pa0 = playAct; playAct = function (a) { return actLocked(a) ? go('locked', { act: a }) : pa0.apply(this, arguments); }; }
+const axPlay = new Set(['quiz', 'result', 'trace', 'order', 'pixel', 'draw', 'rhythm', 'move', 'robot', 'beat', 'cipher', 'logic', 'machine', 'sorter', 'swap', 'turtle', 'typeDrill']);
+const axGate = () => { if (!AX_ON) return;
+  if (needSignup() && screen !== 'acct') { screen = 'start'; ctx = {}; return; }
+  if (!limited() || AX_FREE.has(screen) || !P()) return;
+  const a = ctx.act || (axPlay.has(screen) && typeof run !== 'undefined' && run && run.act) || null;
+  if (a && a.id && !actLocked(a)) return;
+  screen = 'locked'; ctx = { act: a && a.id ? a : null }; };
+{ const r0 = render; render = function () { axGate(); r0.apply(this, arguments); if (!AX_ON) return;
+    if (acIn()) subCheck(false);
+    if (!limited() || !P()) return;
+    app.querySelectorAll('button[data-act="start"][data-id]').forEach(b => { const a = actBy(b.dataset.id); if (!actLocked(a) || b.querySelector('.axl')) return;
+      b.insertAdjacentHTML('beforeend', '<span class="axl" role="img" aria-label="Full version only" style="flex:none;margin-left:6px">🔒</span>'); b.style.opacity = '.72'; }); }; }
+const axBanner = () => limited() && P() ? `<div class="banner axb" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:180px"><b>Demo:</b> ${DEMO_N} lessons are open in every subject.</span><button data-act="ax-join" style="font:inherit;font-weight:800;color:var(--sea);background:#fff;border:2px solid currentColor;border-radius:12px;min-height:44px;padding:6px 14px;box-shadow:none;cursor:pointer">Get the full version</button></div>` : '';
+{ const va0 = XVIEWS.acct; XVIEWS.acct = () => { if (AX_ON && !acIn() && AX.auth === 0) return top('🔐 Family account', pAuth ? 'parents' : 'start') + '<div class="card"><h3>Accounts open soon</h3><p class="small" style="margin:6px 0 0">Sign-up is being switched on. You can try the demo lessons now, and make your account as soon as it opens. Nothing you do gets lost.</p><button class="btn" data-go="start">Try the demo</button></div>';
+  const h = va0(); return acIn() && pAuth ? h.replace('<div class="card"><h3>📱 Use it on another device', `<div class="card"><h3>${isOwner() ? '👑 Owner account' : 'Account ID'}</h3><p class="small" style="margin:6px 0 0;user-select:all;-webkit-user-select:all;word-break:break-all">${esc(ACC.uid)}</p></div><div class="card"><h3>📱 Use it on another device`) : h; }; }
+{ const vs1 = viewStart; viewStart = function () { return needSignup() ? XVIEWS.welcome() : vs1.apply(this, arguments); }; }
+{ const vh0 = viewHome; viewHome = function () { return axBanner() + vh0.apply(this, arguments); }; }
+{ const sc0 = syCard; syCard = () => sc0().replace('Create a free family account', 'Create a family account') + (!AX_ON ? '' : `<div class="card"><h3>⭐ Subscription</h3><p class="small mut" style="margin:4px 0 0">${AX_PREVIEW || limited() ? 'You are using the demo: ' + DEMO_N + ' lessons in every subject.' : subOk() ? 'The full version is open on this account.' : 'This device has full access until subscriptions open.'}</p><button class="btn alt" data-act="ax-join">${subOk() && !AX_PREVIEW ? 'Manage the subscription' : 'See the full version'}</button></div>`); }
+axProbe(); addEventListener('online', axProbe);
+const axHash = () => { const m = /^#(signup|signin)$/.exec(location.hash); if (!m) return false; if (acIn()) return false; screen = 'acct'; ctx = { mode: m[1] === 'signup' ? 'up' : 'in' }; return true; };
+addEventListener('hashchange', () => { if (axHash()) render(); });
+setTimeout(() => { if (axHash()) render(); else if (axQ.get('paid') && acIn()) { pAuth = true; go('join', { wait: 1 }); axWait(10); } }, 0);
+/* v295: Games by age group. Opens on the child's own age group; the buttons show another group or every game. */
+const GAME_AGES = [[3, 5], [6, 8], [9, 12], [13, 18]];
+XVIEWS.games = () => {
+  const p = P(), age = gamesAge(p), all = [].concat(...GAMES_LIST.map(x => x[1])), mine = age == null ? 1 : Math.max(0, GAME_AGES.findIndex(([a, b]) => age >= a && age <= b));
+  const pick = ctx.ga === 'all' ? 'all' : ctx.ga != null ? +ctx.ga : mine, fitsG = (g, [a, b]) => g[3] <= b && g[4] >= a, lab = ([a, b]) => a + ' to ' + b;
+  const card = ([k, em, name, a, b, d]) => `<a href="${gamesURL(k)}" target="_blank" rel="noopener" class="card" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;margin:0"><span style="font-size:34px;line-height:1;flex:none">${em}</span><div style="flex:1;min-width:0"><b style="font-size:17px">${esc(name)}</b><div class="small mut">Ages ${a} to ${b}</div><div class="small" style="margin-top:2px">${esc(d)}</div></div></a>`;
+  const grid = l => `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px">${l.map(card).join('')}</div>`;
+  const chip = (v, t) => `<button class="gmc" data-act="gm-age" data-v="${v}" aria-pressed="${String(pick) === String(v)}">${t}</button>`;
+  const near = l => l.slice().sort((x, y) => (x[4] - x[3]) - (y[4] - y[3]));
+  const body = pick === 'all' ? GAME_AGES.map((r, i) => { const l = all.filter(g => GAME_AGES.findIndex(q => g[3] <= q[1]) === i); return l.length ? `<h3 style="margin:20px 0 8px">Starts at ages ${lab(r)}</h3>${grid(l)}` : ''; }).join('')
+    : `<h3 style="margin:18px 0 8px">${pick === mine && age != null ? `Games for ${esc(p.name)}'s age group` : 'Games for ages ' + lab(GAME_AGES[pick])}</h3>${grid(near(all.filter(g => fitsG(g, GAME_AGES[pick]))))}`;
+  return top('🎮 Games', 'home') + `<div class="gms" role="group" aria-label="Choose an age group">${GAME_AGES.map((r, i) => chip(i, 'Ages ' + lab(r))).join('')}${chip('all', 'All games')}</div>` + body +
+    `<p class="small mut" style="text-align:center;margin:18px 0 24px">Each game opens in a new tab, so you can come straight back here.</p>`;
+};
+EXT['gm-age'] = b => { ctx = { ga: b.dataset.v }; render(); };
+(() => { const st = document.createElement('style'); st.textContent = '.gms{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.gmc{font:inherit;font-weight:800;font-size:16px;min-height:44px;padding:8px 14px;border-radius:14px;border:2px solid var(--line,#E3D3CC);background:#fff;color:inherit;box-shadow:none;cursor:pointer}.gmc[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}'; document.head.appendChild(st); })();
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();

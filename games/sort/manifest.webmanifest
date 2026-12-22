@@ -1,7 +1,7 @@
 {
  "name": "Science Sort",
  "short_name": "Science Sort",
- "description": "Science Sort: a free science game for ages 6 to 12. Sort living things, animal groups, South African habitats, materials and food chains, and hear why each answer is right. No ads, no sign-up.",
+ "description": "Science Sort: a science game for ages 6 to 12. Sort living things, animal groups, South African habitats, materials and food chains, and hear why each answer is right. No ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

@@ -1,7 +1,7 @@
 {
  "name": "Rainbow Shapes",
  "short_name": "Rainbow",
- "description": "Rainbow Shapes: a free colours and shapes game for ages 3 to 5. Find the colour, find the shape, big and small and colour buckets, read aloud by Miss Emma. No reading needed, no ads, no sign-up.",
+ "description": "Rainbow Shapes: a colours and shapes game for ages 3 to 5. Find the colour, find the shape, big and small and colour buckets, read aloud by Miss Emma. No reading needed, no ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

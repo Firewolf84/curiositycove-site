@@ -20,39 +20,39 @@ FONTS = ["Baloo2-700.ttf", "Baloo2-800.ttf", "Nunito-400.ttf", "Nunito-700.ttf",
 
 GAMES = {
     "tables": dict(title="Times Table Tide", short="Table Tide", emoji="🌊", theme="#4A84A6", bg="#FCF9F4", voice=True,
-                   desc="Times Table Tide: free times-table and division practice for ages 7 to 12. Tricky facts come back until they stick, "
-                        "with a trick for every mistake and a fact map for grown-ups. No ads, no sign-up."),
+                   desc="Times Table Tide: times-table and division practice for ages 7 to 12. Tricky facts come back until they stick, "
+                        "with a trick for every mistake and a fact map for grown-ups. No ads."),
     "shop": dict(title="Spaza Shop", short="Spaza Shop", emoji="🛒", theme="#C76B5C", bg="#FCF9F4", voice=True,
-                 desc="Spaza Shop: a free money game for ages 6 to 11. Count coins, pay and give change in rand and cents "
-                      "with pretend South African money. No ads, no sign-up."),
+                 desc="Spaza Shop: a money game for ages 6 to 11. Count coins, pay and give change in rand and cents "
+                      "with pretend South African money. No ads."),
     "lingo": dict(title="Lingo Lagoon", short="Lingo Lagoon", emoji="🗣️", theme="#7E6699", bg="#FCF9F4", voice=True,
-                  desc="Lingo Lagoon: a free picture-word game for ages 5 to 12 in Afrikaans, Spanish, French, Portuguese and Mandarin, "
-                       "with every word read by a free native voice. No ads, no sign-up."),
+                  desc="Lingo Lagoon: a picture-word game for ages 5 to 12 in Afrikaans, Spanish, French, Portuguese and Mandarin, "
+                       "with every word read by a native voice. No ads."),
     "clock": dict(title="Clock Cove", short="Clock Cove", emoji="🕰️", theme="#B98330", bg="#FCF9F4", voice=True,
-                  desc="Clock Cove: a free telling-the-time game for ages 6 to 10, from o'clock to 24-hour time and how long things take, "
-                       "taught step by step by Miss Emma. No ads, no sign-up."),
+                  desc="Clock Cove: a telling-the-time game for ages 6 to 10, from o'clock to 24-hour time and how long things take, "
+                       "taught step by step by Miss Emma. No ads."),
     "sort": dict(title="Science Sort", short="Science Sort", emoji="🔬", theme="#4F8A66", bg="#FCF9F4", voice=True,
-                 desc="Science Sort: a free science game for ages 6 to 12. Sort living things, animal groups, South African habitats, "
-                      "materials and food chains, and hear why each answer is right. No ads, no sign-up."),
+                 desc="Science Sort: a science game for ages 6 to 12. Sort living things, animal groups, South African habitats, "
+                      "materials and food chains, and hear why each answer is right. No ads."),
     "fractions": dict(title="Fraction Feast", short="Fractions", emoji="🍕", theme="#C76B5C", bg="#FCF9F4", voice=True,
-                      desc="Fraction Feast: a free fractions game for ages 6 to 12. Share pizzas, chocolate and sweets fairly, from halves "
-                           "to adding fractions with different denominators, taught step by step by Miss Emma. No ads, no sign-up."),
+                      desc="Fraction Feast: a fractions game for ages 6 to 12. Share pizzas, chocolate and sweets fairly, from halves "
+                           "to adding fractions with different denominators, taught step by step by Miss Emma. No ads."),
     "spell": dict(title="Spelling Splash", short="Spelling", emoji="🔤", theme="#4A8E86", bg="#FCF9F4", voice=True,
-                  desc="Spelling Splash: a free spelling game for ages 5 to 10. Listen to a word, build it from letter tiles "
-                       "and learn the spelling patterns, from cat to beautiful. No ads, no sign-up."),
+                  desc="Spelling Splash: a spelling game for ages 5 to 10. Listen to a word, build it from letter tiles "
+                       "and learn the spelling patterns, from cat to beautiful. No ads."),
     # ages 3 to 5: these also include tots.css and tots.js (shared toddler screens); data from tools/games/make_little.py
     "count": dict(title="Counting Garden", short="Counting", emoji="🌻", theme="#5E9C4C", bg="#FCF9F4", voice=True, tots=True,
-                  desc="Counting Garden: a free counting game for ages 3 to 5. Tap and count, how many, find the number, more and fewer, "
-                       "with every instruction read aloud by Miss Emma. No reading needed, no ads, no sign-up."),
+                  desc="Counting Garden: a counting game for ages 3 to 5. Tap and count, how many, find the number, more and fewer, "
+                       "with every instruction read aloud by Miss Emma. No reading needed, no ads."),
     "colours": dict(title="Rainbow Shapes", short="Rainbow", emoji="🌈", theme="#8E6BB8", bg="#FCF9F4", voice=True, tots=True,
-                    desc="Rainbow Shapes: a free colours and shapes game for ages 3 to 5. Find the colour, find the shape, big and small "
-                         "and colour buckets, read aloud by Miss Emma. No reading needed, no ads, no sign-up."),
+                    desc="Rainbow Shapes: a colours and shapes game for ages 3 to 5. Find the colour, find the shape, big and small "
+                         "and colour buckets, read aloud by Miss Emma. No reading needed, no ads."),
     "letters": dict(title="ABC Safari", short="ABC Safari", emoji="🦁", theme="#C9822B", bg="#FCF9F4", voice=True, tots=True,
-                    desc="ABC Safari: a free letters and sounds game for ages 3 to 5. Meet the letters, find the letter, first sounds "
-                         "and big and small letters, read aloud by Miss Emma. No ads, no sign-up."),
+                    desc="ABC Safari: a letters and sounds game for ages 3 to 5. Meet the letters, find the letter, first sounds "
+                         "and big and small letters, read aloud by Miss Emma. No ads."),
     "memory": dict(title="Puzzle Pals", short="Puzzle Pals", emoji="🧩", theme="#3D8FB0", bg="#FCF9F4", voice=True, tots=True,
-                   desc="Puzzle Pals: free memory and puzzle games for ages 3 to 5. Find the pairs, shadow match, odd one out and "
-                        "what comes next, read aloud by Miss Emma. No reading needed, no ads, no sign-up."),
+                   desc="Puzzle Pals: memory and puzzle games for ages 3 to 5. Find the pairs, shadow match, odd one out and "
+                        "what comes next, read aloud by Miss Emma. No reading needed, no ads."),
 }
 
 ERRBOX = ("<script>window.onerror=function(m,s,l){try{var d=document.getElementById('jserr');if(!d){d=document.createElement('div');d.id='jserr';"

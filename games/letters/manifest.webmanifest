@@ -1,7 +1,7 @@
 {
  "name": "ABC Safari",
  "short_name": "ABC Safari",
- "description": "ABC Safari: a free letters and sounds game for ages 3 to 5. Meet the letters, find the letter, first sounds and big and small letters, read aloud by Miss Emma. No ads, no sign-up.",
+ "description": "ABC Safari: a letters and sounds game for ages 3 to 5. Meet the letters, find the letter, first sounds and big and small letters, read aloud by Miss Emma. No ads.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
