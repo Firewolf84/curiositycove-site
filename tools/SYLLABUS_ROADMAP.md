@@ -314,3 +314,4 @@ v261: Cambridge Stage 9 science 21 → 30 lessons (c9x_*)
 - v275 (2026-12-22): CAPS Grade 7 Life Orientation 10 → 20 lessons (g7l_*), term plan set.
 - v276 (2026-12-22): CAPS Grade 8 Life Orientation 10 → 20 lessons (g8l_*), term plan set.
 - v277 (2026-12-22): CAPS Grade 9 English HL 10 → 21 lessons (g9x_*), term plan set.
+v278 — CAPS Grade 9 Social Sciences expanded to 21 lessons (WW2 causes, apartheid laws, Freedom Charter, Sharpeville, 1976, 1980s, negotiations, TRC, map calculations, development indicators, rivers)
