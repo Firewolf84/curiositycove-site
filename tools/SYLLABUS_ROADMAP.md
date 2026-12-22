@@ -350,3 +350,4 @@ v308 — Reading Library: 37 new books
 v309 — Grade 1 English and Maths: 22 new lessons for every curriculum
 v310 — Grade 2 English and Maths: 24 new lessons for every curriculum
 v311 — Grade 3 English and Maths: 23 new lessons for every curriculum
+v312 — My own pace, bring-back practice and optional Christian verse of the week
