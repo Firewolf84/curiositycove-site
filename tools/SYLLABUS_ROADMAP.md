@@ -321,3 +321,4 @@ v281 — CAPS Grade 8 Technology expanded (ACCESS FM, exploded views, resistor c
 v282 — CAPS Grade 9 Technology expanded (projection, series/parallel, semiconductors, power and cost, bicycle, metals, moments, life cycles, control, careers)
 v283 — CAPS Grade 7 EMS expanded (scarcity, entrepreneurship, pricing, profit and break-even, marketing, saving and interest, consumer rights, cash book, VAT)
 v284 — CAPS Grade 8 EMS expanded (CRJ, CPJ, national budget, payslips, business functions, living standards, insurance, exchange rates, informal sector)
+v285 — CAPS Grade 9 EMS expanded (DJ, CJ, GJ, companies and JSE, labour laws, unemployment, compound interest, competition, ethics and CSR, scams)
