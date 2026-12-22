@@ -3,6 +3,7 @@
 <head>
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
+<script id="cc-lock">(function(){if(!/^(firewolf84\.github\.io|cove\.test)$/.test(location.hostname))return;var o=false;try{var a=JSON.parse(localStorage.getItem("curiositycove_acct"))||{},l=JSON.parse(localStorage.getItem("curiositycove_lock"))||{};o=!!(a.rt&&a.uid&&l.ok===1&&l.uid===a.uid)}catch(e){}window.CC_OK=o;document.write('<script src="../lock.js?v=1"><\/script>'+(o?"":'<body><p style="font:18px sans-serif;padding:24px">Curiosity Cove is closed right now.</p><plaintext hidden>'))})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Curiosity Cove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35376,7 +35377,7 @@ const axProbe = () => { if (!AX_ON || !syOn() || acIn() || (AX.auth && Date.now(
     AX.auth = ok; AX.authT = Date.now(); axSave(); if (ok && !was) render(); }); };
 const needSignup = () => AX_ON && syOn() && !acIn() && !!AX.auth;
 /* the owner's own account: subs/{uid} {plan: 'owner'}, typed in by hand in the Firebase console. No end date, no locks. */
-const isOwner = () => !!(acIn() && ACC.sub && ACC.sub.plan === 'owner');
+const isOwner = () => !!(acIn() && (window.CC_OK || (ACC.sub && ACC.sub.plan === 'owner')));   // CC_OK: lock.js has confirmed the owner's email on this device
 const subOk = () => { const s = ACC.sub; return isOwner() || !!(acIn() && s && s.until && s.until + SUB_GRACE > Date.now() && Date.now() - (s.chk || 0) < SUB_OFFLINE); };
 const limited = () => AX_ON && (AX_PREVIEW || (!subOk() && !(PAYCFG.keepOld && AX.old)));
 let subBusy = null, subTried = 0;

@@ -11,6 +11,8 @@ game reads aloud, keyed by the same FNV-1a hash the page uses. Record missing li
 Run:  python3 tools/build_games.py [id ...]
 """
 import hashlib, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lock_pages
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(TOOLS, "..")
@@ -214,6 +216,7 @@ def build(gid):
 </body>
 </html>
 """
+    page = lock_pages.lock(page, f"games/{gid}/index.html")  # closed to the public for now: see lock.js
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
     ver = hashlib.sha1(page.encode("utf-8")).hexdigest()[:10]
     files = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"] + ["../../play/fonts/" + f for f in FONTS]
