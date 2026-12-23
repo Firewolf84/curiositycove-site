@@ -392,3 +392,4 @@ v350 — Science and Technology papers for the other curricula; correct Cambridg
 v351 — Second set of Life Sciences and Accounting papers; Accounting papers for all curricula
 v352 — Life Sciences Grades 11 and 12: 16 exam-level lessons
 v353 — Other countries: own emergency numbers, road rule, currency and a card with South African names
+v354 — Coin lessons with each country's own coins and notes
