@@ -61,7 +61,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .q .prompt{display:flex;align-items:center;justify-content:center;gap:10px;font-family:Fredoka,Nunito,sans-serif;font-size:clamp(24px,6.5vw,32px);line-height:1.1;margin:8px 0 10px}
 .say{width:52px;height:52px;flex:none;border-radius:50%;background:var(--sun);font-size:24px;box-shadow:0 4px 0 #D9B46A}
 .vis{background:var(--card);border-radius:24px;padding:16px;min-height:120px;display:grid;place-items:center;box-shadow:var(--shadow)}
-.objs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:40px;line-height:1.1}
+.objs{overflow-wrap:anywhere;/*objs*/display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:40px;line-height:1.1}
 .objs .gone{opacity:.25;position:relative}.objs .gone::after{content:"✕";position:absolute;inset:0;color:var(--bad);font-size:36px;display:grid;place-items:center}
 .big{font-size:64px;line-height:1.1}
 .word{font-family:Fredoka,Nunito,sans-serif;font-size:44px}
