@@ -409,3 +409,4 @@ v367 — Life Orientation practice papers, Grades 7 to 12
 v368 — exam-level English, Grades 11 and 12
 v369 — 24 country lessons for grades that had none
 v370 — Practice papers: Creative Arts, Coding and Spanish
+v371 — Visual Arts for Grades 10 to 12: 21 lessons
