@@ -44131,6 +44131,128 @@ Object.assign(QX, {
   'With a cold your ears feel blocked because the…': ['It joins the middle ear with the throat.', 'The Eustachian tube cannot open.'],
   'A mass falls from 50 g to 40 g. The change is…': ['Divide by the first value.', '−10 ÷ 50 × 100 = −20%'],
   'Blood groups of 200 people as parts of the whole: which graph?': ['Parts of a whole…', 'A pie chart'] });
+/* v353: safety numbers, road rule and names of institutions follow the learner's curriculum. The CAPS text never changes.
+   Emergency numbers and helplines were checked on 23 December 2026. */
+const LCL = {
+  us: { n: 'the United States', pol: '911', amb: '911', kid: 'Childhelp', kn: '1-800-422-4453', mh: 'the 988 Lifeline', mn: '988', right: 1 },
+  ca: { n: 'Canada', pol: '911', amb: '911', kid: 'Kids Help Phone', kn: '1-800-668-6868', mh: 'the 988 helpline', mn: '988', right: 1 },
+  uk: { n: 'the UK', pol: '999', amb: '999', kid: 'Childline', kn: '0800 1111', mh: 'Samaritans', mn: '116 123' },
+  au: { n: 'Australia', pol: '000', amb: '000', kid: 'Kids Helpline', kn: '1800 55 1800', mh: 'Lifeline', mn: '13 11 14' },
+  nz: { n: 'New Zealand', pol: '111', amb: '111', kid: '0800 What\'s Up', kn: '0800 942 8787', mh: 'the 1737 helpline', mn: '1737' },
+  in: { n: 'India', pol: '112', amb: '112', kid: 'Childline', kn: '1098', mh: 'Tele MANAS', mn: '14416' },
+  sg: { n: 'Singapore', pol: '999', amb: '995', kid: 'Tinkle Friend', kn: '1800 2744 788', kid2: 'Samaritans of Singapore', kn2: '1767', mh: 'Samaritans of Singapore', mn: '1767' }
+};
+const LC_RX = /10177|10111|Childline|SADAG|Command Cent|0800 (?:567 567|428 428|12 13 14)|(?:[Cc]all|cell ?phone|emergency|ambulance).*\b112\b|\b112\b.*(?:cell ?phone|emergency|ambulance)|\bNSRI\b|\bSAPS\b|Thuthuzela|[Ll]ook (?:\*\*)?right,|look…\|right, left|cars drive on the \*\*left|look right first|nearest traffic comes|crossings? or robots?|contact for support in South Africa|cars come from the right|the order in South Africa|real South African business|every household in South Africa|\(Stats SA, Reserve Bank or a newspaper\)/;
+const lcCap = s => s.replace(/^([*\s]*)([a-z])/, (m, a, b) => a + b.toUpperCase());
+/* questions: [test on the question and its answers, new question for country C] */
+const LC_Q = [
+  [/^(?:Which number can you call for emergencies|From a cell ?phone|112 can be called|Which emergency number works|From any cellphone)/, () => 'When you phone for help in an emergency, first say…|where you are and what happened|what you had for lunch|nothing, and hang up'],
+  [/^(?:In South Africa, the ambulance|The ambulance number|An ambulance in South|In a first-aid emergency, which|10177 is the number)/, C => `The number to call for an ambulance is…|${C.amb}|${C.pol === '000' ? '555' : '000'}|1234`],
+  [/^(?:The police emergency number|The emergency number for the police)/, C => `In an emergency, the number to call for the police is…|${C.pol}|${C.pol === '000' ? '555' : '000'}|1234`],
+  [/^The number 10111 is for/, C => `In an emergency you call ${C.pol}. Who can it send?|the police|the weather service|the post office`],
+  [/^Dangerous driving can be reported/, () => 'You see a car swerving dangerously from lane to lane. Who should be told?|the police|the school|nobody'],
+  [/^(?:The Childline number|Childline's (?:free )?number|Childline South Africa['’]s|Childline South Africa can|Childline in South Africa can|To phone Childline|Children who need help can|The free helpline for children|Childline can be called on)/, C => `A free helpline for children in ${C.n} is…|${C.kid} (${C.kn})|the weather service|a radio station`],
+  [/^Childline can be called…/, () => 'A helpline for children is there for…|any child who needs to talk|grown-ups only|people who want to buy something'],
+  [/^Childline \(116\) is…/, () => 'Calling a children\'s helpline is…|free|very expensive|only for adults'],
+  [/^(?:The GBV Command|Which number reaches the Gender)/, () => 'Someone is being hurt at home. Who can help?|the police, a clinic or a helpline|nobody, it is private|a quiz show'],
+  [/^SADAG's (?:free )?helpline number/, C => `Which helpline is for people who feel overwhelmed?|${lcCap(C.mh)}${C.mh.includes(C.mn) ? '' : ` (${C.mn})`}|the weather service|a delivery service`],
+  [/^(?:SADAG helps people with|SADAG offers support for)/, () => 'A mental health helpline helps people with…|depression, anxiety and other worries|road accidents|school fees'],
+  [/^Mental health support in SA/, () => 'Mental health support can come from…|a helpline and school counsellors|ignoring problems|social media only'],
+  [/^In South Africa, the nearest traffic/, C => `In ${C.n}, the nearest traffic comes from your…|${C.right ? 'left|right' : 'right|left'}|behind`],
+  [/^(?:Before crossing(?: the road in South Africa)?|When crossing a road), look…/, (C, s) => C.right ? s.replace(' in South Africa', '').replace(/right, left and right again/, 'left, right and left again').replace(/right, left, right again/, 'left, right, left again').replace(/right, left, right/, 'left, right, left').replace('|only left', '|only right') : s.replace(' in South Africa', '')]
+];
+const lcNum = (s, C, g) => { const r = lcNum0(s, C, g); return /\*\*/.test(s) ? r : r.replace(/\*\*/g, ''); };
+const lcNum0 = (s, C, g) => { if (g >= 7 && C.kid2) C = Object.assign({}, C, { kid: C.kid2, kn: C.kn2, kid2: 0 }); const kid = C.kid, kn = C.kn, K = `${kid} (${kn})`, mh = C.mh, M = mh.includes(C.mn) ? mh : `${mh} (${C.mn})`, A = C.amb, L = C.pol, one = A === L;
+  if (/\|/.test(s) && !/^\w+(?:\/|;)/.test(s)) for (const [t, f] of LC_Q) if (t.test(s)) return f(C, s);
+  if (/^[^|]*\/[^|]*$/.test(s) && /10177|10111/.test(s) && !/ (?:the|you|call) /.test(s)) return s.replace(/10177\/112|10177|10111/g, m => m === '10111' ? L : A).replace(/\/112\b/, '');
+  s = s.replace(/real South African business/g, 'real business').replace(/every household in South Africa/g, 'every household').replace('(Stats SA, Reserve Bank or a newspaper)', '(a statistics office, a central bank or a newspaper)').replace(/^0800 567 567\.$/, C.mn + '.').replace('contact for support in South Africa', 'contact for support').replace(/crossings(\*\*)? or robots/, 'crossings$1 or traffic lights').replace('crossing or robot', 'crossing or traffic light');
+  /* helplines */
+  s = s.replace(/\*\*SADAG\*\* offers free support on \*\*0800 567 567\*\*, and \*\*Childline\*\* is on \*\*116\*\*/, `**${lcCap(mh)}** offers support on **${C.mn}**, and **${kid}** is on **${kn}**`)
+    .replace(/SADAG offers free support on 0800 567 567, and Childline is on 116/, `${lcCap(mh)} offers support on ${C.mn}, and ${kid} is on ${kn}`)
+    .replace(/;? ?(?:the )?(?:\*\*)?Gender-Based Violence Command Centre(?:\*\*)? is on (?:\*\*)?0800 428 428(?:\*\*)?/g, '; there is also a **domestic violence helpline** in your country').replace(/the free (?:\*\*)?Substance Abuse Line: 0800 12 13 14(?:\*\*)?/, 'a free drug and alcohol helpline in your country')
+    .replace(/(?:the )?(\*\*)?(?:GBV|Gender-Based Violence) Command Centre:?(?:\*\*)?[ (]*(?:\*\*)?(?:0800 428 428)?(\*\*)?\)?(?:\*\*)?( \(free, 24 hours\))?/g, (m, a, b) => (a ? '**' : '') + 'a domestic violence helpline' + (a ? '**' : '') + (m.endsWith(' ') ? ' ' : ''))
+    .replace(/0800 428 428/g, 'a helpline').replace(/(\*\*)?SADAG:?(?:\*\*)?(?: \(South African Depression and Anxiety Group\))?[: (]*(?:\*\*)?0800 567 567(?:\*\*)?\)?/g, (m, a) => (mh.includes(C.mn) ? (a ? `**${mh}**` : mh) : a ? `**${mh}** (**${C.mn}**)` : M))
+    .replace(/(\*\*)?Childline(?:\*\*)?( South Africa)?( free)?(?: is)?(?: \(|:? on |:(?:\*\*)? | )(?:\*\*)?116(?:\*\*)?(?: \(free\)|, free)?\)?(?:\*\*)?(?: \(free\))?/g, (m, a) => (a ? `**${kid}** (**${kn}**)` : K)).replace(/ is free and open 24 hours/g, ' is free')
+    .replace(/a helpline such as SADAG or Childline/, `a helpline such as ${mh} or ${kid}`).replace(/(\*\*)?SADAG(\*\*)? (helpline|supports)/g, (m, a, b, c) => c === 'helpline' ? 'a mental health helpline' : `${a || ''}${lcCap(mh)}${b || ''} supports`).replace(/or a mental health helpline/, 'or a mental health helpline')
+    .replace(/\bSADAG\b/g, lcCap(mh)).replace(/Childline(?! \()(?= Centre)?/g, kid).replace(/\bthe The\b/g, 'the').replace(/([a-z,] \*{0,2})The (988|1737)/g, '$1the $2');
+  /* emergency numbers */
+  s = s.replace(/In South Africa,? (?:\*\*)?10111(?:\*\*)? is the police and (?:\*\*)?112(?:\*\*)? works from any cellphone/, one ? `The emergency number is **${L}**` : `The police are on **${L}**, an ambulance on **${A}**`)
+    .replace(/From a cellphone: (?:\*\*)?112(?:\*\*)?\.?/g, '').replace(/Which emergency[^|]*$/, m => m)
+    .replace(/(?:, or| or|,| ·|;|, and) (?:\*\*)?112(?:\*\*)? from (?:any|a) cell ?phone/g, '').replace(/an ambulance \((?:\*\*)?112(?:\*\*)? from a cellphone, 10177\)/, `an ambulance (**${A}**)`)
+    .replace(/(\*\*)?10177(?:\*\*)? (?:or|\/) (\*\*)?112(?:\*\*)?(?: from (?:any|a) cell ?phone)?/g, (m, a) => a ? `**${A}**` : A).replace(/(\*\*)?10111(?:\*\*)? or (\*\*)?112(?:\*\*)?/g, (m, a) => a ? `**${L}**` : L)
+    .replace(/112 from a cell ?phone/g, 'say where you are').replace(/(^|[^\d,.])112(?![\d,.%]| N)/g, '$1' + A)
+    .replace(/10111/g, L).replace(/10177/g, A);
+  if (one) s = s.replace(/(\*\*)?(\d{3})(?:\*\*)? \(police\)(?:,| and) (?:\*\*)?\2(?:\*\*)? \(ambulance(?: and fire)?\)/g, (m, a, n) => `${a ? '**' : ''}${n}${a ? '**' : ''} (police, ambulance and fire)`).replace(/(\d{3}) police, \1 ambulance/g, '$1 for police, ambulance and fire').replace(/(\*\*)?(\d{3})(?:\*\*)? for the police, (?:\*\*)?\2(?:\*\*)? for an ambulance \(and fire services in many areas\)/g, (m, a, n) => `${a ? '**' : ''}${n}${a ? '**' : ''} for the police, an ambulance or the fire service`);
+  s = s.replace(/ in many areas\)/, ')').replace(/In South Africa(?:,|:)? (?=\*{0,2}\d{3}|(?:you can |children can |call |\*{0,2}(?:[Tt]he (?:988|1737)|Samar|Life|Tele|Child|Kids|0800|Tinkle))[^.]*\d)/g, '').replace(/Children in South Africa can/g, 'Children can')
+    .replace(/the \*\*NSRI\*\* \(National Sea Rescue Institute\) helps/, 'the **coastguard or sea rescue service** helps').replace(/the NSRI \(National Sea Rescue Institute\) helps/, 'the coastguard or sea rescue service helps').replace(/ \(SAPS\)/g, '').replace(/a Thuthuzela Care Centre/g, 'a support centre for survivors');
+  if (kid === mh) s = s.replace(`**${kid}** offers support on **${kn}**, and **${kid}** is on **${kn}**`, `**${kid}** offers support on **${kn}**`).replace(`${kid} offers support on ${kn}, and ${kid} is on ${kn}`, `${kid} offers support on ${kn}`).replace(`**${kid}** (**${kn}**)`, '\u0001').replace(/\u0001([^\w]*(?:and |or )?)\*\*[A-Z][\w ]+\*\* \(\*\*\d+\*\*\)/, '\u0001').replace('\u0001', `**${kid}** (**${kn}**)`).replace(new RegExp(`(${kid}(?: \\(${kn}\\))?)(?:[,;.]| and| or)?\\s+${kid}(?: \\(${kn}\\))?`), '$1').replace(`/${kid}/${kid}`, '/' + kid);
+  /* the road */
+  if (/ook|traffic comes|cars (?:come|drive)|order in South/.test(s)) {
+    s = s.replace(/In South Africa cars drive on the/, `In ${C.n} cars drive on the`).replace(' (the order in South Africa)', '').replace('Why look right first in South Africa', C.right ? 'Why look left first' : 'Why look right first');
+    if (C.right) s = s.replace(/look right, look left, look right again/g, 'look left, look right, look left again').replace(/([Ll])ook right, left and right again/g, '$1ook left, right and left again').replace(/([Ll])ook right, left, right(\*\* again)/g, '$1ook left, right, left$2').replace(/([Ll])ook right, look left, look right again/g, '$1ook left, look right, look left again')
+      .replace(/cars drive on the (\*\*)?left(\*\*)?, so the nearest traffic comes from your (\*\*)?right(\*\*)?\. That is why you look right, then left, then right again/, 'cars drive on the $1right$2, so the nearest traffic comes from your $3left$4. That is why you look left, then right, then left again').replace('In countries that drive on the right, like the USA, the order is reversed', 'In countries that drive on the left, like the UK and South Africa, the order is reversed').replace('cars come from the right first', 'cars come from the left first');
+    else s = s.replace('In countries that drive on the right, like the USA,', 'In countries that drive on the right, like the USA,'); }
+  return s.replace(/ {2,}/g, ' ').replace(/(^|[.!?] )(\*{0,2})(you can|children can|call|a domestic|the 988|the 1737)/g, (m, a, b, c) => a + b + c[0].toUpperCase() + c.slice(1)); };
+/* Cambridge and IB are used in many countries: keep the South African numbers, but say whose they are */
+const lcAny = (s, k) => { s = s.replace(/real South African business/g, 'real business').replace(/every household in South Africa/g, 'every household').replace('(Stats SA, Reserve Bank or a newspaper)', '(a statistics office, a central bank or a newspaper)');
+  if (/\|/.test(s)) return /South Africa|\bSA\b/.test(s) || !/10111|10177|\b116\b|(?:^|\D)112(?:\D|$)|SADAG|GBV|right, left/.test(s) ? s : 'In South Africa, ' + (/^(?:Childline|SADAG|\d)/.test(s) ? s : s[0].toLowerCase() + s.slice(1));
+  if (k !== 't' || !/10177|10111|\b116\b|0800|call (?:\*\*)?112/.test(s) || /another country/.test(s)) return s;
+  return s + (/\n/.test(s) ? '\n' : ' ') + 'These are South African numbers. In another country? Ask a grown-up which number to call there.'; };
+let LC_REFS = null, LC_NOW = 'caps';
+const lcFind = () => { if (LC_REFS) return LC_REFS; LC_REFS = []; const seen = new Set(), walk = (o, d) => { if (!o || typeof o !== 'object' || d > 9 || seen.has(o)) return; seen.add(o);
+    for (const k of Object.keys(o)) { const v = o[k]; if (typeof v === 'string') { if (v.length < 6000 && LC_RX.test(v) && !/<svg/.test(v) && !/^\w+$/.test(v)) LC_REFS.push([o, k, v]); } else if (v && typeof v === 'object') walk(v, d + 1); } };
+  [ACTS, MORE, LEARN, TEACH, CAMTEACH, WQ, CX, QX, NOTES].concat(typeof EXTRA !== 'undefined' ? [EXTRA] : [], typeof EXTRA2 !== 'undefined' ? [EXTRA2] : [], typeof QB !== 'undefined' ? [QB] : [], typeof CXPAGES !== 'undefined' ? [CXPAGES] : [], typeof XWORK !== 'undefined' ? [XWORK] : []).forEach(x => walk(x, 0)); return LC_REFS; };
+const lcText = (s, cur, g, k) => !cur || cur === 'caps' || !LC_RX.test(s) ? s : LCL[cur] ? lcNum(s, LCL[cur], g) : lcAny(s, k);
+const lcSync = () => { const p = P(), cur = p && p.cur || 'caps', g = p && p.grade || 0, key = cur === 'caps' ? 'caps' : cur + (g >= 7 ? 1 : 0); if (key === LC_NOW) return; if (key !== 'caps' || LC_REFS) lcFind().forEach(r => { r[0][r[1]] = lcText(r[2], cur, g, r[1]); }); LC_NOW = key; Object.keys(NOTES_CACHE).forEach(k => delete NOTES_CACHE[k]); };
+{ const _r = render; render = function () { try { lcSync(); } catch (e) {} return _r.apply(this, arguments); };
+  Object.keys(ILL).forEach(k => { const f = ILL[k]; if (typeof f !== 'function') return; ILL[k] = function () { const r = f.apply(this, arguments), p = P(); if (!p || !p.cur || p.cur === 'caps' || !Array.isArray(r)) return r; return r.map(s => typeof s === 'string' && /10177|10111|Childline|SADAG|0800 (?:567|428)|GBV Comm|>112/.test(s) ? s.replace(/>([^<>]+)</g, (m, t) => '>' + (LCL[p.cur] ? lcNum(t, LCL[p.cur], p.grade || 0) : t) + '<') : s); }; }); }
+
+/* Names in the lesson, and what they are called elsewhere: Business, Economics, EMS and Accounting use South African law and institutions */
+const LN = [
+  ['VAT', /\bVAT\b/, 'a tax on most goods and services (15% in South Africa)', { us: 'no national VAT; states charge sales tax', ca: 'GST, 5% (plus provincial tax or HST)', uk: 'VAT, 20%', au: 'GST, 10%', nz: 'GST, 15%', in: 'GST, mostly 5% or 18%', sg: 'GST, 9%' }],
+  ['SARS', /\bSARS\b/, 'the tax authority', { us: 'IRS', ca: 'Canada Revenue Agency (CRA)', uk: 'HMRC', au: 'Australian Taxation Office (ATO)', nz: 'Inland Revenue', in: 'Income Tax Department', sg: 'IRAS' }],
+  ['UIF', /\bUIF\b/, 'insurance that pays workers who lose their jobs', { us: 'unemployment insurance', ca: 'Employment Insurance (EI)', uk: 'National Insurance' }],
+  ['Reserve Bank (SARB)', /Reserve Bank|\bSARB\b/, 'the central bank', { us: 'the Federal Reserve', ca: 'Bank of Canada', uk: 'Bank of England', au: 'Reserve Bank of Australia', nz: 'Reserve Bank of New Zealand', in: 'Reserve Bank of India', sg: 'Monetary Authority of Singapore (MAS)' }],
+  ['Repo rate', /repo rate|policy rate/i, 'the interest rate that the central bank sets', { us: 'federal funds rate', ca: 'policy interest rate', uk: 'Bank Rate', au: 'cash rate', nz: 'Official Cash Rate (OCR)', in: 'repo rate' }],
+  ['Stats SA', /Stats SA/, 'the national statistics office', { us: 'BLS and BEA', ca: 'Statistics Canada', uk: 'Office for National Statistics (ONS)', au: 'Australian Bureau of Statistics (ABS)', nz: 'Stats NZ', in: 'National Statistics Office (NSO)', sg: 'Department of Statistics' }],
+  ['JSE', /\bJSE\b/, 'the stock exchange in Johannesburg', { us: 'NYSE and Nasdaq', ca: 'Toronto Stock Exchange (TSX)', uk: 'London Stock Exchange', au: 'ASX', nz: 'NZX', in: 'BSE and NSE', sg: 'SGX' }],
+  ['CIPC', /\bCIPC\b/, 'the office where companies are registered', { us: 'each state registers companies', ca: 'Corporations Canada or the province', uk: 'Companies House', au: 'ASIC', nz: 'Companies Office', in: 'Registrar of Companies', sg: 'ACRA' }],
+  ['CCMA', /\bCCMA\b/, 'the body that helps to settle disputes at work', { uk: 'Acas', au: 'Fair Work Commission', nz: 'Employment Relations Authority' }],
+  ['(Pty) Ltd', /\(?Pty\)? ?Ltd/, 'a private company', { us: 'LLC or a private corporation', ca: 'a private corporation', uk: 'Ltd', au: 'Pty Ltd', nz: 'Limited (Ltd)', in: 'Pvt Ltd', sg: 'Pte Ltd' }],
+  ['Ltd (public company)', /Public compan(?:y|ies)[^.]{0,8} ?\(?Ltd/, 'a company that may sell shares to anyone', { us: 'a public corporation (Inc.)', uk: 'plc', au: 'Ltd', in: 'Ltd', sg: 'Ltd' }],
+  ['MOI', /\bMOI\b/, 'the founding document of a company', { us: 'articles of incorporation', ca: 'articles of incorporation', uk: 'articles of association', au: 'constitution', nz: 'constitution', in: 'memorandum and articles of association', sg: 'constitution' }],
+  ['King IV', /King (?:IV|Code)/, 'a code for leading companies honestly', { uk: 'UK Corporate Governance Code', au: 'ASX corporate governance principles', nz: 'NZX Corporate Governance Code', sg: 'Code of Corporate Governance' }],
+  ['CPA', /\bCPA\b|Consumer Protection Act/, 'the law that protects buyers', { uk: 'Consumer Rights Act 2015', au: 'Australian Consumer Law', nz: 'Consumer Guarantees Act and Fair Trading Act', in: 'Consumer Protection Act 2019', sg: 'Consumer Protection (Fair Trading) Act' }],
+  ['BCEA and LRA', /\bBCEA\b|\bLRA\b|Labour Relations Act|Basic Conditions of Employment/, 'laws about working hours, leave, unions and disputes', { us: 'Fair Labor Standards Act and National Labor Relations Act', uk: 'Employment Rights Act 1996', au: 'Fair Work Act', nz: 'Employment Relations Act', sg: 'Employment Act' }],
+  ['Employment Equity Act', /Employment Equity|\bEEA\b/, 'the law on fair treatment at work', { us: 'Civil Rights Act (Title VII)', ca: 'Employment Equity Act', uk: 'Equality Act 2010', nz: 'Human Rights Act' }],
+  ['B-BBEE', /B-?BBEE/, 'a policy to give black South Africans a fair share in business after apartheid', {}],
+  ['COIDA', /\bCOIDA\b/, 'the fund for workers hurt at work', { us: 'workers\' compensation', ca: 'workers\' compensation', au: 'workers\' compensation', nz: 'ACC' }],
+  ['Competition Commission', /Competition Commission/, 'the body that stops price fixing', { us: 'FTC and Department of Justice', ca: 'Competition Bureau', uk: 'Competition and Markets Authority (CMA)', au: 'ACCC', nz: 'Commerce Commission', in: 'Competition Commission of India', sg: 'CCCS' }],
+  ['Eskom', /\bEskom\b/, 'the state-owned electricity company', {}],
+  ['Load shedding', /load.?shedding/i, 'planned power cuts when there is not enough electricity', {}],
+  ['Spaza shop', /spaza/i, 'a small shop run from a home', {}]
+];
+const LN_C = {};
+const lnRows = a => { if (LN_C[a.id]) return LN_C[a.id]; const T = [CAMTEACH[a.id], TEACH[a.id], bankOf(a.id), WQ[a.id]].map(x => { try { return JSON.stringify(x) || ''; } catch (e) { return ''; } }).join(' ') + (learnText(a) || ''); return LN_C[a.id] = LN.filter(r => r[1].test(T)); };
+const lnCard = a => { const p = P(), c = p && p.cur; if (!c || c === 'caps' || !a || !/^(ems|acc|bus|econ)$/.test(a.s)) return ''; const R = lnRows(a), n = LCL[c] && LCL[c].n; const keep = lmKeep(a) && lmHas(a); if (!R.length && !keep) return '';
+  return `<div class="card" id="lnames"><h3>South African names in this lesson</h3><p class="small mut" style="margin:4px 0 8px">The ideas are the same everywhere. ${n ? `The names and rules in ${n} are different.` : 'The names and rules in your country are different: look them up as you go.'}${keep ? ' The amounts are in South African rand (R).' : ''}</p>${R.map(r => `<div style="padding:7px 0;border-top:1px solid var(--line,#EADFCB)"><b>${esc(r[0])}</b>: ${esc(r[2])}${r[3][c] ? `<br><span class="small">In ${n}: <b>${esc(r[3][c])}</b></span>` : ''}</div>`).join('')}</div>`; };
+{ const _t = XVIEWS.teach; XVIEWS.teach = function () { const h = _t.apply(this, arguments); try { const a = ctx.act; if (a && teachStages(ctx)[ctx.st] === 'Goal') { const k = lnCard(a), i = h.indexOf('<button class="btn coral" data-act="tc-next"'); if (k && i > 0) return h.slice(0, i) + k + h.slice(i); } } catch (e) {} return h; };
+  const _n = XVIEWS.lnotes; XVIEWS.lnotes = function () { const h = _n.apply(this, arguments); try { return h + lnCard(ctx.act); } catch (e) { return h; } }; }
+
+/* Money in lessons: other curricula see their own currency. Lessons ABOUT the rand (coins, exchange rates, South African limits) and language lessons keep it. */
+const LM_W = { uk: ['pound', 'pounds', 'pence', 'p'], in: ['rupee', 'rupees', 'paise', ' paise'] }, LM_C = {};
+const LM_YES = new Set(['g3_shop', 'cam9_eqfrac', 'm5_fracdiff', 'v201_g4_ratio', 'co10_sheet', 'ps12_internal']), LM_NO = new Set(['g0_coins', 'm1_money', 'g2_change', 'v207_g3_money', 's6_ss_trade', 's7_ems_money', 'v14_g8_ems_eco', 'g9l_fund', 'bu12_hrpay']);
+const lmTxt = a => LM_C[a.id] || (LM_C[a.id] = [CAMTEACH[a.id], TEACH[a.id], bankOf(a.id), WQ[a.id], CX[a.id]].map(x => { try { return JSON.stringify(x) || ''; } catch (e) { return ''; } }).join(' ') + (LEARN[a.id] || ''));
+const lmHas = a => /\bR\d/.test(lmTxt(a));
+const lmKeep = a => LM_NO.has(a.id) || !LM_YES.has(a.id) && (/^(afr|spa|zul|xho|hist)$/.test(a.s) || /exchange rate|[$£€]\d|\bdollars?\b|\beuros?\b|resistor|\b(?:the|weak|weaker|strong|stronger|African) \*{0,2}rand\b/.test(lmTxt(a)));
+const lmAct = () => (/^(teach|quiz|reteach|written|worksheet|lnotes|tnotes)$/.test(screen) || (typeof ctx === 'object' && ctx && ctx.act)) && (ctx && ctx.act || run && run.act) || null;
+const lmConv = (t, a) => { const p = P(), c = p && p.cur; if (!c || c === 'caps' || !a || !/R\d|[Rr]ands?\b|\dc\b|[Cc]ents?\b/.test(t) || lmKeep(a)) return t; const w = LM_W[c] || ['dollar', 'dollars', 0, 0], m = CUR[c].money || '$';
+  t = t.replace(/(^|[^A-Za-z0-9])R(?=\d)/g, '$1' + m).replace(/\brand and dollars\b/g, 'euros and dollars').replace(/\b(every|each|extra|a|one|per|1|half a) rand\b/gi, '$1 ' + w[0]).replace(/\bRands?\b/g, w[1][0].toUpperCase() + w[1].slice(1)).replace(/\brands?\b/g, w[1]);
+  if (w[2] && lmHas(a)) { if ((a.g || 0) <= 6) t = t.replace(/(^|[^\w.,])(\d{1,3}|1[ \u00a0]000)c\b/g, '$1$2' + w[3]); t = t.replace(/(per )?\b(c)ents?\b/gi, (x, q, k) => q ? x : k === 'C' ? w[2][0].toUpperCase() + w[2].slice(1) : w[2]); }
+  return t; };
+const lmDom = () => { const p = P(); if (!p || !p.cur || p.cur === 'caps' || !app) return; const a = lmAct(); if (!a || lmKeep(a)) return; const w = document.createTreeWalker(app, NodeFilter.SHOW_TEXT), L = []; while (w.nextNode()) if (/R\d|[Rr]ands?\b|\dc\b|[Cc]ents?\b/.test(w.currentNode.nodeValue) && !/^(script|style|textarea)$/i.test(w.currentNode.parentNode.nodeName)) L.push(w.currentNode); L.forEach(n => { const t = lmConv(n.nodeValue, a); if (t !== n.nodeValue) n.nodeValue = t; }); };
+{ const go4 = f => function () { const r = f.apply(this, arguments); try { lmDom(); } catch (e) {} return r; }; answer = go4(answer); nextQ = go4(nextQ); render = go4(render); if (EXT['qhint']) EXT['qhint'] = go4(EXT['qhint']); 
+  const _v = voxSay; voxSay = function (parts, done) { try { const a = lmAct(); if (a) parts = typeof parts === 'string' ? lmConv(parts, a) : Array.isArray(parts) ? parts.map(x => Array.isArray(x) ? [typeof x[0] === 'string' ? lmConv(x[0], a) : x[0]].concat(x.slice(1)) : x) : parts; } catch (e) {} return _v.call(this, parts, done); }; }
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
 render();
 })();
