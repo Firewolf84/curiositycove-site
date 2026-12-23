@@ -364,3 +364,4 @@ v322 — Social Studies Grades 6 to 9: 24 new lessons for Cambridge and eight ot
 v323 — Creative Arts Grades 8 and 9: 16 new lessons in art, music, drama and dance
 v324 — Grade 11 Life Sciences, Geography and History: 24 new lessons
 v325 — Grade 12 Life Sciences, Geography and History: 24 new lessons
+v326 — Grades 11 and 12 Accounting and Business Studies: 29 new lessons
