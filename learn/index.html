@@ -17492,7 +17492,7 @@ function artPrac(a) { return !!a && a.s === 'arts' && a.area === 'Art Studio'; }
 function teachStages(c) { if (c.act && artPrac(c.act)) return ['Goal', 'Teach', 'Finish']; const L = c.act && typeof lessonNotes === 'function' ? lessonNotes(c.act) : { facts: [] }; const T = c.act && TEACH[c.act.id]; return ['Goal', 'Teach'].concat(T && T.x ? ['Explore'] : [], L.facts.length && !(T && T.pages) ? ['Key facts'] : [], c.exs.length ? ['I do', 'We do'] : [], ['Recap']); }
 XVIEWS.teach = () => {
   const a = ctx.act, N = notesFor(a), txt = learnText(a), sents = sentencesOf(txt).map(x => x.trim()), stages = teachStages(ctx), st = stages[ctx.st], back = 'subject" data-s="' + a.s;
-  const bar = `<div class="tabs" style="pointer-events:none">${stages.map((x, i) => `<button class="${i === ctx.st ? 'on' : ''}" tabindex="-1" style="${i < ctx.st ? 'background:var(--sea2)' : ''}">${i < ctx.st ? '✓ ' : ''}${x}</button>`).join('')}</div>`;
+  const bar = `<div class="tabs" style="pointer-events:none;flex-wrap:wrap">${stages.map((x, i) => `<button class="${i === ctx.st ? 'on' : ''}" tabindex="-1" style="${i < ctx.st ? 'background:var(--sea2)' : ''}">${i < ctx.st ? '✓ ' : ''}${x}</button>`).join('')}</div>`;
   const next = (label, extra = '') => `<button class="btn coral" data-act="tc-next" ${extra}>${label}</button>`;
   const taught = ((P() || {}).taught || {})[a.id], skip = artPrac(a) ? '' : `<button class="btn alt" data-act="learn-go">⏭️ Skip to the questions${taught ? ' (lesson done before)' : ''}</button>`;
   const head = top('🏫 Lesson', back) + bar + `<div class="row" style="gap:10px;margin:4px 0 2px"><span style="font-size:36px">${a.ic}</span><h2 style="flex:1">${esc(a.t)}</h2></div>`;
@@ -45961,6 +45961,11 @@ Object.assign(QX, {
   '₹80 lakh are shared among 400 families. Each one gets…': ['80,00,000 ÷ 400', '= 20,000'],
   'A state with 8 House members has how many electors?': ['House members + 2 senators.', '8 + 2 = 10.']
 });
+/* v366: big number answers shrink until they fit their button; all answers of one question keep the same size */
+{ const st = document.createElement('style'); st.textContent = '#app{overflow-wrap:break-word}'; document.head.appendChild(st);
+  const fit = () => { document.querySelectorAll('#app .opts').forEach(o => { const B = [...o.querySelectorAll(':scope > .opt.num')]; if (!B.length) return; let k = 1; B.forEach(b => { const r = document.createRange(); r.selectNodeContents(b); const w = r.getBoundingClientRect().width, room = b.clientWidth - 14; if (w > room && room > 0) k = Math.min(k, room / w); });
+    if (k < 1) { const fs = Math.max(18, Math.floor(parseFloat(getComputedStyle(B[0]).fontSize) * k)); B.forEach(b => { b.style.fontSize = fs + 'px'; }); } }); };
+  const r0 = render; render = function () { const v = r0.apply(this, arguments); fit(); return v; }; if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); addEventListener('resize', fit); }
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl); soHash();
 render();
 })();
