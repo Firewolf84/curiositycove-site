@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
-<script id="cc-lock">(function(){if(!/^(firewolf84\.github\.io|cove\.test)$/.test(location.hostname))return;var o=false;try{var a=JSON.parse(localStorage.getItem("curiositycove_acct"))||{},l=JSON.parse(localStorage.getItem("curiositycove_lock"))||{};o=!!(a.rt&&a.uid&&l.ok===1&&l.uid===a.uid)}catch(e){}window.CC_OK=o;document.write('<script src="../lock.js?v=1"><\/script>'+(o?"":'<body><p style="font:18px sans-serif;padding:24px">Curiosity Cove is closed right now.</p><plaintext hidden>'))})()</script>
+<script id="cc-lock">(function(){if(!/^(firewolf84\.github\.io|cove\.test)$/.test(location.hostname))return;var o=false,L=localStorage,n=Date.now();try{var a=JSON.parse(L.getItem("curiositycove_acct"))||{},l=JSON.parse(L.getItem("curiositycove_lock"))||{},T=String(l.t);o=!!(a.rt&&a.uid&&l.ok===1&&l.uid===a.uid&&n-(+L.getItem("cc_seen")||0)<18e5&&(sessionStorage.getItem("cc_open")===T||n-(+L.getItem("cc_beat")||0)<7e4));if(o)sessionStorage.setItem("cc_open",T)}catch(e){o=false}window.CC_OK=o;document.write('<script src="../lock.js?v=2"><\/script>'+(o?"":'<body><p style="font:18px sans-serif;padding:24px">Curiosity Cove is closed right now.</p><plaintext hidden>'))})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Curiosity Cove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17366,7 +17366,7 @@ XVIEWS.parents = () => { const kids = S.profiles;
     ${typeof syOn === 'function' && syOn() ? '<button class="btn alt" data-act="fam-open2">📱 Linked devices and children on other devices</button>' : ''}
     <button class="btn alt" data-act="prof-open" data-from="parents">👤 Manage or remove profiles</button>
     <button class="btn alt" data-act="pa-pin" style="font-size:15px">🔑 Change the parent PIN</button>
-    <p class="small mut" style="text-align:center">Children can't see this area. It locks again when you log out, pick a child or close the app.</p></div>`; };
+    <p class="small mut" style="text-align:center">Children can't see this area. It locks again when you tap Lock, pick a child or close the app.</p></div>`; };
 const goParentsFromUrl = () => { if (/^#parents?$/.test(location.hash)) { go(pAuth ? 'parents' : 'plogin', {}); } };
 
 /* ---- v62: Miss Emma, the children's teacher (greeting with memory, lesson intro, warm feedback, reflection) ---- */
@@ -18371,7 +18371,7 @@ function viewParent() {
 function render() {
   if (screen === 'home') pAuth = false;
   if (PARENT_SCREENS.indexOf(screen) >= 0 && !pAuth) { ctx = { to: screen }; screen = 'plogin'; }
-  if (screen !== 'start' && screen !== 'acct' && screen !== 'join' && screen !== 'onboard' && screen !== 'gate' && screen !== 'plogin' && screen !== 'parents' && screen !== 'family' && screen !== 'kidReport' && screen !== 'linkConsent' && screen !== 'linkShow' && screen !== 'linkEnter' && screen !== 'profiles' && screen !== 'profRemove' && !P()) screen = 'start';
+  if (screen !== 'start' && screen !== 'acct' && screen !== 'join' && screen !== 'onboard' && screen !== 'gate' && screen !== 'plogin' && screen !== 'parents' && screen !== 'family' && screen !== 'kidReport' && screen !== 'linkConsent' && screen !== 'linkShow' && screen !== 'linkEnter' && screen !== 'profiles' && screen !== 'profRemove' && screen !== 'signout' && screen !== 'supplies' && screen !== 'goals' && !P()) screen = 'start';
   const V = { start: viewStart, onboard: viewOnboard, home: viewHome, subject: viewSubject, quiz: viewQuiz, result: viewResult, assess: viewAssessIntro, assessResult: viewAssessResult, trace: viewTrace, learn: viewLearn, order: viewOrder, pixel: viewPixel, draw: viewDraw, rhythm: viewRhythm, move: viewMove, robot: viewRobot, compass: viewCompass, gate: viewGate, parent: viewParent };
   { const kp = P(); document.documentElement.dataset.ph = kp && PARENT_SCREENS.indexOf(screen) < 0 && screen !== 'start' && screen !== 'plogin' ? avPhase(kp.grade) : 'ip'; }
   app.innerHTML = (V[screen] || XVIEWS[screen] || viewHome)() + (typeof SCRATCH_ON !== 'undefined' && SCRATCH_ON.indexOf(screen) >= 0 ? scratchBtn() : '');
@@ -40236,7 +40236,7 @@ const demoIds = (p, sid) => { const k = p.cur + ':' + p.grade + ':' + sid + ':' 
   let l = []; try { l = planFor(p, sid).map(x => x.a && x.a.id).filter(Boolean); } catch (e) { } if (!l.length) try { l = actsFor(sid, p.grade).map(a => a.id); } catch (e) { }
   return demoMemo[k] = new Set(l.slice(0, DEMO_N)); };
 const actLocked = a => { if (!a || !limited()) return false; const p = P(); return !p || !demoIds(p, a.s).has(a.id); };
-const AX_FREE = new Set(['start', 'onboard', 'home', 'subject', 'today', 'compass', 'games', 'calm', 'theme', 'year', 'library', 'missions', 'assess', 'acct', 'plogin', 'parents', 'parent', 'profiles', 'profRemove', 'subjPick', 'gate', 'family', 'kidReport', 'linkConsent', 'linkShow', 'linkEnter', 'locked', 'join', 'welcome']);
+const AX_FREE = new Set(['start', 'onboard', 'home', 'subject', 'today', 'compass', 'games', 'calm', 'theme', 'year', 'library', 'missions', 'assess', 'acct', 'plogin', 'parents', 'parent', 'profiles', 'profRemove', 'subjPick', 'gate', 'family', 'kidReport', 'linkConsent', 'linkShow', 'linkEnter', 'locked', 'join', 'welcome', 'signout']);
 const axPrice = n => 'R' + String(n);
 const axFull = ['Every lesson in every subject, Grade 1 to Grade 12, CAPS and Cambridge', 'Practice papers with memos, and printable worksheets', 'Weekly plans, the term calendar and progress reports', 'The whole Reading Library and all the project missions', 'All your children on one account, on any device'];
 
@@ -45149,7 +45149,30 @@ Object.assign(QX, {
   'How many years lie between Hastings and Magna Carta?': ['1066 and 1215.', '1215 − 1066 = 149.'],
   'Rationing began in 1940 and ended in 1954. How many years is that?': ['1954 − 1940', '= 14']
 });
-if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl);
+/* v361: sign out from the first screen, the Parents area and every game page (they open #signout) */
+XVIEWS.signout = () => {
+  const head = top('🚪 Sign out', 'start');
+  if (!acIn()) return head + '<div class="card"><p>You are not signed in on this device.</p><button class="btn" data-act="so-stay">Go to the first screen</button></div>';
+  const n = S.profiles.length;
+  return head + `<div class="card"><h3>Sign out of Curiosity Cove?</h3><p style="margin:6px 0 0">${n ? 'We save the latest lessons online first. Then ' + (n === 1 ? 'your child is' : 'the children are') + ' removed from this device and come back when you sign in again.' : 'You can sign in again at any time.'}</p>
+    ${ctx.outErr ? `<p role="alert" style="color:var(--bad);margin:12px 0 0">${esc(ctx.outErr)}</p><button class="btn" data-act="so-now">Try again</button><button class="btn alt" data-act="so-now" data-force="1" style="color:var(--bad)">Sign out anyway and lose what was not saved</button>` : `<button class="btn"${ctx.busy ? ' disabled' : ''} data-act="so-now">${ctx.busy ? 'Saving…' : 'Sign out'}</button>`}
+    <button class="btn alt"${ctx.busy ? ' disabled' : ''} data-act="so-stay">Stay signed in</button></div>`; };
+const soDone = () => { const email = ACC.email; ACC = { lastEmail: email }; acSave(); acClearDevice(); pAuth = false;
+  if (window.CC_OK) { try { localStorage.removeItem('curiositycove_lock'); sessionStorage.setItem('cc_out', '1'); } catch (e) { } history.replaceState(null, '', location.pathname); location.reload(); return; }
+  toast('Signed out. The children\'s progress is saved online.'); go('start'); };
+EXT['so-open'] = EXT['ac-out'] = () => go('signout', {});
+const soFrom = (() => { try { return /^#signout$/.test(location.hash) && document.referrer.indexOf(location.origin) === 0 && document.referrer.indexOf('/learn/') < 0; } catch (e) { return false; } })(); // opened from a game: go back there
+EXT['so-stay'] = () => { if (soFrom && /^#signout$/.test(location.hash) && history.length > 1) { history.back(); return; }
+  try { history.replaceState(null, '', location.pathname); } catch (e) { } go(pAuth ? 'parents' : 'start', {}); };
+EXT['so-now'] = b => { if (b.dataset.force) return soDone();
+  acBusyGo({ busy: 1, outErr: '' });
+  acSync(true).then(r => { if (r) return soDone(); acBusyGo({ busy: 0, outErr: 'The latest lessons could not be saved online: ' + (ACC.err || 'there is no internet connection.') }); }); };
+{ const add = h => acIn() ? h.replace('<div class="sitecorner">', '<div class="sitecorner" style="justify-content:space-between;align-items:center"><button data-act="so-open" style="min-height:44px;padding:8px 16px;border:2px solid var(--line,#D9CCDD);border-radius:12px;background:#fff;color:inherit;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:none">Sign out</button>') : h;
+  const vs = viewStart; viewStart = function () { return add(vs.apply(this, arguments)).replace('>Parents: log in<', '>👪 Parents area<'); };
+  const vp = XVIEWS.parents; XVIEWS.parents = () => add(vp()).replace(/>(\s*(?:🔒 )?)Log out</, '>🔒 Lock<'); }
+const soHash = () => { if (!/^#signout$/.test(location.hash) || !acIn()) return false; screen = 'signout'; ctx = {}; return true; };
+addEventListener('hashchange', () => { if (soHash()) render(); });
+if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl); soHash();
 render();
 })();
 </script>

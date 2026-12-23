@@ -117,6 +117,9 @@ footer nav{display:flex;gap:18px;margin-left:auto}
  section.band{padding:56px 0}
  .btn{width:100%}
  .nav .btn{width:auto}
+ .nav.two{flex-wrap:wrap;gap:12px}
+ .nav.two .brand{flex:1 0 100%}
+ .nav.two .btn{margin-left:0;flex:1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
@@ -124,7 +127,8 @@ footer nav{display:flex;gap:18px;margin-left:auto}
 <div class="wrap">
 <header class="nav"><a class="brand" href="./"><img src="brand/mark.webp" alt="" width="46" height="46">Curiosity Cove</a>
 <nav class="links" aria-label="On this page"><a href="#lessons">Lessons</a><a href="#parents">For parents</a><a href="#games">Games</a><a href="#plans">Demo and full version</a></nav>
-<a class="btn soft" href="learn/#signin">Owner sign in</a></header>
+<a class="btn soft" id="ownin" href="learn/#signin">Owner sign in</a></header>
+<script>(function(){var o=false,L=localStorage,n=Date.now();try{var a=JSON.parse(L.getItem("curiositycove_acct"))||{},l=JSON.parse(L.getItem("curiositycove_lock"))||{},T=String(l.t);o=!!(a.rt&&a.uid&&l.ok===1&&l.uid===a.uid&&n-(+L.getItem("cc_seen")||0)<18e5&&(sessionStorage.getItem("cc_open")===T||n-(+L.getItem("cc_beat")||0)<7e4));if(o)sessionStorage.setItem("cc_open",T)}catch(e){o=false}if(o){var b=document.getElementById("ownin"),c=b.cloneNode(true);b.href="learn/";b.textContent="Open the app";c.id="ownout";c.href="learn/#signout";c.textContent="Sign out";b.parentNode.appendChild(c);b.parentNode.classList.add("two")}})()</script>
 
 <main>
 <div class="hero">

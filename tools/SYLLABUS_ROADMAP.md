@@ -399,3 +399,4 @@ v357 — Grade 11 Accounting, Business and Economics: 8 exam-level lessons
 v358 — Grade 12 Accounting, Business and Economics: 10 exam-level lessons
 v359 — US curriculum: 14 lessons on US units, civics and history
 v360 — UK curriculum: 11 lessons on Roman numerals, imperial units and British history
+v361 — Sign out button everywhere; sign-in needed for every visit

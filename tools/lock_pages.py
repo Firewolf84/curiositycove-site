@@ -6,9 +6,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = {"index.html", "games/privacy.html", "robot-lab-breakout/index.html", "play/check.html"}
 HOSTS = r"^(firewolf84\.github\.io|cove\.test)$"  # add the new domain here, then run this again
 RX = re.compile(r'<script id="cc-lock">.*?</script>\n', re.S)
-SNIP = ('<script id="cc-lock">(function(){if(!/%s/.test(location.hostname))return;var o=false;try{var a=JSON.parse(localStorage.getItem("curiositycove_acct"))||{},'
-        'l=JSON.parse(localStorage.getItem("curiositycove_lock"))||{};o=!!(a.rt&&a.uid&&l.ok===1&&l.uid===a.uid)}catch(e){}window.CC_OK=o;'
-        'document.write(\'<script src="%slock.js?v=1"><\\/script>\'+(o?"":\'<body><p style="font:18px sans-serif;padding:24px">Curiosity Cove is closed right now.</p><plaintext hidden>\'))})()</script>\n')
+# A sign-in lasts for one visit: this tab, or a tab opened while another one is still open (cc_beat), and never after 30 minutes away (cc_seen).
+SESS = ('var o=false,L=localStorage,n=Date.now();try{var a=JSON.parse(L.getItem("curiositycove_acct"))||{},l=JSON.parse(L.getItem("curiositycove_lock"))||{},T=String(l.t);'
+        'o=!!(a.rt&&a.uid&&l.ok===1&&l.uid===a.uid&&n-(+L.getItem("cc_seen")||0)<18e5&&(sessionStorage.getItem("cc_open")===T||n-(+L.getItem("cc_beat")||0)<7e4));if(o)sessionStorage.setItem("cc_open",T)}catch(e){o=false}')
+SNIP = ('<script id="cc-lock">(function(){if(!/%s/.test(location.hostname))return;' + SESS + 'window.CC_OK=o;'
+        'document.write(\'<script src="%slock.js?v=2"><\\/script>\'+(o?"":\'<body><p style="font:18px sans-serif;padding:24px">Curiosity Cove is closed right now.</p><plaintext hidden>\'))})()</script>\n')
 def lock(page, rel):
     page = RX.sub("", page)
     m = re.search(r'<meta charset="?utf-8"?>\n?', page, re.I)  # after the charset, which must stay near the top

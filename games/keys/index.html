@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script id="cc-lock">(function(){if(!/^(firewolf84\.github\.io|cove\.test)$/.test(location.hostname))return;var o=false;try{var a=JSON.parse(localStorage.getItem("curiositycove_acct"))||{},l=JSON.parse(localStorage.getItem("curiositycove_lock"))||{};o=!!(a.rt&&a.uid&&l.ok===1&&l.uid===a.uid)}catch(e){}window.CC_OK=o;document.write('<script src="../../lock.js?v=1"><\/script>'+(o?"":'<body><p style="font:18px sans-serif;padding:24px">Curiosity Cove is closed right now.</p><plaintext hidden>'))})()</script>
+<script id="cc-lock">(function(){if(!/^(firewolf84\.github\.io|cove\.test)$/.test(location.hostname))return;var o=false,L=localStorage,n=Date.now();try{var a=JSON.parse(L.getItem("curiositycove_acct"))||{},l=JSON.parse(L.getItem("curiositycove_lock"))||{},T=String(l.t);o=!!(a.rt&&a.uid&&l.ok===1&&l.uid===a.uid&&n-(+L.getItem("cc_seen")||0)<18e5&&(sessionStorage.getItem("cc_open")===T||n-(+L.getItem("cc_beat")||0)<7e4));if(o)sessionStorage.setItem("cc_open",T)}catch(e){o=false}window.CC_OK=o;document.write('<script src="../../lock.js?v=2"><\/script>'+(o?"":'<body><p style="font:18px sans-serif;padding:24px">Curiosity Cove is closed right now.</p><plaintext hidden>'))})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Fish Keys</title>
 <meta name="description" content="Fish Keys: a touch-typing game for ages 6 to 12. Learn where every finger goes, then catch fish by pressing the key each one carries, from the home row to numbers and punctuation. No ads.">
@@ -150,7 +150,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#06294a;font-family:Nu
 .card .home{display:block;margin-top:8px;font-size:14px;color:#8090aa}
 </style>
 </head>
-<body>
+<body data-cc-out="own">
 <div id="game">
   <div id="hud">
     <a class="back" href="../" aria-label="All games">◀<span> Games</span></a>
@@ -636,7 +636,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#06294a;font-family:Nu
       '<p>Every fish carries a key. Press that key before the fish swims off the screen.</p>' +
       '<p>Let 3 fish get away and the game is over. Each level adds new keys, longer words and faster fish.</p>' +
       '<p class="hint">Rest your fingers on F and J (the keys with the little bumps). No keyboard? Tap the keys at the bottom.</p>' +
-      '<button class="btn" id="go">Start</button><button class="btn alt" id="blind">Blindfold challenges' + (nStars ? ' <span class="stars">★</span> ' + nStars : '') + '</button>' + picks + '<br><button class="link" id="learn">Hand lesson: where do my fingers go?</button>' + (best ? '<p class="hint">Best score: ' + best.toLocaleString() + '</p>' : '<p class="hint">Press Space to start</p>') + '<a class="home" href="../">◀ All Curiosity Cove games</a></div>';
+      '<button class="btn" id="go">Start</button><button class="btn alt" id="blind">Blindfold challenges' + (nStars ? ' <span class="stars">★</span> ' + nStars : '') + '</button>' + picks + '<br><button class="link" id="learn">Hand lesson: where do my fingers go?</button>' + (best ? '<p class="hint">Best score: ' + best.toLocaleString() + '</p>' : '<p class="hint">Press Space to start</p>') + '<a class="home" href="../">◀ All Curiosity Cove games</a>' + (window.CC_OUT ? '<br><a class="home" id="cc-out-own" href="' + window.CC_OUT + '">Sign out</a>' : '') + '</div>';
     ov.className = '';
     showHands(false);
     $('#go').onclick = play; $('#blind').onclick = function () { unlock(); blindMenu(); };
