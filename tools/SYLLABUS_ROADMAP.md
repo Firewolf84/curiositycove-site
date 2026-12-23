@@ -372,3 +372,4 @@ v330 — Afrikaans Grades 10-12: 18 new lessons
 v331 — Life Orientation Grades 11 and 12: 16 new lessons
 v332 — Spanish Grades 7-9 and Grade 11 Physical Sciences: 26 new lessons
 v333 — Economics Grades 10-12: 16 new lessons with graphs
+v334 — Maths Grades 11 and 12: 20 exam-level lessons with graphs
