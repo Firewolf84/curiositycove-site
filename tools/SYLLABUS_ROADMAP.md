@@ -360,3 +360,4 @@ v318 — Spanish Grades 1 to 3: 18 new lessons
 v319 — Art Studio: 25 new projects for Grades 1, 2, 3, 5 and 6
 v320 — Coding Grades 6 and 7: 16 new lessons
 v321 — Spanish Grades 4 to 6: 18 new lessons; Python code keeps its indents
+v322 — Social Studies Grades 6 to 9: 24 new lessons for Cambridge and eight other countries
