@@ -369,3 +369,4 @@ v327 — Grades 11 and 12 English: 16 new lessons
 v328 — Grade 12 Physical Sciences and Coding Grades 10-12: 27 new lessons
 v329 — Grade 10 Accounting and Business Studies: 16 new lessons
 v330 — Afrikaans Grades 10-12: 18 new lessons
+v331 — Life Orientation Grades 11 and 12: 16 new lessons
