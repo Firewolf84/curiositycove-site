@@ -355,3 +355,4 @@ v313 — Science for Grades 1 to 3: 24 new lessons for Cambridge and the other c
 v314 — Social Studies for Grades 1 to 3: 24 new lessons for Cambridge and eight other countries
 v315 — Afrikaans Grades 1 to 3: 24 new lessons
 v316 — Coding Grades 1 to 3: 18 new lessons without a computer
+v317 — Social Studies Grades 4 and 5: 20 new lessons for Cambridge and eight other countries
