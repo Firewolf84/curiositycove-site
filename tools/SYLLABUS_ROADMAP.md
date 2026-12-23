@@ -356,3 +356,4 @@ v314 — Social Studies for Grades 1 to 3: 24 new lessons for Cambridge and eigh
 v315 — Afrikaans Grades 1 to 3: 24 new lessons
 v316 — Coding Grades 1 to 3: 18 new lessons without a computer
 v317 — Social Studies Grades 4 and 5: 20 new lessons for Cambridge and eight other countries
+v318 — Spanish Grades 1 to 3: 18 new lessons
