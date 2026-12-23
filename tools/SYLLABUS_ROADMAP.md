@@ -353,3 +353,4 @@ v311 — Grade 3 English and Maths: 23 new lessons for every curriculum
 v312 — My own pace, bring-back practice and optional Christian verse of the week
 v313 — Science for Grades 1 to 3: 24 new lessons for Cambridge and the other countries
 v314 — Social Studies for Grades 1 to 3: 24 new lessons for Cambridge and eight other countries
+v315 — Afrikaans Grades 1 to 3: 24 new lessons
