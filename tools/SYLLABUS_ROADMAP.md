@@ -400,3 +400,4 @@ v358 — Grade 12 Accounting, Business and Economics: 10 exam-level lessons
 v359 — US curriculum: 14 lessons on US units, civics and history
 v360 — UK curriculum: 11 lessons on Roman numerals, imperial units and British history
 v361 — Sign out button everywhere; sign-in needed for every visit
+v362 — own lessons for Australia, New Zealand, Canada, India and Singapore
