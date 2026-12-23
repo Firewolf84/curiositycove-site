@@ -379,3 +379,4 @@ v337 — Maths Grade 10: 13 exam-level lessons with graphs
 v338 — Six Grade 12 practice papers with memos; minus signs now count in exam marking
 v339 — Grade 12 practice papers for Business, Economics, Geography, History and English; decimal point counts in marking
 v340 — Mathematics practice papers 1 and 2 for Grades 10 and 11
+v341 — Practice papers for Physical Sciences, Life Sciences and Accounting, Grades 10 and 11
