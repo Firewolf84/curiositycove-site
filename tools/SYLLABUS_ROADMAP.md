@@ -384,3 +384,4 @@ v342 — Practice papers for Grades 8 and 9; units typed after a number are acce
 v343 — Practice papers for Business, Economics, Geography, History and English, Grades 10 and 11
 v344 — Afrikaans practice papers for Grades 8 to 12
 v345 — Grade 7 practice papers and an international edition for the other curricula
+v346 — Papers for ages 8 to 12 in all curricula; stricter per cent marking
