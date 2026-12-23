@@ -389,3 +389,4 @@ v347 — Second set of Maths and Physical Sciences practice papers, Grades 10 to
 v348 — Grade 10 Physical Sciences: 12 exam-level lessons
 v349 — Technology practice papers for Grades 7 to 9
 v350 — Science and Technology papers for the other curricula; correct Cambridge notice
+v351 — Second set of Life Sciences and Accounting papers; Accounting papers for all curricula
