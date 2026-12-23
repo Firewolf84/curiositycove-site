@@ -65,7 +65,12 @@
     box.innerHTML = '<div class="c">' + h + '</div>'; }
   function set(v, m, g) { view = v; msg = m || ''; good = g || ''; busy = false; draw(); }
   function visit(t) { try { sessionStorage.setItem('cc_open', String(t)); localStorage.setItem('cc_seen', String(t)); localStorage.setItem('cc_beat', String(t)); return true; } catch (e) { return false; } }
-  function keep(j) { var now = Date.now(), a = get(AK), same = a.uid === j.localId; if (!same) a = {}; a.uid = j.localId; a.email = j.email || email; a.tok = j.idToken; a.rt = j.refreshToken; a.exp = Date.now() + (+j.expiresIn || 3600) * 1000; a.err = '';
+  /* another family signs in on this device: put the first family's children aside under their own account, never mix them */
+  var DK = 'curiositycove_v1', ST = 'cc_kept_';
+  function kids() { var d = get(DK); return !!(d.profiles && d.profiles.length); }
+  function swap(old, now) { var L = localStorage; if (old && kids()) { L.setItem(ST + old, L.getItem(DK)); L.removeItem(DK); }
+    var k = L.getItem(ST + now); if (k && !kids()) { L.setItem(DK, k); L.removeItem(ST + now); } }
+  function keep(j) { var now = Date.now(), a = get(AK), same = a.uid === j.localId; if (!same) { swap(a.uid, j.localId); a = {}; } a.uid = j.localId; a.email = j.email || email; a.tok = j.idToken; a.rt = j.refreshToken; a.exp = Date.now() + (+j.expiresIn || 3600) * 1000; a.err = '';
     if (!same) { a.sig = {}; a.known = []; } if (!put(AK, a) || !put(LK, { uid: j.localId, ok: 1, t: now }) || !visit(now)) throw new Error('this browser is not saving anything; private browsing may be on'); location.reload(); }
   /* the account itself says which email it has and whether that email was confirmed */
   function verify(j, send) { sess = j; return call('lookup', { idToken: j.idToken }).then(function (r) { var u = (r.users || [])[0] || {}; email = u.email || email;

@@ -404,3 +404,4 @@ v362 — own lessons for Australia, New Zealand, Canada, India and Singapore
 v363 — UK grammar Years 4 to 6, more UK and US history
 v364 — exam-level Geography and History, Grades 11 and 12
 v365 — more one-country lessons, bar models and lakhs
+v366 — screens fit narrow phones; families on a shared device stay separate
