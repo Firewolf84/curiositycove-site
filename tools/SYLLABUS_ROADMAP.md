@@ -381,3 +381,4 @@ v339 — Grade 12 practice papers for Business, Economics, Geography, History an
 v340 — Mathematics practice papers 1 and 2 for Grades 10 and 11
 v341 — Practice papers for Physical Sciences, Life Sciences and Accounting, Grades 10 and 11
 v342 — Practice papers for Grades 8 and 9; units typed after a number are accepted
+v343 — Practice papers for Business, Economics, Geography, History and English, Grades 10 and 11
