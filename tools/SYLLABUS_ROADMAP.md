@@ -380,3 +380,4 @@ v338 — Six Grade 12 practice papers with memos; minus signs now count in exam 
 v339 — Grade 12 practice papers for Business, Economics, Geography, History and English; decimal point counts in marking
 v340 — Mathematics practice papers 1 and 2 for Grades 10 and 11
 v341 — Practice papers for Physical Sciences, Life Sciences and Accounting, Grades 10 and 11
+v342 — Practice papers for Grades 8 and 9; units typed after a number are accepted
