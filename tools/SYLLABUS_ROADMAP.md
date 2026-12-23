@@ -354,3 +354,4 @@ v312 — My own pace, bring-back practice and optional Christian verse of the we
 v313 — Science for Grades 1 to 3: 24 new lessons for Cambridge and the other countries
 v314 — Social Studies for Grades 1 to 3: 24 new lessons for Cambridge and eight other countries
 v315 — Afrikaans Grades 1 to 3: 24 new lessons
+v316 — Coding Grades 1 to 3: 18 new lessons without a computer
