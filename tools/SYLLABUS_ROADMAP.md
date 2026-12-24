@@ -457,3 +457,4 @@ v415 — Thirteen new Social Sciences lessons for Grade 7
 v416 — Fourteen new Social Sciences lessons for Grade 8
 v417 — Fourteen new Social Sciences lessons for Grade 9
 v418 — Stage 5 (age 9 to 10): 39 lessons with more teaching, examples and pictures
+v419 — Age 10 to 11: 26 maths and science lessons with more teaching, examples and pictures
