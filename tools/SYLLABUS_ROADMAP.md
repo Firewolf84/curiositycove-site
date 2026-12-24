@@ -446,3 +446,4 @@ v404 — More teaching in the short Afrikaans lessons, and older Afrikaans mista
 v405 — Decimal commas everywhere in CAPS lessons, no twin questions, and more teaching in the shortest lessons of Grades 1 to 5
 v406 — Grade 4: 94 new teaching pages in Mathematics, Natural Sciences and Social Sciences
 v407 — Grade 5: 46 new teaching pages in Mathematics, Natural Sciences and Social Sciences
+v408 — Grade 6: 54 new teaching pages in Mathematics, Natural Sciences, English and Social Sciences
