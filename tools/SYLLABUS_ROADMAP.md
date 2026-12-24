@@ -484,3 +484,4 @@ v442 — Cambridge Stage 8 science, part 3: 11 lessons with more teaching, examp
 v443 — Cambridge Stage 9 science, part 1: nine lessons with more teaching, examples and pictures
 v444 — Cambridge Stage 9 science, part 2: ten lessons on living things and chemistry with more teaching and examples
 v445 — Cambridge Stage 9 science, part 3: eleven lessons on matter, energy, Earth and space with more teaching and examples
+v446 — Cambridge Stage 5 mathematics: 14 lessons with more teaching, examples and pictures
