@@ -47905,6 +47905,228 @@ Object.assign(QX, {
   'You save 10 litres twice a day. How much is that in a week?': ['2 × 10 = 20 litres a day', '7 × 20 = 140 litres'],
   'Costs 12 coins, income 30 coins. The profit is…': ['Profit = income − costs', '30 − 12 = 18']
 });
+/* v377: a second Mathematics paper for Grades 4 to 9 */
+const PP2 = { mins: 75, half: 1 };
+const exClk = (h, m, cap) => { const a = (h % 12 + m / 60) * 30, b = m * 6, P = (d, r) => [70 + r * Math.sin(d * Math.PI / 180), 70 - r * Math.cos(d * Math.PI / 180)]; const l = (d, r, w, c) => { const p = P(d, r); return `<line x1="70" y1="70" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; }; return exSvg(140, 140, `<circle cx="70" cy="70" r="62" fill="#FFFBF2" stroke="#3A2942" stroke-width="3"/>${Array.from({ length: 12 }, (_, i) => { const p = P((i + 1) * 30, 49); return exT(p[0].toFixed(1), (p[1] + 5).toFixed(1), i + 1, { b: 1, s: 14 }); }).join('')}${l(a, 27, 5, '#3A2942')}${l(b, 40, 3.5, '#E0674E')}<circle cx="70" cy="70" r="4" fill="#3A2942"/>`, cap); };
+const exCells = (rows, cap) => { const c = 26; const W = Math.max(...rows.map(r => r.length)) * c + 16; return exSvg(W, rows.length * c + 16, rows.map((r, j) => [...r].map((v, i) => `<rect x="${8 + i * c}" y="${8 + j * c}" width="${c}" height="${c}" fill="${v === '#' ? '#A8D5BA' : '#fff'}" stroke="#9AA"/>`).join('')).join(''), cap); };
+const exPict = (rows, e, key, cap) => exSvg(330, rows.length * 30 + 36, rows.map(([t, n], j) => `${exT(8, 26 + j * 30, t, { a: 'start', b: 1 })}<line x1="6" y1="${36 + j * 30}" x2="324" y2="${36 + j * 30}" stroke="#DDD"/>${Array.from({ length: Math.ceil(n) }, (_, i) => { const half = i + 1 > n; return `<svg x="${104 + i * 32}" y="${8 + j * 30}" width="${half ? 12 : 26}" height="28" viewBox="0 0 ${half ? 12 : 26} 28"><text x="1" y="21" font-size="20">${e}</text></svg>`; }).join('')}`).join('') + exT(165, rows.length * 30 + 28, key, { b: 1 }), cap);
+const exBar4 = (D, max, step, yl, cap) => { const X = i => 58 + i * 66, Y = v => 150 - v / max * 130; return exSvg(330, 184, Array.from({ length: max / step + 1 }, (_, k) => k * step).map(v => `<line x1="46" y1="${Y(v)}" x2="322" y2="${Y(v)}" stroke="#DDD"/>${exT(40, Y(v) + 4, v, { a: 'end', s: 12 })}`).join('') + D.map(([t, v], i) => `<rect x="${X(i)}" y="${Y(v)}" width="42" height="${150 - Y(v)}" fill="${['#F58E7C', '#7FB3E0', '#8EB599', '#F5C46B'][i % 4]}" stroke="#3A2942"/>${exT(X(i) + 21, 167, t, { s: 12, b: 1 })}`).join('') + `<line x1="46" y1="150" x2="322" y2="150" stroke="#3A2942" stroke-width="2"/>` + exT(8, 12, yl, { a: 'start', s: 11 }), cap); };
+const exPie = (D, cap) => { let a = 0; const C = ['#7FB3E0', '#F58E7C', '#8EB599', '#F5C46B']; return exSvg(330, 170, D.map(([t, p], i) => { const b = a + p * 3.6, q = d => [85 + 74 * Math.sin(d * Math.PI / 180), 85 - 74 * Math.cos(d * Math.PI / 180)], s = q(a), e = q(b), r = `<path d="M85 85 L${s.map(v => v.toFixed(1))} A74 74 0 ${p > 50 ? 1 : 0} 1 ${e.map(v => v.toFixed(1))} Z" fill="${C[i % 4]}" stroke="#fff" stroke-width="2"/><rect x="186" y="${26 + i * 32}" width="16" height="16" fill="${C[i % 4]}"/>${exT(210, 39 + i * 32, t + ': ' + p + '%', { a: 'start', b: 1 })}`; a = b; return r; }).join(''), cap); };
+const exAng = (A, cap) => exSvg(330, 116, A.map(([n, d], i) => { const x = 28 + i * 108, r = d * Math.PI / 180, L = 58, ox = x + (d > 90 ? 34 : 8); return `<line x1="${ox}" y1="86" x2="${ox + L}" y2="86" stroke="#3A2942" stroke-width="3"/><line x1="${ox}" y1="86" x2="${(ox + L * Math.cos(r)).toFixed(1)}" y2="${(86 - L * Math.sin(r)).toFixed(1)}" stroke="#3A2942" stroke-width="3"/>${d === 90 ? `<path d="M${ox + 12} 86 V74 H${ox}" fill="none" stroke="#E0674E" stroke-width="2"/>` : `<path d="M${ox + 16} 86 A16 16 0 0 0 ${(ox + 16 * Math.cos(r)).toFixed(1)} ${(86 - 16 * Math.sin(r)).toFixed(1)}" fill="none" stroke="#E0674E" stroke-width="2"/>`}${exT(ox + 24, 108, n, { b: 1, s: 14 })}`; }).join(''), cap);
+const exLine2 = (o, cap) => { const X = v => 40 + (v - o.x[0]) / (o.x[1] - o.x[0]) * 250, Y = v => 170 - (v - o.y[0]) / (o.y[1] - o.y[0]) * 156; let b = ''; for (let i = o.x[0]; i <= o.x[1]; i++) b += `<line x1="${X(i)}" y1="14" x2="${X(i)}" y2="170" stroke="#E4E4E4"/>${i ? exT(X(i), Y(0) + 15, i < 0 ? '−' + -i : i, { s: 11 }) : ''}`; for (let j = o.y[0]; j <= o.y[1]; j += o.st || 1) b += `<line x1="40" y1="${Y(j)}" x2="290" y2="${Y(j)}" stroke="#E4E4E4"/>${j ? exT(X(0) - 6, Y(j) + 4, j < 0 ? '−' + -j : j, { s: 11, a: 'end' }) : ''}`; b += `<line x1="40" y1="${Y(0)}" x2="296" y2="${Y(0)}" stroke="#3A2942" stroke-width="2"/><line x1="${X(0)}" y1="8" x2="${X(0)}" y2="170" stroke="#3A2942" stroke-width="2"/>${exT(306, Y(0) + 4, 'x', { b: 1 })}${exT(X(0) + 10, 14, 'y', { b: 1 })}`; const [p, q] = o.l; b += `<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="#E0674E" stroke-width="3"/>`; (o.p || []).forEach(([u, v, t]) => { b += `<circle cx="${X(u)}" cy="${Y(v)}" r="4.5" fill="#3A2942"/>${exT(X(u) + 9, Y(v) + 15, t, { s: 12, b: 1, a: 'start' })}`; }); return exSvg(330, 192, b, cap); };
+EXAM['caps:3:maths2'] = Object.assign({ title: 'Mathematics Grade 4: practice paper, set 2', theme: 'The farm stall', calc: false, intro: 'You are helping at a farm stall today. Work on paper and show your working. Then type your answers.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Part 1: Opening the stall', area: 'Numbers, Operations and Relationships', qs: [
+      { n: '1.1', q: 'Write in figures: seven thousand and sixty-four.', m: 1, k: 'num', a: '7064' },
+      { n: '1.2', q: 'What is the value of the 5 in 2 518?', m: 1, k: 'num', a: '500' },
+      { n: '1.3', q: 'Fill in <, > or =.', m: 2, k: 'multi', a: [['4 096 ___ 4 906', '<'], ['3 000 + 40 + 5 ___ 3 045', '=']] },
+      { n: '1.4', q: 'Round 2 749 off:', m: 2, k: 'multi', a: [['to the nearest 10', '2750'], ['to the nearest 100', '2700']] },
+      { n: '1.5', q: 'Write from smallest to biggest: 3 602; 3 026; 3 260; 3 062', m: 1, k: 'list', a: '3026 3062 3260 3602', memo: '3 026; 3 062; 3 260; 3 602' },
+      { n: '1.6', q: 'Write the next two numbers: 4 250; 4 275; 4 300; ___; ___', m: 1, k: 'list', a: '4325 4350', memo: '4 325; 4 350 (count on in 25s)' },
+      { n: '1.7', q: 'Calculate 2 368 + 1 754. Show your working.', m: 2, k: 'num', a: '4122', work: 1, memo: 'columns with carrying (1); 4 122 (1)' },
+      { n: '1.8', q: 'Calculate 5 002 − 1 876. Show your working.', m: 2, k: 'num', a: '3126', work: 1, memo: 'columns with borrowing (1); 3 126 (1). Check: 3 126 + 1 876 = 5 002' }] },
+    { id: 2, title: 'Part 2: Eggs, honey and jam', area: 'Numbers, Operations and Relationships', qs: [
+      { n: '2.1', q: 'Calculate 36 × 24. Show your working.', m: 2, k: 'num', a: '864', work: 1, memo: '36 × 20 = 720 and 36 × 4 = 144 (1); 720 + 144 = 864 (1)' },
+      { n: '2.2', q: 'Calculate 435 ÷ 5. Show your working.', m: 2, k: 'num', a: '87', work: 1, memo: '400 ÷ 5 = 80 and 35 ÷ 5 = 7 (1); 87 (1)' },
+      { n: '2.3', q: 'A box holds 8 eggs. The hens have laid 100 eggs.', m: 2, k: 'multi', a: [['How many boxes can you fill?', '12'], ['How many eggs are left over?', '4']], memo: '8 × 12 = 96, 4 left over' },
+      { n: '2.4', q: 'A jar of honey costs R45 and a jar of jam costs R28. Mrs Naidoo buys 2 jars of honey and 1 jar of jam. She pays with R150. How much change does she get?', m: 3, k: 'num', a: '32', unit: 'R', work: 2, memo: '2 × R45 = R90 (1); R90 + R28 = R118 (1); R150 − R118 = R32 (1)' },
+      { n: '2.5', q: 'Work these out in your head.', m: 3, k: 'multi', a: [['Double 135', '270'], ['25 × 8', '200'], ['Half of 540', '270']] }] },
+    { id: 3, title: 'Part 3: Sharing the pancakes', area: 'Numbers, Operations and Relationships', qs: [
+      { n: '3.1', q: 'What fraction of the tray is shaded? What fraction is not shaded?', svg: () => EXD.fracBar(8, 5, 'A tray in 8 equal parts with 5 shaded'), m: 2, k: 'multi', a: [['Shaded', '5/8'], ['Not shaded', '3/8']] },
+      { n: '3.2', q: 'There are 20 pumpkins. The stall sells 3/5 of them. How many pumpkins is that?', m: 2, k: 'num', a: '12', work: 1, memo: '1/5 of 20 = 4 (1); 3 × 4 = 12 (1)' },
+      { n: '3.3', q: 'Complete.', m: 2, k: 'multi', a: [['3/8 + 4/8 =', '7/8'], ['1/2 = □/8. The missing number is', '4']] },
+      { n: '3.4', q: 'Which fraction is the biggest?', m: 1, k: 'mc', opts: ['1/3', '1/6', '1/2', '1/8'], a: 2 },
+      { n: '3.5', q: 'Two children share 3 pancakes equally. How much does each child get?', m: 1, k: 'txt', a: '1 1/2', alt: ['1½', '1.5', '1,5', '3/2', '1 and a half', 'one and a half'], memo: '1½ pancakes' }] },
+    { id: 4, title: 'Part 4: Patterns in the vegetable rows', area: 'Patterns, Functions and Algebra', qs: [
+      { n: '4.1', q: 'Cabbages: 9 in one row, 18 in two rows, 27 in three rows. The pattern is 9; 18; 27; …', m: 3, k: 'multi', a: [['In 4 rows', '36'], ['In 5 rows', '45'], ['Rule', 'add 9|+9|+ 9|plus 9|add nine|count in 9s|counting in 9s|x9|x 9|times 9|multiply by 9|9 times table']], memo: '36; 45; add 9 each time (or: number of rows × 9)' },
+      { n: '4.2', q: 'The rule is: input × 5 − 3 = output.', m: 2, k: 'multi', a: [['Input 4', '17'], ['Input 9', '42']] }] },
+    { id: 5, title: 'Part 5: Shapes, time and measuring', area: 'Space, Shape and Measurement', qs: [
+      { n: '5.1', q: 'Each small square on this plan of the garden is 1 square metre.', svg: () => exCells(['####', '####', '##..'], 'A garden plan made of 10 squares: two rows of 4 and one row of 2'), m: 2, k: 'multi', a: [['How many square metres is the green garden?', '10'], ['How many metres is it all the way round the garden?', '14']], memo: '4 + 4 + 2 = 10 squares (1); count the outside edges: 14 m (1)' },
+      { n: '5.2', q: 'How many lines of symmetry are there?', m: 2, k: 'multi', a: [['Square', '4'], ['Rectangle that is not a square', '2']] },
+      { n: '5.3', q: 'Think about 3-D objects.', m: 2, k: 'multi', a: [['A milk carton shaped like a brick is a rectangular …', 'prism'], ['How many faces does a pyramid with a square base have?', '5']] },
+      { n: '5.4', q: 'It is afternoon. Write the time on the clock in 24-hour time.', svg: () => exClk(3, 40, 'A clock face: the short hand is between 3 and 4, the long hand on 8'), m: 1, k: 'txt', a: '15:40', alt: ['15h40', '15.40', '1540'], memo: '15:40' },
+      { n: '5.5', q: 'The stall closes at 17:15. How many minutes are there from the time on the clock until closing?', m: 2, k: 'num', a: '95', work: 1, memo: '15:40 to 16:00 = 20 min; 16:00 to 17:15 = 75 min (1); 95 min (1)' },
+      { n: '5.6', q: 'Complete.', m: 2, k: 'multi', a: [['3 km = ___ m', '3000'], ['4 ℓ = ___ ml', '4000']] },
+      { n: '5.7', q: 'A bucket holds 5 ℓ. How many jugs of 250 ml fill the bucket?', m: 2, k: 'num', a: '20', work: 1, memo: '4 jugs make 1 ℓ (1); 5 × 4 = 20 jugs (1)' }] },
+    { id: 6, title: 'Part 6: Counting what we sold', area: 'Data Handling', qs: [
+      { n: '6.1', q: 'The pictograph shows how many eggs were sold.', svg: () => exPict([['Monday', 4], ['Tuesday', 2.5], ['Wednesday', 5], ['Thursday', 3]], '🥚', '🥚 = 10 eggs', 'Pictograph: Monday 4 eggs, Tuesday 2 and a half, Wednesday 5, Thursday 3'), m: 4, k: 'multi', a: [['How many eggs on Tuesday?', '25'], ['On which day were the most sold?', 'wednesday|wed'], ['How many eggs altogether?', '145']], work: 1, memo: '25 (1); Wednesday (1); 40 + 25 + 50 + 30 (1) = 145 (1)' },
+      { n: '6.2', q: 'Draw a bar graph of the same data on paper.', m: 3, k: 'tick', memo: 'Heading (1); both axes labelled, numbers in equal steps (1); four bars with the right heights: 40, 25, 50, 30 (1)' },
+      { n: '6.3', q: 'A bag holds 6 red apples and 2 green apples. You take one without looking.', m: 2, k: 'multi', a: [['Which colour are you more likely to get?', 'red'], ['Taking a yellow apple is certain, possible or impossible?', 'impossible']] },
+      { n: '6.4', q: 'You toss a coin. How many different results are possible?', m: 1, k: 'num', a: '2', memo: '2: heads or tails' }] }] }, PP2);
+EXAM['caps:4:maths2'] = Object.assign({ title: 'Mathematics Grade 5: practice paper, set 2', theme: 'The class camp', calc: false, intro: 'Your class is going on a camp. Work on paper and show your working. Then type your answers.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Part 1: Big numbers on the road', area: 'Numbers, Operations and Relationships', qs: [
+      { n: '1.1', q: 'Write in figures: one hundred and four thousand two hundred and nine.', m: 1, k: 'num', a: '104209' },
+      { n: '1.2', q: 'What is the value of the 7 in 371 458?', m: 1, k: 'num', a: '70000' },
+      { n: '1.3', q: 'The bus has driven 46 853 km. Round this off:', m: 3, k: 'multi', a: [['to the nearest 5', '46855'], ['to the nearest 100', '46900'], ['to the nearest 1 000', '47000']] },
+      { n: '1.4', q: 'Which number is the biggest?', m: 1, k: 'mc', opts: ['90 999', '99 099', '90 909', '99 009'], a: 1 },
+      { n: '1.5', q: 'Write down all the factors of 24.', m: 2, k: 'list', a: '1 2 3 4 6 8 12 24', memo: '1; 2; 3; 4; 6; 8; 12; 24 (1 mark if only one is missing)' },
+      { n: '1.6', q: 'Calculate 45 678 + 27 845. Show your working.', m: 2, k: 'num', a: '73523', work: 1, memo: 'columns with carrying (1); 73 523 (1)' },
+      { n: '1.7', q: 'Calculate 60 004 − 28 567. Show your working.', m: 2, k: 'num', a: '31437', work: 1, memo: 'columns with borrowing (1); 31 437 (1)' }] },
+    { id: 2, title: 'Part 2: Planning the camp', area: 'Numbers, Operations and Relationships', qs: [
+      { n: '2.1', q: 'Calculate 274 × 36. Show your working.', m: 3, k: 'num', a: '9864', work: 2, memo: '274 × 30 = 8 220 (1); 274 × 6 = 1 644 (1); 9 864 (1)' },
+      { n: '2.2', q: 'Calculate 768 ÷ 24. Show your working.', m: 2, k: 'num', a: '32', work: 1, memo: '24 × 30 = 720, 48 left, 24 × 2 = 48 (1); 32 (1)' },
+      { n: '2.3', q: 'Calculate (15 + 9) × 5 − 20.', m: 2, k: 'num', a: '100', work: 1, memo: 'brackets first: 24 × 5 = 120 (1); 120 − 20 = 100 (1)' },
+      { n: '2.4', q: 'Four bags of rice feed 50 campers. How many bags feed 125 campers?', m: 2, k: 'num', a: '10', work: 1, memo: '25 campers need 2 bags (1); 125 = 5 × 25, so 10 bags (1)' },
+      { n: '2.5', q: 'A bus has 45 seats for passengers. There are 312 passengers. How many buses are needed?', m: 2, k: 'num', a: '7', work: 1, memo: '312 ÷ 45 = 6 remainder 42 (1); the 42 need a seat too: 7 buses (1)' },
+      { n: '2.6', q: 'The camp costs R385 for each child. How much do 28 children pay altogether?', m: 2, k: 'num', a: '10780', unit: 'R', work: 1, memo: '385 × 20 = 7 700 and 385 × 8 = 3 080 (1); R10 780 (1)' }] },
+    { id: 3, title: 'Part 3: Pizza by the fire', area: 'Numbers, Operations and Relationships', qs: [
+      { n: '3.1', q: 'Calculate.', m: 2, k: 'multi', a: [['5/12 + 4/12', '9/12|3/4'], ['2 3/7 − 5/7', '1 5/7|12/7']], memo: '9/12 or 3/4 (1); 17/7 − 5/7 = 12/7 = 1 5/7 (1)' },
+      { n: '3.2', q: 'Find the missing numbers.', m: 2, k: 'multi', a: [['2/3 = □/12', '8'], ['3/4 = 9/□', '12']] },
+      { n: '3.3', q: 'There are 64 marshmallows. The children eat 3/8 of them. How many is that?', m: 2, k: 'num', a: '24', work: 1, memo: '64 ÷ 8 = 8 (1); 3 × 8 = 24 (1)' },
+      { n: '3.4', q: 'Write 17/5 as a mixed number.', m: 1, k: 'txt', a: '3 2/5', alt: ['3⅖', '3 and 2/5'], memo: '17 ÷ 5 = 3 remainder 2, so 3 2/5' },
+      { n: '3.5', q: 'Two pizzas are the same size. Group A eats 3/4 of its pizza. Group B eats 5/8 of its pizza.', m: 2, k: 'multi', a: [['Which group eats more?', 'a|group a'], ['How much more? Write a fraction of a pizza.', '1/8']], memo: '3/4 = 6/8, so group A (1); 6/8 − 5/8 = 1/8 (1)' }] },
+    { id: 4, title: 'Part 4: Patterns and tent poles', area: 'Patterns, Functions and Algebra', qs: [
+      { n: '4.1', q: 'Look at the pattern 3; 6; 12; 24; …', m: 2, k: 'multi', a: [['Next number', '48'], ['Rule', 'multiply by 2|x2|x 2|times 2|double|doubling|double it|double each time']], memo: '48; each number is double the one before' },
+      { n: '4.2', q: 'Tents stand side by side and share poles. One tent needs 4 poles, two tents need 7 poles and three tents need 10 poles.', m: 3, k: 'multi', a: [['Poles for 5 tents', '16'], ['Poles for 12 tents', '37']], work: 1, memo: '3 more for each tent: number of tents × 3 + 1 (1); 16 (1); 37 (1)' },
+      { n: '4.3', q: '□ × 8 = 96. What is □?', m: 1, k: 'num', a: '12' }] },
+    { id: 5, title: 'Part 5: Shapes, time and measuring', area: 'Space, Shape and Measurement', qs: [
+      { n: '5.1', q: 'Is each angle a right angle, smaller than a right angle or bigger than a right angle? Write "right", "smaller" or "bigger".', svg: () => exAng([['A', 45], ['B', 90], ['C', 130]], 'Three angles: A is sharp, B is a square corner, C is wide'), m: 3, k: 'multi', a: [['Angle A', 'smaller|acute|smaller than a right angle'], ['Angle B', 'right|right angle|a right angle'], ['Angle C', 'bigger|obtuse|larger|bigger than a right angle']] },
+      { n: '5.2', q: 'A tent has the shape of a triangular prism.', m: 2, k: 'multi', a: [['Number of faces', '5'], ['Number of edges', '9']] },
+      { n: '5.3', q: 'The floor of the hall is 8 m long and 5 m wide. It is covered with tiles of 1 m by 1 m.', m: 2, k: 'multi', a: [['How many tiles are there?', '40'], ['What is the perimeter in metres?', '26']] },
+      { n: '5.4', q: 'The bus leaves at 07:45 and arrives at 11:20. How long is the trip?', m: 2, k: 'multi', a: [['Hours', '3'], ['Minutes', '35']], memo: '07:45 to 10:45 = 3 h; 10:45 to 11:20 = 35 min' },
+      { n: '5.5', q: 'At night it was 4 °C. At noon it was 23 °C. By how many degrees did it get warmer?', m: 1, k: 'num', a: '19' },
+      { n: '5.6', q: 'A drum holds 6 500 ml of water. Write this in litres and millilitres.', m: 2, k: 'multi', a: [['Litres', '6'], ['Millilitres', '500']] }] },
+    { id: 6, title: 'Part 6: What did we like best?', area: 'Data Handling', qs: [
+      { n: '6.1', q: 'The bar graph shows which activity the campers liked best.', svg: () => exBar4([['hiking', 14], ['canoes', 18], ['swim', 12], ['climb', 8]], 20, 4, 'campers', 'Bar graph: hiking 14, canoes 18, swimming 12, climbing 8'), m: 3, k: 'multi', a: [['Which activity did most campers choose?', 'canoes|canoe|canoeing'], ['How many more chose canoes than climbing?', '10'], ['How many campers were asked?', '52']] },
+      { n: '6.2', q: 'Shoe sizes in one tent: 3; 4; 4; 5; 4; 6; 3; 5. What is the mode?', m: 1, k: 'num', a: '4', memo: '4: it appears most often' },
+      { n: '6.3', q: 'Write the shoe sizes in order from smallest to biggest.', m: 1, k: 'list', a: '3 3 4 4 4 5 5 6', memo: '3; 3; 4; 4; 4; 5; 5; 6' },
+      { n: '6.4', q: 'A spinner has 4 equal parts: 2 red, 1 blue and 1 green. You spin 40 times. About how many times do you expect red?', m: 2, k: 'num', a: '20', work: 1, memo: 'half of the spinner is red (1); half of 40 = 20 (1)' },
+      { n: '6.5', q: '"Tomorrow morning the sun will rise." This is…', m: 1, k: 'mc', opts: ['impossible', 'unlikely', 'an even chance', 'certain'], a: 3 }] }] }, PP2);
+EXAM['caps:5:maths2'] = Object.assign({ title: 'Mathematics Grade 6: practice paper, set 2', theme: 'Recycling week', calc: false, intro: 'Your school is collecting paper, glass and tins. Work on paper and show your working. Then type your answers.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Part 1: Whole numbers', area: 'Numbers, Operations and Relationships', qs: [
+      { n: '1.1', q: 'What is the value of the 6 in 8 462 915?', m: 1, k: 'num', a: '60000' },
+      { n: '1.2', q: 'Round 3 748 296 off:', m: 2, k: 'multi', a: [['to the nearest 100 000', '3700000'], ['to the nearest million', '4000000']] },
+      { n: '1.3', q: 'Write down all the prime numbers between 20 and 40.', m: 2, k: 'list', a: '23 29 31 37', memo: '23; 29; 31; 37 (1 mark if only one is wrong or missing)' },
+      { n: '1.4', q: 'Find:', m: 2, k: 'multi', a: [['the highest common factor of 36 and 48', '12'], ['the lowest common multiple of 8 and 12', '24']] },
+      { n: '1.5', q: 'Calculate 2 408 × 135. Show your working.', m: 3, k: 'num', a: '325080', work: 2, memo: '2 408 × 100 = 240 800; × 30 = 72 240; × 5 = 12 040 (2); 325 080 (1)' },
+      { n: '1.6', q: 'Calculate 7 836 ÷ 12. Show your working.', m: 2, k: 'num', a: '653', work: 1, memo: 'long division (1); 653 (1). Check: 653 × 12 = 7 836' }] },
+    { id: 2, title: 'Part 2: Fractions, decimals and percentages', area: 'Numbers, Operations and Relationships', qs: [
+      { n: '2.1', q: 'Calculate. Show your working.', m: 4, k: 'multi', a: [['2/3 + 1/6', '5/6'], ['3 1/2 − 1 3/4', '1 3/4|7/4|1.75|1,75']], work: 2, memo: '4/6 + 1/6 (1) = 5/6 (1); 14/4 − 7/4 (1) = 7/4 = 1 3/4 (1)' },
+      { n: '2.2', q: 'Calculate.', m: 3, k: 'multi', a: [['4,07 + 12,6', '16.67|16,67'], ['9,3 − 2,85', '6.45|6,45'], ['3,46 × 10', '34.6|34,6']] },
+      { n: '2.3', q: 'Write as a percentage.', m: 3, k: 'multi', a: [['3/5', '60|60%'], ['7/20', '35|35%'], ['0,08', '8|8%']] },
+      { n: '2.4', q: 'A recycling bin costs R360. The shop takes off 25%. What does it cost now?', m: 2, k: 'num', a: '270', unit: 'R', work: 1, memo: '25% of R360 = R90 (1); R270 (1)' },
+      { n: '2.5', q: 'Which number is the biggest?', m: 1, k: 'mc', opts: ['0,5', '0,45', '0,05', '0,54'], a: 3 },
+      { n: '2.6', q: 'The school collects 240 kg of paper. 3/8 of it is cardboard. How many kilograms of cardboard is that?', m: 2, k: 'num', a: '90', work: 1, memo: '240 ÷ 8 = 30 (1); 3 × 30 = 90 kg (1)' }] },
+    { id: 3, title: 'Part 3: Patterns and number sentences', area: 'Patterns, Functions and Algebra', qs: [
+      { n: '3.1', q: 'Tins are stacked. Tower 1 has 5 tins, tower 2 has 8 tins and tower 3 has 11 tins. The pattern goes on in the same way.', m: 3, k: 'multi', a: [['Tins in tower 4', '14'], ['Tins in tower 10', '32'], ['Which tower has 47 tins?', '15|tower 15']], memo: 'tower number × 3 + 2: 14 (1); 32 (1); 47 − 2 = 45, 45 ÷ 3 = 15 (1)' },
+      { n: '3.2', q: 'input × 6 − 4 = 38. What is the input?', m: 1, k: 'num', a: '7' },
+      { n: '3.3', q: 'Five bags have the same number of bottles in them. Another 8 bottles lie next to them. There are 43 bottles altogether. How many are in each bag?', m: 2, k: 'num', a: '7', work: 1, memo: '5 × n + 8 = 43 (1); n = 7 (1)' }] },
+    { id: 4, title: 'Part 4: Shapes and measuring', area: 'Space, Shape and Measurement', qs: [
+      { n: '4.1', q: 'Name the quadrilateral.', m: 3, k: 'multi', a: [['It has only one pair of parallel sides.', 'trapezium|trapezoid'], ['It has 4 equal sides but no right angles.', 'rhombus'], ['It has 4 right angles, but its 4 sides are not all equal.', 'rectangle']] },
+      { n: '4.2', q: 'O is the centre of the circle. OA = 6 cm.', svg: () => exSvg(170, 150, `<circle cx="80" cy="76" r="60" fill="#EAF4FB" stroke="#3A2942" stroke-width="2.5"/><line x1="80" y1="76" x2="140" y2="76" stroke="#E0674E" stroke-width="3"/><circle cx="80" cy="76" r="3.5" fill="#3A2942"/>${exT(72, 70, 'O', { b: 1, s: 15 })}${exT(152, 81, 'A', { b: 1, s: 15 })}${exT(110, 70, '6 cm', { b: 1 })}`, 'A circle with centre O and the line OA to the edge'), m: 2, k: 'multi', a: [['What do we call the line OA?', 'radius|the radius|a radius'], ['How many centimetres is the diameter?', '12']] },
+      { n: '4.3', q: 'A poster is 12 cm long and 7,5 cm wide.', m: 4, k: 'multi', a: [['Perimeter in cm', '39'], ['Area in cm²', '90']], work: 2, memo: '2 × (12 + 7,5) (1) = 39 (1); 12 × 7,5 (1) = 90 (1)' },
+      { n: '4.4', q: 'A box is 10 cm long, 6 cm wide and 4 cm high. What is its volume in cm³?', m: 2, k: 'num', a: '240', work: 1, memo: '10 × 6 × 4 (1) = 240 (1)' },
+      { n: '4.5', q: 'The recycling truck leaves at 22:45 and is on the road for 7 hours 30 minutes. At what time does it arrive?', m: 2, k: 'txt', a: '06:15', alt: ['6:15', '06h15', '6h15', '6.15', '06.15'], work: 1, memo: '22:45 + 7 h = 05:45 (1); + 30 min = 06:15 (1)' },
+      { n: '4.6', q: 'Convert.', m: 2, k: 'multi', a: [['0,75 ℓ = ___ ml', '750'], ['1 250 g = ___ kg', '1.25|1,25']] },
+      { n: '4.7', q: 'Which letter looks the same after half a turn?', m: 1, k: 'mc', opts: ['A', 'N', 'T', 'E'], a: 1 },
+      { n: '4.8', q: 'On a map 1 cm stands for 5 km. The recycling centre is 7 cm away on the map. How many kilometres is that?', m: 1, k: 'num', a: '35' }] },
+    { id: 5, title: 'Part 5: Data and chance', area: 'Data Handling', qs: [
+      { n: '5.1', q: 'Seven classes collected this many kilograms of paper: 12; 15; 9; 15; 20; 13; 14.', m: 2, k: 'multi', a: [['Median', '14'], ['Mode', '15']], memo: 'in order: 9; 12; 13; 14; 15; 15; 20. Median 14 (1); mode 15 (1)' },
+      { n: '5.2', q: 'The school collected 800 kg altogether. The pie chart shows what it was.', svg: () => exPie([['paper', 50], ['plastic', 25], ['glass', 15], ['tins', 10]], 'Pie chart: paper 50%, plastic 25%, glass 15%, tins 10%'), m: 3, k: 'multi', a: [['Kilograms of paper', '400'], ['Kilograms of tins', '80'], ['Kilograms of glass', '120']] },
+      { n: '5.3', q: 'You roll an ordinary dice 60 times.', m: 2, k: 'multi', a: [['How many different numbers can come up?', '6'], ['About how many times do you expect a six?', '10']] },
+      { n: '5.4', q: 'You want to compare girls and boys in five different sports. Which graph fits best, and why?', m: 1, k: 'tick', memo: 'A double bar graph, because the two groups stand side by side for each sport (1)' },
+      { n: '5.5', q: 'A poster shows bars for 98 kg and 100 kg. The second bar looks twice as high as the first. How can that be, and why is it unfair?', m: 2, k: 'tick', memo: 'The numbers on the axis do not begin at 0, but at 96, for example (1). A small difference looks huge, so people are misled (1)' }] }] }, PP2);
+EXAM['caps:6:maths2'] = Object.assign({ title: 'Mathematics Grade 7: practice paper, set 2', theme: 'Numbers, algebra, geometry and data', calc: true, intro: 'Show your working on paper. Type numbers without units.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Question 1: Numbers', area: 'Numbers', qs: [
+      { n: '1.1', q: 'Work out −7 + 12 − 9.', m: 1, k: 'num', a: '-4' },
+      { n: '1.2', q: 'Work out 3² + √81 − ∛8.', m: 2, k: 'num', a: '16', work: 1, memo: '9 + 9 − 2 (1) = 16 (1)' },
+      { n: '1.3', q: 'Work out and simplify.', m: 4, k: 'multi', a: [['3/4 × 2/9', '1/6'], ['5/6 ÷ 1/3', '2 1/2|5/2|2.5|2,5|2½']], work: 2, memo: '6/36 (1) = 1/6 (1); 5/6 × 3/1 (1) = 15/6 = 2 1/2 (1)' },
+      { n: '1.4', q: 'Work out 4,2 × 0,3.', m: 1, k: 'num', a: '1.26' },
+      { n: '1.5', q: 'Cement and sand are mixed in the ratio 2 : 7. There are 63 kg of sand. How many kilograms of cement are needed?', m: 2, k: 'num', a: '18', work: 1, memo: '63 ÷ 7 = 9 (1); 2 × 9 = 18 kg (1)' },
+      { n: '1.6', q: 'The price of a ticket goes up from R80 to R92. By how many per cent is that?', m: 2, k: 'num', a: '15', unit: '%', work: 1, memo: '12 ÷ 80 (1) = 0,15 = 15% (1)' },
+      { n: '1.7', q: 'A cyclist rides 45 km in 2,5 hours. What is the average speed in km/h?', m: 2, k: 'num', a: '18', work: 1, memo: '45 ÷ 2,5 (1) = 18 km/h (1)' },
+      { n: '1.8', q: 'A tax of 15% is added to a price of R260. What does the customer pay?', m: 2, k: 'num', unit: 'R', a: '299', work: 1, memo: '15% of 260 = 39 (1); R299 (1)' },
+      { n: '1.9', q: 'Write 84 as a product of prime factors: 84 = 2ᵃ × 3 × b.', m: 2, k: 'multi', a: [['a =', '2'], ['b =', '7']] },
+      { n: '1.10', q: 'Which number is the smallest?', m: 1, k: 'mc', opts: ['−3', '2', '−5', '0'], a: 2 },
+      { n: '1.11', q: 'Work out in your head: 25 × 16 × 4.', m: 1, k: 'num', a: '1600', memo: '25 × 4 = 100; 100 × 16 = 1 600' }] },
+    { id: 2, title: 'Question 2: Patterns and algebra', area: 'Patterns and algebra', qs: [
+      { n: '2.1', q: 'The pattern is 4; 9; 14; 19; … The rule is: position × 5 − 1.', m: 3, k: 'multi', a: [['Fifth term', '24'], ['Twentieth term', '99'], ['The position of 124', '25']] },
+      { n: '2.2', q: 'Work out 3x + 2y if x = 4 and y = 5.', m: 2, k: 'num', a: '22', work: 1, memo: '12 + 10 (1) = 22 (1)' },
+      { n: '2.3', q: 'Solve for x: 4x − 3 = 21', m: 2, k: 'num', a: '6', work: 1, memo: '4x = 24 (1); x = 6 (1)' },
+      { n: '2.4', q: 'Write as an expression: 5 less than twice n.', m: 1, k: 'txt', a: '2n-5', alt: ['2n − 5', '2n - 5', '2 x n - 5', '2×n-5', 'n x 2 - 5'], memo: '2n − 5' },
+      { n: '2.5', q: 'The rule is y = 2x + 3.', m: 3, k: 'multi', a: [['If x = 0, y =', '3'], ['If x = 4, y =', '11'], ['If y = 17, x =', '7']] },
+      { n: '2.6', q: 'A taxi costs R20 plus R8 for each kilometre. How many kilometres can you ride for R84?', m: 1, k: 'num', a: '8', memo: '84 − 20 = 64; 64 ÷ 8 = 8 km' }] },
+    { id: 3, title: 'Question 3: Geometry and measurement', area: 'Geometry and measurement', qs: [
+      { n: '3.1', q: 'A right-angled triangle has an angle of 35°. How many degrees is the third angle?', m: 2, k: 'num', a: '55', work: 1, memo: '180° − 90° − 35° (1) = 55° (1)' },
+      { n: '3.2', q: 'Two straight lines cross.', svg: () => exSvg(300, 130, `<line x1="30" y1="96" x2="270" y2="96" stroke="#3A2942" stroke-width="3" transform="rotate(0)"/><line x1="96" y1="122" x2="180" y2="14" stroke="#3A2942" stroke-width="3" transform="translate(300 0) scale(-1 1)"/>${exT(212, 86, '128°', { b: 1 })}${exT(158, 88, 'x', { b: 1, s: 15 })}${exT(172, 116, 'y', { b: 1, s: 15 })}`, 'Two crossing lines with the angles 128 degrees, x beside it and y opposite it'), m: 2, k: 'multi', a: [['x in degrees (next to 128° on the straight line)', '52'], ['y in degrees (opposite 128°)', '128']] },
+      { n: '3.3', q: 'A triangle has a base of 14 cm and a height of 9 cm. What is its area in cm²?', m: 2, k: 'num', a: '63', work: 1, memo: '½ × 14 × 9 (1) = 63 (1)' },
+      { n: '3.4', q: 'A box is 8 cm long, 5 cm wide and 4 cm high.', m: 4, k: 'multi', a: [['Volume in cm³', '160'], ['Surface area in cm²', '184']], work: 2, memo: '8 × 5 × 4 (1) = 160 (1); 2 × (40 + 32 + 20) (1) = 184 (1)' },
+      { n: '3.5', q: 'A rectangle of 5 cm by 3 cm is enlarged by the scale factor 3.', m: 2, k: 'multi', a: [['New length in cm', '15'], ['How many times as large is the area?', '9|9 times']], memo: '15 cm; 135 cm² ÷ 15 cm² = 9 times' },
+      { n: '3.6', q: 'What kind of triangle is it, according to its sides?', m: 2, k: 'multi', a: [['Sides of 5 cm, 5 cm and 8 cm', 'isosceles'], ['Three angles of 60°', 'equilateral']] },
+      { n: '3.7', q: 'Convert.', m: 2, k: 'multi', a: [['3,5 m² = ___ cm²', '35000'], ['2 ℓ = ___ cm³', '2000']] },
+      { n: '3.8', q: 'How many lines of symmetry are there?', m: 2, k: 'multi', a: [['A regular hexagon', '6'], ['A parallelogram that is neither a rectangle nor a rhombus', '0|none|no lines']] }] },
+    { id: 4, title: 'Question 4: Data and probability', area: 'Data and probability', qs: [
+      { n: '4.1', q: 'The data are 5; 8; 8; 10; 12; 13; 14.', m: 4, k: 'multi', a: [['Mean', '10'], ['Median', '10'], ['Mode', '8'], ['Range', '9']] },
+      { n: '4.2', q: 'Read the stem-and-leaf display. 2 | 1 means 21.', svg: () => exSvg(220, 106, `${exT(52, 20, 'stem', { b: 1 })}${exT(120, 20, 'leaves', { b: 1 })}<line x1="78" y1="8" x2="78" y2="98" stroke="#3A2942" stroke-width="2"/><line x1="24" y1="28" x2="196" y2="28" stroke="#3A2942" stroke-width="2"/>${[['2', '1 4 4 8'], ['3', '0 5 9'], ['4', '2']].map(([a, b], i) => exT(52, 48 + i * 22, a, { b: 1, s: 15 }) + exT(92, 48 + i * 22, b, { s: 15, a: 'start' })).join('')}`, 'Stem 2 with leaves 1 4 4 8, stem 3 with leaves 0 5 9, stem 4 with leaf 2'), m: 3, k: 'multi', a: [['How many values are there?', '8'], ['Largest value', '42'], ['Median', '29']], memo: '21; 24; 24; 28; 30; 35; 39; 42: median (28 + 30) ÷ 2 = 29' },
+      { n: '4.3', q: 'You choose a letter from the word MATHEMATICS without looking. Give the probability as a fraction.', m: 2, k: 'multi', a: [['It is an M', '2/11'], ['It is a vowel (A, E, I, O, U)', '4/11']], memo: '2 of 11 letters; A, E, A, I: 4 of 11' },
+      { n: '4.4', q: 'Somebody asks only the members of the soccer team whether the school needs a new soccer field. What is wrong with this survey?', m: 1, k: 'tick', memo: 'The sample is biased: soccer players do not speak for the whole school (1)' }] }] }, PP2);
+EXAM['caps:7:maths2'] = Object.assign({ title: 'Mathematics Grade 8: practice paper, set 2', theme: 'Numbers, algebra, geometry and data', calc: true, intro: 'Show your working on paper. Type numbers without units. Round to two decimals unless told otherwise.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Question 1: Numbers', area: 'Numbers', qs: [
+      { n: '1.1', q: 'Work out −6 × (−4) + (−15) ÷ 3.', m: 2, k: 'num', a: '19', work: 1, memo: '24 + (−5) (1) = 19 (1)' },
+      { n: '1.2', q: 'Work out (−2)³ + 5².', m: 2, k: 'num', a: '17', work: 1, memo: '−8 + 25 (1) = 17 (1)' },
+      { n: '1.3', q: 'Use the laws of exponents.', m: 3, k: 'multi', a: [['x⁷ ÷ x³ = xⁿ, so n =', '4'], ['(2x³)² = axᵇ, so a =', '4'], ['and b =', '6']] },
+      { n: '1.4', q: 'Work out 2¼ × 1⅓.', m: 2, k: 'num', a: '3', work: 1, memo: '9/4 × 4/3 (1) = 3 (1)' },
+      { n: '1.5', q: 'Write 47 300 000 in scientific notation: a × 10ᵇ.', m: 2, k: 'multi', a: [['a =', '4.73|4,73'], ['b =', '7']] },
+      { n: '1.6', q: 'A laptop costs R4 800 cash. On hire purchase you pay a deposit of 10% and then 12 monthly payments of R400.', m: 3, k: 'multi', a: [['Total on hire purchase: R', '5280'], ['How much more is that than the cash price? R', '480']], work: 1, memo: '480 + 12 × 400 (1) = R5 280 (1); R480 more (1)' },
+      { n: '1.7', q: 'A price drops from R250 to R210. By how many per cent?', m: 2, k: 'num', a: '16', unit: '%', work: 1, memo: '40 ÷ 250 (1) = 16% (1)' },
+      { n: '1.8', q: 'Six workers need 10 days to paint a school. How many days do four workers need at the same speed?', m: 2, k: 'num', a: '15', work: 1, memo: '6 × 10 = 60 days of work (1); 60 ÷ 4 = 15 days (1)' }] },
+    { id: 2, title: 'Question 2: Algebra and graphs', area: 'Algebra and patterns', qs: [
+      { n: '2.1', q: 'Simplify 4x² − 3x + x² + 7x.', m: 2, k: 'multi', a: [['Number in front of x²', '5'], ['Number in front of x', '4']] },
+      { n: '2.2', q: '2x(3x − 5) = ax² + bx', m: 2, k: 'multi', a: [['a =', '6'], ['b =', '-10']] },
+      { n: '2.3', q: '(12x²y − 8xy) ÷ 4xy = ax + b', m: 2, k: 'multi', a: [['a =', '3'], ['b =', '-2']] },
+      { n: '2.4', q: 'Solve for x: 3(x + 2) = 2x − 5', m: 3, k: 'num', a: '-11', work: 2, memo: '3x + 6 = 2x − 5 (1); x + 6 = −5 (1); x = −11 (1)' },
+      { n: '2.5', q: 'The sum of three consecutive whole numbers is 72. What is the smallest one?', m: 2, k: 'num', a: '23', work: 1, memo: 'x + x + 1 + x + 2 = 72 (1); x = 23 (1)' },
+      { n: '2.6', q: 'The pattern is 11; 8; 5; 2; … with Tₙ = an + c.', m: 3, k: 'multi', a: [['a =', '-3'], ['c =', '14'], ['T₁₅ =', '-31']] },
+      { n: '2.7', q: 'The graph shows y = −2x + 6.', svg: () => exLine2({ x: [-1, 6], y: [-4, 8], st: 2, l: [[-1, 8], [5, -4]] }, 'A straight line that falls from the upper left to the lower right'), m: 3, k: 'multi', a: [['The line cuts the y-axis at y =', '6'], ['The line cuts the x-axis at x =', '3'], ['If x = 5, y =', '-4']] }] },
+    { id: 3, title: 'Question 3: Geometry and measurement', area: 'Geometry and measurement', qs: [
+      { n: '3.1', q: 'The lines AB and CD are parallel.', svg: () => exSvg(320, 160, `<line x1="40" y1="48" x2="280" y2="48" stroke="#3A2942" stroke-width="3"/><line x1="40" y1="118" x2="280" y2="118" stroke="#3A2942" stroke-width="3"/><line x1="112" y1="152" x2="177" y2="12" stroke="#4C8DE0" stroke-width="3"/>${exT(26, 53, 'A', { b: 1, s: 15 })}${exT(294, 53, 'B', { b: 1, s: 15 })}${exT(26, 123, 'C', { b: 1, s: 15 })}${exT(294, 123, 'D', { b: 1, s: 15 })}${exT(190, 41, '65°', { b: 1 })}${exT(150, 111, 'x', { b: 1, s: 15 })}${exT(178, 65, 'y', { b: 1, s: 15 })}<path d="M232 42 l8 6 l-8 6 M232 112 l8 6 l-8 6" fill="none" stroke="#3A2942" stroke-width="2"/>`, 'Two parallel lines cut by a slanting line. The angle above AB on the right is 65 degrees, x is above CD on the right, y is below AB on the right'), m: 3, k: 'multi', a: [['x in degrees', '65'], ['y in degrees', '115']], work: 1, memo: 'x = 65°, corresponding ∠s, AB ∥ CD (1); y = 180° − 65° (1) = 115°, ∠s on a straight line (1)' },
+      { n: '3.2', q: 'In a right-angled triangle the hypotenuse is 17 cm and one side is 8 cm. How long is the other side, in cm?', m: 2, k: 'num', a: '15', work: 1, memo: '289 − 64 = 225 (1); √225 = 15 (1)' },
+      { n: '3.3', q: 'A round table has a diameter of 20 cm on the plan.', m: 4, k: 'multi', a: [['Circumference in cm', '62.83|62,83|62.8|62,8|62.86|62,86'], ['Area in cm²', '314.16|314,16|314|314.2|314,2|314.29|314,29']], work: 2, memo: 'π × 20 (1) = 62,83 (1); π × 10² (1) = 314,16 (1)' },
+      { n: '3.4', q: 'Three angles of a quadrilateral are 85°, 110° and 70°. How many degrees is the fourth?', m: 2, k: 'num', a: '95', work: 1, memo: '360° − 265° (1) = 95° (1)' },
+      { n: '3.5', q: 'A prism is 10 cm long. Its ends are right-angled triangles with sides of 3 cm, 4 cm and 5 cm.', m: 4, k: 'multi', a: [['Volume in cm³', '60'], ['Surface area in cm²', '132']], work: 2, memo: '½ × 3 × 4 = 6, 6 × 10 (1) = 60 (1); 2 × 6 + (3 + 4 + 5) × 10 (1) = 132 (1)' },
+      { n: '3.6', q: 'Which one does NOT prove that two triangles are congruent?', m: 1, k: 'mc', opts: ['SSS', 'SAS', 'AAA', 'RHS'], a: 2, memo: 'AAA: same shape, but the size may differ' },
+      { n: '3.7', q: 'The scale of a map is 1 : 50 000. Two farms are 6 cm apart on the map. How many kilometres is that?', m: 1, k: 'num', a: '3' }] },
+    { id: 4, title: 'Question 4: Data and probability', area: 'Data and probability', qs: [
+      { n: '4.1', q: 'Marks out of 40 in a test: 0–9: 2 learners; 10–19: 5 learners; 20–29: 9 learners; 30–39: 4 learners.', m: 3, k: 'multi', a: [['How many learners wrote the test?', '20'], ['Which class interval is the modal one?', '20-29|20–29|20 - 29|20 to 29'], ['What percentage got 30 or more?', '20|20%']] },
+      { n: '4.2', q: 'You toss two coins.', m: 2, k: 'multi', a: [['How many possible outcomes are there?', '4'], ['Probability of exactly one head, as a fraction', '1/2|2/4|0.5|0,5|50%']], memo: 'HH, HT, TH, TT: 4 (1); HT and TH: 2/4 = 1/2 (1)' },
+      { n: '4.3', q: 'The mean of five numbers is 12. Four of them are 8, 10, 13 and 15. What is the fifth?', m: 2, k: 'num', a: '14', work: 1, memo: '5 × 12 = 60 (1); 60 − 46 = 14 (1)' },
+      { n: '4.4', q: 'Which graph shows best how the temperature changes during a day?', m: 1, k: 'mc', opts: ['a pie chart', 'a broken-line graph', 'a pictograph', 'a stem-and-leaf display'], a: 1 }] }] }, PP2);
+EXAM['caps:8:maths2'] = Object.assign({ title: 'Mathematics Grade 9: practice paper, set 2', theme: 'Algebra, graphs, geometry and data', calc: true, intro: 'Show your working on paper. Type numbers without units. Round to two decimals unless told otherwise.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Question 1: Numbers and algebra', area: 'Numbers and algebra', qs: [
+      { n: '1.1', q: 'Work out 2⁻³ × 2⁵ without a calculator.', m: 2, k: 'num', a: '4', work: 1, memo: '2² (1) = 4 (1)' },
+      { n: '1.2', q: 'Simplify (3x²y)² ÷ 9xy².', m: 2, k: 'multi', a: [['The exponent of x', '3'], ['The exponent of y', '0']], memo: '9x⁴y² ÷ 9xy² = x³: exponent 3 (1), and y⁰ = 1 (1)' },
+      { n: '1.3', q: '(2x − 3)² = ax² + bx + c', m: 3, k: 'multi', a: [['a =', '4'], ['b =', '-12'], ['c =', '9']] },
+      { n: '1.4', q: 'Factorise fully: (a) x² + 7x + 12 (b) 5x² − 20 (c) 4xy − 6y', m: 5, k: 'tick', memo: '(a) (x + 3)(x + 4) (2) (b) 5(x² − 4) (1) = 5(x − 2)(x + 2) (1) (c) 2y(2x − 3) (1)' },
+      { n: '1.5', q: 'Solve for x: x² + 2x − 15 = 0', m: 3, k: 'multi', a: [['Smaller value: x =', '-5'], ['Larger value: x =', '3']], work: 1, memo: '(x + 5)(x − 3) = 0 (1); x = −5 (1) or x = 3 (1)' },
+      { n: '1.6', q: 'Solve for x: x/2 + x/3 = 10', m: 3, k: 'num', a: '12', work: 2, memo: 'multiply by 6 (1): 3x + 2x = 60 (1); x = 12 (1)' },
+      { n: '1.7', q: 'Solve for x: 2ˣ = 32', m: 1, k: 'num', a: '5' },
+      { n: '1.8', q: 'R5 000 is invested at 8% p.a. compound interest. How much is it worth after 2 years?', m: 3, k: 'num', unit: 'R', a: '5832', work: 2, memo: '5 000 × 1,08² (2) = R5 832 (1)' },
+      { n: '1.9', q: 'Five machines need 12 hours for a job. How many hours do eight machines need?', m: 2, k: 'num', a: '7.5', work: 1, memo: '5 × 12 = 60 (1); 60 ÷ 8 = 7,5 h (1)' }] },
+    { id: 2, title: 'Question 2: Patterns and graphs', area: 'Patterns and graphs', qs: [
+      { n: '2.1', q: 'The pattern is 5; 11; 17; 23; … with Tₙ = an + c.', m: 3, k: 'multi', a: [['a =', '6'], ['c =', '-1'], ['Which term is 119?', '20|20th|the 20th']] },
+      { n: '2.2', q: 'The line goes through (0; 2) and (3; 8).', svg: () => exLine2({ x: [-2, 5], y: [-2, 12], st: 2, l: [[-2, -2], [5, 12]], p: [[0, 2, '(0; 2)'], [3, 8, '(3; 8)']] }, 'A rising straight line through the points 0 and 2, and 3 and 8'), m: 4, k: 'multi', a: [['Gradient', '2'], ['y-intercept', '2'], ['y if x = 10', '22']], work: 1, memo: 'm = (8 − 2) ÷ (3 − 0) (1) = 2 (1); c = 2 (1); y = 2 × 10 + 2 = 22 (1)' },
+      { n: '2.3', q: 'The rule is y = x² − 4.', m: 2, k: 'multi', a: [['If x = −3, y =', '5'], ['The positive x-intercept: x =', '2']] },
+      { n: '2.4', q: 'The point (2; 5) lies on the line y = 3x + k. Work out k.', m: 2, k: 'num', a: '-1', work: 1, memo: '5 = 6 + k (1); k = −1 (1)' }] },
+    { id: 3, title: 'Question 3: Geometry and measurement', area: 'Geometry and measurement', qs: [
+      { n: '3.1', q: 'ΔABC is similar to ΔDEF. AB = 6 cm, BC = 8 cm and DE = 9 cm. How long is EF, in cm?', m: 2, k: 'num', a: '12', work: 1, memo: 'scale factor 9 ÷ 6 = 1,5 (1); 8 × 1,5 = 12 (1)' },
+      { n: '3.2', q: 'A ladder of 2,5 m leans against a wall. Its foot is 0,7 m from the wall. How high does it reach, in metres?', m: 2, k: 'num', a: '2.4', work: 1, memo: '6,25 − 0,49 = 5,76 (1); √5,76 = 2,4 m (1)' },
+      { n: '3.3', q: 'A closed tin is a cylinder with a radius of 5 cm and a height of 12 cm.', m: 4, k: 'multi', a: [['Volume in cm³', '942.48|942,48|942|942.5|942,5|942.86|942,86'], ['Surface area in cm²', '534.07|534,07|534|534.1|534,1|534.29|534,29|533.8|533,8']], work: 2, memo: 'π × 5² × 12 (1) = 942,48 (1); 2π × 5² + 2π × 5 × 12 (1) = 534,07 (1)' },
+      { n: '3.4', q: 'Look at a regular octagon (8 sides).', m: 2, k: 'multi', a: [['Sum of the interior angles in degrees', '1080'], ['Size of one interior angle in degrees', '135']], memo: '(8 − 2) × 180° = 1 080° (1); 1 080° ÷ 8 = 135° (1)' },
+      { n: '3.5', q: 'BC is produced to D. How many degrees is x?', svg: () => exFig({ P: { A: [96, 30], B: [40, 160], C: [190, 160], D: [290, 160] }, L: ['AB', 'AC', 'BD'], T: [[100, 66, 'x'], [66, 152, '48°'], [208, 146, '125°']], off: { B: [-8, 16], C: [0, 18], D: [8, 16], A: [0, -15] } }, 'A triangle with an exterior angle'), m: 2, k: 'num', a: '77', work: 1, memo: 'x + 48° = 125°, ext ∠ of Δ (1); x = 77° (1)' },
+      { n: '3.6', q: 'In the quadrilateral ABCD the sides AB and CD are equal and parallel. AC is a diagonal. Prove that ΔABC ≡ ΔCDA.', svg: () => exFig({ P: { A: [90, 40], B: [270, 40], C: [220, 150], D: [40, 150] }, F: 'ABCD', L: ['AB', 'BC', 'CD', 'DA', 'AC'] }, 'A quadrilateral with the diagonal AC'), m: 4, k: 'tick', memo: 'AB = CD, given (1); ∠BAC = ∠DCA, alt ∠s, AB ∥ CD (1); AC = CA, common side (1); ΔABC ≡ ΔCDA, SAS (1)' },
+      { n: '3.7', q: 'The point (−2; 5) is reflected in the y-axis. What is the x-coordinate of its image?', m: 1, k: 'num', a: '2', memo: '(2; 5)' }] },
+    { id: 4, title: 'Question 4: Data and probability', area: 'Data and probability', qs: [
+      { n: '4.1', q: 'A scatter plot shows hours of study and marks. The points rise from left to right. One point lies far away from the others.', m: 2, k: 'multi', a: [['Is the correlation positive or negative?', 'positive'], ['What do we call the point far away?', 'outlier|an outlier']] },
+      { n: '4.2', q: 'A bag holds 3 red and 2 blue balls. You take one, put it back and take one again. Draw a tree diagram.', m: 4, k: 'multi', a: [['P(red, then red) as a fraction', '9/25|0.36|0,36'], ['P(two different colours) as a fraction', '12/25|0.48|0,48']], work: 2, memo: '3/5 × 3/5 (1) = 9/25 (1); 3/5 × 2/5 + 2/5 × 3/5 (1) = 12/25 (1)' },
+      { n: '4.3', q: 'Points in a quiz: 2 learners got 1 point, 3 learners got 2 points and 5 learners got 3 points. What is the mean?', m: 2, k: 'num', a: '2.3', work: 1, memo: '(2 + 6 + 15) ÷ 10 (1) = 2,3 (1)' }] }] }, PP2);
+Object.keys(CUR).filter(c => c !== 'caps').forEach(c => [6, 7, 8].forEach(i => exIntl('caps:' + i + ':maths2', c + ':' + i + ':maths2', 'Mathematics: practice paper, set 2', 'Show your working on paper. Type numbers without units. Round to two decimals unless told otherwise.')));
+const exNb = re => { const nb = t => typeof t === 'string' ? t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0') : t; Object.keys(EXAM).filter(k => re.test(k)).forEach(k => EXAM[k].sections.forEach(s => { s.text = nb(s.text); if (s.text && s.text.indexOf('\n\n') < 0) s.text = s.text.replace(/\n(\d) {2}/g, '\n\n$1\u00a0 '); s.note = nb(s.note); s.qs.forEach(q => { q.q = nb(q.q); if (q.memo) q.memo = nb(q.memo); if (q.opts) q.opts = q.opts.map(nb); if (q.k === 'multi') q.a = q.a.map(x => [nb(x[0]), x[1]]); }); })); };
+exNb(/:[3-8]:maths2$/);
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl); soHash();
 render();
 })();
