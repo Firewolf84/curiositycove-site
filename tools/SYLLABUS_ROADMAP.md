@@ -433,3 +433,4 @@ v391 — New subject: Mathematical Literacy, Grade 10
 v392 — Mathematical Literacy Grade 11
 v393 — Mathematical Literacy Grade 12
 v394 — Practice papers for Mathematical Literacy, papers grouped by subject
+v395 — 17 new maths lessons for Grades 8 and 9
