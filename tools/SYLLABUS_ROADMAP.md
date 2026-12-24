@@ -443,3 +443,4 @@ v401 — More teaching in 49 short science lessons
 v402 — More teaching in 45 short EMS, commerce, geography and history lessons
 v403 — More teaching in 23 short Technology lessons
 v404 — More teaching in the short Afrikaans lessons, and older Afrikaans mistakes corrected
+v405 — Decimal commas everywhere in CAPS lessons, no twin questions, and more teaching in the shortest lessons of Grades 1 to 5
