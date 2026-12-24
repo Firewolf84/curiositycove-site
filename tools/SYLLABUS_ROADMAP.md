@@ -462,3 +462,4 @@ v420 — Age 10 to 11: 21 history and geography lessons with more teaching, exam
 v421 — Age 10 to 11: 21 English lessons with more teaching, examples and pictures
 v422 — Age 11 to 12: 26 maths lessons with more teaching, examples and pictures
 v423 — Age 11 to 12: 25 science and social science lessons with more teaching, examples and pictures
+v424 — Age 11 to 13: 17 English lessons with more teaching, examples and pictures
