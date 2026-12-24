@@ -416,3 +416,4 @@ v374 — Money lessons: names for the family's own country
 v375 — Social Studies Grade 4 and Coding Grades 4 and 5: 26 lessons
 v376 — Life skills for the last two years and Social Studies for the first three
 v377 — Second Mathematics paper for Grades 4 to 9
+v378 — Second English paper for Grades 4 to 9
