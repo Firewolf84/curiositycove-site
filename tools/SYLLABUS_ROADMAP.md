@@ -476,3 +476,4 @@ v434 — Cambridge Stage 5 science: 14 lessons with more teaching, examples and 
 v435 — Cambridge Stage 5 science, part 2: 18 lessons with more teaching, examples and pictures
 v436 — Cambridge Stage 6 science: 12 lessons with more teaching, examples and pictures
 v437 — Cambridge Stage 6 science, part 2: 15 lessons with more teaching, examples and pictures
+v438 — Cambridge Stage 7 science: 17 lessons with more teaching, examples and pictures
