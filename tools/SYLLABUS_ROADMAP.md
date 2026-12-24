@@ -422,3 +422,4 @@ v380 — Second Social Sciences paper for Grades 4 to 9
 v381 — Second Afrikaans paper for Grades 4 to 9
 v382 — Second EMS and Technology papers for Grades 7 to 9
 v383 — Second Life Orientation paper for Grades 7 to 12
+v384 — Second Coding paper for Grades 7 to 12
