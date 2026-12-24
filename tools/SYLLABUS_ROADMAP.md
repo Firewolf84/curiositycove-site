@@ -430,3 +430,4 @@ v388 — 21 new coding lessons for Grades 10 to 12
 v389 — 18 new Spanish lessons for Grades 10 to 12
 v390 — 12 new Life Skills lessons for Grade 2
 v391 — New subject: Mathematical Literacy, Grade 10
+v392 — Mathematical Literacy Grade 11
