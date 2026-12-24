@@ -424,3 +424,4 @@ v382 — Second EMS and Technology papers for Grades 7 to 9
 v383 — Second Life Orientation paper for Grades 7 to 12
 v384 — Second Coding paper for Grades 7 to 12
 v385 — Second Afrikaans papers Grades 10 to 12 and Spanish papers Grades 7 to 12
+v386 — 31 new art lessons for Grades 7 to 11
