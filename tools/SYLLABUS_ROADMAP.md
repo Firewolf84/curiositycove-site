@@ -449,3 +449,4 @@ v407 — Grade 5: 46 new teaching pages in Mathematics, Natural Sciences and Soc
 v408 — Grade 6: 54 new teaching pages in Mathematics, Natural Sciences, English and Social Sciences
 v409 — Afrikaans Grades 4 to 6: 74 new teaching pages in 37 lessons
 v410 — Endless practice: new numbers every time in the maths lessons
+v411 — Twenty new Natural Sciences lessons for Grades 4 to 6
