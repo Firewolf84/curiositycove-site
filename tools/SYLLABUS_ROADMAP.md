@@ -455,3 +455,4 @@ v413 — Twenty-two new Natural Sciences lessons for Grades 7 and 8
 v414 — Eleven new Natural Sciences lessons for Grade 9
 v415 — Thirteen new Social Sciences lessons for Grade 7
 v416 — Fourteen new Social Sciences lessons for Grade 8
+v417 — Fourteen new Social Sciences lessons for Grade 9
