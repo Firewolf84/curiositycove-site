@@ -480,3 +480,4 @@ v438 — Cambridge Stage 7 science: 17 lessons with more teaching, examples and 
 v439 — Stage 7 and CAPS Grade 6-7 science: 10 lessons with more teaching, examples and pictures
 v440 — Cambridge Stage 8 science: 11 lessons with more teaching, examples and pictures
 v441 — Cambridge Stage 8 science, part 2: 11 lessons with more teaching, examples and pictures
+v442 — Cambridge Stage 8 science, part 3: 11 lessons with more teaching, examples and pictures
