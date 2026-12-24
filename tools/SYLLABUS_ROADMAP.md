@@ -464,3 +464,4 @@ v422 — Age 11 to 12: 26 maths lessons with more teaching, examples and picture
 v423 — Age 11 to 12: 25 science and social science lessons with more teaching, examples and pictures
 v424 — Age 11 to 13: 17 English lessons with more teaching, examples and pictures
 v425 — Age 12 to 13: 20 maths lessons with more teaching, examples and pictures
+v426 — Age 12 to 13: 25 science, history and geography lessons with more teaching, examples and pictures
