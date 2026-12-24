@@ -488,3 +488,4 @@ v446 — Cambridge Stage 5 mathematics: 14 lessons with more teaching, examples 
 v447 — Stage 5 and CAPS Grades 4 to 7 mathematics: 14 lessons with more teaching, examples and pictures
 v448 — Cambridge Stage 6 mathematics, part 1: 11 lessons with more teaching, examples and pictures
 v449 — Cambridge Stage 6 mathematics, part 2: 11 lessons with more teaching, examples and pictures
+v450 — Grade 7 and Stage 7 mathematics, part 1: nine lessons with more teaching, examples and pictures
