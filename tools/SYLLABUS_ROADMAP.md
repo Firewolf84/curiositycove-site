@@ -413,3 +413,4 @@ v371 — Visual Arts for Grades 10 to 12: 21 lessons
 v372 — Art Studio: 22 more projects for Grades 1 to 6
 v373 — Money and business lessons in local currency; Visual Arts papers
 v374 — Money lessons: names for the family's own country
+v375 — Social Studies Grade 4 and Coding Grades 4 and 5: 26 lessons
