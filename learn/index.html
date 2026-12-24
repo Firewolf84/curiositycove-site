@@ -48270,6 +48270,185 @@ EXAM['caps:8:eng2'] = { half: 1, title: 'English Home Language Grade 9: practice
       { n: '3.1', q: 'Choose ONE and write 200 to 250 words. (a) An argument essay: "Young people should not buy new clothes for a year." Look at both sides and end with your own view. (b) Tell the story of a T-shirt from its own point of view. Plan first, then write, then edit.', m: 20, k: 'essay', rub: EW20 }] }] };
 Object.keys(CUR).filter(c => c !== 'caps').forEach(c => [6, 7, 8].forEach(i => exIntl('caps:' + i + ':eng2', c + ':' + i + ':eng2', 'English: practice paper, set 2', 'The passage was written for this paper. Read it twice before you answer.')));
 exNb(/:[3-8]:eng2$/);
+/* v379: a second Natural Sciences paper for Grades 4 to 9. Grades 4 to 6: Terms 1 and 2, because the first paper covers the end of the year */
+const PP5 = { mins: 60, half: 1 };
+const mcq = (n, q, opts, a, m, x) => Object.assign({ n, q, m: m || 1, k: 'mc', opts, a }, x || {});
+const tkq = (n, q, m, memo, x) => Object.assign({ n, q, m, k: 'tick', memo }, x || {});
+const muq = (n, q, m, a, x) => Object.assign({ n, q, m, k: 'multi', a }, x || {});
+const nsPlant = () => exSvg(260, 210, `<line x1="10" y1="140" x2="250" y2="140" stroke="#8A5A3B" stroke-width="3"/><path d="M110 140 C108 100 112 84 110 56" fill="none" stroke="#4F9A5B" stroke-width="6"/><path d="M110 112 C70 108 62 84 58 78 C86 76 104 90 110 112" fill="#8EC79A" stroke="#4F9A5B" stroke-width="2"/><path d="M110 100 C146 96 154 76 160 70 C132 66 114 80 110 100" fill="#8EC79A" stroke="#4F9A5B" stroke-width="2"/>${[0, 60, 120, 180, 240, 300].map(d => `<ellipse cx="110" cy="26" rx="9" ry="15" fill="#F58E7C" stroke="#C4553F" transform="rotate(${d} 110 42)"/>`).join('')}<circle cx="110" cy="42" r="9" fill="#F5C46B" stroke="#C4553F"/><path d="M110 140 V196 M110 152 C94 166 84 172 78 190 M110 152 C126 166 136 172 142 190 M110 170 L96 200 M110 170 L124 200" fill="none" stroke="#B98A5E" stroke-width="3.5"/>${[['A', 142, 42, 218], ['B', 158, 78, 218], ['C', 116, 124, 218], ['D', 138, 180, 218]].map(([t, x, y, e]) => `<line x1="${x}" y1="${y}" x2="${e}" y2="${y}" stroke="#3A2942" stroke-width="1.5"/>${exT(e + 12, y + 5, t, { b: 1, s: 16 })}`).join('')}`, 'A plant: A points at the flower, B at a leaf, C at the stem, D at the roots');
+const nsFrame = () => exSvg(260, 116, `<path d="M30 92 L52 26 H122 L100 92 Z" fill="none" stroke="#8A5A3B" stroke-width="7" stroke-linejoin="round"/>${[[30, 92], [52, 26], [122, 26], [100, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#3A2942"/>`).join('')}${exT(74, 113, 'wobbly frame', { b: 1 })}<path d="M176 24 h56 v68 h-56 Z" fill="none" stroke="#8A5A3B" stroke-width="7"/>${exT(204, 64, '?', { b: 1, s: 26, c: '#E0674E' })}${exT(204, 113, 'strong frame', { b: 1 })}`, 'A square frame that leans over and one with a question mark that stands straight');
+EXAM['caps:3:nst2'] = Object.assign({ title: 'Natural Sciences and Technology Grade 4: practice paper, set 2', theme: 'Living things, materials and structures', calc: false, intro: 'This paper is about the first half of the year.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Part 1: Choose the right answer', area: 'All topics', qs: [
+      mcq('1.1', 'Which one is a living thing?', ['a river', 'a mushroom', 'a stone', 'a car'], 1),
+      mcq('1.2', 'Which part of a plant takes in water?', ['the flower', 'the leaf', 'the roots', 'the fruit'], 2),
+      mcq('1.3', 'Which animal is protected by a shell?', ['a tortoise', 'a frog', 'a lizard', 'a bat'], 0),
+      mcq('1.4', 'What do we call it when water turns to ice?', ['melting', 'freezing', 'evaporating', 'dissolving'], 1),
+      mcq('1.5', 'Which shape makes a frame strong?', ['a circle', 'a square', 'a triangle', 'a star'], 2),
+      mcq('1.6', 'Which one is a gas?', ['milk', 'sand', 'cooking oil', 'the air in a balloon'], 3),
+      mcq('1.7', 'The place where a plant or animal lives is its…', ['habitat', 'hobby', 'skeleton', 'season'], 0),
+      mcq('1.8', 'What does a seed NOT need to begin growing?', ['water', 'air', 'warmth', 'a flowerpot'], 3)] },
+    { id: 2, title: 'Part 2: Living things', area: 'Life and living', qs: [
+      tkq('2.1', 'Name THREE things that all living things do.', 3, 'Any three (3): they feed; grow; breathe; move; have young (reproduce); get rid of waste; notice what is around them (sense).'),
+      muq('2.2', 'Look at the plant. Name the parts.', 4, [['A', 'flower|the flower|petals|petal'], ['B', 'leaf|leaves|the leaf|a leaf'], ['C', 'stem|the stem|stalk'], ['D', 'root|roots|the roots']], { svg: nsPlant }),
+      muq('2.3', 'Which part of the plant does this job?', 3, [['It makes food with the help of sunlight.', 'leaf|leaves|the leaves|the leaf'], ['It holds the plant up and carries water.', 'stem|the stem|stalk'], ['It makes the seeds.', 'flower|the flower|flowers']]),
+      tkq('2.4', 'A fire moves, grows and needs air. Sam says: "So a fire is alive." Is he right? Give a reason.', 2, 'No (1). A fire cannot do ALL the things that living things do; for example, it has no young, or it does not sense anything (1).'),
+      tkq('2.5', 'A duck has skin between its toes and feathers that keep the water out. How does each of these help it in its habitat?', 2, 'It uses its feet as paddles to swim (1); it stays dry and warm in the water (1).'),
+      tkq('2.6', 'Aisha plants two beans. She puts one on the windowsill and one in a dark cupboard. (a) What does she want to find out? (b) Name TWO things that must be the same for both beans. (c) What will she probably see after two weeks?', 4, '(a) whether plants need light to grow well (1) (b) any two: the same soil, water, pot, kind of seed (2) (c) the bean in the dark is pale, thin or weak, the one in the light is green and strong (1)')] },
+    { id: 3, title: 'Part 3: Materials', area: 'Matter and materials', qs: [
+      muq('3.1', 'Solid, liquid or gas?', 3, [['It keeps its shape.', 'solid|a solid'], ['It flows and takes the shape of the cup.', 'liquid|a liquid'], ['It spreads out and fills the whole room.', 'gas|a gas']]),
+      muq('3.2', 'Give the name of the change.', 4, [['Ice becomes water.', 'melting|melt|melts'], ['Water becomes water vapour in the sun.', 'evaporation|evaporating|evaporates|evaporate'], ['Water vapour becomes drops on a cold window.', 'condensation|condensing|condenses|condense'], ['Water becomes ice.', 'freezing|freeze|freezes|solidifying']]),
+      tkq('3.3', 'After the rain there is a puddle in the yard. In the afternoon it has gone. Where has the water gone, and how can it come back as rain?', 3, 'The sun warmed it and it evaporated into the air (1); high up it cools and becomes drops in clouds (1); when the drops get heavy, it rains (1).'),
+      tkq('3.4', 'Why is a raincoat made of plastic and not of paper? Give TWO reasons.', 2, 'Any two (2): plastic keeps water out; it does not tear so easily; it bends; paper soaks up water and falls apart.')] },
+    { id: 4, title: 'Part 4: Structures', area: 'Technology', qs: [
+      tkq('4.1', 'Name THREE ways to make a sheet of paper stronger.', 3, 'Any three (3): fold it; roll it into a tube; pleat it (zigzag); glue several layers together.'),
+      muq('4.2', 'Is it a frame structure or a shell structure?', 4, [['An electricity pylon', 'frame|frame structure'], ['An egg', 'shell|shell structure'], ['A bicycle', 'frame|frame structure'], ['A clay pot', 'shell|shell structure']]),
+      tkq('4.3', 'The square frame on the left falls over to one side. What can you add to it, and why does that help?', 2, 'A stick from corner to corner (a diagonal strut) (1); it makes triangles, and triangles do not change their shape (1).', { svg: nsFrame }),
+      tkq('4.4', 'Design a small shelter for a toy animal that must stay dry. Draw it on paper with labels.', 3, 'Clear drawing with labels (1); suitable materials, for example straws and plastic (1); shows how it is made strong, for example with triangles or tubes (1)')] }] }, PP5);
+EXAM['caps:4:ns2'] = Object.assign({ title: 'Natural Sciences and Technology Grade 5: practice paper, set 2', theme: 'Skeletons, food chains and metals', calc: false, intro: 'This paper is about the first half of the year.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Part 1: Choose the right answer', area: 'All topics', qs: [
+      mcq('1.1', 'Which animal has no backbone?', ['a snake', 'a frog', 'an earthworm', 'a bat'], 2),
+      mcq('1.2', 'Where is the skeleton of a beetle?', ['inside its body', 'on the outside', 'it has none', 'only in its legs'], 1),
+      mcq('1.3', 'What lets you bend your elbow?', ['a joint', 'a rib', 'the skin', 'a nail'], 0),
+      mcq('1.4', 'Which one is a producer?', ['a lion', 'grass', 'a mushroom', 'a cow'], 1),
+      mcq('1.5', 'Which metal is pulled by a magnet?', ['gold', 'copper', 'aluminium', 'iron'], 3),
+      mcq('1.6', 'What does iron need in order to rust?', ['only water', 'only air', 'water and air', 'sunlight'], 2),
+      mcq('1.7', 'Which animal looks completely different when it is young?', ['a butterfly', 'a goat', 'a chicken', 'a horse'], 0),
+      mcq('1.8', 'Which material is best for the handle of a pot?', ['copper', 'wood', 'steel', 'iron'], 1)] },
+    { id: 2, title: 'Part 2: Animals and plants', area: 'Life and living', qs: [
+      tkq('2.1', 'Name TWO jobs of a skeleton.', 2, 'Any two (2): it supports the body and gives it shape; it protects soft parts; together with the muscles it lets us move.'),
+      muq('2.2', 'Name the bones.', 3, [['They protect the brain.', 'skull|the skull|cranium'], ['They protect the heart and lungs.', 'ribs|rib|rib cage|ribcage|the ribs'], ['It runs down the middle of your back.', 'spine|backbone|the backbone|the spine|vertebral column|vertebrae']]),
+      muq('2.3', 'Food chain: thorn tree leaves → giraffe → lion', 4, [['The producer', 'tree|thorn tree|leaves|thorn tree leaves|the thorn tree'], ['The herbivore', 'giraffe|the giraffe'], ['The carnivore', 'lion|the lion'], ['What do the arrows show? The flow of …', 'energy|food energy|food']]),
+      tkq('2.4', 'Food chain: grass → grasshopper → frog → snake. A disease kills most of the frogs. What happens to the grasshoppers, to the grass and to the snakes?', 3, 'More grasshoppers, because fewer are eaten (1); less grass, because more grasshoppers eat it (1); fewer snakes, because they find less food (1).'),
+      muq('2.5', 'The life of a butterfly: egg → A → B → adult', 2, [['A', 'caterpillar|larva|a caterpillar|the caterpillar'], ['B', 'pupa|chrysalis|cocoon|a pupa']]),
+      muq('2.6', 'Give the word for this step in the life of a plant.', 3, [['A seed begins to grow.', 'germination|germinate|germinates|sprouting'], ['A bee carries pollen from flower to flower.', 'pollination|pollinating|pollinate'], ['The wind carries seeds to other places.', 'dispersal|seed dispersal|seed dispersion|dispersion']]),
+      muq('2.7', 'Mammal, bird, reptile, amphibian or fish?', 3, [['a frog', 'amphibian|an amphibian'], ['a dolphin', 'mammal|a mammal'], ['an ostrich', 'bird|a bird']])] },
+    { id: 3, title: 'Part 3: Metals', area: 'Matter and materials', qs: [
+      tkq('3.1', 'Name TWO properties that most metals have.', 2, 'Any two (2): shiny; hard and strong; conduct heat; conduct electricity; can be hammered or bent into shape; solid at room temperature.'),
+      muq('3.2', 'Metal or non-metal?', 4, [['copper', 'metal|a metal'], ['plastic', 'non-metal|nonmetal|non metal|a non-metal'], ['aluminium', 'metal|a metal'], ['glass', 'non-metal|nonmetal|non metal|a non-metal']]),
+      tkq('3.3', 'Three iron nails lie in three jars for a week. Jar A: dry air. Jar B: a little water and air. Jar C: boiled water with a layer of oil on top, so no air can get in. Which nail rusts most? Explain what happens in the other two.', 3, 'The nail in jar B rusts most (1). In A there is no water (1), in C there is no air (1), and iron needs both.'),
+      tkq('3.4', 'Name TWO ways to protect an iron gate from rust.', 2, 'Any two (2): paint it; oil it; coat it with zinc (galvanise it); keep it dry.'),
+      tkq('3.5', 'Why do we not make the whole pot of plastic?', 1, 'Plastic melts on the stove, or it does not conduct heat well (1).'),
+      tkq('3.6', 'Electric cables have copper inside and plastic outside. Explain why.', 2, 'Copper conducts electricity well (1); plastic does not conduct it and protects us (1).')] },
+    { id: 4, title: 'Part 4: Making new materials', area: 'Technology', qs: [
+      muq('4.1', 'What do we make from it?', 4, [['sand (melted)', 'glass'], ['clay (fired in an oven)', 'bricks|brick|pots|pottery|tiles|ceramics|a pot|cups'], ['wood (as pulp)', 'paper|cardboard'], ['milk (soured and pressed)', 'cheese']]),
+      tkq('4.2', 'What does the fire do to a clay pot? Name TWO changes.', 2, 'Any two (2): it becomes hard; it no longer turns soft in water; it holds water better; it cannot be shaped any more.'),
+      tkq('4.3', 'Builders put steel rods into concrete. Why? What is the new material called?', 2, 'Concrete alone cracks when it is pulled or bent, and steel makes it stronger (1); reinforced concrete (1).')] }] }, PP5);
+EXAM['caps:5:ns2'] = Object.assign({ title: 'Natural Sciences and Technology Grade 6: practice paper, set 2', theme: 'Food, ecosystems and mixtures', calc: true, intro: 'This paper is about the first half of the year.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Part 1: Choose the right answer', area: 'All topics', qs: [
+      mcq('1.1', 'Which gas do plants take in for photosynthesis?', ['oxygen', 'carbon dioxide', 'nitrogen', 'hydrogen'], 1),
+      mcq('1.2', 'Which nutrients mainly build and repair the body?', ['proteins', 'fats', 'sugars', 'water'], 0),
+      mcq('1.3', 'How do the particles of a gas behave?', ['they lie close together in rows', 'they slide past one another', 'they are far apart and move freely', 'they do not move at all'], 2),
+      mcq('1.4', 'Which food has the most vitamin C?', ['rice', 'an orange', 'butter', 'an egg'], 1),
+      mcq('1.5', 'Which mixture is a solution?', ['sand and water', 'muesli', 'oil and water', 'salt dissolved in water'], 3),
+      mcq('1.6', 'Which living things break down dead plants and animals?', ['herbivores', 'fungi and bacteria', 'birds', 'green plants'], 1),
+      mcq('1.7', 'Which one is a way to keep food for longer?', ['cutting it', 'drying it', 'leaving it in the sun in a bag', 'adding water'], 1),
+      mcq('1.8', 'Iodine turns blue-black on a slice of potato. What does the potato contain?', ['starch', 'fat', 'protein', 'vitamin C'], 0)] },
+    { id: 2, title: 'Part 2: Food and ecosystems', area: 'Life and living', qs: [
+      muq('2.1', 'Photosynthesis: carbon dioxide + … + light energy → … + oxygen', 3, [['The missing substance on the left', 'water'], ['The missing substance on the right', 'glucose|sugar|food'], ['The green substance in leaves that catches the light', 'chlorophyll']]),
+      tkq('2.2', 'Give TWO reasons why people could not live without photosynthesis.', 2, 'It makes our food, directly or through animals (1); it gives off the oxygen that we breathe (1).'),
+      muq('2.3', 'Which nutrient is there most of? Choose: carbohydrates, protein, fat, vitamins.', 4, [['bread', 'carbohydrates|carbohydrate|carbs|starch'], ['fish', 'protein|proteins'], ['butter', 'fat|fats'], ['spinach', 'vitamins|vitamin|vitamins and minerals']]),
+      tkq('2.4', 'Musa has cooldrink and chips for lunch. What is wrong with this meal? Suggest a better one and say why it is better.', 3, 'Too much sugar, fat and salt, hardly any vitamins or protein (1); a better meal, for example bread with egg, a tomato and water (1); reason: it contains several food groups (1).'),
+      { n: '2.5', q: 'A cereal contains 35 g of sugar in every 100 g. How many grams of sugar are there in a bowl of 40 g?', m: 2, k: 'num', a: '14', work: 1, memo: '35 ÷ 100 × 40 (1) = 14 g (1)' },
+      muq('2.6', 'In a field, rabbits and locusts eat grass. Small birds eat locusts. A hawk eats rabbits and small birds.', 3, [['Name the producer.', 'grass|the grass'], ['How many different food chains end with the hawk?', '2|two'], ['Which animal is a consumer that eats only locusts here?', 'bird|birds|small birds|small bird|the small bird|the small birds']], { memo: 'grass; 2 (grass → rabbit → hawk; grass → locust → small bird → hawk); small birds' }),
+      tkq('2.7', 'A pond is an ecosystem. Name TWO living and TWO non-living parts, and say how one living part depends on a non-living part.', 3, 'Two living, for example fish, reeds, frogs (1); two non-living, for example water, sunlight, mud, air (1); a link, for example: fish take oxygen from the water (1).')] },
+    { id: 3, title: 'Part 3: Mixtures and clean water', area: 'Matter and materials', qs: [
+      tkq('3.1', 'Draw the particles of a solid, a liquid and a gas in three boxes.', 3, 'Solid: close together, in rows (1); liquid: close together, no order (1); gas: few and far apart (1)'),
+      muq('3.2', 'How do you separate the mixture?', 4, [['sand and water', 'filter|filtering|filtration|filter it'], ['iron filings and sand', 'magnet|with a magnet|a magnet|using a magnet'], ['salt and water, so that you keep the salt', 'evaporation|evaporate|evaporating|boiling|evaporate the water'], ['stones and sand', 'sieve|sieving|sift|sifting|by hand|handsorting|hand sorting']]),
+      muq('3.3', 'A spoon of sugar dissolves in 90 seconds in cold water, in 40 seconds in warm water and in 15 seconds in hot water.', 2, [['In which water does it dissolve fastest?', 'hot|hot water|in hot water|the hot water'], ['How many seconds faster than in cold water is that?', '75']]),
+      tkq('3.4', 'Name TWO other ways to dissolve sugar faster.', 2, 'Stir it (1); use smaller grains, for example castor sugar instead of a lump (1).'),
+      { n: '3.5', q: 'You keep on adding salt. At some point no more salt dissolves. What do we call this solution?', m: 1, k: 'txt', a: 'saturated', alt: ['a saturated solution', 'saturated solution'], memo: 'saturated' },
+      muq('3.6', 'Salt dissolves in water. Which one is the solvent and which one is the solute?', 2, [['solvent', 'water|the water'], ['solute', 'salt|the salt']]),
+      tkq('3.7', 'Describe FOUR steps by which dirty river water becomes clean drinking water.', 4, 'Any four in a sensible order (4): sieve out large things; let the mud settle; filter it through sand; add chlorine or boil it to kill germs; store it covered.'),
+      tkq('3.8', 'Name TWO things that pollute rivers and ONE effect on people or animals.', 3, 'Any two (2): sewage, litter, oil, soap, factory waste, fertiliser. Effect (1): fish die; people get diarrhoea; the water costs more to clean.'),
+      tkq('3.9', 'Why are wetlands important for clean water?', 1, 'The plants and soil slow the water down and filter it (1).')] }] }, PP5);
+EXAM['caps:6:ns2'] = { half: 1, title: 'Natural Sciences Grade 7: practice paper, set 2', theme: 'Life, matter, energy and the Earth', mins: 75, calc: true, intro: 'Read each question carefully.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Question 1: Short answers', area: 'All four strands', qs: [
+      mcq('1.1', 'All the water on Earth together is called the…', ['biosphere', 'lithosphere', 'hydrosphere', 'atmosphere'], 2, 2),
+      mcq('1.2', 'Which group of animals has eight legs?', ['insects', 'arachnids', 'crustaceans', 'amphibians'], 1, 2),
+      mcq('1.3', 'Which material conducts heat best?', ['copper', 'glass', 'wood', 'wool'], 0, 2),
+      mcq('1.4', 'When do we have the highest high tides?', ['when the Sun, Moon and Earth are in a line', 'only in winter', 'when it rains', 'when the Moon is furthest away'], 0, 2),
+      mcq('1.5', 'At which temperature does pure water boil at sea level?', ['0 °C', '37 °C', '78 °C', '100 °C'], 3, 2),
+      muq('1.6', 'Give the correct scientific term.', 6, [['Pollen lands on the stigma of a flower', 'pollination'], ['Differences between members of the same species', 'variation'], ['The energy of movement', 'kinetic energy|kinetic'], ['The smallest particle of an element', 'atom|an atom'], ['The path of a planet round the Sun', 'orbit|an orbit'], ['The scale from 0 to 14 that shows how acidic something is', 'ph scale|ph|the ph scale']])] },
+    { id: 2, title: 'Question 2: Life and living', area: 'Life and living', qs: [
+      muq('2.1', 'Living things are sorted into groups inside groups: kingdom, …, class, order, family, genus, …', 2, [['The group after kingdom', 'phylum|phyla'], ['The smallest group', 'species']]),
+      muq('2.2', 'Monocotyledon or dicotyledon? You may write "mono" or "di".', 4, [['The leaves have parallel veins.', 'mono|monocotyledon|monocot'], ['It has one thick tap root.', 'di|dicotyledon|dicot'], ['A maize plant', 'mono|monocotyledon|monocot'], ['A bean plant', 'di|dicotyledon|dicot']]),
+      muq('2.3', 'What do these parts become after fertilisation?', 2, [['the ovule', 'seed|a seed|the seed|seeds'], ['the ovary', 'fruit|a fruit|the fruit']]),
+      tkq('2.4', 'Compare a flower that is pollinated by insects with one that is pollinated by the wind. Give TWO differences.', 4, 'Any two pairs, 2 marks each: bright petals – small, dull or no petals; scent and nectar – none; sticky pollen, little of it – light, dry pollen, a lot of it; stamens inside – stamens hang out.'),
+      muq('2.5', 'Human reproduction', 3, [['Sperm cells are made in the …', 'testes|testicles|testis'], ['Egg cells are made in the …', 'ovaries|ovary'], ['The baby grows in the …', 'uterus|womb']])] },
+    { id: 3, title: 'Question 3: Matter and materials', area: 'Matter and materials', qs: [
+      tkq('3.1', 'Somebody has mixed salt, sand and iron filings. Describe step by step how you get all three back.', 5, 'A magnet pulls out the iron filings (1); add water and stir, the salt dissolves (1); filter: the sand stays in the paper (1); evaporate the water (1); the salt remains (1).'),
+      muq('3.2', 'Complete.', 3, [['Red litmus paper in soapy water turns …', 'blue'], ['A liquid with pH 3 is …', 'acid|acidic|an acid'], ['A liquid with pH 7 is …', 'neutral']]),
+      tkq('3.3', 'An ant sting contains an acid. Why does a paste of baking soda help?', 2, 'Baking soda is a base (1); it neutralises the acid (1).'),
+      muq('3.4', 'Name the element.', 4, [['Na', 'sodium'], ['Fe', 'iron'], ['O', 'oxygen'], ['C', 'carbon']])] },
+    { id: 4, title: 'Question 4: Energy and the Earth', area: 'Energy and the Earth', qs: [
+      muq('4.1', 'A child is swinging.', 2, [['At the highest point the energy is mostly …', 'potential|potential energy'], ['At the lowest point the energy is mostly …', 'kinetic|kinetic energy']]),
+      muq('4.2', 'In a coal-fired power station', 2, [['coal stores … energy', 'chemical|chemical energy|chemical potential|potential'], ['the generator supplies … energy', 'electrical|electrical energy|electric']]),
+      tkq('4.3', 'Food in a box filled with newspaper or cushions stays hot for hours. Explain why.', 2, 'The material traps a lot of air (1); air is a poor conductor, so little heat gets out (1).'),
+      muq('4.4', 'A geyser with a power of 3 kW is on for 2 hours a day. Suppose 1 kWh costs R2,50.', 3, [['Energy a day in kWh', '6'], ['Energy in 30 days in kWh', '180'], ['Cost of 30 days: R', '450']]),
+      tkq('4.5', 'Why are there seasons?', 2, 'The axis of the Earth is tilted (1); so during the year each half gets more direct sunlight and longer days in turn (1).'),
+      mcq('4.6', 'About how long is it from one full moon to the next?', ['7 days', '14 days', '29½ days', '365 days'], 2),
+      tkq('4.7', 'What is the difference between a solar eclipse and a lunar eclipse? What must you remember when you watch a solar eclipse?', 3, 'Solar: the Moon is between the Sun and the Earth (1). Lunar: the Earth is between the Sun and the Moon (1). Never look at the Sun without special eclipse glasses (1).')] }] };
+EXAM['caps:7:ns2'] = { half: 1, title: 'Natural Sciences Grade 8: practice paper, set 2', theme: 'Life, matter, energy and space', mins: 75, calc: true, intro: 'Read each question carefully.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Question 1: Short answers', area: 'All four strands', qs: [
+      mcq('1.1', 'Which gas do living things give off when they respire?', ['oxygen', 'hydrogen', 'carbon dioxide', 'nitrogen'], 2, 2),
+      mcq('1.2', 'You rub a balloon on your hair, and your hair stands up. What has moved?', ['protons', 'electrons', 'neutrons', 'atoms of air'], 1, 2),
+      mcq('1.3', 'In which state do the particles have the most energy?', ['solid', 'liquid', 'gas', 'it is always the same'], 2, 2),
+      mcq('1.4', 'Which colour does a prism bend the most?', ['red', 'yellow', 'green', 'violet'], 3, 2),
+      mcq('1.5', 'What is the name of our galaxy?', ['Andromeda', 'the Milky Way', 'the Solar System', 'Orion'], 1, 2),
+      muq('1.6', 'Give the correct scientific term.', 6, [['An animal that eats only plants', 'herbivore|a herbivore|herbivores'], ['The positive particle in the nucleus', 'proton|a proton|protons'], ['The substances at the beginning of a reaction', 'reactants|reactant|reagents'], ['A gas turns into a liquid', 'condensation|condensing'], ['The unit in which current is measured', 'ampere|amp|amperes|amps'], ['Light bends when it goes from air into glass', 'refraction']])] },
+    { id: 2, title: 'Question 2: Life and living', area: 'Life and living', qs: [
+      muq('2.1', 'Photosynthesis and respiration', 4, [['Photosynthesis takes place in the …', 'chloroplasts|chloroplast|leaves|leaf'], ['For photosynthesis a plant needs the gas …', 'carbon dioxide|co2'], ['For respiration it needs the gas …', 'oxygen|o2'], ['Does a plant respire by day, at night or all the time?', 'all the time|always|day and night|both']]),
+      tkq('2.2', 'How do you test a leaf for starch? Describe the steps and the result.', 3, 'Boil the leaf in water, then take out the green colour with warm alcohol in a water bath, never over a flame (1); add iodine solution (1); blue-black shows starch (1).'),
+      tkq('2.3', 'Farmers shoot all the jackals in an area. The jackals used to eat rabbits. What happens in the next few years? Name a chain of THREE effects.', 3, 'More rabbits (1); they eat more grass and there is less for the sheep (1); bare soil washes or blows away, or the rabbits run out of food and die (1).'),
+      tkq('2.4', 'Name TWO ways in which people use microorganisms.', 2, 'Any two (2): yeast for bread or beer; bacteria for yoghurt and cheese; compost; making medicines; treating sewage.'),
+      tkq('2.5', 'Cholera spreads through dirty water. Name TWO ways to protect yourself.', 2, 'Any two (2): boil or treat drinking water; wash hands with soap; wash or peel fruit; use a toilet away from the water source.')] },
+    { id: 3, title: 'Question 3: Matter and materials', area: 'Matter and materials', qs: [
+      muq('3.1', 'Atoms and molecules', 4, [['The nucleus holds protons and …', 'neutrons|neutron'], ['The charge of an electron is …', 'negative|minus|-1'], ['The formula of water', 'h2o|h₂o'], ['How many atoms are there in one molecule of CO₂?', '3|three']]),
+      tkq('3.2', 'Why can you squash the air in a pump, but not the water?', 2, 'In air the particles are far apart, so there is room between them (1); in water they already touch (1).'),
+      muq('3.3', 'A stone has a mass of 150 g. In a measuring cylinder the water rises from 40 cm³ to 100 cm³ when you put it in.', 4, [['Volume of the stone in cm³', '60'], ['Density in g/cm³', '2.5|2,5'], ['Does it sink or float in water?', 'sink|sinks|it sinks']], { work: 1, memo: '100 − 40 = 60 (1); 150 ÷ 60 (1) = 2,5 (1); more than 1, so it sinks (1)' }),
+      muq('3.4', 'Magnesium burns in oxygen. 4,8 g of magnesium becomes 8,0 g of the product.', 2, [['Name of the product', 'magnesium oxide|mgo'], ['Mass of the oxygen that has reacted, in g', '3.2|3,2']]),
+      tkq('3.5', 'You pull a balloon over the neck of an empty bottle and put the bottle into hot water. What happens, and why?', 3, 'The balloon fills up a little (1); the air particles get warmer and move faster (1); they push further apart and need more room (1).')] },
+    { id: 4, title: 'Question 4: Energy and space', area: 'Energy and space', qs: [
+      muq('4.1', 'Two lamps are connected to a battery. You unscrew one lamp.', 3, [['Connected in series: does the other lamp go out or stay on?', 'go out|goes out|out|it goes out|off'], ['Connected in parallel: does the other lamp go out or stay on?', 'stay on|stays on|on|it stays on'], ['Which instrument measures the current?', 'ammeter|an ammeter|multimeter']]),
+      tkq('4.2', 'A straw in a glass of water looks bent. Explain why.', 2, 'Light changes its speed when it goes from water into air (1), so it bends (is refracted) and the straw seems to be in a different place (1).'),
+      tkq('4.3', 'Why does a ripe tomato look red in white light? What colour does it look in pure green light?', 3, 'It reflects red light (1) and absorbs the other colours (1). In green light it looks black or very dark, because there is no red to reflect (1).'),
+      tkq('4.4', 'How does lightning come about, and what should you do if a storm surprises you in the open?', 3, 'Rubbing ice and water drops charge the cloud (1); the charge jumps to the ground or another cloud as a giant spark (1); get into a building or car, stay away from trees and water, or crouch low (1).'),
+      muq('4.5', 'Our solar system', 4, [['The planet closest to the Sun', 'mercury'], ['The largest planet', 'jupiter'], ['The planet that is called the red planet', 'mars'], ['The belt between Mars and Jupiter is made of …', 'asteroids|asteroid|rocks']])] }] };
+EXAM['caps:8:ns2'] = { half: 1, title: 'Natural Sciences Grade 9: practice paper, set 2', theme: 'Life, matter, energy and the Earth', mins: 75, calc: true, intro: 'Read each question carefully.' + JR_NOTE,
+  sections: [
+    { id: 1, title: 'Question 1: Short answers', area: 'All four strands', qs: [
+      mcq('1.1', 'Which part of the cell releases energy from food?', ['the nucleus', 'the mitochondrion', 'the cell wall', 'the vacuole'], 1, 2),
+      mcq('1.2', 'What is rust?', ['iron oxide', 'iron sulphate', 'carbon', 'copper oxide'], 0, 2),
+      mcq('1.3', 'In which unit is force measured?', ['joule', 'watt', 'newton', 'volt'], 2, 2),
+      mcq('1.4', 'Which gas makes the greenhouse effect stronger?', ['nitrogen', 'oxygen', 'argon', 'carbon dioxide'], 3, 2),
+      mcq('1.5', 'What will remain of our Sun at the very end?', ['a black hole', 'a white dwarf', 'a planet', 'nothing at all'], 1, 2),
+      muq('1.6', 'Give the correct scientific term.', 6, [['Blood vessels that carry blood away from the heart', 'arteries|artery'], ['The tiny air sacs in the lungs', 'alveoli|alveolus'], ['The force with which the Earth pulls objects', 'gravity|gravitational force|weight'], ['The energy that is changed every second', 'power'], ['Molten rock below the surface of the Earth', 'magma'], ['The layer of gases round the Earth', 'atmosphere|the atmosphere']])] },
+    { id: 2, title: 'Question 2: Life and living', area: 'Life and living', qs: [
+      muq('2.1', 'The heart and the blood', 4, [['The right side of the heart pumps blood to the …', 'lungs|lung'], ['The left side pumps blood to the …', 'body|rest of the body|whole body|organs'], ['What stops the blood from flowing backwards?', 'valves|valve|the valves|heart valves'], ['Which blood cells carry oxygen?', 'red|red blood cells|the red blood cells']]),
+      muq('2.2', 'Thabo counts his pulse for 15 seconds: 18 beats at rest and 33 beats after running.', 2, [['Beats per minute at rest', '72'], ['Beats per minute after running', '132']]),
+      tkq('2.3', 'Why does the heart beat faster when we run?', 2, 'The muscles need more oxygen and glucose (1); the blood must bring them faster and take carbon dioxide away (1).'),
+      muq('2.4', 'cell → A → organ → B → organism', 2, [['A', 'tissue|tissues'], ['B', 'system|organ system|systems']]),
+      tkq('2.5', 'Name TWO ways in which smoking harms the body.', 2, 'Any two (2): lung cancer; damaged alveoli, so less oxygen; narrow arteries and heart attacks; addiction to nicotine; harm to unborn babies.'),
+      muq('2.6', 'Into what do enzymes break it down?', 3, [['starch', 'glucose|sugar|sugars|simple sugars|maltose'], ['protein', 'amino acids|amino acid'], ['fat', 'fatty acids|fatty acids and glycerol|glycerol']])] },
+    { id: 3, title: 'Question 3: Matter and materials', area: 'Matter and materials', qs: [
+      muq('3.1', 'Balance with the smallest whole numbers: a H₂ + b O₂ → c H₂O', 3, [['a =', '2'], ['b =', '1'], ['c =', '2']]),
+      muq('3.2', 'Give the missing product.', 4, [['carbon + oxygen → …', 'carbon dioxide|co2'], ['copper + oxygen → …', 'copper oxide|cuo'], ['hydrochloric acid + sodium hydroxide → … + water', 'sodium chloride|nacl|salt|table salt'], ['magnesium + hydrochloric acid → magnesium chloride + …', 'hydrogen|h2']]),
+      tkq('3.3', 'Coal contains sulphur. Explain how a power station can cause acid rain, and name ONE kind of damage.', 3, 'Sulphur burns to sulphur dioxide (1); it dissolves in the water of the clouds and forms an acid (1); damage to trees, fish in lakes, stone buildings or metal (1).'),
+      muq('3.4', 'Give the formula.', 3, [['table salt', 'nacl'], ['ammonia', 'nh3|nh₃'], ['calcium carbonate', 'caco3|caco₃']]),
+      tkq('3.5', 'How do you test whether a gas is carbon dioxide?', 2, 'Bubble it through clear lime water (1); the lime water turns milky (1).')] },
+    { id: 4, title: 'Question 4: Energy and the Earth', area: 'Energy and the Earth', qs: [
+      muq('4.1', 'Two resistors of 4 Ω and 6 Ω are connected in series to a battery of 20 V.', 4, [['Total resistance in Ω', '10'], ['Current in A', '2'], ['Voltage across the 6 Ω resistor in V', '12']], { work: 1, memo: '4 + 6 = 10 Ω (1); I = V ÷ R (1) = 2 A (1); 2 × 6 = 12 V (1)' }),
+      muq('4.2', 'A kettle of 2 200 W is on for 5 minutes every day. Suppose 1 kWh costs R3.', 3, [['Energy in 30 days in kWh', '5.5|5,5'], ['Cost of 30 days: R', '16.5|16,5|16.50|16,50']], { work: 1, memo: '30 × 5 min = 150 min = 2,5 h; 2,2 × 2,5 (1) = 5,5 kWh (1); × 3 = R16,50 (1)' }),
+      tkq('4.3', 'What does a circuit breaker do, and why is it dangerous to plug too many devices into one socket?', 2, 'It switches the current off when it becomes too large (1); many devices together draw a large current, the wires get hot and can start a fire (1).'),
+      tkq('4.4', 'A mine is to be opened near a village. Name TWO advantages and TWO disadvantages.', 4, 'Any two advantages (2): jobs; money for the area; roads and services; raw materials. Any two disadvantages (2): dust and noise; polluted water; lost farmland; danger for miners; what remains when the mine closes.'),
+      mcq('4.5', 'In which layer of the atmosphere is most of the ozone?', ['troposphere', 'stratosphere', 'mesosphere', 'thermosphere'], 1)] }] };
+Object.keys(CUR).filter(c => c !== 'caps').forEach(c => [6, 7, 8].forEach(i => exIntl('caps:' + i + ':ns2', c + ':' + i + ':' + (i === 8 ? 'ns2' : 'sci2'), 'Science: practice paper, set 2', 'Read each question carefully.', [[/A geyser with/g, 'A water heater with'], [/jackals/g, 'foxes']])));
+exNb(/:[3-8]:(nst2|ns2|sci2)$/);
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl); soHash();
 render();
 })();
