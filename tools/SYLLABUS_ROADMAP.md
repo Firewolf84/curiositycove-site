@@ -436,3 +436,4 @@ v394 — Practice papers for Mathematical Literacy, papers grouped by subject
 v395 — 17 new maths lessons for Grades 8 and 9
 v396 — 12 new Afrikaans lessons for Grades 10 to 12
 v397 — 11 new English lessons for Grades 9 and 10
+v398 — 20 new Grade 10 lessons in five content subjects
