@@ -475,3 +475,4 @@ v433 — Age 14 to 15: 20 Technology and EMS lessons with more teaching, example
 v434 — Cambridge Stage 5 science: 14 lessons with more teaching, examples and pictures
 v435 — Cambridge Stage 5 science, part 2: 18 lessons with more teaching, examples and pictures
 v436 — Cambridge Stage 6 science: 12 lessons with more teaching, examples and pictures
+v437 — Cambridge Stage 6 science, part 2: 15 lessons with more teaching, examples and pictures
