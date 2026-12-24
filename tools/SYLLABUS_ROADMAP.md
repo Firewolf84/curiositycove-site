@@ -419,3 +419,4 @@ v377 — Second Mathematics paper for Grades 4 to 9
 v378 — Second English paper for Grades 4 to 9
 v379 — Second Natural Sciences paper for Grades 4 to 9
 v380 — Second Social Sciences paper for Grades 4 to 9
+v381 — Second Afrikaans paper for Grades 4 to 9

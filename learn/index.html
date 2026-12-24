@@ -48596,6 +48596,146 @@ EXAM['caps:8:ss2'] = { half: 1, title: 'Social Sciences Grade 9: practice paper,
       tkq('4.4', 'What does "food security" mean? Name ONE thing that threatens it.', 2, 'All people have enough safe and healthy food at all times (1); drought, war, high prices, poverty, soil loss or waste (1).'),
       tkq('4.5', 'A poor country borrows a large amount of money. Explain in THREE steps how this can hold back its development.', 3, 'It has to pay back the money with interest (1); so there is less for schools, clinics and roads (1); it borrows again to pay old debts, or sells raw materials cheaply (1).')] }] };
 exNb(/:[3-8]:ss2$/);
+/* v381: 'n tweede Afrikaans-vraestel vir Graad 4 tot 9 */
+const AFN = 'Antwoord in Afrikaans. Dit is \'n oefenvraestel met ons eie vrae. Die teks is vir hierdie vraestel geskryf.';
+const AFN4 = ' (Read the text twice. Ask a grown-up if you get stuck on an instruction.)';
+const AFR15 = [['Inhoud: eie idees wat by die onderwerp pas', 6], ['Struktuur: begin, middel en einde', 3], ['Taal: woordorde, verlede tyd, ontkenning', 4], ['Spelling en leestekens', 2]];
+const AFR20 = [['Inhoud: eie idees wat by die onderwerp pas', 8], ['Struktuur: begin, middel en einde, of die regte formaat', 4], ['Taal: woordorde, tye, ontkenning', 5], ['Spelling en leestekens', 3]];
+const txq = (n, q, m, a, alt, memo) => ({ n, q, m, k: 'txt', a, alt: alt || [], memo: memo + ' (' + m + ')' });
+EXAM['caps:3:afr2'] = { half: 1, title: 'Afrikaans EAT Graad 4: oefenvraestel, stel 2', theme: 'Die koei in die kombuis', mins: 60, calc: false, intro: AFN + AFN4,
+  sections: [
+    { id: 1, title: 'Deel 1: Lees', area: 'Lees', text: 'DIE KOEI IN DIE KOMBUIS\n1  Ouma Lena woon op \'n klein plaas. Sy het drie hoenders, \'n kat en \'n koei. Die koei se naam is Blommetjie.\n2  Dit is Sondagoggend. Ouma bak brood. Die hele huis ruik lekker. Sy sit die warm brood op die tafel en stap na die tuin om tamaties te pluk.\n3  Skielik hoor sy \'n snaakse geluid: kraak, kou, kou! Ouma hardloop terug. Die agterdeur is wyd oop. In die kombuis staan Blommetjie. Daar is krummels op haar neus en \'n geel lap hang oor haar horing.\n4  "Blommetjie!" roep Ouma. "Was die brood lekker?"\n"Moe," sê Blommetjie.\nOuma lag. Sy vat \'n pen en skryf op \'n papier: "Maak asseblief die deur toe. Die koei hou van brood." Sy plak die papier teen die deur.', qs: [
+      muq('1.1', 'Kry die antwoord in die storie.', 5, [['Waar woon Ouma Lena? Op \'n …', 'plaas|klein plaas|op n plaas|op n klein plaas'], ['Hoeveel hoenders het sy?', '3|drie'], ['Wat is die koei se naam?', 'blommetjie'], ['Watter dag is dit?', 'sondag|sondagoggend'], ['Watter kleur is die lap?', 'geel']]),
+      tkq('1.2', 'Wat wil Ouma in die tuin doen?', 1, 'Sy wil tamaties pluk (1).'),
+      txq('1.3', 'Wat gebeur eerste? Skryf die letters in die regte volgorde: A Ouma skryf \'n briefie. B Ouma bak brood. C Blommetjie eet die brood. D Ouma stap na die tuin.', 2, 'b d c a', ['bdca', 'b, d, c, a', 'b; d; c; a', 'b-d-c-a'], 'B; D; C; A'),
+      tkq('1.4', 'Hoekom het die koei in die kombuis gekom? Gee TWEE redes.', 2, 'Die deur was oop (1) en die brood het lekker geruik (1).'),
+      muq('1.5', 'Waar of onwaar?', 2, [['Ouma is baie kwaad vir die koei.', 'onwaar|vals'], ['Daar is krummels op die koei se neus.', 'waar']]),
+      muq('1.6', 'Gee die Afrikaanse woord uit die storie.', 4, [['bread', 'brood'], ['suddenly', 'skielik'], ['kitchen', 'kombuis'], ['horn', 'horing']])] },
+    { id: 2, title: 'Deel 2: Taal', area: 'Taal', qs: [
+      muq('2.1', 'Skryf in die verlede tyd.', 3, [['Ouma bak brood.', 'ouma het brood gebak'], ['Ek speel.', 'ek het gespeel'], ['Die koei staan.', 'die koei het gestaan']]),
+      muq('2.2', 'Gee die meervoud.', 4, [['koei', 'koeie'], ['kat', 'katte'], ['deur', 'deure'], ['tafel', 'tafels']]),
+      muq('2.3', 'Gee die verkleinwoord.', 3, [['hond', 'hondjie'], ['blom', 'blommetjie'], ['huis', 'huisie']]),
+      muq('2.4', 'Gee die teenoorgestelde.', 3, [['groot', 'klein'], ['warm', 'koud'], ['oop', 'toe']]),
+      txq('2.5', 'Skryf in die ontkennende vorm: Die koei slaap.', 2, 'die koei slaap nie', [], 'Die koei slaap nie.'),
+      muq('2.6', 'Vul in: "op" of "na".', 2, [['Die brood lê … die tafel.', 'op'], ['Ouma stap … die tuin.', 'na']]),
+      tkq('2.7', 'Skryf die sin met hoofletters en leestekens: waar is die kat vra ouma', 2, '"Waar is die kat?" vra Ouma. (2) Trek 1 punt af vir een of twee foute.')] },
+    { id: 3, title: 'Deel 3: Skryf', area: 'Skryf', qs: [
+      { n: '3.1', q: 'Kies EEN en skryf 40 tot 50 woorde. (a) Môre doen Blommetjie weer iets snaaks. Wat gebeur? (b) My gunstelingdier: hoe lyk dit, wat eet dit, hoekom hou jy daarvan? Beplan eers, skryf dan en lees dit weer deur.', m: 15, k: 'essay', rub: AFR15 }] }] };
+EXAM['caps:4:afr2'] = { half: 1, title: 'Afrikaans EAT Graad 5: oefenvraestel, stel 2', theme: '\'n Brief van die plaas', mins: 60, calc: false, intro: AFN + AFN4,
+  sections: [
+    { id: 1, title: 'Deel 1: Lees', area: 'Lees', text: '\'N BRIEF VAN DIE PLAAS\nPosbus 12\nCalvinia\n3 Julie\n1  Liewe Karabo\nDankie vir jou brief en vir die tekening van jou nuwe fiets. Dit hang nou teen ons yskas.\n2  Hier is dit bitter koud. Gisteroggend was die water in die hond se bak so hard soos klip. Oupa moes dit met \'n hamer breek! Toe begin dit sneeu. Die skape het verbaas rondgekyk. Hulle was skielik nog witter as gewoonlik.\n3  Een lammetjie was net twee dae oud. Sy het gebewe van die koue. Ek het haar in my trui toegedraai en na die kombuis gedra. Nou slaap sy in \'n kartondoos langs die stoof en drink melk uit \'n bottel. Ons noem haar Sneeutjie.\n4  Kom kuier in die Septembervakansie. Dan blom die hele veld: oranje, geel en wit, so ver as wat jy kan sien. Bring jou verf saam!\nGroete\nOuma Hettie', qs: [
+      muq('1.1', 'Kry die antwoord in die brief.', 5, [['Wie skryf die brief?', 'ouma hettie|ouma'], ['Wat het Karabo geteken?', 'fiets|n fiets|die fiets|nuwe fiets|n nuwe fiets|die nuwe fiets'], ['Waarmee het Oupa die ys gebreek? Met \'n …', 'hamer|met n hamer|n hamer'], ['Hoeveel dae oud was die lammetjie?', '2|twee|twee dae|2 dae'], ['Wat is die lammetjie se naam?', 'sneeutjie']]),
+      tkq('1.2', 'In watter seisoen skryf Ouma? Hoe weet jy dit?', 2, 'In die winter (1); dit is Julie, dit sneeu, of die water het gevries (1).'),
+      mcq('1.3', '"So hard soos klip" is \'n…', ['vergelyking', 'rympie', 'vraag', 'bevel'], 0),
+      tkq('1.4', 'Hoekom het Ouma die lammetjie na die kombuis gedra?', 2, 'Die lammetjie was nog baie klein en het koud gekry (1); in die kombuis by die stoof is dit warm (1).'),
+      tkq('1.5', 'Hoekom moet Karabo verf saambring?', 2, 'In September is daar baie blomme in die veld (1) en Karabo kan dit skilder (1).'),
+      muq('1.6', 'Gee die Afrikaanse woord uit die brief.', 4, [['fridge', 'yskas'], ['stove', 'stoof'], ['cardboard box', 'kartondoos'], ['holiday', 'vakansie|septembervakansie']])] },
+    { id: 2, title: 'Deel 2: Taal', area: 'Taal', qs: [
+      txq('2.1', 'Skryf in die toekomende tyd: Dit sneeu.', 2, 'dit sal sneeu', ['dit gaan sneeu'], 'Dit sal sneeu. Of: Dit gaan sneeu.'),
+      muq('2.2', 'Skryf in die verlede tyd.', 3, [['Sy drink melk.', 'sy het melk gedrink'], ['Hulle kyk rond.', 'hulle het rondgekyk'], ['Dit is koud.', 'dit was koud']]),
+      muq('2.3', 'Trappe van vergelyking.', 3, [['wit, …, witste', 'witter'], ['koud, kouer, …', 'koudste|die koudste'], ['baie, meer, …', 'meeste|die meeste']]),
+      muq('2.4', 'Gee die meervoud.', 3, [['skaap', 'skape'], ['lam', 'lammers'], ['dag', 'dae']]),
+      txq('2.5', 'Skryf in die ontkennende vorm: Ek het die brief gelees.', 2, 'ek het nie die brief gelees nie', ['ek het die brief nie gelees nie'], 'Ek het nie die brief gelees nie.'),
+      txq('2.6', 'Verbind met "want": Die lam bewe. Sy kry koud.', 2, 'die lam bewe want sy kry koud', ['die lam bewe, want sy kry koud'], 'Die lam bewe, want sy kry koud.'),
+      muq('2.7', 'Kies die regte vraagwoord: wie, waar, wanneer, hoekom.', 4, [['… woon Ouma? Op \'n plaas.', 'waar'], ['… skryf die brief? Ouma.', 'wie'], ['… kom Karabo kuier? In September.', 'wanneer'], ['… bewe die lam? Want dit is koud.', 'hoekom']])] },
+    { id: 3, title: 'Deel 3: Skryf', area: 'Skryf', qs: [
+      { n: '3.1', q: 'Kies EEN en skryf 60 tot 70 woorde. (a) Karabo skryf \'n brief terug aan Ouma Hettie. Vra ten minste twee vrae oor die plaas. (b) Die koudste dag van my lewe. Beplan eers, skryf dan en lees dit weer deur.', m: 15, k: 'essay', rub: AFR15 }] }] };
+EXAM['caps:5:afr2'] = { half: 1, title: 'Afrikaans EAT Graad 6: oefenvraestel, stel 2', theme: 'Die duif wat verdwaal het', mins: 60, calc: false, intro: AFN + AFN4,
+  sections: [
+    { id: 1, title: 'Deel 1: Lees', area: 'Lees', text: 'DIE DUIF WAT VERDWAAL HET\n1  Meneer Adams hou al veertig jaar lank resiesduiwe. Op Saterdae neem \'n vragmotor die duiwe ver weg, soms meer as vyfhonderd kilometer. Daar word hulle losgelaat, en dan vlieg hulle huis toe. Niemand weet presies hoe hulle die pad kry nie. Wetenskaplikes dink dat hulle die son en die aarde se magneetveld gebruik.\n2  Een Saterdag kom al die duiwe terug, behalwe Blits. Sondag: niks. Maandag: niks. Elke aand staan meneer Adams op die dak en wag.\n3  Op Donderdag lui die telefoon. "Hier sit \'n duif op my boot," sê \'n visserman van Struisbaai. "Om haar poot is \'n ring met julle nommer. Sy het my hele toebroodjie opgeëet."\n4  Meneer Adams wil dadelik in sy motor klim. "Moenie," lag die visserman. "Sy is al weer weg. Ek dink sy het net kom eet."\n5  Drie uur later sit Blits op die dak. Sy lyk baie tevrede. "Volgende keer," sê meneer Adams, "pak ek vir jou kos in."', qs: [
+      muq('1.1', 'Kry die antwoord in die storie.', 4, [['Hoeveel jaar hou meneer Adams al duiwe?', '40|veertig|veertig jaar|40 jaar'], ['Wat is die duif se naam?', 'blits'], ['Op watter dag lui die telefoon?', 'donderdag'], ['Wat is om die duif se poot?', 'ring|n ring|n ring met n nommer']]),
+      tkq('1.2', 'Hoe kry duiwe moontlik die pad huis toe? Noem TWEE dinge.', 2, 'Hulle gebruik die son (1) en die aarde se magneetveld (1).'),
+      tkq('1.3', 'Hoekom staan meneer Adams elke aand op die dak? Hoe voel hy?', 2, 'Hy wag vir Blits (1); hy is bekommerd of hartseer (1).'),
+      tkq('1.4', 'Hoekom is "Blits" \'n goeie naam vir \'n resiesduif?', 1, 'Blits is baie vinnig, soos weerlig (1).'),
+      tkq('1.5', 'Hoekom hoef meneer Adams nie na Struisbaai te ry nie?', 1, 'Blits het al weer weggevlieg (1).'),
+      tkq('1.6', 'Watter deel van die storie is vir jou snaaks? Verduidelik hoekom.', 2, 'Enige gepaste deel (1) met \'n rede (1), byvoorbeeld: die duif eet die visserman se hele toebroodjie op.'),
+      muq('1.7', 'Gee die Afrikaanse woord uit die storie.', 4, [['scientists', 'wetenskaplikes'], ['roof', 'dak'], ['sandwich', 'toebroodjie'], ['satisfied', 'tevrede']])] },
+    { id: 2, title: 'Deel 2: Taal', area: 'Taal', qs: [
+      txq('2.1', 'Skryf in die indirekte rede: Hy sê: "Ek wag vir Blits."', 2, 'hy sê dat hy vir blits wag', ['hy sê hy wag vir blits', 'hy sê dat hy wag vir blits'], 'Hy sê dat hy vir Blits wag.'),
+      txq('2.2', 'Skryf in die lydende vorm: Die man voer die duif.', 2, 'die duif word deur die man gevoer', ['die duif word gevoer deur die man'], 'Die duif word deur die man gevoer.'),
+      txq('2.3', 'Verbind met "omdat": Hy is bly. Blits is terug.', 2, 'hy is bly omdat blits terug is', ['hy is bly, omdat blits terug is', 'omdat blits terug is, is hy bly', 'omdat blits terug is is hy bly'], 'Hy is bly omdat Blits terug is.'),
+      muq('2.4', 'Skryf die regte vorm van die woord tussen hakies.', 4, [['\'n (oud) man', 'ou'], ['\'n (goed) vriend', 'goeie'], ['\'n (lank) pad', 'lang'], ['\'n (hoog) dak', 'hoë']]),
+      txq('2.5', 'Skryf in die ontkennende vorm. Begin met "Niemand": Iemand het die duif gesien.', 2, 'niemand het die duif gesien nie', [], 'Niemand het die duif gesien nie.'),
+      muq('2.6', 'Maak een woord.', 3, [['skool + tas', 'skooltas'], ['vis + boot', 'visboot|vissersboot'], ['son + bril', 'sonbril']]),
+      muq('2.7', 'Gee die teenoorgestelde.', 2, [['ver', 'naby'], ['vinnig', 'stadig']]),
+      tkq('2.8', 'Skryf die sin met hoofletters en leestekens: waar is jy blits vra meneer adams', 2, '"Waar is jy, Blits?" vra meneer Adams. (2) Trek 1 punt af vir een of twee foute.')] },
+    { id: 3, title: 'Deel 3: Skryf', area: 'Skryf', qs: [
+      { n: '3.1', q: 'Kies EEN en skryf 80 tot 90 woorde. (a) Blits vertel haar eie storie: waar was sy tussen Saterdag en Donderdag? (b) Jou troeteldier is weg. Skryf \'n kennisgewing met al die inligting en \'n kort boodskap aan jou bure. Beplan eers, skryf dan en lees dit weer deur.', m: 15, k: 'essay', rub: AFR15 }] }] };
+EXAM['caps:6:afr2'] = { half: 1, title: 'Afrikaans EAT Graad 7: oefenvraestel, stel 2', theme: 'Die renoster se wag', mins: 60, calc: false, intro: AFN,
+  sections: [
+    { id: 1, title: 'Vraag 1: Leesbegrip', area: 'Lees', text: 'DIE RENOSTER SE WAG\n1  \'n Swartrenoster weeg omtrent \'n duisend kilogram, maar hy sien baie sleg. \'n Mens wat vyftig meter ver doodstil staan, sien hy gewoonlik nie raak nie. Gelukkig het hy \'n vriend met goeie oë.\n2  Die rooibekrenostervoël sit op die renoster se rug. Hy eet bosluise uit die vel, en soms drink hy ook \'n bietjie bloed uit \'n wond. Vir die renoster is dit nie altyd lekker nie. Maar as daar gevaar kom, sis die voël hard. Dan weet die renoster: hier is iets!\n3  Navorsers het dit getoets. Een van hulle het stadig nader gestap. Sonder \'n voël op sy rug het die renoster die mens net omtrent een uit vier keer opgemerk. Met \'n voël op sy rug het hy elke keer opgekyk, en van baie verder af.\n4  In Swahili beteken die voël se naam "die renoster se wag".\n5  Mense jag renosters vir hulle horings, en op baie plekke het die voëls verdwyn omdat gif teen bosluise hulle doodgemaak het. Vandag bring natuurbewaarders die voëls terug. Miskien help \'n klein voëltjie om een van die grootste diere op aarde te red.', qs: [
+      muq('1.1', 'Voltooi uit die teks.', 5, [['Omtrent hoeveel kilogram weeg \'n swartrenoster?', '1000|1 000|n duisend|duisend|1000 kg'], ['Wat eet die voël uit die vel?', 'bosluise|bosluis'], ['Wat doen die voël as daar gevaar is? Hy …', 'sis|sis hard|hy sis'], ['In watter taal heet die voël "die renoster se wag"?', 'swahili'], ['Waarvoor jag mense renosters? Vir hulle …', 'horings|horing']]),
+      tkq('1.2', 'Hoe help die renoster die voël, en hoe help die voël die renoster?', 2, 'Die voël kry kos op die renoster (1); die voël waarsku die renoster teen gevaar (1).'),
+      tkq('1.3', 'Hoekom is die voël "nie altyd lekker" vir die renoster nie?', 1, 'Die voël pik in wonde en drink bloed (1).'),
+      tkq('1.4', 'Wat wou die navorsers uitvind, en wat was die resultaat?', 3, 'Of die voël die renoster help om mense raak te sien (1). Sonder die voël: net omtrent een uit vier keer (1). Met die voël: elke keer (1).'),
+      mcq('1.5', '"Doodstil" beteken…', ['dood', 'heeltemal stil', '\'n bietjie stil', 'baie hard'], 1),
+      tkq('1.6', 'Hoekom is "wag" \'n goeie naam vir die voël?', 1, 'Hy hou die omgewing dop en waarsku, soos \'n wag by \'n hek (1).'),
+      tkq('1.7', 'Hoekom het die voëls op baie plekke verdwyn?', 1, 'Die gif teen bosluise het hulle doodgemaak (1).'),
+      muq('1.8', 'Feit of mening?', 2, [['Mense jag renosters vir hulle horings.', 'feit|n feit'], ['Die renostervoël is die oulikste voël in Afrika.', 'mening|n mening']]),
+      muq('1.9', 'Gee die Afrikaanse woord uit die teks.', 4, [['danger', 'gevaar'], ['researchers', 'navorsers'], ['poison', 'gif'], ['skin', 'vel']])] },
+    { id: 2, title: 'Vraag 2: Taal', area: 'Taal', qs: [
+      muq('2.1', 'Skryf in die verlede tyd.', 3, [['Die voël sis hard.', 'die voël het hard gesis'], ['Die renoster kyk op.', 'die renoster het opgekyk'], ['Hy sien sleg.', 'hy het sleg gesien']]),
+      txq('2.2', 'Skryf in die lydende vorm: Die voël vang die bosluise.', 2, 'die bosluise word deur die voël gevang', ['die bosluise word gevang deur die voël'], 'Die bosluise word deur die voël gevang.'),
+      txq('2.3', 'Skryf in die indirekte rede: Sy vra: "Waar is die voël?"', 2, 'sy vra waar die voël is', [], 'Sy vra waar die voël is.'),
+      muq('2.4', 'Gee die meervoud.', 3, [['voël', 'voëls'], ['oog', 'oë'], ['wag', 'wagte']]),
+      muq('2.5', 'Trappe van vergelyking.', 2, [['sleg, slegter, …', 'slegste|die slegste'], ['ver, …, verste', 'verder']]),
+      txq('2.6', 'Verbind met "wanneer": Die renoster kyk op. Die voël sis.', 2, 'die renoster kyk op wanneer die voël sis', ['wanneer die voël sis, kyk die renoster op', 'wanneer die voël sis kyk die renoster op'], 'Die renoster kyk op wanneer die voël sis.'),
+      txq('2.7', 'Skryf in die ontkennende vorm: Hy het al \'n renoster gesien.', 2, 'hy het nog nie \'n renoster gesien nie', ['hy het nog nooit \'n renoster gesien nie', 'hy het nog nie n renoster gesien nie', 'hy het nog nooit n renoster gesien nie', 'hy het nog geen renoster gesien nie'], 'Hy het nog nie (of: nog nooit) \'n renoster gesien nie.'),
+      muq('2.8', 'Skryf die regte besitlike voornaamwoord.', 2, [['Die renoster (hy) het … vriend nodig.', 'sy'], ['Ons het … kamera vergeet.', 'ons']]),
+      mcq('2.9', '"Twee vlieë met een klap slaan" beteken…', ['baie vlieë doodmaak', 'twee dinge gelyk regkry', 'baie kwaad wees', 'iemand seermaak'], 1),
+      mcq('2.10', 'Watter woord is reg gespel?', ['vrient', 'vriend', 'vreind', 'friend'], 1)] },
+    { id: 3, title: 'Vraag 3: Skryf', area: 'Skryf', qs: [
+      { n: '3.1', q: 'Kies EEN en skryf 90 tot 110 woorde. (a) \'n Gesprek tussen die renoster en die voël. Skryf ten minste agt beurte. (b) \'n Kort artikel oor \'n dier in gevaar: waar bly dit, hoekom is dit in gevaar, wat kan ons doen? Beplan eers, skryf dan en lees dit weer deur.', m: 20, k: 'essay', rub: AFR20 }] }] };
+EXAM['caps:7:afr2'] = { half: 1, title: 'Afrikaans EAT Graad 8: oefenvraestel, stel 2', theme: 'Die nuwe doelwagter', mins: 75, calc: false, intro: AFN,
+  sections: [
+    { id: 1, title: 'Vraag 1: Leesbegrip', area: 'Lees', text: 'DIE NUWE DOELWAGTER\n1  Toe Aisha in Graad 8 by haar nuwe skool aankom, vra sy of sy saam met die sokkerspan mag oefen. Die spelers kyk na mekaar. "Ons het nie plek nie," sê Ruan, die kaptein. "Miskien kan jy die balle optel."\n2  Aisha sê niks. Sy tel die balle op. Elke middag staan sy agter die doel en vang alles wat verbyvlieg. Eers mis sy die meeste. Ná \'n maand mis sy byna niks meer nie. Meneer Dube, die afrigter, kyk na haar en skryf iets in sy boekie.\n3  Op die dag van die groot wedstryd word die doelwagter siek. Daar is nog twintig minute oor. "Wie kan vang?" vra meneer Dube. Dit is doodstil. Toe sê Ruan sag: "Die een wat ons balle optel."\n4  Die telling is een-een. In die laaste minuut kry die ander span \'n strafskop. Aisha se knieë bewe. Die speler hardloop, skop, en sy duik na links. Sy voel die bal teen haar vingers. Pof! Oor die dwarslat!\n5  Ná die wedstryd gee Ruan vir haar \'n trui met \'n groot nommer een op. "En wie tel nou die balle op?" vra sy. Ruan word rooi. Toe buk hy en begin.', qs: [
+      muq('1.1', 'Voltooi uit die teks.', 5, [['In watter graad is Aisha?', '8|agt|graad 8|graad agt'], ['Wie is die kaptein?', 'ruan'], ['Hoeveel minute is daar nog oor voor die wedstryd?', '20|twintig'], ['Wat is die telling voor die strafskop?', '1-1|een-een|een een|1 1|1 - 1'], ['Na watter kant duik Aisha?', 'links|na links']]),
+      tkq('1.2', 'Wat bedoel Ruan eintlik met "Miskien kan jy die balle optel"?', 2, 'Hy dink nie dat sy kan speel nie (1); hy wil haar nie in die span hê nie en maak haar klein (1).'),
+      tkq('1.3', 'Hoe het Aisha so goed geleer vang?', 2, 'Sy het elke middag agter die doel gestaan (1) en \'n maand lank al die balle gevang wat verbygevlieg het (1).'),
+      tkq('1.4', 'Wat het meneer Dube waarskynlik in sy boekie geskryf?', 1, 'Dat Aisha goed kan vang, of dat hy haar in die span wil hê (1).'),
+      tkq('1.5', 'Hoe verander Ruan in die storie? Gee \'n bewys uit die begin, die middel en die einde.', 3, 'Begin: hy wil haar nie laat speel nie (1). Middel: hy stel haar self voor (1). Einde: hy gee vir haar die trui en tel self die balle op (1).'),
+      tkq('1.6', 'Hoekom word Ruan rooi?', 2, 'Hy skaam hom (1), want hy onthou hoe hy haar in die begin behandel het (1).'),
+      tkq('1.7', 'Watter soort mens is Aisha? Noem EEN eienskap en bewys dit.', 2, 'Byvoorbeeld geduldig, dapper of hardwerkend (1) met \'n bewys uit die teks (1).'),
+      txq('1.8', 'Skryf die klanknabootsing uit paragraaf 4 neer (\'n woord wat klink soos die geluid).', 1, 'pof', [], 'Pof'),
+      tkq('1.9', 'Sou jy ook stilgebly en gewag het, soos Aisha? Gee \'n rede.', 2, 'Eie mening (1) met \'n rede (1).')] },
+    { id: 2, title: 'Vraag 2: Taal', area: 'Taal', qs: [
+      txq('2.1', 'Skryf in die indirekte rede: Ruan sê: "Ons het nie plek nie."', 2, 'ruan sê dat hulle nie plek het nie', ['ruan sê hulle het nie plek nie'], 'Ruan sê dat hulle nie plek het nie.'),
+      txq('2.2', 'Skryf in die lydende vorm (verlede tyd): Aisha het die bal gevang.', 2, 'die bal is deur aisha gevang', ['die bal is gevang deur aisha'], 'Die bal is deur Aisha gevang.'),
+      txq('2.3', 'Verbind met "hoewel": Sy duik. Sy is bang.', 2, 'sy duik hoewel sy bang is', ['sy duik, hoewel sy bang is', 'hoewel sy bang is, duik sy', 'hoewel sy bang is duik sy'], 'Sy duik hoewel sy bang is.'),
+      muq('2.4', 'Gee een woord wat dit sterker maak, soos "baie hard = kliphard".', 3, [['baie stil', 'doodstil'], ['baie wit', 'spierwit|sneeuwit'], ['baie oud', 'stokoud|horingoud']]),
+      muq('2.5', 'Gee die meervoud.', 3, [['wedstryd', 'wedstryde'], ['span', 'spanne'], ['knie', 'knieë']]),
+      muq('2.6', 'Skryf die regte vorm van die woord tussen hakies.', 3, [['\'n (vinnig) speler', 'vinnige'], ['\'n (hoog) skop', 'hoë'], ['\'n (nuut) trui', 'nuwe']]),
+      txq('2.7', 'Vul die regte vorm van "vang" in: Sy probeer om die bal …', 1, 'te vang', [], 'te vang'),
+      muq('2.8', 'Gee die teenoorgestelde.', 2, [['wen', 'verloor'], ['siek', 'gesond']]),
+      muq('2.9', 'Vul die regte voorsetsel in: op of vir.', 2, [['Sy wag … die bal.', 'vir|op'], ['Hy is trots … haar.', 'op']])] },
+    { id: 3, title: 'Vraag 3: Skryf', area: 'Skryf', qs: [
+      { n: '3.1', q: 'Kies EEN en skryf 120 tot 140 woorde. (a) Vertel van \'n keer toe jy iets reggekry het wat niemand verwag het nie. (b) Skryf \'n berig oor die wedstryd vir die skoolkoerant: opskrif, wie, wat, waar, wanneer, en \'n aanhaling. Beplan eers, skryf dan en lees dit weer deur.', m: 20, k: 'essay', rub: AFR20 }] }] };
+EXAM['caps:8:afr2'] = { half: 1, title: 'Afrikaans EAT Graad 9: oefenvraestel, stel 2', theme: '\'n Week sonder skerm', mins: 75, calc: false, intro: AFN,
+  sections: [
+    { id: 1, title: 'Vraag 1: Leesbegrip', area: 'Lees', text: '\'N WEEK SONDER SKERM (\'n blog)\n1  Dag 1. Ek het dit hardop gesê, voor getuies: een week sonder my foon. Geen boodskappe nie, geen speletjies nie. My suster het gelag tot die trane loop. Ek steek die foon in \'n sok, en die sok in \'n laai.\n2  Dag 2. Ek het vandag nege-en-dertig keer na my sak gegryp. Daar was niks in nie, behalwe \'n ou lekker. Ek het die lekker geëet.\n3  Dag 4. In die bus kyk almal af. Ek is die enigste een wat opkyk. En wat sien ek? Die bestuurder sing! "Hy sing elke dag," sê die vrou langs my. Ek ry al drie jaar met hierdie bus.\n4  Dag 5. Ek is verveeld. Baie verveeld. Toe begin ek my kamer verf. Nou is een muur groen, en die kat ook \'n bietjie.\n5  Dag 7. Ek haal die foon uit die sok. Tweehonderd-en-twaalf boodskappe. Ek lees almal. Drie was belangrik. Toe sit ek die foon weer in die sok, net vir die nag. Die bestuurder se naam is Solly. Môre leer hy my die tweede stem.', qs: [
+      muq('1.1', 'Voltooi uit die teks.', 5, [['Waarin steek die skrywer die foon weg? In \'n …', 'sok|n sok|in n sok'], ['Hoeveel keer het die skrywer op Dag 2 na die sak gegryp?', '39|nege-en-dertig|nege en dertig'], ['Wat doen die busbestuurder?', 'sing|hy sing'], ['Watter kleur het die muur gekry?', 'groen'], ['Hoeveel boodskappe was belangrik?', '3|drie']]),
+      tkq('1.2', 'Hoekom sê die skrywer dit "hardop, voor getuies"?', 2, 'Sodat ander mense dit weet (1) en dit moeiliker is om op te gee (1).'),
+      tkq('1.3', 'Wat wys die getal nege-en-dertig vir ons?', 1, 'Hoe sterk die gewoonte is, of hoe dikwels die skrywer sonder om te dink na die foon gryp (1).'),
+      tkq('1.4', 'Wat ontdek die skrywer op Dag 4? Hoekom is die sin "Ek ry al drie jaar met hierdie bus" belangrik?', 3, 'Die bestuurder sing elke dag (1). Die skrywer het dit in drie jaar nooit agtergekom nie (1), omdat hy of sy altyd op die skerm gekyk het (1).'),
+      tkq('1.5', 'Noem TWEE plekke waar die blog snaaks is.', 2, 'Enige twee (2): die ou lekker in die sak; die kat wat ook groen is; die foon in \'n sok; die suster wat lag tot die trane loop.'),
+      tkq('1.6', '"Drie was belangrik." Wat wil die skrywer daarmee sê?', 2, 'Byna al die boodskappe is onbelangrik (1); ons mors baie tyd daarmee (1).'),
+      tkq('1.7', 'Hoe weet ons op Dag 7 dat iets regtig verander het? Gee TWEE bewyse.', 2, 'Die foon gaan weer in die sok (1); die skrywer het \'n mens leer ken en gaan saam met hom sing (1).'),
+      mcq('1.8', 'Hoekom begin die skrywer elke deel met "Dag 1", "Dag 2" ensovoorts?', ['Dit is \'n resep.', 'Dit wys hoe die tyd verbygaan.', 'Dit is \'n gedig.', 'Dit is \'n advertensie.'], 1),
+      tkq('1.9', 'Sou jy dit ook probeer? Gee \'n rede.', 2, 'Eie mening (1) met \'n rede (1).')] },
+    { id: 2, title: 'Vraag 2: Taal', area: 'Taal', qs: [
+      txq('2.1', 'Skryf in die indirekte rede: Die vrou sê: "Hy sing elke dag."', 2, 'die vrou sê dat hy elke dag sing', ['die vrou sê hy sing elke dag'], 'Die vrou sê dat hy elke dag sing.'),
+      txq('2.2', 'Skryf in die lydende vorm: Ek verf die muur.', 2, 'die muur word deur my geverf', ['die muur word geverf deur my', 'die muur word geverf'], 'Die muur word deur my geverf.'),
+      txq('2.3', 'Skryf in die toekomende tyd: Solly leer my die tweede stem.', 2, 'solly sal my die tweede stem leer', ['solly gaan my die tweede stem leer'], 'Solly sal my die tweede stem leer.'),
+      txq('2.4', 'Verbind met "terwyl": Ek luister. Hy sing.', 2, 'ek luister terwyl hy sing', ['terwyl hy sing, luister ek', 'terwyl hy sing luister ek'], 'Ek luister terwyl hy sing.'),
+      txq('2.5', 'Skryf in die ontkennende vorm: Ek het iets in my sak.', 2, 'ek het niks in my sak nie', [], 'Ek het niks in my sak nie.'),
+      muq('2.6', 'Gee die Afrikaanse woord.', 4, [['password', 'wagwoord'], ['to download', 'aflaai|om af te laai|laai af'], ['screen', 'skerm'], ['message', 'boodskap']]),
+      mcq('2.7', '"Iemand om die bos lei" beteken…', ['in die bos gaan stap', 'iemand bedrieg', 'iemand die pad wys', 'baie stadig loop'], 1),
+      muq('2.8', 'Skryf die regte vorm van die woord tussen hakies.', 3, [['\'n (geverf) muur', 'geverfde'], ['\'n (gebreek) skerm', 'gebreekte'], ['\'n (jonk) vrou', 'jong']]),
+      txq('2.9', 'Gee die meervoud van "foon".', 1, 'fone', ['foons'], 'fone'),
+      mcq('2.10', 'Watter sin is reg?', ['Ek het nie gister gekom.', 'Ek het gister nie gekom nie.', 'Ek nie het gister gekom nie.', 'Ek het nie nie gister gekom.'], 1)] },
+    { id: 3, title: 'Vraag 3: Skryf', area: 'Skryf', qs: [
+      { n: '3.1', q: 'Kies EEN en skryf 150 tot 170 woorde. (a) Skryf jou eie blog oor drie dae sonder iets waarvan jy baie hou. (b) \'n Toespraak: "Selfone hoort nie in die klaskamer nie." Gee ten minste twee redes en antwoord op een teenargument. Beplan eers, skryf dan en lees dit weer deur.', m: 20, k: 'essay', rub: AFR20 }] }] };
+exNb(/:[3-8]:afr2$/);
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl); soHash();
 render();
 })();
