@@ -427,3 +427,4 @@ v385 — Second Afrikaans papers Grades 10 to 12 and Spanish papers Grades 7 to 
 v386 — 31 new art lessons for Grades 7 to 11
 v387 — Second practice papers for Creative Arts and Visual Arts
 v388 — 21 new coding lessons for Grades 10 to 12
+v389 — 18 new Spanish lessons for Grades 10 to 12
