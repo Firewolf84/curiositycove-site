@@ -522,3 +522,4 @@ v480 — Social Sciences Grade 4: 8 history lessons with more teaching, examples
 v481 — Social Sciences Grade 5: ten lessons go deeper
 v482 — Social Sciences Grade 6: eight lessons go deeper
 v483 — Social Sciences Grade 7: ten lessons go deeper
+v484 — Social Sciences Grade 8: nine lessons go deeper
