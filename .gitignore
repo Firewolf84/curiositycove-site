@@ -1,1 +1,6 @@
 __pycache__/
+learn/_*.html
+play/_*.html
+games/keys/_*.html
+*.jks
+*.keystore

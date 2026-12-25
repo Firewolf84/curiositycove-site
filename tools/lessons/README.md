@@ -1,0 +1,21 @@
+# Lesson building tools
+
+Small helpers for adding teaching pages to `learn/index.html`. They work on any machine with Python, Node, Playwright and Chrome.
+Work files live outside the repo: set `CC_WORK` (default `/home/claude/app`) for sources, `CC_BUILDS` (default `/home/claude/builds`) for finished builds.
+
+| Tool | What it does |
+| --- | --- |
+| `build.py NEW BASE` | Joins `NEW_a_end.js`, `NEW_b_end.js`, … and puts them into the BASE build (`main` = what is on GitHub now). Runs `NEW_post.py` if it exists. Checks the syntax for Safari 15 and writes the test copy `learn/_tV.html`. |
+| `chkmp.js FILE` | Checks the `MPG(...)` pages in a source file: four different options, no `\|` in the text, bold in pairs. |
+| `pics.py OUT.png FROM id id …` | Draws the pictures of lessons on one sheet, from page FROM on. |
+| `walk.py cur grade id,id` | Opens every teaching page of the lessons, with the worked example, and reports page errors, text that is wider than the screen and `undefined`. |
+| `survey.py cur subj,subj from to` | Pages, characters, examples and pictures of each lesson. |
+| `dumpteach.py`, `sp.py id,id`, `used.py "regex"` | Save all teaching text, print lessons, find out whether a story has been used. |
+| `voice.py NEW` | Adds the new spoken lines of the lessons in the batch to `learn/voice/lines.json`. |
+| `ship.sh NEW PREV "title" "topics"` | Checks that main still holds PREV, runs the quick test, opens and merges the pull request, then adds the voice lines. |
+
+A local server must run on port 8765 in the repo root: `python3 -m http.server 8765`.
+Never commit test copies (`learn/_t*.html`).
+
+`MPG('id', [[title, text, 'question|right|wrong|wrong', [example, [steps], answer]], …], [picture, picture])` adds pages.
+`jyPic('id', pageIndex, () => picture)` gives an older page a picture.
