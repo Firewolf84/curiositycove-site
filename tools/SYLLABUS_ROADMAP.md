@@ -628,3 +628,4 @@ v586 — Geography Grade 10 goes deeper, part 1
 v587 — Geography Grade 10 goes deeper, part 2
 v588 — Geography Grade 11 goes deeper, part 1
 v589 — Geography Grade 11 goes deeper, part 2
+v590 — Geography Grade 12 goes deeper, part 1
