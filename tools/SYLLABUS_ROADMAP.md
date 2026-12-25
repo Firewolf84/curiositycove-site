@@ -507,3 +507,4 @@ v465 — English Grade 7: 5 lessons with pictures and more teaching
 v466 — English Grade 7, part 2: 5 lessons with pictures and more teaching
 v467 — English Grade 7 and Stage 7: 6 lessons with more teaching, examples and pictures
 v468 — English Stage 8: 9 lessons with more teaching, examples and pictures
+v469 — English Stage 9: 8 lessons with more teaching, examples and pictures
