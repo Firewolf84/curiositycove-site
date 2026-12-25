@@ -675,3 +675,4 @@ v631 — India and Singapore: twelve social studies lessons go deeper
 v632 — United Kingdom: ten history and civics lessons go deeper
 v633 — Creative Arts Grade 7: all lessons go deeper, with pictures
 v634 — Creative Arts Grade 8: all lessons go deeper, with pictures
+v635 — Creative Arts Grade 9: all lessons go deeper, with pictures
