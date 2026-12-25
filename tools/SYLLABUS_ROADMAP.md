@@ -490,3 +490,4 @@ v448 — Cambridge Stage 6 mathematics, part 1: 11 lessons with more teaching, e
 v449 — Cambridge Stage 6 mathematics, part 2: 11 lessons with more teaching, examples and pictures
 v450 — Grade 7 and Stage 7 mathematics, part 1: nine lessons with more teaching, examples and pictures
 v451 — Mathematics Grades 4, 5 and 7: 14 lessons with more teaching, examples and pictures
+v452 — Mathematics Grade 8: 13 lessons with more teaching, examples and pictures; points written as (3, 5) outside CAPS
