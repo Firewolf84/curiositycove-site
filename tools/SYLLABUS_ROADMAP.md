@@ -556,3 +556,4 @@ v514 — Life Skills Grade 6 goes deeper, part 1
 v515 — Life Skills Grade 6 goes deeper, part 2
 v516 — Life Skills Grade 6 goes deeper, part 3
 v517 — Life Orientation Grade 7 goes deeper, part 1
+v518 — Life Orientation Grade 7 goes deeper, part 2
