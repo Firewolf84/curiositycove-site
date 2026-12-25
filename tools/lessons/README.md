@@ -8,11 +8,12 @@ Work files live outside the repo: set `CC_WORK` (default `/home/claude/app`) for
 | `build.py NEW BASE` | Joins `NEW_a_end.js`, `NEW_b_end.js`, … and puts them into the BASE build (`main` = what is on GitHub now). Runs `NEW_post.py` if it exists. Checks the syntax for Safari 15 and writes the test copy `learn/_tV.html`. |
 | `chkmp.js FILE` | Checks the `MPG(...)` pages in a source file: four different options, no `\|` in the text, bold in pairs. |
 | `pics.py OUT.png FROM id id …` | Draws the pictures of lessons on one sheet, from page FROM on. |
+| `newpics.py OUT FILE…` | Draws only the pictures that the source files add with `jyPic()`, 32 to a sheet (`OUT1.png`, `OUT2.png`, …). |
 | `walk.py cur grade id,id` | Opens every teaching page of the lessons, with the worked example, and reports page errors, text that is wider than the screen and `undefined`. |
 | `survey.py cur subj,subj from to` | Pages, characters, examples and pictures of each lesson. |
 | `dumpteach.py`, `sp.py id,id`, `used.py "regex"` | Save all teaching text, print lessons, find out whether a story has been used. |
 | `voice.py NEW` | Adds the new spoken lines of the lessons in the batch to `learn/voice/lines.json`. |
-| `ship.sh NEW PREV "title" "topics"` | Checks that main still holds PREV, runs the quick test, opens and merges the pull request, then adds the voice lines. |
+| `ship.sh NEW PREV "title" "topics"` | Checks that main still holds PREV, runs the quick test, opens and merges the pull request, then adds the voice lines. `CC_BODY` replaces the standard text of the pull request. |
 
 A local server must run on port 8765 in the repo root: `python3 -m http.server 8765`.
 Never commit test copies (`learn/_t*.html`).
