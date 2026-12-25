@@ -580,3 +580,4 @@ v538 — Mathematics Grade 12 goes deeper, part 4
 v539 — Physical Sciences Grade 10 goes deeper, part 1
 v540 — Physical Sciences Grade 10 goes deeper, part 2
 v541 — Physical Sciences Grade 10 goes deeper, part 3
+v542 — Physical Sciences Grade 10 goes deeper, part 4
