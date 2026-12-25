@@ -525,3 +525,4 @@ v483 — Social Sciences Grade 7: ten lessons go deeper
 v484 — Social Sciences Grade 8: nine lessons go deeper
 v485 — Social Sciences Grade 9: ten lessons go deeper
 v486 — Technology and EMS: the thinnest lessons get three more pages
+v487 — Cambridge money and business: eleven lessons go deeper
