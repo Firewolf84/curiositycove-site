@@ -651,3 +651,4 @@ v606 — Life Orientation Grade 11, part 1: deeper teaching and pictures
 v607 — Life Orientation Grade 11, part 2: deeper teaching and pictures
 v608 — Life Orientation Grade 11, part 3: deeper teaching and pictures
 v609 — Life Orientation Grade 12, part 1: deeper teaching and pictures
+v610 — Life Orientation Grade 12, part 2: deeper teaching and pictures
