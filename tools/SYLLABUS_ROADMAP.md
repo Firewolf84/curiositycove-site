@@ -568,3 +568,4 @@ v526 — Mathematics Grade 10 goes deeper, part 1
 v527 — Mathematics Grade 10 goes deeper, part 2
 v528 — Mathematics Grade 10 goes deeper, part 3
 v529 — Mathematics Grade 10 goes deeper, part 4
+v530 — Mathematics Grade 10 goes deeper, part 5
