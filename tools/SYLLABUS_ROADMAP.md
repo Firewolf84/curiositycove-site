@@ -654,3 +654,4 @@ v609 — Life Orientation Grade 12, part 1: deeper teaching and pictures
 v610 — Life Orientation Grade 12, part 2: deeper teaching and pictures
 v611 — Life Orientation Grade 12, part 3: deeper teaching and pictures
 v613 — Natural Sciences Grades 4 and 5: the newer lessons go deeper
+v614 — Social Sciences Grade 5: the newer lessons go deeper
