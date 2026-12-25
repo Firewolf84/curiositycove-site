@@ -683,3 +683,4 @@ v639 — Pictures for 87 teaching pages in maths, Grade 4 and Cambridge Stage 5
 v640 — Pictures for 87 teaching pages in maths, Grade 5 and Cambridge Stage 6
 v641 — Pictures for 85 teaching pages in maths, Grade 6 and Cambridge Stage 7
 v642 — Pictures for 101 teaching pages in maths, Grade 7 and Cambridge Stage 8
+v643 — Pictures for 105 teaching pages in maths, Grade 8 and Cambridge Stage 9
