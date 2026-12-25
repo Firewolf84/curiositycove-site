@@ -504,3 +504,4 @@ v462 — English Grade 5 and Stage 6: 14 lessons with more teaching, examples an
 v463 — English Grade 6: 6 lessons with pictures and more teaching
 v464 — English Grades 6 and 7: 6 lessons with pictures and more teaching
 v465 — English Grade 7: 5 lessons with pictures and more teaching
+v466 — English Grade 7, part 2: 5 lessons with pictures and more teaching
