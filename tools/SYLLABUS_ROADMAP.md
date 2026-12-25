@@ -612,3 +612,4 @@ v570 — Accounting Grade 12 goes deeper, part 2
 v571 — Economics Grade 10 goes deeper, part 1
 v572 — Economics Grade 10 goes deeper, part 2
 v573 — Economics Grade 10 and 11 go deeper
+v574 — Economics Grade 11 goes deeper, part 1
