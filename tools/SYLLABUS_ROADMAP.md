@@ -571,3 +571,4 @@ v529 — Mathematics Grade 10 goes deeper, part 4
 v530 — Mathematics Grade 10 goes deeper, part 5
 v531 — Mathematics Grade 10 complete, Grade 11 goes deeper, part 1
 v532 — Mathematics Grade 11 goes deeper, part 2
+v533 — Mathematics Grade 11 goes deeper, part 3
