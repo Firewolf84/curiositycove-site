@@ -521,3 +521,4 @@ v479 — Social Sciences Grade 4: 9 geography lessons with more teaching, exampl
 v480 — Social Sciences Grade 4: 8 history lessons with more teaching, examples and pictures
 v481 — Social Sciences Grade 5: ten lessons go deeper
 v482 — Social Sciences Grade 6: eight lessons go deeper
+v483 — Social Sciences Grade 7: ten lessons go deeper
