@@ -648,3 +648,4 @@ v604 — Life Orientation Grade 10, part 1: deeper teaching
 v605 — Life Orientation Grade 10, part 2: deeper teaching and pictures
 v602b — New subject: Tourism (CAPS FET elective), Grade 10 Term 1: 8 lessons on tourism sectors (tourists and day visitors, types of tourists and profiles, transport, accommodation and TGCSA grading, room and meal terms, food and beverage, attractions, public and private sector) with pictures, openings and written answers. Regulation check 25 Dec: no changes.
 v606 — Life Orientation Grade 11, part 1: deeper teaching and pictures
+v607 — Life Orientation Grade 11, part 2: deeper teaching and pictures
