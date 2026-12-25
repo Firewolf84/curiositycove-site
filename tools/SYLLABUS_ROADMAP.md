@@ -561,3 +561,4 @@ v519 — Life Orientation Grade 7 goes deeper, part 3
 v520 — Life Orientation Grade 8 goes deeper, part 1
 v521 — Life Orientation Grade 8 goes deeper, part 2
 v522 — Life Orientation Grade 8 goes deeper, part 3
+v523 — Life Orientation Grade 9 goes deeper, part 1
