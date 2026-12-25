@@ -33,12 +33,14 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
   - Circular S13 of 2025: compulsory inclusion of Mathematics as a core subject. Confirm what it means for Mathematical Literacy before building Maths Lit.
   - Circular S9 of 2025: updated CAT and IT CAPS.
   - General Education Certificate (Grade 9): phased in from 2025, full rollout expected by 2027.
+  - Checked 25 Dec 2026: no new CAPS, ATP, circular or exam change found. DBE media releases (https://www.education.gov.za/Newsroom/MediaReleases/tabid/347/currentpage/41/Default.aspx): latest curriculum items are the Foundation Phase national LTSM catalogue (19 and 26 Sept 2026) and the draft History curriculum (April 2026); revised History CAPS still not gazetted. The DBE national circulars page and eccurriculum.co.za could not be read this run; check them next run.
   - Checked 22 Dec 2026: no new CAPS, ATP, circular or exam change found. DBE briefing to the Portfolio Committee on sector performance (8 Dec 2026, https://www.education.gov.za/ArchivedDocuments/ArchivedArticles/SectorDeliveryandAccountability.aspx): focus on readiness for 2027; Three Stream Model vocational-pathway curriculum work with DHET continues; a numeracy strategy is being started. Revised History CAPS still not gazetted.
   - Checked 15 Dec 2026: no new CAPS, ATP, circular or exam change found. DBE school-readiness briefing to the Portfolio Committee (Nov 2026, https://www.education.gov.za/ArchivedDocuments/ArchivedArticles/2027SchoolReadiness.aspx): schools reopen 13 January 2027; Foundation Phase textbook delivery expected January to February 2027. Revised History CAPS still not gazetted.
 - Cambridge: https://www.cambridgeinternational.org (Primary and Lower Secondary "What's new").
   - Digital Literacy curricula updated February 2026 (AI and media literacy).
   - From 2026: fixed Checkpoint test dates, no retakes or carry-forward, a new March series for Primary and Lower Secondary (checked 8 Dec 2026, https://www.cambridgeinternational.org/checkpoint-changes-2026). No new Primary or Lower Secondary curriculum change found.
   - Checked 15 Dec 2026 (https://www.cambridgeinternational.org/programmes-and-qualifications/primary-lower-secondary-changes/): no new Primary or Lower Secondary curriculum or test change.
+  - Checked 25 Dec 2026 (https://www.cambridgeinternational.org/exam-administration/cambridge-exams-officers-guide/changes-for-2026-cambridge-handbook): only exam-admin notes (Checkpoint tests must run on the timetabled day); no curriculum change.
   - Checked 22 Dec 2026 (same page and https://www.cambridgeinternational.org/news/whats-new/cambridge-lower-secondary/): no new curriculum or test change; notices only of a Digital Mocks Service from January 2027 and Lower Secondary Digital Literacy exploration resources.
   - Checkpoint March and May series; Primary Checkpoint Maths 2 x 45 min, Science 2 x 35 min, English 2 x 1 hour; Lower Secondary Maths 2 x 1 hour (March 2027 timetable).
 
@@ -92,7 +94,7 @@ This file drives the scheduled "grow the syllabus" runs. Each run picks the top 
 13. Mathematical Literacy Grades 10 to 12 (after confirming Circular S13).
 14. Cambridge Digital Literacy Stages 1 to 9 (2026 update: AI, media literacy, online safety).
 15. Computer Applications Technology Grades 10 to 12 (updated CAPS, Circular S9 of 2025).
-16. Tourism Grades 10 to 12.
+16. Tourism Grades 10 to 12 (CAPS Tourism FET; new subject `tour`, v602b). Grade 10 Term 1 (tourism sectors) done: 8 lessons. Next: Grade 10 payment methods in SA (end of Term 1), Term 2 map work and tour planning (map terms, types of maps, SA and world maps, distance tables) and domestic tourism, Term 3 attractions by province, SANParks, fauna and flora, sustainable and responsible tourism (planet, people, profit), marketing, Term 4 culture and heritage, communication and service excellence. Then Grades 11 and 12, then practice papers.
 17. Consumer Studies Grades 10 to 12.
 18. Agricultural Sciences Grades 10 to 12.
 19. Visual Arts and Dramatic Arts Grades 10 to 12.
@@ -644,3 +646,4 @@ v602 — English Grade 12 goes deeper, part 1
 v603 — English Grade 12 goes deeper, part 2: English complete
 v604 — Life Orientation Grade 10, part 1: deeper teaching
 v605 — Life Orientation Grade 10, part 2: deeper teaching and pictures
+v602b — New subject: Tourism (CAPS FET elective), Grade 10 Term 1: 8 lessons on tourism sectors (tourists and day visitors, types of tourists and profiles, transport, accommodation and TGCSA grading, room and meal terms, food and beverage, attractions, public and private sector) with pictures, openings and written answers. Regulation check 25 Dec: no changes.
