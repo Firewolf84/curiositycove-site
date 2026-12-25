@@ -514,3 +514,4 @@ v472 — Global Perspectives Stage 5: 8 lessons with more teaching, examples and
 v473 — Global Perspectives Stage 5: 11 more lessons with more teaching, examples and pictures
 v474 — Global Perspectives Stage 6: 8 lessons with more teaching, examples and pictures
 v475 — Global Perspectives Stage 4: 8 lessons with more teaching, examples and pictures
+v476 — Natural Sciences Grades 4 to 6: 8 lessons with more teaching, examples and pictures
