@@ -598,3 +598,4 @@ v556 — Life Sciences Grade 12 goes deeper, part 2
 v557 — Life Sciences Grade 12 complete, part 3
 v558 — Mathematical Literacy Grade 10 goes deeper, part 1; long pages shown in paragraphs
 v559 — Mathematical Literacy Grade 10 goes deeper, part 2
+v560 — Mathematical Literacy Grade 10 complete, part 3
