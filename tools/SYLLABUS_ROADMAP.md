@@ -680,3 +680,4 @@ v636 — Visual Arts Grade 10: all lessons go deeper, with pictures
 v637 — Visual Arts Grade 11: all lessons go deeper, with pictures
 v638 — Visual Arts Grade 12 and Tourism Grade 10: all lessons go deeper, with pictures
 v639 — Pictures for 87 teaching pages in maths, Grade 4 and Cambridge Stage 5
+v640 — Pictures for 87 teaching pages in maths, Grade 5 and Cambridge Stage 6
