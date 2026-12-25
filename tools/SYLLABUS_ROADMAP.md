@@ -634,3 +634,4 @@ v592 — History Grade 10 goes deeper, part 1
 v593 — History Grade 10 goes deeper, part 2
 v594 — History Grade 11 goes deeper, part 1
 v595 — History Grade 11 goes deeper, part 2
+v596 — History Grade 12 goes deeper, part 1
