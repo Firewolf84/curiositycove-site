@@ -641,3 +641,4 @@ v599 — English Grade 10 goes deeper, part 2: Grade 10 complete
 v600 — English Grade 11 goes deeper, part 1
 v601 — English Grade 11 goes deeper, part 2: Grade 11 complete
 v602 — English Grade 12 goes deeper, part 1
+v603 — English Grade 12 goes deeper, part 2: English complete
