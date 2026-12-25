@@ -650,3 +650,4 @@ v602b — New subject: Tourism (CAPS FET elective), Grade 10 Term 1: 8 lessons o
 v606 — Life Orientation Grade 11, part 1: deeper teaching and pictures
 v607 — Life Orientation Grade 11, part 2: deeper teaching and pictures
 v608 — Life Orientation Grade 11, part 3: deeper teaching and pictures
+v609 — Life Orientation Grade 12, part 1: deeper teaching and pictures
