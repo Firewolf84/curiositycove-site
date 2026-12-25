@@ -659,3 +659,4 @@ v615 — Grade 6 science and social sciences: the newer lessons go deeper, part 
 v616 — Grade 6 social sciences and Grade 7 science: the newer lessons go deeper
 v617 — Grade 7 science and social sciences: the newer lessons go deeper, part 2
 v618 — Grade 7 social sciences: the newer lessons go deeper, part 3
+v619 — Grade 8 natural sciences: the newer lessons go deeper, part 1
