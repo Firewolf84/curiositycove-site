@@ -672,3 +672,4 @@ v628 — United States: ten social studies lessons go deeper
 v629 — Australia and New Zealand: thirteen social studies lessons go deeper
 v630 — Canada: seven social studies lessons go deeper
 v631 — India and Singapore: twelve social studies lessons go deeper
+v632 — United Kingdom: ten history and civics lessons go deeper
