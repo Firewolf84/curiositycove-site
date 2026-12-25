@@ -667,3 +667,4 @@ v623 — Grade 9 natural sciences: the newer lessons go deeper, part 1
 v624 — Grade 9 natural sciences: the newer lessons go deeper, part 2
 v625 — Grade 9 social sciences: the newer lessons go deeper, part 1
 v626 — Grade 9 social sciences: the newer lessons go deeper, part 2
+v627 — Other curricula: money lessons, measuring, big numbers and bar models go deeper
