@@ -673,3 +673,4 @@ v629 — Australia and New Zealand: thirteen social studies lessons go deeper
 v630 — Canada: seven social studies lessons go deeper
 v631 — India and Singapore: twelve social studies lessons go deeper
 v632 — United Kingdom: ten history and civics lessons go deeper
+v633 — Creative Arts Grade 7: all lessons go deeper, with pictures
