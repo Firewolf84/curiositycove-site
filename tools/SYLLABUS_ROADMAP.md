@@ -678,3 +678,4 @@ v634 — Creative Arts Grade 8: all lessons go deeper, with pictures
 v635 — Creative Arts Grade 9: all lessons go deeper, with pictures
 v636 — Visual Arts Grade 10: all lessons go deeper, with pictures
 v637 — Visual Arts Grade 11: all lessons go deeper, with pictures
+v638 — Visual Arts Grade 12 and Tourism Grade 10: all lessons go deeper, with pictures
