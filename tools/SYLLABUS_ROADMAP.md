@@ -518,3 +518,4 @@ v476 — Natural Sciences Grades 4 to 6: 8 lessons with more teaching, examples 
 v477 — Natural Sciences Grades 7 and 8: 8 lessons with more teaching, examples and pictures
 v478 — Natural Sciences Grade 9: 6 lessons with more teaching, examples and pictures
 v479 — Social Sciences Grade 4: 9 geography lessons with more teaching, examples and pictures
+v480 — Social Sciences Grade 4: 8 history lessons with more teaching, examples and pictures
