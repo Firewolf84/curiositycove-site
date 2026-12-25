@@ -520,3 +520,4 @@ v478 — Natural Sciences Grade 9: 6 lessons with more teaching, examples and pi
 v479 — Social Sciences Grade 4: 9 geography lessons with more teaching, examples and pictures
 v480 — Social Sciences Grade 4: 8 history lessons with more teaching, examples and pictures
 v481 — Social Sciences Grade 5: ten lessons go deeper
+v482 — Social Sciences Grade 6: eight lessons go deeper
