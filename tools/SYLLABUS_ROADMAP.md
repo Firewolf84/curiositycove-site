@@ -669,3 +669,4 @@ v625 — Grade 9 social sciences: the newer lessons go deeper, part 1
 v626 — Grade 9 social sciences: the newer lessons go deeper, part 2
 v627 — Other curricula: money lessons, measuring, big numbers and bar models go deeper
 v628 — United States: ten social studies lessons go deeper
+v629 — Australia and New Zealand: thirteen social studies lessons go deeper
