@@ -534,3 +534,4 @@ v492 — Coding Grade 6 goes deeper, part 1
 v493 — Coding Grade 6 goes deeper, part 2
 v494 — Coding Grade 7 goes deeper, part 1
 v495 — Coding Grade 7 goes deeper, part 2
+v496 — Coding Grade 8 goes deeper, part 1
