@@ -643,3 +643,4 @@ v601 — English Grade 11 goes deeper, part 2: Grade 11 complete
 v602 — English Grade 12 goes deeper, part 1
 v603 — English Grade 12 goes deeper, part 2: English complete
 v604 — Life Orientation Grade 10, part 1: deeper teaching
+v605 — Life Orientation Grade 10, part 2: deeper teaching and pictures
