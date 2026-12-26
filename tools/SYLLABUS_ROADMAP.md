@@ -703,3 +703,4 @@ v659 — Pictures for all Grade 1 to 3 English pages
 v660 — Pictures for all Grade 1 to 3 science pages
 v661 — Dark mode: all cards readable
 v662 — Pictures for all Grade 1 to 3 social sciences pages
+v663 — Afrikaans Grade 4 deeper: 40 new pages
