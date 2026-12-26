@@ -696,3 +696,4 @@ v652 — Pictures for 107 teaching pages in technology, Grades 7 to 9
 v653 — Pictures for 126 teaching pages in English, Grades 4 and 5 and Stages 5 and 6
 v654 — Pictures for 86 teaching pages in English, Grades 6 and 7 and Stages 7 and 8
 v655 — Pictures for 120 teaching pages in English, Grades 8 and 9 and Stage 9
+v656 — Step drawings for 29 art projects, Grades 4 to 6
