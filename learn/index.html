@@ -19,8 +19,8 @@
    COLOUR and TYPE: sea teal dominant, sand support, coral accent; Baloo 2 headings, Nunito body.
    LAYOUT: one column, phone first, big 44px+ targets, bottom-anchored actions. */
 :root{color-scheme:light;--bg:#FCF9F4;--card:#FFFFFF;--ink:#3A2942;--mut:#76687A;--sea:#5A8C6E;--sea2:#E3EFE6;--sand:#F8ECE8;--coral:#B5727A;--sun:#FCD89E;--ok:#3D9A66;--bad:#D9534F;--line:#EBDDD6;--shadow:0 6px 0 #E9D8D1}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#231A28;--card:#322638;--ink:#F7EEF3;--mut:#C2B2C6;--sea2:#34493D;--sand:#3B2B40;--line:#4A3950;--shadow:0 6px 0 #150F18}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#231A28;--card:#322638;--ink:#F7EEF3;--mut:#C2B2C6;--sea2:#34493D;--sand:#3B2B40;--line:#4A3950;--shadow:0 6px 0 #150F18}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#231A28;--card:#322638;--ink:#F7EEF3;--mut:#C2B2C6;--sea2:#34493D;--sand:#3B2B40;--line:#4A3950;--shadow:0 6px 0 #150F18;--sun1:#4A3B22;--sun2:#322638;--sky1:#2B2B4A;--peach:#5A3A2E;--bg2:#2C2131}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#231A28;--card:#322638;--ink:#F7EEF3;--mut:#C2B2C6;--sea2:#34493D;--sand:#3B2B40;--line:#4A3950;--shadow:0 6px 0 #150F18;--sun1:#4A3B22;--sun2:#322638;--sky1:#2B2B4A;--peach:#5A3A2E;--bg2:#2C2131}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
@@ -122,6 +122,8 @@ img.fe{width:1.15em;height:1.15em;vertical-align:-.22em;display:inline-block;obj
    Only things you can press get the chunky raised edge; reading content lies flat like paper. */
 :root{--paper:#FFFEFA;--rule:#D9E6EE;--margin:#F3B1A5;--edge:#EFE4D6}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#2C2131;--rule:#3E3346;--margin:#7A4A55;--edge:#1B141F}}
+@media screen and (prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.ans,.howp,.ws,.printdoc,[style*="background:#fff"],[style*="background:#FFF"],[style*="background:#FCF9F4"],[style*="background:#F8ECE8"],[style*="background:#EAF3EC"],[style*="background:#E8F8F5"],[style*="background:#eee"],[style*="background:#CBE8DA"],[style*="var(--mint,"]){color-scheme:light;color:#3A2942;--paper:#FFFEFA;--rule:#D9E6EE;--margin:#F3B1A5;--edge:#EFE4D6;--card:#FFFFFF;--ink:#3A2942;--mut:#76687A;--sea:#5A8C6E;--sea2:#E3EFE6;--sand:#F8ECE8;--line:#EBDDD6;--bg2:#F4F8F8;--shadow:0 6px 0 #E9D8D1}:root:not([data-theme=light]) :is(.ws,.printdoc){background:#fff;border-radius:12px;padding:12px}}
+@media screen{:root[data-theme=dark] :is(.ans,.howp,.ws,.printdoc,[style*="background:#fff"],[style*="background:#FFF"],[style*="background:#FCF9F4"],[style*="background:#F8ECE8"],[style*="background:#EAF3EC"],[style*="background:#E8F8F5"],[style*="background:#eee"],[style*="background:#CBE8DA"],[style*="var(--mint,"]){color-scheme:light;color:#3A2942;--paper:#FFFEFA;--rule:#D9E6EE;--margin:#F3B1A5;--edge:#EFE4D6;--card:#FFFFFF;--ink:#3A2942;--mut:#76687A;--sea:#5A8C6E;--sea2:#E3EFE6;--sand:#F8ECE8;--line:#EBDDD6;--bg2:#F4F8F8;--shadow:0 6px 0 #E9D8D1}:root[data-theme=dark] :is(.ws,.printdoc){background:#fff;border-radius:12px;padding:12px}}
 :root[data-theme=dark]{--paper:#2C2131;--rule:#3E3346;--margin:#7A4A55;--edge:#1B141F}
 .card{background:var(--paper);border:1.5px solid var(--line);box-shadow:none;border-radius:10px}
 button.card,.item.card{box-shadow:var(--shadow);border-radius:16px;background:var(--card);border:0}
@@ -21845,7 +21847,7 @@ const W_RULES = [
   [/^R(\d+(?:\.\d+)?) at (\d+(?:\.\d+)?)% compound for (\d+) years?$/, (m) => { const P0 = +m[1], i = +m[2] / 100, n = +m[3], A = P0 * Math.pow(1 + i, n); return { st: ['Compound interest: A = P(1 + i)^n.', `P = R${wF(P0)}, i = ${wF(i)}, n = ${n}.`, `A = ${wF(P0)} × (1 + ${wF(i)})^${n} = ${wF(P0)} × ${wF(Math.pow(1 + i, n))}`, `A ≈ R${wF(Math.round(A * 100) / 100)}`], r: undefined }; }],
   [/^Share (\d+) in the ratio (\d+):(\d+)$/, (m) => { const t = +m[1], a = +m[2], b = +m[3], u = t / (a + b); return { st: [`Add the parts: ${a} + ${b} = ${a + b} parts.`, `One part = ${t} ÷ ${a + b} = ${wF(u)}.`, `${a} parts = ${wF(a * u)} and ${b} parts = ${wF(b * u)}.`] }; }],
   [/^(\d+):(\d+) = \?$/, (m) => { const g = gcdW(+m[1], +m[2]); return { st: [`Find the highest common factor of ${m[1]} and ${m[2]}: ${g}.`, `Divide both by ${g}: ${m[1] / g}:${m[2] / g}.`] }; }],
-  [/^Round (\d+(?:\.\d+)?) to the nearest (\d+)$/, (m) => { const x = +m[1], t = +m[2], r = Math.round(x / t) * t; return { st: [`Look at the digit to the right of the ${t}s place.`, `It is ${x % t >= t / 2 ? `${t / 2} or more, so round UP` : `less than ${t / 2}, so round DOWN`}.`, `${wF(x)} → ${wF(r)}`], r }; }],
+  [/^Round (\d+(?:\.\d+)?) to the nearest (\d+)$/, (m) => { const x = +m[1], t = +m[2], r = Math.round(x / t) * t; const ten = /^10*$/.test(m[2]), d = Math.floor((x % t) / (t / 10) + 1e-9), lo = Math.floor(x / t) * t; return { st: ten ? [t === 1 ? 'Look at the first digit after the decimal point or comma.' : `Look at the digit to the right of the ${t}s place.`, `It is ${d}. ${d >= 5 ? 'That is 5 or more, so round UP' : 'That is less than 5, so round DOWN'}.`, `${wF(x)} → ${wF(r)}`] : [`It lies between ${wF(lo)} and ${wF(lo + t)}.`, `Halfway is ${wF(lo + t / 2)}, so round ${x - lo >= t / 2 ? 'UP' : 'DOWN'}.`, `${wF(x)} → ${wF(r)}`], r }; }],
   [/^(\d+) \+ (\d+) × (\d+) = \?$/, (m) => ({ st: ['Order of operations: multiply before adding.', `${m[2]} × ${m[3]} = ${m[2] * m[3]}`, `${m[1]} + ${m[2] * m[3]} = ${+m[1] + m[2] * m[3]}`], r: +m[1] + m[2] * m[3] })],
   [/^\((\d+) \+ (\d+)\) × (\d+) = \?$/, (m) => ({ st: ['Brackets first.', `${m[1]} + ${m[2]} = ${+m[1] + +m[2]}`, `${+m[1] + +m[2]} × ${m[3]} = ${(+m[1] + +m[2]) * m[3]}`], r: (+m[1] + +m[2]) * m[3] })],
   [/^(\d+) × (\d+) - (\d+) = \?$/, (m) => ({ st: ['Order of operations: multiply before subtracting.', `${m[1]} × ${m[2]} = ${m[1] * m[2]}`, `${m[1] * m[2]} − ${m[3]} = ${m[1] * m[2] - m[3]}`], r: m[1] * m[2] - m[3] })],
@@ -30156,7 +30158,7 @@ const tyLines = (keys, g) => { const set = new Set(keys.toLowerCase().split(''))
   return lines; };
 var TY = null;
 const TY_ROWS = ['1234567890-', 'qwertyuiop', "asdfghjkl;'", 'zxcvbnm,./'];
-const tyKbd = next => `<div style="display:grid;gap:4px;margin-top:10px;user-select:none">${TY_ROWS.map((r, ri) => `<div style="display:flex;gap:4px;justify-content:center;margin-left:${ri * 10}px">${r.split('').map(k => { const [, col] = tyFinger(k), on = next && next.toLowerCase() === k; return `<span style="width:min(8.2vw,42px);height:min(8.2vw,42px);border-radius:7px;display:flex;align-items:center;justify-content:center;font:600 15px Nunito;background:${col};${on ? 'outline:3px solid #15274E;transform:scale(1.12)' : 'opacity:.85'}${'fj'.indexOf(k) >= 0 ? ';text-decoration:underline' : ''}">${k.toUpperCase()}</span>`; }).join('')}</div>`).join('')}<div style="display:flex;justify-content:center"><span style="width:min(52vw,260px);height:34px;border-radius:7px;background:#E3E8F0;display:flex;align-items:center;justify-content:center;font:600 13px Nunito;${next === ' ' ? 'outline:3px solid #15274E' : ''}">space</span></div></div>`;
+const tyKbd = next => `<div style="display:grid;gap:4px;margin-top:10px;user-select:none">${TY_ROWS.map((r, ri) => `<div style="display:flex;gap:4px;justify-content:center;margin-left:${ri * 10}px">${r.split('').map(k => { const [, col] = tyFinger(k), on = next && next.toLowerCase() === k; return `<span style="width:min(8.2vw,42px);height:min(8.2vw,42px);border-radius:7px;display:flex;align-items:center;justify-content:center;font:600 15px Nunito;color:#2B2238;background:${col};${on ? 'outline:3px solid #15274E;transform:scale(1.12)' : 'opacity:.85'}${'fj'.indexOf(k) >= 0 ? ';text-decoration:underline' : ''}">${k.toUpperCase()}</span>`; }).join('')}</div>`).join('')}<div style="display:flex;justify-content:center"><span style="width:min(52vw,260px);height:34px;border-radius:7px;color:#2B2238;background:#E3E8F0;display:flex;align-items:center;justify-content:center;font:600 13px Nunito;${next === ' ' ? 'outline:3px solid #15274E' : ''}">space</span></div></div>`;
 const tyPaint = () => { if (!TY || screen !== 'typeDrill') return; const line = TY.lines[TY.li] || '', el = document.getElementById('ty-line'), kb = document.getElementById('ty-kb'), st = document.getElementById('ty-stats'), hint = document.getElementById('ty-hint');
   if (el) el.innerHTML = line.split('').map((c, i) => `<span style="${i < TY.pos ? 'color:#2F7A5B' : i === TY.pos ? 'background:#FCD89E;border-bottom:3px solid #15274E' + (TY.bad ? ';background:#F58E7C' : '') : 'color:#3A2942'}">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('');
   const next = line.charAt(TY.pos), [fn] = tyFinger(next);
@@ -42560,16 +42562,16 @@ const tdHomeCard = p => { const d = new Date(), { w } = tdWord(p), m = tdMoon(d)
   const tp = document.createElement('template'); tp.innerHTML = card; if (at) at.before(tp.content); else d.appendChild(tp.content);
   const x = document.createElement('div'); x.appendChild(d); return x.innerHTML; }; }
 (() => { const s = document.createElement('style'); s.textContent = `
-button.card.tdhome{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:linear-gradient(135deg,#FFF4D6,#FFFFFF 60%)}
+button.card.tdhome{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:linear-gradient(135deg,var(--sun1,#FFF4D6),var(--sun2,#FFFFFF) 60%)}
 button.card.tdhome:active{transform:translateY(2px)}
 .tdchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tdchips span{background:var(--sand);border-radius:99px;padding:4px 10px;font-size:14px;font-weight:700}
 .tdnew{background:#E4572E;color:#fff;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800}
 .tdmini{background:var(--sea2);color:var(--ink);border-radius:99px;padding:6px 12px;font-weight:800;font-size:14px;min-height:36px}
 .tdtag{display:inline-block;background:var(--sea2);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800}
-.tdhero{background:linear-gradient(135deg,#FFF4D6,#FFFFFF 70%)}
-.tdstreak{display:flex;flex-direction:column;align-items:center;background:#FFE3D3;border-radius:16px;padding:8px 12px;min-width:76px}.tdstreak b{font-size:20px}.tdstreak span{font-size:12px;font-weight:700}
+.tdhero{background:linear-gradient(135deg,var(--sun1,#FFF4D6),var(--sun2,#FFFFFF) 70%)}
+.tdstreak{display:flex;flex-direction:column;align-items:center;background:var(--peach,#FFE3D3);border-radius:16px;padding:8px 12px;min-width:76px}.tdstreak b{font-size:20px}.tdstreak span{font-size:12px;font-weight:700}
 .tdspecial{display:flex;gap:10px;align-items:center;background:var(--sea2);border-radius:16px;padding:10px 12px;margin-top:12px}
-.tdsky{background:linear-gradient(180deg,#EEF0FA,#FFFFFF 45%)}
+.tdsky{background:linear-gradient(180deg,var(--sky1,#EEF0FA),var(--sun2,#FFFFFF) 45%)}
 .tdbig{font-size:54px;font-weight:900;color:var(--sea);line-height:1}
 .tddots{display:grid;grid-template-columns:repeat(10,18px);gap:5px;margin-top:10px}.tddots i{width:18px;height:18px;border-radius:50%;background:var(--sun);display:block}.tddots i.e{background:#F2A65A}
 `; document.head.appendChild(s); })();
@@ -76544,6 +76546,7 @@ jyPic('sc3_warm', 0, () => svgWrap(330, 98, ilEmo(110, 60, '☕', 48) + [0, 1, 2
 jyPic('sc3_warm', 1, () => svgWrap(330, 118, [0, 1].map(k => { const x = 80 + k * 166; return `<path d="M${x - 40} 50 h80 q0 44 -40 44 q-40 0 -40 -44 Z" fill="#F5CBA7" stroke="${IC.ink}" stroke-width="2.4"/>` + aLine(`M${x + 4} 62 L${x + 34} 10`, k ? '#A0703C' : '#E74C3C', 7) + svgT(x, 112, k ? 'wood: stays cool' : 'metal: gets hot', { b: 1, s: 13.5 }); }).join(''), 'A metal and a wooden spoon in hot soup'));
 jyPic('sc3_warm', 2, () => svgWrap(330, 108, [0, 1].map(k => { const x = 84 + k * 162; return fkR(x - 38, 10, 76, 66, '#D7BDE2', 16, IC.ink) + ilEmo(x, 54, k ? '🧊' : '🧒', 34) + (k ? ilArrow(x - 74, 42, x - 42, 42, IC.coral, 4) + aLine(`M${x - 40} 30 v24`, IC.coral, 4) : '') + svgT(x, 98, k ? 'keeps heat out' : 'keeps heat in', { b: 1, s: 13.5 }); }).join(''), 'A blanket keeps heat in or out'));
 jyPic('sc3_warm', 3, () => svgWrap(330, 118, `<path d="M20 44 H288 a14 14 0 1 1 0 20 H20 Z" fill="#fff" stroke="${IC.ink}" stroke-width="2.4" transform="matrix(-1 0 0 1 330 0)"/>` + fkC(28, 54, 13, '#E74C3C') + fkR(30, 50, 126, 8, '#E74C3C') + [[0, 60, 'ice melts'], [37, 148, 'body'], [100, 298, 'water boils']].map(([v, x, t]) => aLine(`M${x} 40 v28`, IC.ink, 2.4) + svgT(x, 32, v + ' °C', { b: 1, s: 14, c: IC.coral }) + svgT(Math.min(x, 286), 92, t, { b: 1, s: 13 })).join(''), 'Three temperatures to know'));
+/* v661 dark mode fixes are in the page itself (see v661_post.py) */
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl); soHash();
 render();
 })();
