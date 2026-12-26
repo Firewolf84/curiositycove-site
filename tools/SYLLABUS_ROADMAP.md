@@ -689,3 +689,4 @@ v645 — Pictures for 123 teaching pages in science, Grades 4 and 5
 v646 — Pictures for 119 teaching pages in science, Grades 6 and 7
 v647 — Pictures for 79 teaching pages in science, Grades 8 and 9 and Cambridge Stage 9
 v648 — Pictures for 101 teaching pages in social sciences, Grades 4 and 5
+v649 — Pictures for 89 teaching pages in social sciences, Grades 6 and 7
