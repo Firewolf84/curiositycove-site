@@ -701,3 +701,4 @@ v657 — Step drawings for 27 art projects, Grades 1 to 3
 v658 — Pictures for all Grade 1 to 3 maths pages
 v659 — Pictures for all Grade 1 to 3 English pages
 v660 — Pictures for all Grade 1 to 3 science pages
+v661 — Dark mode: all cards readable
