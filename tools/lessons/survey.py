@@ -1,11 +1,22 @@
 #!/usr/bin/env python3
-"""survey.py cur subj,subj from to : see README.md"""
+"""survey.py [SUBJECT GRADEINDEX [CHARS]] : without arguments a table of teaching pages without a picture (and the average length) per subject and grade;
+with a subject and a grade index (grade - 1) the text of every page that has no picture"""
 import sys
 from common import *
-cur, subs, a, b = sys.argv[1], sys.argv[2].split(','), int(sys.argv[3]), int(sys.argv[4])
 
 
-async def f(g):
-    return await g.evaluate("""([cur, subs, a, b]) => { const S = __S(), T = __TE(), o = []; for (let i = a; i <= b; i++) { S.profiles = [{ id: 'q', name: 'T', av: 'x', cur, grade: i, skills: {}, history: [], assess: [] }]; S.active = 'q'; for (const s of subs) for (const x of (__AF(s, i) || [])) { if (/^(mix|chal)_/.test(x.id)) continue; const P = (T[x.id] && T[x.id].pages) || []; const il = (__IL(x) || []).filter(Boolean).length; o.push([i, s, x.id, P.length, P.reduce((n, p) => n + String(p.t || '').length, 0), P.filter(p => p.ex).length, il, x.t]); } } return o; }""", [cur, subs, a, b])
-r = run(f); json.dump(r, open('/tmp/survey.json', 'w'))
-for x in r: print(x[0], x[1], x[2], 'pages', x[3], 'chars', x[4], 'ex', x[5], 'pics', x[6], '|', x[7])
+async def f(g): return await g.evaluate("""() => { const T = __TE(), out = []; for (const a of __ACTS()) { const t = T[a.id]; if (!t || !t.pages || typeof a.g !== 'number') continue; let p = []; try { p = __IL(a) || []; } catch (e) {} out.push([a.g, a.s, a.id, a.t, t.pages.map((x, i) => [String(x.h || x[0] || ''), String(x.t || x[1] || ''), p[i] || x.v || x[3] && 0 ? 1 : 0, x.ex || x[4] ? 1 : 0])]); } return out; }""")
+if __name__ == '__main__':
+    test_copy(os.path.join(WORK, 'index.html')); R = run(f)
+    if len(sys.argv) > 2:
+        n = int(sys.argv[3]) if len(sys.argv) > 3 else 330; k = 0
+        for g, s, i, t, P in R:
+            if s != sys.argv[1] or g != int(sys.argv[2]) or all(p[2] for p in P): continue
+            print('##', i, '|', t)
+            for j, p in enumerate(P):
+                if not p[2]: k += 1; print(f'[{j}] {p[0]}: {p[1][:n]}')
+        print('missing', k)
+    else:
+        D = {}
+        for g, s, i, t, P in R: d = D.setdefault(s, {}).setdefault(g, [0, 0, 0, 0, 0]); d[0] += 1; d[1] += len(P); d[2] += sum(1 - p[2] for p in P); d[3] += sum(len(p[1]) for p in P); d[4] += sum(p[3] for p in P)
+        for s in sorted(D): print(s, ' '.join(f'{g + 1}:{d[0]}les/{d[1] / d[0]:.1f}p/{d[3] // d[0]}ch/{d[4] / d[0]:.1f}ex/{d[2]}miss' for g, d in sorted(D[s].items())))
