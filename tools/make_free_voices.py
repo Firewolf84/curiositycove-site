@@ -149,7 +149,10 @@ def main():
             continue
         if lang in langs and int(h, 16) % n == k and (a.all or made.get(h) != tag_of(lang)):
             todo.append((h, lang, say))
-    todo.sort(key=lambda x: x[1] == "en")  # language lessons first
+    # language lessons first, then the lines in tools/voice_first.json (whole lessons, one after another; made by tools/lessons/voicefirst.py)
+    first_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "voice_first.json")
+    rank = {h: i for i, h in enumerate(json.load(open(first_path, encoding="utf-8")))} if os.path.exists(first_path) else {}
+    todo.sort(key=lambda x: (x[1] == "en", rank.get(x[0], len(rank))))
     start, done, failed, new = time.time(), 0, 0, {}
     for h, lang, say in todo:
         if time.time() - start > a.minutes * 60:
