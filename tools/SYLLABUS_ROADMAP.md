@@ -749,3 +749,4 @@ v705 — Portuguese Grade 10: 32 new pages, 12 themes renewed
 v706 — Portuguese Grade 11: 48 new pages, 16 themes renewed
 v707 — Portuguese Grade 12: 48 new pages, 16 themes renewed
 v708 — Maths Grade 1: 60 new teaching pages
+v709 — Maths Grade 2: 76 new teaching pages
