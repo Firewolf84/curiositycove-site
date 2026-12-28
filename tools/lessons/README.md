@@ -7,7 +7,9 @@ Work files live outside the repo: set `CC_WORK` (default `/home/claude/app`) for
 | --- | --- |
 | `build.py NEW BASE` | Joins `NEW_a_end.js`, `NEW_b_end.js`, … and puts them into the BASE build (`main` = what is on GitHub now). Runs `NEW_post.py` if it exists. Checks the syntax for Safari 15 and writes the test copy `learn/_tV.html`. |
 | `chkmp.js FILE` | Checks the `MPG(...)` pages in a source file: four different options, no `\|` in the text, bold in pairs. |
-| `pics.py OUT.png FROM id id …` | Draws the pictures of lessons on one sheet, from page FROM on. |
+| `pics.py OUT.png FROM id id …` | Draws the pictures of lessons on one sheet, from page FROM on. A negative FROM draws only the last pages (`-2` = the last two). |
+| `starchk.py FILE`, `boldchk.py FILE` | Find stars that are left over after bold and italics, and bold text that looks wrong. |
+| `ws.sh "command"` | Starts the local server, runs the command, stops the server. |
 | `newpics.py OUT FILE…` | Draws only the pictures that the source files add with `jyPic()`, 32 to a sheet (`OUT1.png`, `OUT2.png`, …). |
 | `walk.py cur grade id,id` | Opens every teaching page of the lessons, with the worked example, and reports page errors, text that is wider than the screen and `undefined`. |
 | `survey.py cur subj,subj from to` | Pages, characters, examples and pictures of each lesson. |
