@@ -716,3 +716,4 @@ v672 — Afrikaans and coding for Grades 1 to 3: 42 new pages, 130 pictures
 v673 — Pictures for the last three Afrikaans pages
 v674 — Spanish for Grades 1 to 3: 48 new pages, 60 pictures
 v675 — Spanish Grades 4 and 5 deeper: 64 new pages, 78 pictures
+v676 — Spanish Grades 6 and 7 deeper: 64 new pages, 80 pictures
