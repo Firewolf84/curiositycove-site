@@ -757,3 +757,4 @@ v713 — English Grade 3: 46 new teaching pages, two corrections
 v714 — Science Grades 1 to 3: 108 new teaching pages
 v715 — Social sciences Grades 1 to 3: 62 new teaching pages
 v716 — Life Skills Grades 1 to 3: 48 new teaching pages
+v717 — Typing: 40 new teaching pages, different for each phase
