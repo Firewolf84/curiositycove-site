@@ -711,3 +711,4 @@ v667 — Afrikaans Grade 8 deeper: 36 new pages
 v668 — Afrikaans Grade 9 deeper: 38 new pages
 v669 — Afrikaans Grade 10 deeper: 40 new pages
 v670 — Afrikaans Grade 11 deeper: 40 new pages
+v671 — Afrikaans Grade 12 deeper: 40 new pages
