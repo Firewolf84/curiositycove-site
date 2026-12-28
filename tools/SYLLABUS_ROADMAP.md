@@ -743,3 +743,4 @@ v699 — Portuguese Grades 1-3: no more repeats, 52 new pages
 v700 — Portuguese Grades 4-5: 64 new pages, 12 themes renewed
 v701 — Portuguese Grade 6: 40 new pages, 12 themes renewed
 v702 — Portuguese Grade 7: 40 new pages, 12 themes renewed
+v703 — Portuguese Grade 8: 40 new pages, 12 themes renewed
