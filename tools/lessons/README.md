@@ -15,6 +15,7 @@ Work files live outside the repo: set `CC_WORK` (default `/home/claude/app`) for
 | `survey.py cur subj,subj from to` | Pages, characters, examples and pictures of each lesson. |
 | `dumpteach.py`, `sp.py id,id`, `used.py "regex"` | Save all teaching text, print lessons, find out whether a story has been used. |
 | `voice.py NEW` | Adds the new spoken lines of the lessons in the batch to `learn/voice/lines.json`. |
+| `voicefirst.py 3 4 5` | Writes `tools/voice_first.json`: the daily robot then records whole lessons of these grade indexes first, core subjects first. |
 | `ship.sh NEW PREV "title" "topics"` | Checks that main still holds PREV, runs the quick test, opens and merges the pull request, then adds the voice lines. `CC_BODY` replaces the standard text of the pull request. |
 
 A local server must run on port 8765 in the repo root: `python3 -m http.server 8765`.
