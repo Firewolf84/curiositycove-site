@@ -738,3 +738,4 @@ v694 — Mandarin Grade 8: 40 new pages, 12 themes renewed
 v695 — Mandarin Grade 9: 40 new pages, 12 themes renewed
 v696 — Mandarin Grade 10: 32 new pages, 12 themes renewed
 v697 — Mandarin Grade 11: 48 new pages, 16 themes renewed
+v698 — Mandarin Grade 12: 48 new pages, 16 themes renewed
