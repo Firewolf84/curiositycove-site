@@ -721,3 +721,4 @@ v677 — Spanish Grades 8 and 9 deeper: 64 new pages, 80 pictures
 v678 — Spanish Grade 10 deeper: 40 new pages, 50 pictures
 v679 — Spanish Grade 11 deeper: 40 new pages, 49 pictures
 v680 — Spanish Grade 12 deeper: 40 new pages, 49 pictures
+v681 — French Grades 1-3: no more repeats, 52 new pages
