@@ -23,3 +23,6 @@ Never commit test copies (`learn/_t*.html`).
 
 `MPG('id', [[title, text, 'question|right|wrong|wrong', [example, [steps], answer]], …], [picture, picture])` adds pages.
 `jyPic('id', pageIndex, () => picture)` gives an older page a picture.
+
+## The voice robot
+The workflow "Daily puzzle and website" records new voice lines for up to 40 minutes after every push, then saves them. Since PR #1134 (28 Dec 2026) it puts the recordings on top of the newest `main`, so a push during the recording no longer makes it fail. Still, every push starts a new round: keep the lessons and their voice lines close together, and don't push small things one by one.
