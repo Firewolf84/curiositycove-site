@@ -714,3 +714,4 @@ v670 — Afrikaans Grade 11 deeper: 40 new pages
 v671 — Afrikaans Grade 12 deeper: 40 new pages
 v672 — Afrikaans and coding for Grades 1 to 3: 42 new pages, 130 pictures
 v673 — Pictures for the last three Afrikaans pages
+v674 — Spanish for Grades 1 to 3: 48 new pages, 60 pictures
