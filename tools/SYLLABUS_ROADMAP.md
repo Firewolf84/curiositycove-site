@@ -729,3 +729,4 @@ v685 — French Grade 8: 40 new pages, 12 themes renewed
 v686 — French Grade 9: 40 new pages, 12 themes renewed
 v687 — French Grade 10: 32 new pages, 12 themes renewed
 v688 — French Grade 11: 48 new pages, 16 themes renewed
+v689 — French Grade 12: 48 new pages, 16 themes renewed
