@@ -733,3 +733,4 @@ v689 — French Grade 12: 48 new pages, 16 themes renewed
 v690 — Mandarin Grades 1-3: no more repeats, 52 new pages
 v691 — Mandarin Grades 4-5: 64 new pages, 12 themes renewed
 v692 — Mandarin Grade 6: 40 new pages, 12 themes renewed
+v693 — Mandarin Grade 7: 40 new pages, 12 themes renewed
