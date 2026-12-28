@@ -107,9 +107,21 @@ jobs:
         run: |
           git config user.name "Curiosity Cove robot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git pull -q --rebase || true
           git add junior/voice play/voice learn/voice learn/afvoice/phon.json games
-          if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; else git commit -m "Voice recordings $(TZ=Africa/Johannesburg date +%F)" && git push && echo "changed=yes" >> "$GITHUB_OUTPUT"; fi
+          if git diff --cached --quiet; then echo "changed=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -q -m "Voice recordings $(TZ=Africa/Johannesburg date +%F)"
+          rec=$(git rev-parse HEAD)
+          # The website may have been updated while the robot was recording: put the recordings on top of the newest version, then save.
+          for i in 1 2 3 4 5; do
+            if git fetch -q --depth=1 origin main && git checkout -q -f -B main FETCH_HEAD \
+               && git cherry-pick --keep-redundant-commits -X theirs "$rec" > /dev/null && git push -q origin main; then
+              echo "changed=yes" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            git cherry-pick --abort 2> /dev/null || true
+            sleep "${WAIT:-15}"
+          done
+          echo "::error::The new recordings could not be saved after 5 tries."
+          exit 1
       - if: steps.save.outputs.changed == 'yes'
         uses: actions/configure-pages@v5
       - if: steps.save.outputs.changed == 'yes'
