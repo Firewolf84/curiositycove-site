@@ -762,3 +762,4 @@ v716 — Life Skills Grades 1 to 3: 48 new teaching pages
 v717 — Typing: 40 new teaching pages, different for each phase
 - v718 (2026-12-29): Tourism Grade 10: 8 new lessons to finish Term 1 and cover Term 2 (payment methods in South Africa; map terms, scale and grid references; latitude, longitude, time zones and the date line; types of maps; the map of South Africa; the world map, SADC and tourism regions; distance tables and travel time; domestic tourism and statistics), each with 3 pages, pictures, 8 quiz questions and a written answer. Regulation check: no curriculum changes (CMPC appointed 20 Nov 2026 noted).
 v719 — Grade 4 science quizzes: 300 more questions with hints
+v720 — Grade 4 social sciences quizzes: 450 more questions with hints
