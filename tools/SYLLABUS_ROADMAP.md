@@ -773,3 +773,4 @@ v727 — Stage 6 science quizzes: 270 more questions with hints
 v728 — Grade 5 and Stage 6 English quizzes: 380 more questions with hints
 v729 — Grade 5 Life Skills and Stage 6 Global Perspectives quizzes: 260 more questions
 v730 — Grade 5 Afrikaans and coding quizzes: 290 more questions with hints
+v731 — Grade 6 science and social sciences quizzes: 700 more questions with hints

@@ -9,7 +9,7 @@ test_copy(f'{BUILDS}/{sys.argv[1]}.html')
 
 qids = sorted(set(re.findall(r"^QMORE\('([^']+)'", src, re.M)))
 code = "const out = []; const QMORE = (id, rows) => rows.forEach(r => out.push(r[1], r[2]));\n" + '\n'.join(re.findall(r"^QMORE\(.*?^\](?:, \d+)?\);$", src, re.S | re.M)) + "\nconsole.log(JSON.stringify(out));"
-extra = json.loads(subprocess.run(['node', '-e', code], capture_output=True, text=True, check=True).stdout) if qids else []
+extra = json.loads(subprocess.run(['node', '-'], input=code, capture_output=True, text=True, check=True).stdout) if qids else []
 
 
 async def f(g): return await g.evaluate("""([ids, extra]) => { const s = new Set(ids), o = ids.length ? __vx.voxAllLines(a => s.has(a.id)) : {}; extra.forEach(t => __vx.voxSplit(t).forEach(x => { if (/[0-9A-Za-z]/.test(x)) o[__vx.vhash(x)] = x; })); return o; }""", [ids, extra])
