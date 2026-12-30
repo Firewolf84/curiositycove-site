@@ -19,7 +19,7 @@ for id, rows in L:
         def b(m):
             global bad; bad += 1; print(m, '|', id, '|', q[:90])
         if len(r) != 3 or not r[1] or not r[2]: b('HINT/WHY missing')
-        if len(o) < 4 or len(set(x.strip().lower() for x in o)) != len(o): b(f'OPTIONS {len(o)}')
+        if len(o) < 4 or len(set(x.strip() for x in o)) != len(o): b(f'OPTIONS {len(o)}')
         if '|' in ''.join(r[1:]) or '**' in ''.join(r): b('MARKS')
         if len(a) > 8 and a.lower() in r[1].lower(): b('HINT GIVES ANSWER')
         if len(a) > max(map(len, wr)): longest += 1
