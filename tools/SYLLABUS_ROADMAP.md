@@ -769,3 +769,4 @@ v723 — Grade 4 Life Skills, Global Perspectives and Coding quizzes: 440 more q
 v724 — Grade 4 Afrikaans and maths quizzes: 350 more questions; road safety corrected
 v725 — Grade 5 natural sciences quizzes: 310 more questions with hints
 v726 — Grade 5 social sciences quizzes: 530 more questions with hints
+v727 — Stage 6 science quizzes: 270 more questions with hints
