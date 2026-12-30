@@ -37501,10 +37501,12 @@ const qxOf = q => { if (!q || !q.form) return null; const t = String(q.form).rep
   answer = function (i, btn) { const q = run.qs[run.i], x = qxOf(q), right = String(q.options[i].val) === String(q.answer);
     if (x && x[1] && right && run.mode !== 'assess') run.holdWhy = x[1];
     _ans(i, btn);
-    if (x && x[1] && !right && run.mode !== 'assess') { const qb = document.querySelector('.q'); if (qb && !qb.querySelector('.cxwhy')) qb.insertAdjacentHTML('beforeend', `<div class="card pop cxwhy" style="border-left:5px solid var(--sea2)"><b>🧠 Think about it</b><p class="story" style="margin:6px 0 0">${esc(x[1])}</p></div>`); } };
+    if (x && x[1] && !right && run.mode !== 'assess') { const qb = document.querySelector('.q'); if (qb) { const old = qb.querySelector('.cxwhy'), hb = document.getElementById('qhintbox'), t = old || !x[0] ? x[1] : x[0]; if (old) old.remove(); if (hb) hb.innerHTML = '';
+      qb.insertAdjacentHTML('beforeend', `<div class="card pop cxwhy" style="border-left:5px solid var(--sea2)"><b>🧠 Think about it</b><p class="story" style="margin:6px 0 0">${esc(t)}</p></div>`); } } };
   const _next = nextQ;
   nextQ = function () { if (run && run.holdWhy) { const w = run.holdWhy; run.holdWhy = null; const qb = document.querySelector('.q');
-      if (qb) { qb.insertAdjacentHTML('beforeend', `<div class="card pop cxwhy" style="border-left:5px solid var(--sea2)"><b>✅ Why it's right</b><p class="story" style="margin:6px 0 0">${esc(w)}</p></div><button class="btn coral" data-act="qnext">Next question ▶</button>`); say(w); return; } }
+      if (qb) { qb.querySelectorAll('.cxwhy').forEach(c => c.remove()); const hb = document.getElementById('qhintbox'); if (hb) hb.innerHTML = '';
+        qb.insertAdjacentHTML('beforeend', `<div class="card pop cxwhy" style="border-left:5px solid var(--sea2)"><b>✅ Why it's right</b><p class="story" style="margin:6px 0 0">${esc(w)}</p></div><button class="btn coral" data-act="qnext">Next question ▶</button>`); say(w); return; } }
     return _next(); };
   EXT['qnext'] = () => _next();
 }
@@ -83273,6 +83275,371 @@ In these three lines you need: Shift for the big letters, the quotation marks, a
     if (typeof TEACH !== 'undefined' && TEACH[id] && TEACH[id].pages) { const P = TEACH[id].pages, at = P.length - 3; P.push(P.splice(at, 1)[0]); const old = ILL[id]; ILL[id] = () => { const a = old().slice(); a.push(a.splice(at, 1)[0]); return a; }; }
   }
 }
+/* v719: more quiz questions, each with a hint and an explanation. QMORE('id', [['question|right|wrong|wrong', 'hint', 'why'], …], how many different questions the lesson had) */
+const QMORE = (id, rows, had = 12) => { const a = actBy(id), old = G[id]; if (!a || !old) return;
+  rows.forEach(r => { const q = r[0].split('|')[0]; if (r[1] && !QX[q]) QX[q] = [r[1], r[2]]; });
+  const bg = bankGen(rows.map(r => r[0]), a.ic), sh = rows.length / (rows.length + had); G[id] = () => Math.random() < sh ? bg() : old(); };
+/* Grade 4 Natural Sciences and Technology */
+QMORE('g3_living', [
+  ['A wooden chair is best described as…|once living|living|never alive', 'Think about where the wood came from.', 'The wood was part of a living tree. It is dead now, so we say it was once living.'],
+  ['A robot moves and speaks. Why is it not a living thing?|It cannot grow or have young|It needs electricity|It has no legs', 'Which signs of life are missing?', 'A living thing shows all seven signs. A robot does not grow or reproduce.'],
+  ['Dry yeast foams in warm water with sugar. What does this show?|The yeast is living|The sugar is alive|The water is boiling', 'What is the yeast doing with the sugar?', 'The yeast is feeding on the sugar and giving off gas. Feeding is a sign of life.'],
+  ['A sunflower turns towards the light. Which sign of life is this?|sensing its surroundings|getting rid of waste|making seeds', 'How does the plant know where the light is?', 'The plant senses the light and moves towards it, only very slowly.'],
+  ['An earthworm has no lungs. How does it get air?|through its skin|with gills|through a nose', 'It has no gills either.', 'Air passes through the worm\'s damp skin. Living things breathe in different ways.'],
+  ['A salt crystal gets bigger in salty water. Why is it still non-living?|It shows only one of the seven signs|It is too small|It has no colour', 'Is getting bigger enough?', 'It gets bigger, but it does not feed, breathe, sense or reproduce. One sign is not enough.'],
+  ['Which group has only living things?|moss, ant, mushroom|river, tree, bird|fire, cat, grass', 'Look for one non-living thing in each group.', 'A river and fire are non-living. Moss, ants and mushrooms all show the seven signs.'],
+  ['Which of these was once living?|a leather belt|a glass marble|a gold ring', 'Which one comes from an animal or a plant?', 'Leather is the skin of an animal. Glass and gold were never alive.'],
+  ['Sweating and breathing out used air are ways of…|getting rid of waste|reproducing|sensing', 'The body is sending something out that it doesn\'t need.', 'Living things must get rid of waste, or it would harm them.'],
+  ['A hen lays eggs and chicks hatch. Which sign of life is this?|reproducing|feeding|breathing', 'New animals are made.', 'Making young is called reproducing.']
+], 14);
+QMORE('g3_plants', [
+  ['You plant a bean upside down. What will the root do?|grow down anyway|grow up into the air|not grow at all', 'Does it matter which way the seed lies?', 'The root always grows down and the shoot grows up, however the seed is lying.'],
+  ['Why can a seed start growing in dark soil?|It has its own store of food|It makes food without light|Soil gives it light', 'What is packed inside the seed?', 'A seed holds a store of food. It lasts until the first green leaves can make food in the light.'],
+  ['A plant\'s leaves hang down and the soil is dry. What does it need?|water|more soil|less light', 'Look at the soil.', 'Without water the plant goes limp. After watering, it usually stands up again.'],
+  ['The leaves turn yellow and the soil is always soaking wet. What is wrong?|too much water|too little water|too much light', 'Roots need something besides water.', 'Roots need air too. In soaking soil they get none and start to rot.'],
+  ['A plant on a dark shelf grows long, thin and pale. Why?|It is stretching towards light|It has too much food|It is too cold', 'What is missing on the shelf?', 'It uses its strength to reach for light, so it gets long but weak.'],
+  ['You test whether plants need water. What must be different for the two plants?|only the water|the water and the light|the pot and the soil', 'A fair test changes one thing.', 'If only the water is different, you know that the water made the difference.'],
+  ['What comes out of a bean seed first?|the root|a leaf|a flower', 'What does it need to take in first?', 'The root comes first. It holds the seed and takes in water.'],
+  ['Which gas from the air do leaves use to make food?|carbon dioxide|oxygen|helium', 'It is the gas we breathe out.', 'Leaves use carbon dioxide, water and sunlight to make food.'],
+  ['You cut off all the leaves of a plant. What can it no longer do?|make food|take in water|stand in the soil', 'What is the job of the leaves?', 'Leaves are the food makers. Without them the plant has to live on what it has stored.'],
+  ['Which job do flowers do?|make seeds|take in water|hold the plant up', 'What will grow into new plants?', 'Flowers make seeds, and seeds grow into new plants.']
+]);
+QMORE('g3_materials', [
+  ['You test three cloths for a raincoat. What must stay the same?|the amount of water|the kind of cloth|the result', 'Only one thing may change.', 'You change the cloth and keep the water, the size and the time the same. Then the test is fair.'],
+  ['A flat sheet of paper bends. How can you make it stiffer without adding paper?|fold it into zigzags|cut it in half|make it wet', 'Think of a corrugated iron roof.', 'The zigzag shape makes the sheet stiff. The material is the same, but the shape is stronger.'],
+  ['Why do pots often have wooden or plastic handles?|They do not get hot quickly|They are heavier|They are magnetic', 'What would happen with a metal handle?', 'Metal lets heat through quickly. Wood and plastic do not, so your hand is safe.'],
+  ['Which group has only natural materials?|wool, clay, cotton|glass, wood, nylon|plastic, stone, steel', 'Which ones come straight from plants, animals or the ground?', 'Glass, nylon, plastic and steel are made in factories.'],
+  ['A property of a material tells us…|what it is like|who bought it|how much it costs', 'Hard, soft, bendy, waterproof…', 'Properties describe a material. They help us to choose the right one for a job.'],
+  ['Which property must a rubber band have?|It stretches|It is see-through|It is magnetic', 'What do you do with it?', 'It has to stretch around things and then pull back to its old shape.'],
+  ['Which is the best material for an umbrella?|waterproof nylon|paper|wool', 'What must an umbrella keep out?', 'Nylon keeps water out and is light. Paper and wool soak up water.'],
+  ['You can bend a wire but not a brick. The wire is more…|flexible|transparent|waterproof', 'Which word means that it bends?', 'Flexible things bend without breaking.'],
+  ['Which of these will a magnet pick up?|a steel nail|a wooden peg|a plastic spoon', 'Magnets pull iron and steel.', 'Steel is made mostly of iron, so a magnet pulls it.'],
+  ['Why is glass a bad choice for a hammer?|It breaks easily|It is see-through|It is smooth', 'What happens when you hit something with it?', 'Glass is hard but brittle: it shatters when it gets a knock. A hammer needs a tough material.']
+]);
+QMORE('g3_energy', [
+  ['You eat bread and then kick a ball. Where did the energy come from first?|the Sun|the ball|the baker', 'Follow the chain back: bread, wheat…', 'The wheat caught sunlight and stored it. You got it by eating the bread.'],
+  ['What is the energy input of a kettle?|electricity|steam|water', 'What must you switch on?', 'Electricity goes in and heat comes out. The water is what gets heated.'],
+  ['A lamp gives light. What else does it give that we did not ask for?|heat|food|water', 'Hold your hand near it (don\'t touch).', 'Some of the energy always turns into heat, even when we only want light.'],
+  ['Which pair has only renewable sources?|wind and sunlight|coal and wind|petrol and gas', 'Which ones will never run out?', 'Wind and sunlight keep coming. Coal, petrol and gas are used up.'],
+  ['Why is burning coal a problem for the air?|It makes smoke and gases that pollute|It makes the air wet|It makes too much light', 'What comes out of the chimney?', 'Burning fossil fuels gives off smoke and gases that harm the air.'],
+  ['A hair dryer uses electricity. Which outputs does it give?|heat, movement and sound|light only|food and heat', 'What do you feel and hear?', 'It blows (movement), the air is hot (heat) and it makes a noise (sound).'],
+  ['What did petrol form from?|tiny sea plants and animals|rocks and sand|rain water', 'It took millions of years.', 'Tiny living things died and were buried under the sea. Over millions of years they turned into oil, and petrol is made from oil.'],
+  ['Which action uses the least electricity?|drying clothes in the sun|using a tumble dryer|ironing them dry', 'Which one needs no plug?', 'The Sun and the wind dry the clothes for free.'],
+  ['You leave a torch on all night. In the morning it is dark. Why?|The stored energy is used up|The bulb is asleep|The torch got cold', 'What does the battery hold?', 'A battery stores energy. When it has all been used, no light comes out.'],
+  ['A radio changes electricity mainly into…|sound|movement|food', 'What do you use a radio for?', 'Electricity goes in and sound comes out.']
+]);
+QMORE('g3_earth', [
+  ['You turn a ball in front of a torch. The paper dot moves into the light. What does this show?|sunrise|sunset|a full moon', 'The dot is your home. Was it dark before?', 'Your home turns from the dark side into the light: that is sunrise.'],
+  ['The Sun is much bigger than the Moon. Why do they look the same size?|The Sun is much further away|The Moon is brighter|The Sun shrinks at night', 'Far things look small.', 'The Sun is about 400 times wider, but also about 400 times further away.'],
+  ['It is midday in South Africa. What is it on the other side of the Earth?|night|midday too|always summer', 'Only half of the Earth faces the Sun.', 'When our side faces the Sun, the other side faces away from it and has night.'],
+  ['Why do we have seasons?|The Earth is tilted on its trip around the Sun|The Moon blocks the Sun|The Sun gets hotter and colder', 'Think about the way the Earth leans.', 'Because the Earth leans, each half gets more sunlight for part of the year and less for the other part.'],
+  ['About how often does the Moon travel around the Earth?|once a month|once a day|once a year', 'The word "month" comes from "Moon".', 'One trip takes a little more than 27 days, and from one full moon to the next is about 29 and a half days.'],
+  ['Does the Sun really move across our sky?|No, the Earth is turning|Yes, once a day|Yes, but only in summer', 'Think of sitting on a merry-go-round.', 'The Earth turns, and so it looks as if the Sun were moving.'],
+  ['If the Sun were a ball 1 metre wide, the Earth would be about as big as…|a pea|a football|a car', 'The Sun is about 100 times wider than the Earth.', 'One hundredth of a metre is 1 centimetre, about the size of a pea.'],
+  ['How many hours does the Earth need for one full turn?|24|12|365', 'How long are one day and one night together?', 'One full turn gives us one day and one night: 24 hours.'],
+  ['Your last birthday party was exactly one year ago. What has the Earth done since then?|gone once around the Sun|turned once|gone once around the Moon', 'What takes 365 days?', 'One trip around the Sun takes one year.'],
+  ['Which is the right order from biggest to smallest?|Sun, Earth, Moon|Earth, Sun, Moon|Sun, Moon, Earth', 'The Sun could hold about a million Earths.', 'The Sun is by far the biggest. The Moon is only about a quarter as wide as the Earth.']
+]);
+QMORE('g3_sound', [
+  ['Rice jumps on cling film when you hit a pan nearby. Why?|The shaking air moves the film|The rice is alive|The pan pulls the rice', 'What travels from the pan to the bowl?', 'The pan makes the air shake, the air makes the film shake, and the film throws the rice up.'],
+  ['Which part of your ear moves when the air shakes?|the eardrum|the earring|the hair', 'It is a thin skin, like the skin of a drum.', 'The eardrum is a thin skin inside the ear. It shakes with the air.'],
+  ['You pluck a ruler over the edge of a table and then make the piece shorter. The note gets…|higher|lower|softer', 'Short things shake faster.', 'A shorter piece shakes faster, and fast shaking gives a higher note.'],
+  ['Which string gives the lowest note?|long, thick and loose|short, thin and tight|short, thick and tight', 'Low notes come from slow shaking.', 'Long, thick, loose strings shake slowly, and that gives a low note.'],
+  ['Two astronauts float in space without radios. Why can\'t they hear each other shout?|There is no air to carry sound|It is too dark|They are too heavy', 'What does sound need to travel?', 'Sound needs particles to pass the shaking on. In empty space there are none.'],
+  ['You hold a ringing triangle in your hand and it goes quiet. Why?|Your hand stops the shaking|Your hand is warm|The sound goes into space', 'What must keep moving to make a sound?', 'No vibration, no sound. Your hand stops the metal from vibrating.'],
+  ['Which is a high sound?|a whistle|a big drum|thunder', 'High sounds come from fast shaking.', 'A whistle makes the air shake very fast. A big drum and thunder rumble low.'],
+  ['You turn up the radio. What gets bigger?|the vibrations|the pitch|the radio', 'Louder means…', 'Big vibrations make loud sounds. The pitch stays the same.'],
+  ['You put your ear on a table and tap the other end. The tap sounds louder than through the air. Why?|Solids carry sound well|Tables make sound|Air stops all sound', 'Where are the particles closer together?', 'In a solid the particles are packed close together and pass the shaking on easily.'],
+  ['You hum and touch your throat. What do you feel?|vibrations|your heart|cold air', 'Every sound begins with this.', 'Your voice box vibrates when you hum or speak.']
+]);
+QMORE('g3_struct', [
+  ['You push a square made of straws and it squashes flat. What should you add?|a straw from corner to corner|a longer straw on one side|a drop of water', 'Which shape does not squash?', 'The extra straw (a strut) turns the square into two triangles, and triangles keep their shape.'],
+  ['What is a strut?|a bar that makes a frame stiff|a kind of glue|a round roof', 'Look at a gate: which bar goes from corner to corner?', 'A strut is an extra bar that stops a frame from wobbling.'],
+  ['The ropes of a swing are being…|pulled|squeezed|twisted into a ball', 'Your weight hangs on them.', 'Your weight pulls the ropes down, so they are stretched.'],
+  ['The pillars under a bridge are being…|squeezed|pulled|melted', 'The weight is on top of them.', 'The bridge presses down on the pillars, so they are squeezed.'],
+  ['Which is a solid structure?|a dam wall|a bicycle|a cooldrink can', 'It is one thick, heavy piece.', 'A dam wall is made of one solid mass. A bicycle is a frame and a can is a shell.'],
+  ['Which tower is hardest to knock over?|wide at the bottom|wide at the top|the same width all the way up', 'Where should most of the weight be?', 'A wide base and a low, heavy bottom make a tower stable.'],
+  ['Which natural structure is a kind of frame?|your skeleton|an egg|a nutshell', 'Which one is made of joined parts?', 'A skeleton is made of bones joined together. Eggs and nutshells are shells.'],
+  ['Why is a rope no good as a pillar?|It cannot stand being squeezed|It is too long|It is too light', 'Try to stand on a rope.', 'A rope is strong when it is pulled, but it folds up when it is squeezed.'],
+  ['What is the job of a tortoise\'s shell?|to protect it|to help it swim|to make it faster', 'What does the tortoise do when it is afraid?', 'The hard shell protects the soft body inside.'],
+  ['A shelf wobbles from side to side. What would help most?|a bar across the back from corner to corner|a new coat of paint|more books on top', 'Make triangles.', 'A bar from corner to corner makes triangles, and the shelf stands still.']
+]);
+QMORE('g3_habitat', [
+  ['You turn over a stone. Who is most likely to live under it?|a woodlouse|a lizard in the sun|a bee', 'Under the stone it is dark, damp and cool.', 'Woodlice need damp, dark places. A lizard likes to lie on top, in the sun.'],
+  ['Why should you put the stone back exactly as it was?|It is the roof of a home|It keeps the sun warm|Stones grow in the soil', 'Who lives there?', 'The small animals need the dark and the damp. Without the stone they dry out.'],
+  ['Hermit crabs move into new shells because…|they grow and the shell does not|the shell gets dirty|they like red shells', 'What happens to your shoes?', 'The crab grows, but an empty snail shell stays the same size, so it has to find a bigger one.'],
+  ['Many families of sociable weavers share one huge nest. What is one good reason?|It keeps them warm on cold nights|It is easy to carry|It floats on water', 'Nights in the Kalahari can be freezing.', 'The thick straw keeps the heat in at night and keeps the hot sun out by day.'],
+  ['A river is polluted and the fish die. What happens to the birds that eat the fish?|They lose their food|They learn to eat stones|Nothing changes', 'What did the birds need the river for?', 'When a habitat is damaged, all the animals that depend on it are affected.'],
+  ['Which adaptation helps a duck to swim?|webbed feet|a long neck|brown eyes', 'Look at its feet.', 'The skin between the toes pushes the water back like a paddle.'],
+  ['Which animal fits this habitat: icy, windy, very cold?|a penguin|a camel|a crocodile', 'Which one has thick fat and close feathers?', 'Many penguins live in icy places. Their fat and tightly packed feathers keep them warm.'],
+  ['A brown insect looks exactly like a dry leaf. How does this help it?|Birds do not notice it|It can fly faster|It makes its own food', 'Hiding by looking like something else.', 'This is camouflage. The birds see a leaf and fly on.'],
+  ['What is a nature reserve for?|protecting plants and animals|growing maize|building houses', 'What would happen without it?', 'In a reserve the habitat is left as it is, so that plants and animals can live there safely.'],
+  ['Which four things must a habitat give an animal?|food, water, shelter and a safe place for young|toys, food, roads and light|sand, snow, trees and rain', 'What does every animal need to live?', 'If one of the four is missing, the animal has to leave or it dies.']
+]);
+QMORE('g3_light', [
+  ['You hold your hand close to the torch. Its shadow on the wall is…|very big|very small|gone', 'How much of the light does it block?', 'Close to the torch your hand blocks more of the light, so the shadow is huge.'],
+  ['Baking paper lets some light through, but you can\'t see clearly. It is…|translucent|transparent|opaque', 'It is in between.', 'Translucent things let some light through, but everything behind them looks blurred.'],
+  ['Which object is opaque?|a brick|a window|clear water', 'Which one stops all the light?', 'A brick lets no light through, so it makes a dark shadow.'],
+  ['Why can\'t you see around a corner?|Light travels in straight lines|Light is too slow|Corners are dark', 'What would light have to do?', 'Light from behind the corner would have to bend to reach your eyes, and it doesn\'t.'],
+  ['When is your shadow longest?|early in the morning|at midday|when it is cloudy', 'Where is the Sun then: high or low?', 'When the Sun is low, your body blocks a long strip of light.'],
+  ['The Sun is in the east. Where does your shadow point?|to the west|to the east|straight up', 'A shadow is always on the other side.', 'The shadow falls on the side away from the light.'],
+  ['You are in a room with no light at all. What can you see?|nothing|shiny things only|white things only', 'What must reach your eyes?', 'We see things because light bounces off them into our eyes. No light, nothing to see.'],
+  ['Which one is NOT a light source?|the Moon|a candle|a star', 'Which one only reflects light?', 'The Moon has no light of its own. It reflects light from the Sun.'],
+  ['How can you make a shadow on the wall smaller?|move the hand closer to the wall|move the hand closer to the torch|use a redder torch', 'Which way did the shadow grow?', 'Close to the wall the shadow is about as big as your hand, with sharp edges.'],
+  ['Which would make the best bathroom window?|frosted glass|clear glass|a sheet of wood', 'It should let light in, but nobody should see you.', 'Frosted glass is translucent: light comes in, but people outside see only a blur.']
+]);
+QMORE('v84_g4_plantparts', [
+  ['Which part of the plant are you eating when you eat spinach?|the leaf|the root|the seed', 'It is flat, thin and green.', 'Spinach is a leaf. Its job on the plant is to make food.'],
+  ['Why is a tomato a fruit?|It has seeds inside|It is red|It grows on a farm', 'Cut one open. What do you see?', 'The fruit is the part that holds the seeds. A cucumber and a pumpkin are fruits too.'],
+  ['Which one is a root that we eat?|beetroot|cabbage|peas', 'Its name gives you a clue.', 'Beetroot grows under the ground and stores food for the plant.'],
+  ['How does water get from the soil to the top of a tree?|through narrow tubes in the stem|it jumps from leaf to leaf|the rain pushes it up', 'Think of drinking straws.', 'Narrow tubes run from the roots through the stem to the leaves.'],
+  ['What happens to most of the water that reaches a leaf?|It leaves through tiny holes|It turns into wood|It stays there for ever', 'Leaves lose something you cannot see.', 'Most of it leaves as water vapour, and that pulls more water up from below.'],
+  ['You put a white flower into blue water. After a day it has blue lines. What does this show?|The stem carries water|Flowers make ink|Leaves are blue inside', 'How did the colour get up there?', 'The coloured water travelled up through the tubes in the stem.'],
+  ['Which parts do we eat when we eat broccoli?|flower buds|seeds|roots', 'What would happen if it stayed in the garden?', 'Broccoli is a bunch of flower buds. If you don\'t pick it, it opens into yellow flowers.'],
+  ['A plant loses its roots in a storm. Which two problems does it have?|It falls over and gets no water|It gets too green and too tall|It gets too much light and air', 'What are the two jobs of roots?', 'Roots hold the plant in the soil and take in water and minerals.'],
+  ['How do sweet, juicy fruits help a plant?|Animals eat them and spread the seeds|They make the roots grow|They keep the rain off', 'What happens to the seeds inside?', 'Animals eat the fruit and drop the seeds somewhere else, where new plants can grow.'],
+  ['Which plant part is a bean that you eat?|a seed|a leaf|a stem', 'Put one into damp cotton wool.', 'A bean is a seed. With water and warmth it grows into a new plant.']
+], 11);
+QMORE('v84_g4_shelters', [
+  ['Which idea did the builders of a cool office building in Harare copy?|a termite mound|a spider web|a beehive', 'Which animal builds tunnels for moving air?', 'Air moves through the building as it does through a termite mound, so it needs very little air conditioning.'],
+  ['Why are honeycomb cells such a good shape?|They are strong and leave no gaps|They are easy to draw|They are round', 'How do hexagons fit together?', 'Hexagons fit together without gaps. The comb is light, strong and holds a lot of honey.'],
+  ['Which shelter is made mostly of grass?|a weaver\'s nest|a rabbit\'s burrow|a snail\'s shell', 'The builder is a small yellow bird.', 'Weaver birds weave their nests from strips of grass and leaves.'],
+  ['A mole lives under the ground. What does its burrow protect it from?|heat, cold and hunters|music|too much food', 'Why do animals need shelters?', 'Shelters keep animals safe, dry and not too hot or cold.'],
+  ['Which house is made only of natural materials?|mud walls and a thatched roof|brick walls and a steel roof|concrete walls and glass windows', 'Look for something made in a factory.', 'Mud and thatch come straight from nature. Steel, concrete and glass are made by people.'],
+  ['What do termites mix to build their mounds?|soil and spit|sand and glue|grass and honey', 'They only have what they find, and their mouths.', 'They stick bits of soil together with saliva. When it dries it is very hard.'],
+  ['Why is a dome a strong shape?|It spreads the weight all round|It has many corners|It is flat', 'Press on the end of an egg.', 'In a dome the weight runs down evenly on all sides.'],
+  ['Which animal carries its shelter with it?|a tortoise|a bee|a beaver', 'It can never leave home.', 'The shell of a tortoise is part of its body.'],
+  ['A bird lines its nest with feathers. Why?|to keep the eggs warm|to make it heavier|to colour it', 'What do we put on our beds?', 'Feathers trap air, and that keeps the eggs and the chicks warm.'],
+  ['What do we call it when people copy good ideas from nature?|learning from nature\'s designs|cheating|recycling', 'Builders looked closely at animals.', 'Engineers study animals and plants because their solutions have been tested for a very long time.']
+], 11);
+QMORE('v84_g4_states', [
+  ['You can pour sand. Why is it still a solid?|Each grain keeps its shape|It is yellow|It is heavy', 'Look at one single grain.', 'Every grain keeps its own shape. The sand makes a heap, not a flat top like a liquid.'],
+  ['You pour 200 ml of juice from a tall glass into a wide bowl. How much juice is there now?|200 ml|more than 200 ml|less than 200 ml', 'Did you add any or spill any?', 'A liquid changes its shape, but the amount stays the same.'],
+  ['Drops of water form under the lid of a hot pot. What happened to the water vapour?|It cooled and condensed|It froze|It melted', 'The lid is cooler than the steam.', 'When a gas cools it turns back into a liquid. That is called condensing.'],
+  ['Somebody opens a bottle of perfume. Soon you smell it across the room. Why?|A gas spreads out|A solid flows|A liquid jumps', 'Which state fills a whole room?', 'Some of the perfume turns into gas, and a gas spreads until it fills the room.'],
+  ['What makes chocolate in your pocket turn soft?|heat from your body|the dark|the air', 'What must you add to melt something?', 'Heat melts solids. The warmth of your body is enough for chocolate.'],
+  ['Which change needs heat to be taken away?|water to ice|ice to water|water to steam', 'Where do you put water to make ice?', 'A freezer takes heat out of the water, and the water freezes.'],
+  ['Which list is in the order solid, liquid, gas?|ice, water, steam|water, ice, steam|steam, water, ice', 'Start with the one that keeps its shape.', 'They are all water, only in different states.'],
+  ['On a hot day a puddle is gone by afternoon. Where is the water?|in the air as a gas|nowhere: it is lost|turned into soil', 'You can\'t see it, but it is still there.', 'The water evaporated. It is now water vapour in the air.'],
+  ['You push an "empty" glass upside down into water and it stays dry inside. Why?|Air fills the glass|The glass is magic|Water is too heavy', 'Is the glass really empty?', 'Air is a gas and takes up space, so the water cannot get in.'],
+  ['You melt a candle and let it cool. What do you have now?|solid wax again|water|a gas', 'Melting can be turned back.', 'Cooling turns the liquid wax back into a solid.']
+], 11);
+QMORE('v84_g4_foodchain', [
+  ['Why are there always fewer lions than zebras in the bush?|Only a little energy is passed on|Lions sleep more|Zebras are faster', 'What did the zebra use most of its food for?', 'The zebra uses most of its energy to live. Only a small part is left for the lion, so one lion needs many zebras.'],
+  ['Who are the decomposers?|fungi and bacteria|lions and hawks|grass and trees', 'They break down dead things.', 'They break down dead plants and animals, and good things go back into the soil.'],
+  ['Which food chain is right?|grass → grasshopper → bird|bird → grasshopper → grass|grasshopper → grass → bird', 'It starts with a plant.', 'The arrow points to the animal that eats. The grass is eaten by the grasshopper, the grasshopper by the bird.'],
+  ['What would happen if all the frogs in a pond died?|There would be more insects|There would be fewer insects|The pond would dry up', 'What do frogs eat?', 'Frogs eat insects. Without frogs, more insects stay alive.'],
+  ['Which of these is a producer?|a maize plant|a hyena|a mushroom', 'Which one makes its own food from sunlight?', 'Only green plants make food from sunlight. A mushroom lives on dead things.'],
+  ['What do vultures do for the bush?|They clean up dead animals|They plant trees|They hunt lions', 'Why isn\'t the bush full of dead animals?', 'Vultures and hyenas eat what is left over, and that keeps the bush clean.'],
+  ['You eat a beef burger. What comes just before the cow in the food chain?|grass|the Sun|you', 'What does a cow eat?', 'Sun → grass → cow → you. The grass comes just before the cow.'],
+  ['Which one is a carnivore?|a crocodile|an elephant|a giraffe', 'Which one eats only meat?', 'Crocodiles eat other animals. Elephants and giraffes eat plants.'],
+  ['What would happen to a food chain without the Sun?|All of it would stop|Only the plants would stop|Nothing would change', 'Where does the first energy come from?', 'Plants could make no food, so the plant eaters would starve, and then the meat eaters.'],
+  ['Why can plants grow well where leaves have rotted?|The soil has been fed|The leaves are still alive|The soil is warmer than the Sun', 'What do decomposers leave behind?', 'Decomposers turn dead leaves into food for the soil, and new plants use it.']
+], 11);
+QMORE('v84_g4_moon', [
+  ['Astronauts\' footprints from 1969 are still on the Moon. Why?|There is no wind or rain|The dust is glued|The Moon is cold', 'What would wipe out a footprint on a beach?', 'The Moon has no air and no water, so nothing blows or washes them away.'],
+  ['You weigh 30 kg on a scale on Earth. On the Moon the scale would show about…|5 kg|30 kg|60 kg', 'Six times less.', '30 ÷ 6 = 5. The Moon pulls you down six times less strongly.'],
+  ['Why is the sky on the Moon black, even in the daytime?|There is no air|The Sun does not shine there|It is painted by dust', 'What makes our sky blue?', 'On Earth the air scatters the sunlight and makes the sky blue. The Moon has no air.'],
+  ['In the ball-and-lamp model, what is your head?|the Earth|the Sun|the Moon', 'Where do we stand when we look at the Moon?', 'We look at the Moon from the Earth, so your head is the Earth.'],
+  ['How much of the Moon is lit by the Sun at any time?|half of it|all of it|none of it', 'Think of a ball in front of a lamp.', 'The side facing the Sun is always bright. We just don\'t always see all of the bright side.'],
+  ['The Moon looks smaller each night. What comes next after a thin crescent like that?|new moon|full moon|half moon', 'It gets thinner and thinner until…', 'After the last thin crescent we don\'t see the Moon at all: new moon.'],
+  ['You drop a hammer on the Moon and shout. What would a friend hear without a radio?|nothing|a loud bang|an echo', 'What does sound need?', 'Sound needs air or something else to travel through. On the Moon there is no air.'],
+  ['What is a satellite?|something that travels around a planet|a kind of star|a hole in the ground', 'The Moon is one.', 'The Moon is the Earth\'s natural satellite. People have also sent up satellites that they built.'],
+  ['Which phase comes between half moon and full moon?|gibbous|crescent|new moon', 'More than half, but not all.', 'A gibbous Moon is more than half lit.'],
+  ['Tonight is a full moon. In about how many days is the next one?|29|7|365', 'About a month.', 'From one full moon to the next takes about 29 and a half days.']
+], 11);
+QMORE('v84_g4_rockets', [
+  ['Why do we call a rocket a system?|Many parts work together|It is very big|It is made of metal', 'What happens if one part fails?', 'The engine, tanks, computer and capsule all have a job. The rocket only works if all of them do.'],
+  ['What protects a capsule from burning up on its way back?|the heat shield|the nose cone|the fins', 'It gets very hot when it rushes into the air.', 'The heat shield takes the heat, so that the people inside stay safe.'],
+  ['What slows the capsule down just before it lands?|parachutes|fuel tanks|fins', 'They open like big umbrellas.', 'Parachutes catch the air and slow the capsule down.'],
+  ['You let go of a blown-up balloon. The air rushes backwards. The balloon goes…|forwards|backwards too|nowhere', 'Push and push back.', 'The air is pushed one way and the balloon is pushed the other way, just like a rocket.'],
+  ['Why is a rocket smooth and pointed at the top?|to cut through the air|to hold more fuel|to look nice', 'Move your flat hand through water, then its edge.', 'A pointed shape pushes less air out of the way, so the rocket is slowed down less.'],
+  ['Your paper rocket tumbles in the air. What should you check first?|the fins|the colour|the name', 'Which part keeps it straight?', 'Evenly spaced fins of the same size keep a rocket flying straight.'],
+  ['You want to know if longer fins are better. What do you change?|only the length of the fins|the fins and the paper|everything', 'One change at a time.', 'If you change only the fins, you know that the fins made the difference.'],
+  ['Why does a rocket carry so much fuel?|It must push hard against gravity|It has to stay warm|It uses fuel for light', 'What pulls it back to Earth?', 'Lifting something heavy against gravity takes a great deal of energy.'],
+  ['What must a capsule carry for people that a satellite does not need?|air, water and food|a camera|a computer', 'What do living things need?', 'There is no air, water or food in space, so astronauts must take them along.'],
+  ['A test rocket falls over. What would a good engineer do?|find the reason and improve it|throw everything away|say it flew', 'Tests are for learning.', 'A test that fails shows what has to be changed.']
+], 11);
+QMORE('g4n_grow', [
+  ['Why should you grow three plants with water and three without, not just one of each?|One seed may simply be weak|Three plants look better|Plants get lonely', 'What if your only plant was a bad one?', 'With several plants, one weak seed can\'t fool you.'],
+  ['The bean in the dark cupboard is taller than the one in the sun. What does this mean?|It stretched to look for light|It is healthier|Plants don\'t need light', 'Look at its colour and its stem.', 'It is tall but thin and pale. It used up the seed\'s food to search for light.'],
+  ['How should you measure a plant?|from the soil to the highest tip|from the bottom of the pot|by looking at it', 'Every measurement must be done the same way.', 'Always start at the soil and use the same ruler, so that you can compare the numbers.'],
+  ['A bean is 4 cm tall on Monday and 9 cm on Friday. How much has it grown?|5 cm|13 cm|9 cm', 'Take away the first height.', '9 cm − 4 cm = 5 cm.'],
+  ['Which question can you test with bean plants?|Do beans grow better in warm places?|Are beans nice?|Who invented beans?', 'Which one can you answer by measuring?', 'You can grow beans in a warm place and in a cool place and measure them.'],
+  ['You test sand and soil. What must be the same for both plants?|water, light and pot|the sand|nothing', 'Only the ground may be different.', 'If water and light are the same, any difference comes from the sand or the soil.'],
+  ['When do you write down a prediction?|before the test|after the test|never', 'It says what you think will happen.', 'You predict first. Then you test, and then you see if you were right.'],
+  ['Sam waters one plant and forgets the other in the dark. Why is his test not fair?|Two things are different|He used two plants|The plants are green', 'Count what is different.', 'Water and light are both different, so he can\'t tell which one made the change.'],
+  ['Which graph shows best how one plant\'s height changes from day to day?|a line graph|a picture of the pot|a list of names', 'You want to see it going up.', 'A line graph shows how something changes over time.'],
+  ['After the test you write: "Beans need light to stay green and strong." This is the…|conclusion|question|prediction', 'It comes at the end.', 'A conclusion tells what you found out.']
+]);
+QMORE('g4n_rawmat', [
+  ['Put the steps for making paper in order.|chips, pulp, pressing and drying|pulp, chips, drying|drying, chips, pulp', 'The trunk is cut up first.', 'The wood is cut into chips, cooked to a soft pulp, spread thinly, then pressed and dried.'],
+  ['Why is the sole of a school shoe made of rubber?|It bends and does not slip|It is see-through|It is cheap to paint', 'What does the sole do all day?', 'Rubber is tough, bends with your foot and grips the ground.'],
+  ['Which raw material do we need for bricks?|clay|cotton|oil', 'It is dug out of the ground and is soft when wet.', 'Clay is shaped into bricks and then baked hard.'],
+  ['Which pair is right?|cotton plant → T-shirt|sand → jersey|sheep → glass', 'What grows on the plant?', 'Cotton is spun into thread and woven or knitted into cloth.'],
+  ['Which of these is a manufactured material?|steel|stone|wool', 'Which one is made in a factory?', 'Steel is made from iron ore in very hot furnaces.'],
+  ['Why do factories change raw materials?|to make more useful materials|to make them older|to hide them', 'Could you look through a window of sand?', 'Sand is no good for a window, but the glass made from it is.'],
+  ['What are reeds used for in many places in South Africa?|roofs and mats|windows|car tyres', 'They are long, light and straight.', 'Reeds have been used for a very long time to make roofs, walls and mats.'],
+  ['A saw has a metal blade and a wooden handle. Why two materials?|Each part has its own job|Wood is heavier|Metal is softer', 'What must the blade do? What must the handle do?', 'The blade must be hard and sharp. The handle must be nice to hold.'],
+  ['Leather comes from…|the skin of animals|a cotton plant|a mine', 'Think of cows.', 'Leather is animal skin that has been cleaned and treated so that it lasts.'],
+  ['Which one is still a raw material?|a log|a book|a cardboard box', 'Which one has not been changed yet?', 'A log comes straight from the tree. Books and boxes are made from it.']
+]);
+QMORE('g4n_recycle', [
+  ['Which of the three Rs should come first?|reduce|reuse|recycle', 'What is best: rubbish that is never made?', 'If you use less, there is nothing to throw away and nothing to be made again.'],
+  ['Why is reusing a jar better than recycling it?|It needs no factory|It looks nicer|Glass can\'t be recycled', 'What happens to a jar that is recycled?', 'Recycling needs lorries, water and energy. Reusing needs only a quick wash.'],
+  ['Which one rots away fastest in the soil?|an apple core|a plastic bottle|a glass jar', 'Which one can tiny living things eat?', 'Tiny living things eat the apple core. Plastic can stay for hundreds of years.'],
+  ['What happens to a plastic bottle that lies in the veld for many years?|It breaks into tiny pieces|It turns into soil|It rots like a leaf', 'It does not rot.', 'The sun and wind break it into smaller and smaller pieces, but it is still plastic.'],
+  ['Your family fills 4 rubbish bags a week. You start sorting and now fill 1. How many bags fewer is that in 4 weeks?|12|3|16', 'First find how many fewer in one week.', '3 bags fewer each week × 4 weeks = 12 bags.'],
+  ['Which one is "reduce"?|drinking tap water from your own bottle|making a lamp from a bottle|putting bottles in the recycling bin', 'Which one means that no new bottle is needed?', 'If you refill your own bottle, no throw-away bottle has to be made.'],
+  ['What can you do with vegetable peels?|make compost|put them in the paper bin|flush them down the toilet', 'They rot. Who likes that?', 'Peels rot into compost, and compost feeds the soil in a garden.'],
+  ['Why should paper for recycling be clean and dry?|Dirty paper spoils the new paper|Wet paper burns|Clean paper is heavier', 'It is turned into pulp again.', 'Oil and food get into the pulp, and then good new paper can\'t be made from it.'],
+  ['How does litter cause floods in a street?|It blocks the drains|It makes more rain|It soaks up water', 'Where should the rain water go?', 'Bags and bottles block the drains, so the water can\'t run away.'],
+  ['Which old thing has been reused?|a tin with pens in it|a can melted into a new can|a bag thrown into a bin', 'It keeps its shape and gets a new job.', 'Reusing means using the thing again as it is. Melting it is recycling.']
+]);
+QMORE('g4n_strengthen', [
+  ['Three paper pillars are square, three-sided and round. Which usually holds most?|the round one|the square one|the three-sided one', 'In which one is the weight spread evenly?', 'In the round tube the weight is spread all the way round, with no weak corners.'],
+  ['A ruler bends easily when it lies flat. How can you make it bend less?|turn it onto its narrow edge|paint it|warm it up', 'Things that stand tall are stiffer.', 'On its edge the ruler is much taller, and a tall beam is stiffer.'],
+  ['You press down on the middle of a ruler. What happens to its lower side?|It is stretched|It is squashed|Nothing', 'The upper side is squashed.', 'When something bends, one side is squashed and the other is stretched.'],
+  ['What is inside a sheet of corrugated cardboard?|a wavy layer of paper|a metal rod|air only', 'Look at the edge of a box.', 'The wavy layer in the middle makes the cardboard stiff but keeps it light.'],
+  ['Why are bicycle frames made of tubes and not solid bars?|Tubes are strong and light|Tubes are softer|Solid bars are too short', 'Who has to pedal it up the hill?', 'A tube is nearly as stiff as a solid bar but much lighter.'],
+  ['You test which fold holds the most coins. What must be the same each time?|the size of the paper|the fold|the number of coins that it holds', 'Only the fold may be different.', 'If the paper is the same, the difference comes from the fold.'],
+  ['Which gate will still hang straight in ten years?|one with a bar from corner to corner|one with four bars in a square|one with no bars', 'Which one has triangles?', 'The corner-to-corner bar makes triangles, so the gate can\'t sag.'],
+  ['Why do roof beams stand on their narrow side?|They bend less that way|They look thinner|Rain runs off', 'Remember the ruler.', 'A beam that stands tall is much stiffer than the same beam lying flat.'],
+  ['Plywood has thin sheets of wood glued together. What does this do?|makes it stronger|makes it see-through|makes it softer', 'One sheet of paper or ten glued sheets?', 'Layers hold each other. If one layer has a weak place, the others help.'],
+  ['You can make paper stronger without adding any more paper. How?|change its shape|change its colour|write on it', 'Fold, roll…', 'Folding and rolling change the shape, and the shape makes it stiff.']
+]);
+QMORE('g4n_inout', [
+  ['Why does a phone get warm while it is charging?|Some energy escapes as heat|It is made of metal|The battery is empty', 'No machine turns all its energy into what we want.', 'A part of the energy always gets away, mostly as heat.'],
+  ['Which thing stores energy for later?|a wound-up spring|a mirror|a stone on the ground', 'You put energy in and let it out later.', 'A tight spring holds energy. When you let go, it moves something.'],
+  ['What is the energy input of a gas stove?|gas|heat|food', 'What burns?', 'Gas goes in and burns. Heat comes out.'],
+  ['An old light bulb turns nine tenths of its energy into heat. How much becomes light?|about one tenth|about nine tenths|all of it', 'Ten tenths make a whole.', '10 tenths − 9 tenths = 1 tenth. LED lamps waste much less.'],
+  ['Which machine gives light, sound and heat?|a television|a fan|a fridge light', 'What do you see and hear?', 'A television gives a picture (light) and sound, and it also gets warm.'],
+  ['Follow the chain backwards: bicycle, muscles, porridge, oats. What comes next?|the Sun|the shop|the bowl', 'What did the oats need to grow?', 'The oats got their energy from sunlight.'],
+  ['What is the energy input for a person?|food|sleep|shoes', 'What do you need before a race?', 'Food gives your body the energy to move, grow and keep warm.'],
+  ['A solar panel has light as its input. Its output is…|electricity|sunlight|petrol', 'What can you plug into it?', 'A solar panel changes sunlight into electricity.'],
+  ['Which one is the best way to save energy at home?|a pot with its lid on|a pot without a lid|a pot with too much water', 'Where does the heat go?', 'The lid keeps the heat in, so the food cooks with less energy.'],
+  ['A drill has electricity as its input. Which output do we want?|movement|heat|noise', 'What makes the hole?', 'We want the movement. The heat and the noise come along without being asked.']
+]);
+QMORE('g4n_pitch', [
+  ['Sound waves that are drawn close together mean a…|high sound|soft sound|loud sound', 'Close together means fast.', 'Fast vibrations give waves close together and a high pitch.'],
+  ['Sound waves that are drawn tall mean a…|loud sound|high sound|low sound', 'Tall means big vibrations.', 'Big vibrations make loud sounds. They are drawn as tall waves.'],
+  ['You tap bottles with different amounts of water. Which gives the lowest note?|the fullest|the emptiest|they all sound the same', 'More water is heavier and shakes more slowly.', 'When you tap, the glass and the water shake. More water means slower shaking and a lower note.'],
+  ['Can a sound be high and soft at the same time?|yes, like a mouse squeaking|no, high sounds are always loud|no, soft sounds are always low', 'Pitch and volume are two different things.', 'A mouse squeaks high and softly. A lion roars low and loudly.'],
+  ['Which change makes a guitar string sound lower?|loosening it|tightening it|making it shorter', 'What slows the shaking down?', 'A loose string shakes more slowly, so the note is lower.'],
+  ['Which one would you change to make the sound louder but not higher?|pluck harder|use a thinner string|make the string shorter', 'Volume depends on the size of the vibrations.', 'Plucking harder makes bigger vibrations. The speed stays the same, so the pitch does too.'],
+  ['Which animal makes the lowest sound?|an elephant|a mosquito|a small bird', 'Big things usually shake slowly.', 'Elephants make sounds so low that people can\'t even hear some of them.'],
+  ['Why does a baby\'s voice sound higher than a man\'s?|Its vocal cords are shorter|It has more air|It is louder', 'Short strings, high notes.', 'Short, thin vocal cords shake faster than long, thick ones.'],
+  ['You stand near a very noisy machine at work. What should you wear?|ear protection|sunglasses|gloves', 'Which part of your body is in danger?', 'Loud noise can damage your ears for ever, and they don\'t grow back.'],
+  ['You hum near rice on cling film. How can you make the rice jump higher?|hum louder|hum more softly|stop humming', 'Bigger vibrations…', 'A louder sound shakes the air more, so the film moves more.']
+]);
+QMORE('g4n_sun', [
+  ['Your shadow is long in the morning and short at midday. What has changed?|how high the Sun looks in the sky|your height|the size of the Sun', 'Where is the Sun at midday?', 'When the Sun stands high, your body blocks only a small patch of light.'],
+  ['The Sun seems to move from east to west. What really moves?|the Earth turns|the Sun flies around us|the sky slides', 'Think of a merry-go-round.', 'The Earth turns once in 24 hours, and we turn with it.'],
+  ['Light needs about 8 minutes to reach us. If the Sun went out now, we would notice…|after about 8 minutes|at once|after a year', 'The last light is still on its way.', 'We would still see the light that left the Sun before it went out.'],
+  ['The hottest part of the day for your skin is between 10:00 and 15:00. When is the best time for sport outside?|08:00|12:00|13:30', 'Choose a time outside those hours.', 'Early in the morning the Sun is lower and does not burn your skin as quickly.'],
+  ['What would happen to plants without the Sun?|They could not make food|They would grow faster|They would turn red', 'What do leaves use sunlight for?', 'Plants make food with sunlight. Without it they die, and then animals have no food.'],
+  ['Is it safe to look at the Sun through sunglasses?|No, never|Yes, for a minute|Yes, if they are dark', 'Your eyes can be damaged without hurting.', 'Sunglasses don\'t stop the dangerous rays when you look straight at the Sun.'],
+  ['How hot is the surface of the Sun?|about 5 500 °C|about 100 °C|about 40 °C', 'Boiling water is only 100 °C.', 'It is more than fifty times as hot as boiling water.'],
+  ['Which one is a star?|the Sun|the Earth|the Moon', 'Which one makes its own light?', 'The Sun is a ball of hot, glowing gas. The Earth and the Moon only reflect its light.'],
+  ['In the playground model the Sun is a ball 1 metre wide. How far away is the pea?|more than 100 metres|1 metre|10 centimetres', 'It is at the other end of the football field.', 'Space is mostly empty: the Earth is very far away from the Sun.'],
+  ['How does the Sun make rain possible?|Its heat turns water into vapour|It pushes the clouds|It cools the sea', 'What happens to a puddle in the sun?', 'The Sun\'s heat makes water evaporate. The vapour rises, forms clouds and falls as rain.']
+]);
+QMORE('n4b_homes', [
+  ['Why are the houses in the village of Ganvie built on long legs?|The village stands in a lake|The people like stairs|To keep out the wind', 'How do the children go to school?', 'The village is in the middle of a lake, so the houses must stand above the water.'],
+  ['What does a wind tower on a desert house do?|It leads cool wind down into the rooms|It makes electricity|It collects sand', 'There is more wind high up.', 'The tower catches the wind above the roofs and leads it down into the house.'],
+  ['Which home would suit a place with lots of rain?|one with a steep, wide roof|one with a flat clay roof|one with no roof', 'Where should the water go?', 'Water runs off a steep roof, and a wide roof keeps the walls dry.'],
+  ['The nights are cold and the days are hot. Which walls are best?|thick walls of clay or stone|thin walls of grass|walls of plastic', 'Which ones warm up and cool down slowly?', 'Thick walls stay cool inside at midday and give back their warmth at night.'],
+  ['Khoikhoi mat houses let in air on hot days. What happened when it rained?|The reeds swelled and closed the gaps|The mats fell apart|The people had to swim', 'What do dry reeds do in water?', 'Wet reeds get thicker, so the holes between them close.'],
+  ['What is like a skeleton in a beehive hut?|the bent branches|the grass|the floor', 'Which part gives the shape?', 'The branches are the frame. The grass is the skin on top.'],
+  ['Why did people build with what they found nearby?|It was hard to carry things far|It was the law|It looked modern', 'There were no lorries.', 'Heavy things such as stone and wood are hard to carry, so people used what was close.'],
+  ['Which old idea do architects still use against the heat?|wide roofs for shade|black walls|tiny doors', 'What does the brim of a hat do?', 'A wide roof keeps the sun off the walls and windows.'],
+  ['A family moves with its cattle every few weeks. Which home is best?|one that can be taken apart|one with stone walls|one with a cellar', 'What must they do every few weeks?', 'Poles and mats can be rolled up and carried. A stone house can\'t.'],
+  ['Which question does NOT help you to plan a house for a place?|What is the neighbour\'s name?|What is the weather like?|What can I find here?', 'Which answer doesn\'t change the walls or the roof?', 'The weather and the materials decide how you build.']
+]);
+QMORE('n4b_bridge', [
+  ['Every June families in Peru build a new bridge. What is it made of?|grass|steel|concrete', 'They twist it into strings and ropes.', 'Many thin blades of grass, twisted together, make a rope strong enough to carry people.'],
+  ['Why is a twisted rope much stronger than one blade of grass?|Many strands share the load|It is greener|It is wetter', 'Who carries the weight?', 'Each strand carries only a small part of the weight.'],
+  ['"Galloping Gertie" was strong enough for the cars. What had the engineers not thought about enough?|the wind|the colour|the fish', 'When did the road move up and down?', 'The wind made the road swing more and more until the bridge broke.'],
+  ['Flat paper holds 3 coins and zigzag paper holds 45. How many times as many is that?|15 times|42 times|3 times', '45 ÷ 3', '45 ÷ 3 = 15. Only the shape was changed!'],
+  ['Why do engineers build a small model first?|A mistake costs less|Models carry cars|Rivers are too wet', 'What if the real bridge broke?', 'It is better to find the weak spot in a small model than in the real bridge.'],
+  ['Why are old stone bridges arches?|Stone is strong when it is squeezed|Stone bends easily|Arches use no stone', 'What does an arch do with the load?', 'In an arch all the stones are squeezed together, and stone is good at that.'],
+  ['You want to cross a gap that is twice as wide. The same plank will…|bend more|bend less|not change', 'The longer the gap…', 'A longer beam bends more, so you need a pillar, a thicker plank or another shape.'],
+  ['Which bridge hangs its road from thick steel cables?|a suspension bridge|an arch bridge|a beam bridge', '"Suspended" means hanging.', 'The cables run over tall towers and hold the road up.'],
+  ['The load of a bridge includes…|the cars, the people and the bridge itself|only the cars|only the river', 'What is heavy?', 'A bridge must also carry its own weight.'],
+  ['Your model breaks at the join. What do you do next?|make the join stronger and test again|build the same one again|stop testing', 'A break shows the weakest spot.', 'You improve the weakest spot. Then you test to see where the next one is.']
+]);
+QMORE('n4b_music', [
+  ['You blow into a cut straw and it hums. What shakes?|the two tips of the straw|your ears|the scissors', 'You cut the end into a point with two tips.', 'The two tips open and close very quickly and make the air shake.'],
+  ['You cut a straw oboe shorter. The note gets…|higher|lower|softer', 'Is the air inside longer or shorter?', 'A shorter tube has less air in it, and that shakes faster.'],
+  ['An orchestra in Vienna plays on vegetables. What makes the sound in a carrot flute?|the air inside|the orange colour|the leaves', 'What shakes in every flute?', 'It doesn\'t matter what a flute is made of: the air inside it shakes.'],
+  ['Why is a double bass bigger than a violin?|It plays low notes|It is older|It is louder', 'Long and thick means slow.', 'Long, thick strings shake slowly and give low notes. The big body makes them loud enough.'],
+  ['Which instrument belongs to the same family as a drum?|a tambourine with a skin|a trumpet|a violin', 'What shakes in a drum?', 'In both of them you hit a stretched skin and it shakes.'],
+  ['You stretch an elastic band over an empty tin. Why is it louder?|The tin shakes too and moves more air|The band is longer|The tin is cold', 'What does the hollow body of a guitar do?', 'The tin shakes along and moves much more air than the thin band.'],
+  ['You press a guitar string down with your finger. The part that shakes is now shorter. The note is…|higher|lower|the same', 'Short things shake faster.', 'That is how guitar players change the notes with their fingers.'],
+  ['Where does the energy for a marimba note come from?|the player\'s arm|the wood|the air', 'Who does the work?', 'You hit the bar, and your energy makes it shake.'],
+  ['Which one has bars that shake themselves?|a marimba|a flute|a guitar', 'You hit it with sticks.', 'In a marimba the wooden bars shake. There are no strings and no skin.'],
+  ['You cover the holes of a recorder one after the other. What happens?|The notes get lower|The notes get higher|It goes quiet', 'The air inside gets longer.', 'With more holes covered, the shaking air is longer and slower.']
+]);
+QMORE('n4b_echo', [
+  ['How can a ship measure how deep the sea is?|It sends a sound down and waits for the echo|It drops a diver|It looks through the water', 'Ask the bottom!', 'The longer the echo takes to come back, the deeper the sea is.'],
+  ['The echo from the sea floor comes back after 2 seconds. How long did the sound take to get down?|1 second|2 seconds|4 seconds', 'It went down AND came back up.', 'Half of the time is for the way down and half is for the way back.'],
+  ['You clap and hear the echo after 2 seconds. Sound travels 340 m in a second. How far away is the cliff?|340 m|680 m|170 m', 'The sound goes there and back.', 'It took 1 second to get there: 340 metres.'],
+  ['Why does your voice boom in an empty room?|Hard walls send the sound back|The room is cold|Your voice is stronger', 'What do carpets and curtains do?', 'Hard, bare walls bounce the sound back. Soft things would swallow it.'],
+  ['Why do you cup your hand behind your ear?|to catch more sound|to keep it warm|to hear lower notes', 'Sound spreads out like a growing ball.', 'Your hand catches sound that would have gone past your ear.'],
+  ['Why is it so quiet after it has snowed?|Snow has many small holes that catch sound|Snow is white|People sleep', 'Soft things with small holes…', 'The sound bounces around inside the small holes until its energy is used up.'],
+  ['How can whales call each other from far away?|Sound travels fast and far in water|They have telephones|The sea is quiet', 'Water passes the shaking on well.', 'In water, sound runs more than four times as fast as in air.'],
+  ['In a round gallery in London you can hear a whisper from the other side. Why?|The sound runs along the curved wall|The wall is thin|People speak loudly', 'What does the sound follow?', 'The curved wall leads the whisper round, so it hardly gets weaker.'],
+  ['You see lightning and count 3 seconds until the thunder. How far away is the storm?|about 1 kilometre|about 3 kilometres|about 10 kilometres', '340 m in every second.', '3 × 340 m = 1 020 m, which is about 1 kilometre.'],
+  ['Which one would you use to make a music room quieter for the neighbours?|thick carpets on the walls|big mirrors|metal shelves', 'Soft or hard?', 'Soft, thick things swallow sound. Mirrors and metal send it back.']
+]);
+QMORE('n4b_land', [
+  ['What happens to the rock as you go deeper into a mine?|It gets hotter|It gets colder|It turns into soil', 'What is deep inside the Earth?', 'With every kilometre the rock gets hotter. Very deep down it is so hot that it can melt.'],
+  ['The water in your glass may once have been drunk by a dinosaur. Why?|The same water goes round and round|Dinosaurs made water|Water never moves', 'Sea, cloud, rain, river…', 'The Earth gets hardly any new water. The same water keeps moving between sea, air and land.'],
+  ['Cut the Earth\'s surface into 100 squares. About how many are land?|29|71|50', 'More than two thirds are water.', '100 − 71 = 29.'],
+  ['Why must we save fresh water when there is so much sea?|Sea water is too salty to drink|The sea is too cold|The sea is too far away', 'What is in sea water?', 'Of 100 buckets of water on Earth, less than one is fresh water that we can easily use.'],
+  ['What does the atmosphere do at night?|It keeps the Earth from freezing|It switches off|It makes the Moon shine', 'It works like a blanket.', 'The air holds some of the day\'s warmth. The Moon has no air and gets terribly cold.'],
+  ['Where do nearly all living things live?|where land, water and air meet|deep inside the rock|high above the clouds', 'What do they all need?', 'Living things need land, water and air, so they live in a thin layer near the surface.'],
+  ['What are the white swirls you see on a photo of the Earth from space?|clouds|smoke|waves', 'They bring rain.', 'Clouds look white from above because they reflect the sunlight.'],
+  ['Which covers more of the Earth, the land or the sea?|the sea, by far|the land, by far|both cover the same', 'What colour is the Earth from space?', 'About 71 of 100 equal squares are water. That is why the Earth looks blue.'],
+  ['Which one is a natural way for melted rock to reach the surface?|a volcano|a mine|a river', 'It can be a mountain with a hole in the top.', 'Melted rock from deep down comes out of a volcano and cools into new rock.'],
+  ['Why do plants need soil?|for water, minerals and a hold for the roots|for light|for sweet smells', 'What do roots do?', 'The roots hold on to the soil and take water and minerals out of it.']
+]);
+QMORE('n4b_rocketlab', [
+  ['Robert Goddard fired the first rocket with liquid fuel in 1926. How long did it fly?|only a few seconds|an hour|a whole day', 'It landed in a cabbage field.', 'It flew for less than three seconds. But it showed that the idea works!'],
+  ['Why did the Moon rocket throw away its empty parts?|to be lighter|to scare birds|to make noise', 'Would you carry empty bottles up a mountain?', 'An empty tank is only extra weight. Without it, the fuel that is left can push the rest faster.'],
+  ['Flights: 4 m, 6 m and 5 m. Which one is the middle one?|5 m|4 m|6 m', 'Put them in order first.', '4, 5, 6: the middle one is 5 m.'],
+  ['The body sits too tightly on the straw. What happens when you puff?|The rocket sticks|It flies further|It turns in circles', 'Can it slide off?', 'If it is too tight it can\'t slide off. If it is too loose, the air gets away.'],
+  ['You change the fins AND the length of the body. The rocket flies further. What do you know?|not which change helped|that the fins helped|that the length helped', 'One change at a time!', 'Two changes at once leave you guessing. Test them one by one.'],
+  ['Which sentence belongs under "What we will try next"?|We will make the body 2 cm shorter.|It flew 6 metres.|We used tape and paper.', 'Which one is about the future?', 'A good report ends with an idea for the next test.'],
+  ['Where do you measure to?|the place where the rocket first touches the ground|where it stops sliding|the nearest wall', 'Sliding depends on the floor.', 'If you always measure to the first touch, all the flights can be compared.'],
+  ['A brief says: "Use one sheet of paper." Tim uses three. His rocket…|does not meet the brief|is the best|is lighter', 'What are you allowed to use?', 'A brief tells you what the thing must do and what you may use.'],
+  ['Why does a small lump of clay in the nose help?|The front is heavy, so it does not tumble|Clay is brown|Clay makes it louder', 'Think of a dart.', 'With a heavy front and fins at the back, the rocket flies straight, like a dart.'],
+  ['What is the right order?|design, make, test, improve|test, design, improve, make|make, improve, design, test', 'You need a plan first.', 'Engineers go round this circle again and again, and each time the thing gets better.']
+]);
+QMORE('p3_ns4_move', [
+  ['You pull a toy car backwards and a spring gets tight. Where is the energy now?|stored in the spring|in the floor|gone', 'You did some work. Where did it go?', 'The energy from your muscles is stored in the tight spring.'],
+  ['The toy car gets slower and stops. What has happened to its energy?|It turned into heat and sound|It vanished|It went back into the spring', 'Energy never disappears.', 'The wheels rub and make a little heat and noise. That uses up the movement.'],
+  ['An elastic is stretched 5 cm, then 15 cm. When will the car go further?|after 15 cm|after 5 cm|it makes no difference', 'More stretch, more stored energy.', 'A longer stretch stores more energy, so there is more to turn into movement.'],
+  ['Why do you test each stretch three times?|One try may be a lucky one|Three is a nice number|The car gets tired', 'Can you trust just one try?', 'If three tries give nearly the same answer, you can trust it.'],
+  ['You test how the stretch changes the distance. What must stay the same?|the car, the floor and the start line|the stretch|the distance', 'Change only one thing.', 'Then the difference can only come from the stretch.'],
+  ['A roller coaster stands still at the very top. Which energy does it have?|stored energy|sound energy|no energy at all', 'It is high up. What will happen next?', 'High things have stored energy. It turns into movement on the way down.'],
+  ['You blow up a balloon car. Where is the energy stored?|in the stretched balloon|in the wheels|in the straw', 'Which part wants to go back to its old shape?', 'The stretched rubber pushes the air out, and that pushes the car.'],
+  ['On which floor will a toy car roll furthest?|smooth tiles|thick carpet|sand', 'Where does it rub least?', 'A smooth floor slows the wheels down less.'],
+  ['Which toy stores energy when you wind it up?|a clockwork mouse|a doll|a ball', 'It has a key.', 'The key tightens a spring. When it unwinds, the mouse runs.'],
+  ['You wind a cotton-reel tractor 10 turns and it goes 1 m. What do you predict for 20 turns?|It will go further|It will go less far|It will not move', 'More turns, more stored energy.', 'More turns store more energy in the elastic. Test it to see how much further!']
+], 8);
+QMORE('p3_ns4_animals', [
+  ['A bird has a sharp, hooked beak. What does it probably eat?|meat|seeds|nectar', 'What is a hook good for?', 'A hooked beak tears meat. Eagles and owls have one.'],
+  ['A bird has a short, thick beak. What is it good for?|cracking seeds|catching fish|sucking nectar', 'Think of a nutcracker.', 'A short, strong beak cracks hard seeds.'],
+  ['An owl has huge eyes and soft feathers that make no noise. What does this tell you?|It hunts at night|It lives in water|It eats grass', 'When do you need big eyes?', 'Big eyes catch a little light, and quiet feathers let it surprise a mouse.'],
+  ['Why does a snake flick out its tongue?|to pick up smells|to say hello|to cool down', 'It is a sense organ.', 'The tongue collects tiny bits of smell from the air, and the snake can tell what is near.'],
+  ['What do a cat\'s whiskers tell it?|if it fits through a gap|what time it is|which food is best', 'They are about as wide as its body.', 'The whiskers feel the sides of a gap, even in the dark.'],
+  ['You find a skull with flat, wide back teeth. The animal probably ate…|plants|meat|fish', 'What are flat teeth good for?', 'Flat teeth grind leaves and grass. Meat eaters have pointed teeth.'],
+  ['How does a stick insect stay safe?|It looks like a twig|It runs very fast|It has big teeth', 'Look very closely…', 'Birds take it for a twig and don\'t eat it. This is camouflage.'],
+  ['An animal has webbed feet and thick, oily feathers. Where does it live?|on water|in the desert|under the ground', 'What do both of these help with?', 'Webbed feet paddle, and oily feathers keep the water out.'],
+  ['How does a bat find a moth in the dark?|It listens for echoes|It has a lamp|It smells flowers', 'It squeaks and then…', 'The bat calls, and the echo tells it where the moth is.'],
+  ['Which body part protects a hedgehog?|its spines|its nose|its ears', 'What does it do when it is afraid?', 'It rolls into a ball, and the sharp spines keep hunters away.']
+], 8);
 if (S.active && P()) screen = 'home'; if (/^#parents?$/.test(location.hash)) { screen = 'plogin'; ctx = {}; } addEventListener('hashchange', goParentsFromUrl); soHash();
 render();
 })();
