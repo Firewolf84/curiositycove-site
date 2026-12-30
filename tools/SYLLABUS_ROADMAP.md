@@ -766,3 +766,4 @@ v720 — Grade 4 social sciences quizzes: 450 more questions with hints
 v721 — Cambridge Stage 5 science quizzes: 320 more questions with hints
 v722 — Grade 4 and Stage 5 English quizzes: 350 more questions with hints
 v723 — Grade 4 Life Skills, Global Perspectives and Coding quizzes: 440 more questions with hints
+v724 — Grade 4 Afrikaans and maths quizzes: 350 more questions; road safety corrected
